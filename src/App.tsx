@@ -16,7 +16,7 @@ export default function App() {
   const [isDataModalOpen, setIsDataModalOpen] = useState(false);
   const [isTestRunnerOpen, setIsTestRunnerOpen] = useState(false);
   const [hasApiKey, setHasApiKey] = useState(false);
-  const [, setForceShowIntro] = useState(false);
+  const [forceShowIntro, setForceShowIntro] = useState(false);
 
   useEffect(() => {
     const key = getStoredApiKey() || getStoredGroqKey();
@@ -72,9 +72,11 @@ export default function App() {
               onOpenChange={setIsTestRunnerOpen}
             />
 
-            {/* Interactive Anime Guide Welcome & Voice Assistant */}
+            {/* Interactive Prologue 15s Showreel & Voice Assistant */}
             <NexoraGuideWelcome
               onOpenAIChat={handleOpenAIConsult}
+              forceShowIntro={forceShowIntro}
+              onIntroClose={() => setForceShowIntro(false)}
             />
           </div>
         </SmoothScroll>

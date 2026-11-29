@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXORA · Showreel 15s (120 BPM · Deterministic Motion)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #070B14;
+        color: #F8FAFC;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variant-numeric: tabular-nums;
+        overflow: hidden;
+      }
+      .shell {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .chrome-top, .chrome-bottom {
+        width: 100%;
+        max-width: 1600px;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        z-index: 10;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .pulse-dot { width: 8px; height: 8px; background: #06B6D4; display: inline-block; }
+      .timecode { color: #06B6D4; font-weight: 700; font-size: 12px; margin-left: 8px; }
+      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      button, a.btn {
+        border: 1px solid #1E293B;
+        background: #0C1322;
+        color: #F8FAFC;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      button:hover, a.btn:hover { border-color: #06B6D4; }
+      button.active-cyan { border-color: #06B6D4; color: #06B6D4; background: rgba(6, 182, 212, 0.14); }
+      button.active-emerald { border-color: #10B981; color: #10B981; background: rgba(16, 185, 129, 0.14); }
+      button.skip { background: #1E293B; border-color: #334155; }
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 1600px;
+        aspect-ratio: 16 / 9;
+        max-height: calc(100vh - 120px);
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        display: block;
+        border-radius: 8px;
+      }
+      .scrubber {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #06B6D4;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="chrome-top">
+        <div class="brand">
+          <span class="pulse-dot"></span>
+          <span>NEXORA PROLOGUE · 120 BPM</span>
+          <span id="timecode" class="timecode">0.0s / 15.0s · BEAT 01/30</span>
+        </div>
+        <div class="controls">
+          <button id="btnPlayPause" type="button">Tạm dừng</button>
+          <button id="btnReplay" type="button">Xem lại</button>
+          <button id="btnMode" type="button">Vào trang</button>
+          <button id="btnAudio" type="button">Âm thanh: Tắt</button>
+          <button id="btnExportWav" type="button">Xuất WAV (15s)</button>
+          <a href="/" class="btn skip">Bỏ qua →</a>
+        </div>
+      </header>
+
+      <main class="stage-wrap">
+        <canvas id="stage" width="1920" height="1080"></canvas>
+      </main>
+
+      <footer class="chrome-bottom">
+        <div class="scrubber">
+          <input id="scrubber" type="range" min="0" max="15" step="0.05" value="0" aria-label="Showreel Timeline" />
+        </div>
+        <div class="controls">
+          <a href="/" class="btn active-cyan">Trắc nghiệm Holland RIASEC</a>
+          <a href="/#/to-hop" class="btn active-emerald">Tra cứu tổ hợp &amp; điểm chuẩn</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const STAGE_W = 1920;
+        const STAGE_H = 1080;
+        const DURATION = 15.0;
+        const BEAT_SEC = 0.5;
+        const FONT_FAMILY = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
+        const PALETTE = {
+          bg: '#070B14',
+          white: '#F8FAFC',
+          cyan: '#06B6D4',
+          emerald: '#10B981',
+          slate: '#1E293B',
+          slateBorder: '#334155',
+          mutedText: '#94A3B8'
+        };
+
+        const canvas = document.getElementById('stage');
+        const ctx = canvas.getContext('2d');
+        const timecodeEl = document.getElementById('timecode');
+        const scrubberEl = document.getElementById('scrubber');
+        const btnPlayPause = document.getElementById('btnPlayPause');
+        const btnReplay = document.getElementById('btnReplay');
+        const btnMode = document.getElementById('btnMode');
+        const btnAudio = document.getElementById('btnAudio');
+        const btnExportWav = document.getElementById('btnExportWav');
+
+        function clamp(v, min, max) { return v < min ? min : v > max ? max : v; }
+        function lerp(a, b, p) { return a + (b - a) * p; }
+        function seg(t, a, b) { return b <= a ? (t >= b ? 1 : 0) : clamp((t - a) / (b - a), 0, 1); }
+        function easeOutExpo(x) { return x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+        function easeInOutCubic(x) {
+          const c = clamp(x, 0, 1);
+          return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+        }
+        function dampedSpring(x, omega = 13.5, zeta = 0.88) {
+          if (x <= 0) return 0;
+          if (x >= 1) return 1;
+          const omegaD = omega * Math.sqrt(Math.max(0.001, 1 - zeta * zeta));
+          const decay = Math.exp(-zeta * omega * x);
+          const raw = 1 - decay * (Math.cos(omegaD * x) + ((zeta * omega) / omegaD) * Math.sin(omegaD * x));
+          const decayEnd = Math.exp(-zeta * omega);
+          const normEnd = 1 - decayEnd * (Math.cos(omegaD) + ((zeta * omega) / omegaD) * Math.sin(omegaD));
+          return clamp(raw / Math.max(0.95, normEnd), 0, 1.02);
+        }
+        function numericVelocity(fn, t, dt = 0.01) { return (fn(t + dt) - fn(t - dt)) / (2 * dt); }
+
+        function drawText(text, x, y, opts = {}) {
+          const { weight = 700, size = 32, color = PALETTE.white, align = 'left', baseline = 'middle', alpha = 1, vx = 0, vy = 0 } = opts;
+          if (alpha <= 0.005) return;
+          ctx.save();
+          ctx.font = `${weight} ${size}px ${FONT_FAMILY}`;
+          if ('fontVariantNumeric' in ctx) ctx.fontVariantNumeric = 'tabular-nums';
+          ctx.textAlign = align;
+          ctx.textBaseline = baseline;
+          ctx.fillStyle = color;
+          const speed = Math.hypot(vx, vy);
+          if (speed > 260) {
+            const blurSpan = clamp((speed - 260) / 140, 0, 26);
+            const ux = vx / speed;
+            const uy = vy / speed;
+            for (let i = 4; i >= 1; i--) {
+              const frac = i / 4;
+              ctx.globalAlpha = alpha * (0.14 * (1 - frac * 0.65));
+              ctx.fillText(text, x - ux * blurSpan * frac, y - uy * blurSpan * frac);
+            }
+          }
+          ctx.globalAlpha = alpha;
+          ctx.fillText(text, x, y);
+          ctx.restore();
+        }
+
+        function drawRect(x, y, w, h, opts = {}) {
+          const { fill, stroke, lineWidth = 1.5, radius = 12, alpha = 1 } = opts;
+          if (alpha <= 0.005 || w <= 0.5 || h <= 0.5) return;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const r = Math.min(radius, w / 2, h / 2);
+          ctx.beginPath();
+          if (r > 0.5) ctx.roundRect(x, y, w, h, r);
+          else ctx.rect(x, y, w, h);
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.lineWidth = lineWidth; ctx.strokeStyle = stroke; ctx.stroke(); }
+          ctx.restore();
+        }
+
+        function drawPoly(pts, opts = {}) {
+          const { fill, stroke, lineWidth = 2, alpha = 1 } = opts;
+          if (alpha <= 0.005 || pts.length < 3) return;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.lineWidth = lineWidth; ctx.strokeStyle = stroke; ctx.stroke(); }
+          ctx.restore();
+        }
+
+        function project3D(p, pitchDeg, yawDeg, focal = 1350) {
+          const pitch = (pitchDeg * Math.PI) / 180;
+          const yaw = (yawDeg * Math.PI) / 180;
+          const x1 = p.x * Math.cos(yaw) + p.z * Math.sin(yaw);
+          const z1 = -p.x * Math.sin(yaw) + p.z * Math.cos(yaw);
+          const y1 = p.y;
+          const y2 = y1 * Math.cos(pitch) - z1 * Math.sin(pitch);
+          const z2 = y1 * Math.sin(pitch) + z1 * Math.cos(pitch);
+          const scale = focal / Math.max(250, focal - z2);
+          return { x: 960 + x1 * scale, y: 540 + y2 * scale, z: z2 };
+        }
+
+        function draw3DBox(cx, cy, cz, w, h, depthZ, pitchDeg, yawDeg, colors, alpha = 1) {
+          const hw = w / 2, hh = h / 2;
+          const local = [
+            { x: cx - hw, y: cy - hh, z: cz + depthZ },
+            { x: cx + hw, y: cy - hh, z: cz + depthZ },
+            { x: cx + hw, y: cy + hh, z: cz + depthZ },
+            { x: cx - hw, y: cy + hh, z: cz + depthZ },
+            { x: cx - hw, y: cy - hh, z: cz },
+            { x: cx + hw, y: cy - hh, z: cz },
+            { x: cx + hw, y: cy + hh, z: cz },
+            { x: cx - hw, y: cy + hh, z: cz }
+          ];
+          const proj = local.map((v) => project3D(v, pitchDeg, yawDeg));
+          const faces = [
+            { id: 'back', idx: [4, 5, 6, 7], fill: colors.sideFill },
+            { id: 'left', idx: [4, 0, 3, 7], fill: colors.sideFill },
+            { id: 'right', idx: [1, 5, 6, 2], fill: colors.sideFill },
+            { id: 'top', idx: [4, 5, 1, 0], fill: colors.sideFill },
+            { id: 'bottom', idx: [3, 2, 6, 7], fill: colors.frontFill },
+            { id: 'cap', idx: [0, 1, 2, 3], fill: colors.topFill }
+          ].map((f) => {
+            const pts = f.idx.map((k) => proj[k]);
+            return { ...f, pts, avgZ: pts.reduce((a, b) => a + b.z, 0) / pts.length };
+          }).sort((a, b) => a.avgZ - b.avgZ);
+
+          for (const face of faces) {
+            if (face.id === 'back' && depthZ < 4) continue;
+            drawPoly(face.pts, { fill: face.fill, stroke: colors.stroke, lineWidth: face.id === 'cap' ? 2 : 1, alpha });
+          }
+          return {
+            topCenter: {
+              x: (proj[0].x + proj[1].x + proj[2].x + proj[3].x) / 4,
+              y: (proj[0].y + proj[1].y + proj[2].y + proj[3].y) / 4
+            }
+          };
+        }
+
+        function renderBar1(t) {
+          if (t > 2.25) return;
+          const expandV = easeOutExpo(seg(t, 0.0, 0.42));
+          const splitW = dampedSpring(seg(t, 0.42, 0.80));
+          const beat3Shear = easeInOutCubic(seg(t, 0.72, 1.02));
+          const beat4Collapse = dampedSpring(seg(t, 1.5, 1.98));
+          const outToHex = easeInOutCubic(seg(t, 2.0, 2.25));
+
+          const rulerAlpha = lerp(0, 0.45, easeOutExpo(seg(t, 0.15, 0.5))) * (1 - outToHex);
+          if (rulerAlpha > 0.01) {
+            ctx.save();
+            ctx.globalAlpha = rulerAlpha;
+            ctx.strokeStyle = PALETTE.slate;
+            ctx.lineWidth = 1;
+            for (let gx = 240; gx <= 1680; gx += 240) {
+              ctx.beginPath(); ctx.moveTo(gx, 140); ctx.lineTo(gx, 940); ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          if (t < 1.54) {
+            const cursorHeight = lerp(84, 240, expandV);
+            const frameW = lerp(2, 1140, splitW);
+            const leftX = 960 - frameW / 2;
+            const topY = lerp(540, 250, beat3Shear) - cursorHeight / 2;
+            const vxCursor = numericVelocity((tt) => 960 + lerp(1, 570, dampedSpring(seg(tt, 0.42, 0.85))), t);
+            const revealW = lerp(0, 1140, splitW);
+            const rowScale = lerp(1, 0.56, beat3Shear);
+            const rowAlpha = 1 - easeInOutCubic(seg(t, 1.44, 1.6));
+
+            if (revealW > 4 && rowAlpha > 0.01) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(960 - revealW / 2, topY, revealW, cursorHeight * rowScale + 90);
+              ctx.clip();
+              drawText('ĐỊNH HƯỚNG', 960, lerp(540, 250, beat3Shear), {
+                weight: 900, size: Math.round(116 * rowScale), color: PALETTE.white, align: 'center', alpha: rowAlpha, vy: beat3Shear > 0 && beat3Shear < 1 ? -950 : 0
+              });
+              ctx.restore();
+            }
+
+            const barAlpha = (1 - outToHex) * (1 - easeInOutCubic(seg(t, 1.44, 1.54)));
+            if (frameW <= 6) {
+              drawRect(959, 540 - cursorHeight / 2, 2, cursorHeight, { fill: PALETTE.cyan, radius: 0, alpha: barAlpha });
+            } else {
+              const caliperH = lerp(cursorHeight, 110, beat3Shear);
+              const caliperY = lerp(540, 250, beat3Shear) - caliperH / 2;
+              drawRect(leftX, caliperY, 3, caliperH, { fill: PALETTE.cyan, radius: 0, alpha: barAlpha });
+              drawRect(960 + frameW / 2 - 3, caliperY, 3, caliperH, { fill: PALETTE.cyan, radius: 0, alpha: barAlpha });
+              if (Math.abs(vxCursor) > 220) {
+                drawRect(960 + frameW / 2 - 22, caliperY, 16, caliperH, { fill: PALETTE.cyan, radius: 0, alpha: 0.22 * barAlpha });
+              }
+            }
+          }
+
+          if (t >= 0.94 && t <= 1.72) {
+            const enter3 = dampedSpring(seg(t, 0.96, 1.42));
+            const alpha3 = 1 - easeInOutCubic(seg(t, 1.48, 1.68));
+            const r1Fn = (tt) => lerp(1460, 960, dampedSpring(seg(tt, 0.96, 1.42)));
+            const r2Fn = (tt) => lerp(460, 960, dampedSpring(seg(tt, 1.0, 1.44)));
+            const r1X = r1Fn(t), r2X = r2Fn(t);
+            const vx1 = numericVelocity(r1Fn, t), vx2 = numericVelocity(r2Fn, t);
+            const y1 = lerp(470, 540, beat4Collapse), y2 = lerp(640, 540, beat4Collapse);
+
+            drawRect(r1X - 420, y1 - 56, 840, 112, { fill: PALETTE.slate, stroke: PALETTE.cyan, lineWidth: 2, radius: 10, alpha: alpha3 * 0.92 });
+            drawText('TỔ HỢP MÔN', r1X - 380, y1, { weight: 800, size: 64, color: PALETTE.cyan, alpha: alpha3, vx: vx1 });
+            drawText('202', r1X + 380, y1, { weight: 800, size: 64, color: PALETTE.white, align: 'right', alpha: alpha3 * enter3, vx: vx1 });
+
+            drawRect(r2X - 420, y2 - 56, 840, 112, { fill: PALETTE.slate, stroke: PALETTE.emerald, lineWidth: 2, radius: 10, alpha: alpha3 * 0.92 });
+            drawText('ĐIỂM CHUẨN', r2X - 380, y2, { weight: 800, size: 64, color: PALETTE.emerald, alpha: alpha3, vx: vx2 });
+            drawText('30.00', r2X + 380, y2, { weight: 800, size: 64, color: PALETTE.white, align: 'right', alpha: alpha3 * enter3, vx: vx2 });
+          }
+
+          if (t >= 1.48 && t <= 2.16) {
+            const lock = dampedSpring(seg(t, 1.5, 1.9));
+            const textFadeOut = 1 - easeInOutCubic(seg(t, 2.01, 2.16));
+            const fw = lerp(840, 1080, lock), fh = lerp(340, 230, lock);
+            const fx = 960 - fw / 2, fy = 540 - fh / 2;
+            if (t <= 2.01) {
+              drawRect(fx, fy, fw, fh, { fill: PALETTE.bg, stroke: PALETTE.cyan, lineWidth: 2, radius: 0, alpha: 1 });
+            }
+            const tickA = easeOutExpo(seg(t, 1.65, 1.95)) * textFadeOut;
+            if (tickA > 0.01) {
+              [{ x: 960, y: fy }, { x: fx + fw, y: fy }, { x: fx + fw, y: fy + fh }, { x: 960, y: fy + fh }, { x: fx, y: fy + fh }, { x: fx, y: fy }].forEach((p) => {
+                drawRect(p.x - 4, p.y - 4, 8, 8, { fill: PALETTE.emerald, radius: 0, alpha: tickA });
+              });
+            }
+            drawText('NEXORA PROLOGUE', 960, 520, { weight: 900, size: Math.round(lerp(72, 92, lock)), color: PALETTE.white, align: 'center', alpha: lock * textFadeOut });
+            drawText('TUYỂN SINH ĐẠI HỌC 2026 · 120 BPM', 960, 594, { weight: 600, size: 20, color: PALETTE.cyan, align: 'center', alpha: easeOutExpo(seg(t, 1.68, 1.95)) * textFadeOut });
+          }
+        }
+
+        function renderBar2(t) {
+          if (t < 2.0 || t > 4.02) return;
+          const morphToHex = dampedSpring(seg(t, 2.0, 2.48));
+          const dataLock = dampedSpring(seg(t, 2.5, 2.95));
+          const unfoldToRows = easeInOutCubic(seg(t, 3.0, 3.48));
+          const alignCols = dampedSpring(seg(t, 3.5, 3.96));
+
+          const rectPts = [
+            { x: 960, y: 425 }, { x: 1500, y: 425 }, { x: 1500, y: 655 },
+            { x: 960, y: 655 }, { x: 420, y: 655 }, { x: 420, y: 425 }
+          ];
+          const hexRadius = 300;
+          const riasec = [
+            { code: 'I', name: 'Nghiên cứu', score: 0.92 },
+            { code: 'R', name: 'Thực tế', score: 0.86 },
+            { code: 'C', name: 'Nghiệp vụ', score: 0.78 },
+            { code: 'E', name: 'Quản lý', score: 0.62 },
+            { code: 'S', name: 'Xã hội', score: 0.54 },
+            { code: 'A', name: 'Nghệ thuật', score: 0.48 }
+          ];
+          const hexPts = riasec.map((_, idx) => {
+            const ang = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+            return { x: 960 + Math.cos(ang) * hexRadius, y: 540 + Math.sin(ang) * hexRadius };
+          });
+
+          if (t < 3.48) {
+            const hexFadeOut = 1 - unfoldToRows;
+            const outerPts = rectPts.map((rp, i) => ({ x: lerp(rp.x, hexPts[i].x, morphToHex), y: lerp(rp.y, hexPts[i].y, morphToHex) }));
+            for (const rf of [0.33, 0.66, 1.0]) {
+              drawPoly(outerPts.map((p) => ({ x: lerp(960, p.x, rf), y: lerp(540, p.y, rf) })), {
+                stroke: rf === 1.0 ? PALETTE.cyan : PALETTE.slateBorder,
+                lineWidth: rf === 1.0 ? 2 : 1,
+                alpha: (rf === 1.0 ? 1 : morphToHex * 0.7) * hexFadeOut
+              });
+            }
+            ctx.save();
+            ctx.globalAlpha = morphToHex * hexFadeOut * 0.75;
+            ctx.strokeStyle = PALETTE.slateBorder;
+            ctx.lineWidth = 1.5;
+            outerPts.forEach((vp) => { ctx.beginPath(); ctx.moveTo(960, 540); ctx.lineTo(vp.x, vp.y); ctx.stroke(); });
+            ctx.restore();
+
+            const radarPts = riasec.map((item, idx) => {
+              const ang = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+              const rFactor = lerp(0.18, item.score, dataLock);
+              return { x: 960 + Math.cos(ang) * hexRadius * rFactor, y: 540 + Math.sin(ang) * hexRadius * rFactor };
+            });
+            drawPoly(radarPts, { fill: 'rgba(6, 182, 212, 0.22)', stroke: PALETTE.cyan, lineWidth: 3, alpha: morphToHex * hexFadeOut });
+
+            const labelA = easeOutExpo(seg(t, 2.32, 2.7)) * hexFadeOut;
+            riasec.forEach((item, idx) => {
+              const ang = -Math.PI / 2 + (idx * Math.PI * 2) / 6;
+              const lx = 960 + Math.cos(ang) * (hexRadius + 56);
+              const ly = 540 + Math.sin(ang) * (hexRadius + 46);
+              const rp = radarPts[idx];
+              drawRect(rp.x - 5, rp.y - 5, 10, 10, { fill: idx < 2 ? PALETTE.emerald : PALETTE.cyan, radius: 0, alpha: morphToHex * hexFadeOut });
+              const al = Math.abs(Math.cos(ang)) < 0.2 ? 'center' : Math.cos(ang) > 0 ? 'left' : 'right';
+              drawText(`${item.code} · ${item.name}`, lx, ly - 10, { weight: 700, size: 22, color: idx < 2 ? PALETTE.white : PALETTE.mutedText, align: al, alpha: labelA });
+              drawText(`${Math.round(lerp(30, item.score * 100, dataLock))}đ`, lx, ly + 16, { weight: 800, size: 20, color: idx === 0 ? PALETTE.cyan : idx === 1 ? PALETTE.emerald : PALETTE.mutedText, align: al, alpha: labelA });
+            });
+            drawText('MÃ HOLLAND · IRC', 960, 102, { weight: 800, size: 26, color: PALETTE.cyan, align: 'center', alpha: easeOutExpo(seg(t, 2.38, 2.82)) * hexFadeOut });
+          }
+
+          if (t >= 3.0) {
+            const cards = [
+              { code7: '7480201', major: 'Công nghệ thông tin', combo: 'A00', subjects: 'Toán · Lý · Hóa', cutoff: '28.45', match: '94%', accent: PALETTE.cyan },
+              { code7: '7480107', major: 'Trí tuệ nhân tạo', combo: 'A01', subjects: 'Toán · Lý · Anh', cutoff: '27.80', match: '91%', accent: PALETTE.emerald },
+              { code7: '7520216', major: 'Kỹ thuật Tự động hóa', combo: 'D01', subjects: 'Toán · Văn · Anh', cutoff: '26.50', match: '88%', accent: PALETTE.cyan }
+            ];
+            drawText('TỪ HOLLAND IRC → ĐỐI CHIẾU NGÀNH & TỔ HỢP MÔN', 960, 175, {
+              weight: 800, size: 24, color: PALETTE.mutedText, align: 'center', alpha: easeOutExpo(seg(t, 3.1, 3.55)) * (1 - alignCols * 0.1)
+            });
+            cards.forEach((c, i) => {
+              const cx = lerp(340, 340 + i * 440, alignCols);
+              const cy = lerp(270 + i * 190, 320, alignCols);
+              const cw = lerp(1240, 360, alignCols);
+              const ch = lerp(148, 440, alignCols);
+              drawRect(cx, cy, cw, ch, { fill: PALETTE.slate, stroke: c.accent, lineWidth: 2, radius: 12, alpha: unfoldToRows });
+
+              const rowA = unfoldToRows * (1 - easeInOutCubic(seg(t, 3.5, 3.82)));
+              if (rowA > 0.01) {
+                drawText(c.code7, cx + 32, cy + 52, { weight: 800, size: 24, color: c.accent, alpha: rowA });
+                drawText(c.major, cx + 32, cy + 98, { weight: 800, size: 36, color: PALETTE.white, alpha: rowA });
+                drawText(`Khớp ${c.match}`, cx + cw - 32, cy + 74, { weight: 800, size: 32, color: PALETTE.emerald, align: 'right', alpha: rowA });
+              }
+              const colA = easeOutExpo(seg(t, 3.55, 3.92));
+              if (colA > 0.01) {
+                drawText(c.combo, cx + cw / 2, cy + 120, { weight: 900, size: 84, color: PALETTE.white, align: 'center', alpha: colA });
+                drawText(c.subjects, cx + cw / 2, cy + 206, { weight: 600, size: 24, color: c.accent, align: 'center', alpha: colA });
+                drawText(`Điểm chuẩn ${c.cutoff}`, cx + cw / 2, cy + 310, { weight: 700, size: 26, color: PALETTE.white, align: 'center', alpha: colA });
+                drawText(`Mã ${c.code7}`, cx + cw / 2, cy + 360, { weight: 600, size: 20, color: PALETTE.mutedText, align: 'center', alpha: colA });
+              }
+            });
+          }
+        }
+
+        function renderBar3(t) {
+          if (t < 4.0 || t > 6.02) return;
+          const camIn = easeOutExpo(seg(t, 4.0, 4.48));
+          const camOut = easeInOutCubic(seg(t, 5.5, 6.0));
+          const pitchDeg = 48 * camIn * (1 - camOut);
+          const yawSweep = -24 * easeOutExpo(seg(t, 4.0, 4.5)) + 42 * easeInOutCubic(seg(t, 4.5, 5.15)) - 18 * camOut;
+          const extrudeAmt = dampedSpring(seg(t, 4.05, 4.52)) * (1 - camOut);
+          const tier2In = dampedSpring(seg(t, 4.95, 5.42)) * (1 - camOut);
+
+          const slabs = [
+            { cx: -440, combo: 'A00', sub: 'Toán · Lý · Hóa', cutoff: 28.45, zH: 165, accent: PALETTE.cyan, major: '7480201 · BKA' },
+            { cx: 0, combo: 'A01', sub: 'Toán · Lý · Anh', cutoff: 27.80, zH: 135, accent: PALETTE.emerald, major: '7480107 · QSB' },
+            { cx: 440, combo: 'D01', sub: 'Toán · Văn · Anh', cutoff: 26.50, zH: 105, accent: PALETTE.cyan, major: '7340101 · KHA' }
+          ];
+
+          if ((1 - camOut) > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = 0.45 * (1 - camOut);
+            ctx.strokeStyle = PALETTE.slate;
+            ctx.lineWidth = 1;
+            for (let x = -720; x <= 720; x += 180) {
+              const a = project3D({ x, y: -320, z: 0 }, pitchDeg, yawSweep), b = project3D({ x, y: 320, z: 0 }, pitchDeg, yawSweep);
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+            for (let y = -320; y <= 320; y += 160) {
+              const a = project3D({ x: -720, y, z: 0 }, pitchDeg, yawSweep), b = project3D({ x: 720, y, z: 0 }, pitchDeg, yawSweep);
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          if (tier2In > 0.01) {
+            slabs.forEach((s) => {
+              const box2 = draw3DBox(s.cx, -225, 148 * tier2In, 320, 88, 14 * tier2In, pitchDeg, yawSweep, {
+                topFill: '#0E172A', sideFill: PALETTE.slate, frontFill: '#111C31', stroke: s.accent
+              }, tier2In * (1 - camOut));
+              drawText(s.major, box2.topCenter.x, box2.topCenter.y, { weight: 800, size: 24, color: s.accent, align: 'center', alpha: tier2In * (1 - camOut) });
+            });
+          }
+
+          slabs.forEach((s) => {
+            const box = draw3DBox(s.cx, 0, 0, 360, 440, s.zH * extrudeAmt, pitchDeg, yawSweep, {
+              topFill: PALETTE.slate, sideFill: '#11192B', frontFill: '#162138', stroke: s.accent
+            }, 1);
+            const ls = clamp(1 - camOut * 0.15, 0.75, 1.0);
+            drawText(s.combo, box.topCenter.x, box.topCenter.y - 70 * ls, { weight: 900, size: Math.round(78 * ls), color: PALETTE.white, align: 'center', alpha: 1 - camOut * 0.85 });
+            drawText(s.sub, box.topCenter.x, box.topCenter.y + 8 * ls, { weight: 600, size: Math.round(22 * ls), color: s.accent, align: 'center', alpha: 1 - camOut * 0.85 });
+            drawText(`${s.cutoff.toFixed(2)}đ / 30`, box.topCenter.x, box.topCenter.y + 72 * ls, { weight: 800, size: Math.round(26 * ls), color: PALETTE.emerald, align: 'center', alpha: 1 - camOut * 0.85 });
+          });
+
+          drawText('CHUYỂN TIẾP KHÔNG GIAN 3D · TỔ HỢP MÔN & NGƯỠNG ĐIỂM CHUẨN', 960, 74, { weight: 700, size: 20, color: PALETTE.cyan, align: 'center', alpha: camIn * (1 - camOut) });
+        }
+
+        function renderBar45(t) {
+          if (t < 6.0 || t > 10.02) return;
+          const enterUI = dampedSpring(seg(t, 6.0, 6.45));
+          const fold = easeInOutCubic(seg(t, 9.5, 9.98));
+          const ca = enterUI * (1 - easeInOutCubic(seg(t, 9.48, 9.88)));
+          const targets = [
+            { x: 140, y: 240, w: 480, h: 680 },
+            { x: 650, y: 240, w: 620, h: 680 },
+            { x: 1300, y: 240, w: 480, h: 680 }
+          ];
+          targets.forEach((p, idx) => {
+            let rx = lerp(340 + idx * 440, p.x, enterUI), ry = lerp(320, p.y, enterUI), rw = lerp(360, p.w, enterUI), rh = lerp(440, p.h, enterUI);
+            if (fold > 0) {
+              rx = lerp(rx, idx < 2 ? 160 : 980, fold);
+              ry = lerp(ry, 220, fold);
+              rw = lerp(rw, 780, fold);
+              rh = lerp(rh, 680, fold);
+            }
+            drawRect(rx, ry, rw, rh, { fill: '#0C1322', stroke: idx === 2 ? PALETTE.emerald : idx === 0 ? PALETTE.cyan : PALETTE.slateBorder, lineWidth: fold > 0.3 && idx === 1 ? 0 : 2, radius: 14, alpha: idx === 1 ? 1 - fold : 1 });
+          });
+          if (ca <= 0.01) return;
+
+          const kpiIn = dampedSpring(seg(t, 6.08, 6.5));
+          [
+            { val: '202', lbl: 'TỔ HỢP MÔN CHUẨN', col: PALETTE.cyan, x: 140, w: 480 },
+            { val: '300', lbl: 'TRƯỜNG ĐẠI HỌC VIỆT NAM', col: PALETTE.white, x: 650, w: 620 },
+            { val: '4.269', lbl: 'DỮ LIỆU ĐIỂM CHUẨN', col: PALETTE.emerald, x: 1300, w: 480 }
+          ].forEach((k) => {
+            const ky = lerp(165, 118, kpiIn);
+            drawRect(k.x, ky, k.w, 96, { fill: PALETTE.slate, stroke: PALETTE.slateBorder, lineWidth: 1.5, radius: 12, alpha: ca * kpiIn });
+            drawText(k.val, k.x + 28, ky + 48, { weight: 900, size: 46, color: k.col, alpha: ca * kpiIn });
+            drawText(k.lbl, k.x + k.w - 28, ky + 48, { weight: 700, size: 18, color: PALETTE.mutedText, align: 'right', alpha: ca * kpiIn });
+          });
+
+          const leftIn = dampedSpring(seg(t, 6.45, 6.95));
+          drawText('MA TRẬN 202 TỔ HỢP MÔN', 172, 286, { weight: 800, size: 20, color: PALETTE.cyan, alpha: ca * leftIn });
+          [
+            { code: 'A00', subs: 'Toán · Vật lý · Hóa học', score: '28.45', active: t >= 7.0 && t < 8.0 },
+            { code: 'A01', subs: 'Toán · Vật lý · Tiếng Anh', score: '28.10', active: t >= 8.0 },
+            { code: 'D01', subs: 'Toán · Ngữ văn · Tiếng Anh', score: '27.25', active: false },
+            { code: 'X06', subs: 'Toán · Vật lý · Tin học', score: '27.90', active: false }
+          ].forEach((c, idx) => {
+            const rowIn = dampedSpring(seg(t, 6.5 + idx * 0.09, 6.9 + idx * 0.09));
+            const cy = 330 + idx * 136;
+            drawRect(168, cy, 424, 114, { fill: c.active ? '#13243B' : PALETTE.slate, stroke: c.active ? PALETTE.cyan : PALETTE.slateBorder, lineWidth: c.active ? 2 : 1, radius: 10, alpha: ca * rowIn });
+            drawText(c.code, 194, cy + 40, { weight: 900, size: 32, color: c.active ? PALETTE.cyan : PALETTE.white, alpha: ca * rowIn });
+            drawText(c.subs, 194, cy + 80, { weight: 500, size: 19, color: PALETTE.mutedText, alpha: ca * rowIn });
+            drawText(`${c.score}đ`, 566, cy + 58, { weight: 800, size: 26, color: PALETTE.emerald, align: 'right', alpha: ca * rowIn });
+          });
+
+          const midIn = dampedSpring(seg(t, 6.95, 7.45));
+          drawText('ĐỐI CHIẾU MÃ NGÀNH CẤP IV (TT09)', 682, 286, { weight: 800, size: 20, color: PALETTE.white, alpha: ca * midIn });
+          const filterSweep = easeInOutCubic(seg(t, 8.0, 8.5));
+          [
+            { code: '7480201', name: 'Công nghệ thông tin', school: 'BKA · Bách Khoa Hà Nội', match: 94, badge: 'Mơ ước' },
+            { code: '7480107', name: 'Trí tuệ nhân tạo', school: 'QSB · Bách Khoa TP.HCM', match: 91, badge: 'Vừa sức' },
+            { code: '7520216', name: 'Kỹ thuật Tự động hóa', school: 'UIT · CNTT ĐHQG-HCM', match: 88, badge: 'An toàn' }
+          ].forEach((m, idx) => {
+            const rIn = dampedSpring(seg(t, 7.0 + idx * 0.1, 7.45 + idx * 0.1));
+            const my = 330 + idx * 144;
+            const isLocked = filterSweep > 0.3 && idx === 1;
+            drawRect(678, my, 564, 124, { fill: isLocked ? '#0E2428' : PALETTE.slate, stroke: isLocked ? PALETTE.emerald : PALETTE.slateBorder, lineWidth: isLocked ? 2.5 : 1, radius: 10, alpha: ca * rIn });
+            drawText(m.code, 704, my + 34, { weight: 700, size: 20, color: PALETTE.cyan, alpha: ca * rIn });
+            drawText(m.name, 704, my + 70, { weight: 800, size: 26, color: PALETTE.white, alpha: ca * rIn });
+            drawText(m.school, 704, my + 100, { weight: 500, size: 17, color: PALETTE.mutedText, alpha: ca * rIn });
+            drawText(`${m.match}%`, 1214, my + 52, { weight: 900, size: 32, color: isLocked ? PALETTE.emerald : PALETTE.cyan, align: 'right', alpha: ca * rIn });
+            drawText(m.badge, 1214, my + 90, { weight: 700, size: 17, color: idx === 0 ? PALETTE.mutedText : PALETTE.emerald, align: 'right', alpha: ca * rIn });
+          });
+
+          const tuitionIn = dampedSpring(seg(t, 8.48, 8.95));
+          drawRect(678, 774, 564, 116, { fill: '#0A1E20', stroke: PALETTE.emerald, lineWidth: 2, radius: 10, alpha: ca * tuitionIn });
+          drawText('KHUNG HỌC PHÍ NĐ 238/2025/NĐ-CP', 704, 812, { weight: 700, size: 18, color: PALETTE.emerald, alpha: ca * tuitionIn });
+          drawText('QSB: ~32 tr/năm · Cân đối 100% ngân sách', 704, 854, { weight: 700, size: 24, color: PALETTE.white, alpha: ca * tuitionIn });
+
+          const rightIn = dampedSpring(seg(t, 7.45, 7.95));
+          drawText('BIÊN ĐỘ ĐIỂM CHUẨN (THANG 30)', 1332, 286, { weight: 800, size: 20, color: PALETTE.emerald, alpha: ca * rightIn });
+          const barSweep = easeOutExpo(seg(t, 7.55, 8.35));
+          [
+            { label: 'BKA · Mơ ước', score: 28.45, col: PALETTE.cyan },
+            { label: 'QSB · Vừa sức', score: 27.60, col: PALETTE.emerald },
+            { label: 'UIT · An toàn', score: 26.40, col: PALETTE.emerald },
+            { label: 'HCMUTE · Dự phòng', score: 25.10, col: PALETTE.white }
+          ].forEach((b, idx) => {
+            const by = 344 + idx * 124;
+            const fillW = ((b.score - 20) / 10) * 410 * barSweep;
+            drawText(b.label, 1332, by, { weight: 700, size: 21, color: PALETTE.white, alpha: ca * rightIn });
+            drawText(`${(20 + (b.score - 20) * barSweep).toFixed(2)}đ`, 1748, by, { weight: 800, size: 24, color: b.col, align: 'right', alpha: ca * rightIn });
+            drawRect(1332, by + 24, 416, 26, { fill: PALETTE.slate, radius: 6, alpha: ca * rightIn });
+            drawRect(1332, by + 24, Math.max(8, fillW), 26, { fill: b.col, radius: 6, alpha: ca * rightIn });
+          });
+
+          const scoreLineX = 1332 + ((27.85 - 20) / 10) * 410;
+          const markerIn = dampedSpring(seg(t, 7.9, 8.4));
+          if (markerIn > 0.01) {
+            ctx.save(); ctx.globalAlpha = ca * markerIn; ctx.strokeStyle = PALETTE.white; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+            ctx.beginPath(); ctx.moveTo(scoreLineX, 326); ctx.lineTo(scoreLineX, 820); ctx.stroke(); ctx.restore();
+            const pillW = 216, pillX = clamp(scoreLineX - pillW / 2, 1332, 1748 - pillW);
+            drawRect(pillX, 836, pillW, 44, { fill: PALETTE.cyan, radius: 8, alpha: ca * markerIn });
+            drawText('ĐIỂM CỦA BẠN: 27.85', pillX + pillW / 2, 858, { weight: 800, size: 16, color: PALETTE.bg, align: 'center', alpha: ca * markerIn });
+          }
+        }
+
+        function renderBar67(t, mode) {
+          if (t < 10.0) return;
+          const leftUnfold = dampedSpring(seg(t, 10.0, 10.48));
+          const rightUnfold = dampedSpring(seg(t, 10.95, 11.45));
+          const decHeaderIn = easeOutExpo(seg(t, 12.0, 12.45));
+          const endLock = dampedSpring(seg(t, 14.0, 14.52));
+          const loopFold = mode === 'loop' ? easeInOutCubic(seg(t, 14.58, 14.98)) : 0;
+          const cardLoopFold = mode === 'loop' ? easeInOutCubic(seg(t, 14.0, 14.38)) : 0;
+          const cardAlpha = 1 - easeInOutCubic(seg(t, 14.08, 14.36)) * (mode === 'loop' ? 1 : 0);
+          const interactiveLift = mode === 'interactive' ? endLock : 0;
+
+          if (t < 14.05 || mode === 'interactive') {
+            const ht = t < 13.0 ? 'CHỌN LỘ TRÌNH CỦA BẠN · TUYỂN SINH 2026' : 'NEXORA · CỐ VẤN HƯỚNG NGHIỆP & TUYỂN SINH ĐẠI HỌC';
+            const ha = decHeaderIn * (1 - interactiveLift) * (1 - cardLoopFold);
+            if (ha > 0.01) drawText(ht, 960, 124, { weight: 800, size: 26, color: PALETTE.white, align: 'center', alpha: ha });
+          }
+
+          const baseY = lerp(220, 345, interactiveLift), baseH = lerp(680, 560, interactiveLift);
+          const leftW = 780 * (1 - cardLoopFold * 0.99), leftX = lerp(160, 960, cardLoopFold), leftY = lerp(baseY, 498, cardLoopFold), leftH = lerp(baseH, 84, cardLoopFold);
+          const rightX = lerp(980, 960, cardLoopFold), rightW = 780 * (1 - cardLoopFold * 0.99), rightY = lerp(baseY, 498, cardLoopFold), rightH = lerp(baseH, 84, cardLoopFold);
+
+          if (cardAlpha > 0.01) {
+            drawRect(leftX, leftY, leftW, leftH, { fill: '#0A1525', stroke: PALETTE.cyan, lineWidth: 2, radius: 16, alpha: cardAlpha });
+            const c1A = clamp(0.18 + leftUnfold * 0.82, 0, 1) * (1 - cardLoopFold * 2);
+            if (c1A > 0.02) {
+              drawText('LỘ TRÌNH 01 · KHÁM PHÁ THẾ MẠNH', leftX + 44, leftY + 54, { weight: 700, size: 20, color: PALETTE.cyan, alpha: c1A });
+              drawText('Chưa xác định ngành', leftX + 44, leftY + 114, { weight: 900, size: 48, color: PALETTE.white, alpha: c1A });
+              drawText('Trắc nghiệm Holland RIASEC · 60 câu chuẩn O*NET', leftX + 44, leftY + 168, { weight: 600, size: 24, color: PALETTE.mutedText, alpha: c1A });
+              const mr = 94 * dampedSpring(seg(t, 10.45, 10.95));
+              const mcx = leftX + 190, mcy = leftY + 322 - interactiveLift * 36;
+              if (mr > 6) {
+                drawPoly(Array.from({ length: 6 }, (_, k) => {
+                  const a = -Math.PI / 2 + (k * Math.PI * 2) / 6;
+                  return { x: mcx + Math.cos(a) * mr, y: mcy + Math.sin(a) * mr };
+                }), { stroke: PALETTE.slateBorder, lineWidth: 1.5, alpha: c1A });
+                drawPoly([0.92, 0.86, 0.78, 0.62, 0.54, 0.48].map((v, k) => {
+                  const a = -Math.PI / 2 + (k * Math.PI * 2) / 6;
+                  return { x: mcx + Math.cos(a) * mr * v, y: mcy + Math.sin(a) * mr * v };
+                }), { fill: 'rgba(6, 182, 212, 0.28)', stroke: PALETTE.cyan, lineWidth: 2, alpha: c1A });
+              }
+              ['1. 60 câu Holland RIASEC', '2. Nhóm tính cách & Sở trường', '3. Điểm học bạ / Thi THPT', '4. Gợi ý 9 ngành & 300 Trường'].forEach((st, idx) => {
+                const stIn = dampedSpring(seg(t, 10.55 + idx * 0.08, 10.98 + idx * 0.08));
+                drawText(st, leftX + 332, leftY + 244 - interactiveLift * 36 + idx * 48, { weight: 600, size: 21, color: idx === 0 ? PALETTE.cyan : PALETTE.white, alpha: c1A * stIn });
+              });
+              const cta1In = dampedSpring(seg(t, 12.45, 12.92));
+              const cta1Y = leftY + leftH - 102;
+              drawRect(leftX + 44, cta1Y, leftW - 88, 64, { fill: PALETTE.cyan, radius: 12, alpha: c1A * Math.max(0.75, cta1In) });
+              drawText('Bắt đầu trắc nghiệm Holland RIASEC →', leftX + leftW / 2, cta1Y + 32, { weight: 800, size: 22, color: PALETTE.bg, align: 'center', alpha: c1A * Math.max(0.85, cta1In) });
+            }
+
+            drawRect(rightX, rightY, rightW, rightH, { fill: '#0A1A17', stroke: PALETTE.emerald, lineWidth: 2, radius: 16, alpha: cardAlpha });
+            const c2A = clamp(0.15 + rightUnfold * 0.85, 0, 1) * (1 - cardLoopFold * 2);
+            if (c2A > 0.02) {
+              drawText('LỘ TRÌNH 02 · TRA CỨU TRỰC TIẾP', rightX + 44, rightY + 54, { weight: 700, size: 20, color: PALETTE.emerald, alpha: c2A });
+              drawText('Đã có định hướng ngành', rightX + 44, rightY + 114, { weight: 900, size: 48, color: PALETTE.white, alpha: c2A });
+              drawText('Tra cứu tổ hợp môn & điểm chuẩn 300 Trường', rightX + 44, rightY + 168, { weight: 600, size: 24, color: PALETTE.mutedText, alpha: c2A });
+              const chipsIn = dampedSpring(seg(t, 11.45, 11.95));
+              ['A00', 'A01', 'B00', 'D01', 'X06'].forEach((ch, idx) => {
+                const chx = rightX + 44 + idx * 136, chy = rightY + 236 - interactiveLift * 36;
+                drawRect(chx, chy, 120, 56, { fill: idx === 1 ? '#0E2D24' : PALETTE.slate, stroke: idx === 1 ? PALETTE.emerald : PALETTE.slateBorder, lineWidth: idx === 1 ? 2 : 1, radius: 10, alpha: c2A * chipsIn });
+                drawText(ch, chx + 60, chy + 28, { weight: 800, size: 24, color: idx === 1 ? PALETTE.emerald : PALETTE.white, align: 'center', alpha: c2A * chipsIn });
+              });
+              const deltaY = rightY + 332 - interactiveLift * 36;
+              drawRect(rightX + 44, deltaY, rightW - 88, 96, { fill: PALETTE.slate, stroke: PALETTE.slateBorder, lineWidth: 1.5, radius: 12, alpha: c2A * chipsIn });
+              drawText('QSB · ĐH Bách Khoa TP.HCM', rightX + 68, deltaY + 34, { weight: 700, size: 22, color: PALETTE.white, alpha: c2A * chipsIn });
+              drawText('27.85đ → +0.25đ (Vừa sức)', rightX + 68, deltaY + 66, { weight: 800, size: 22, color: PALETTE.emerald, alpha: c2A * chipsIn });
+              const cta2In = dampedSpring(seg(t, 12.65, 13.15));
+              const cta2Y = rightY + rightH - 102;
+              drawRect(rightX + 44, cta2Y, rightW - 88, 64, { fill: PALETTE.emerald, radius: 12, alpha: c2A * Math.max(0.75, cta2In) });
+              drawText('Mở bảng tra cứu 202 tổ hợp →', rightX + rightW / 2, cta2Y + 32, { weight: 800, size: 22, color: PALETTE.bg, align: 'center', alpha: c2A * Math.max(0.85, cta2In) });
+            }
+          }
+
+          if (t >= 14.0) {
+            const titleY = mode === 'interactive' ? lerp(110, 198, endLock) : lerp(220, 540, endLock);
+            const titleSize = mode === 'interactive' ? Math.round(lerp(68, 112, endLock)) : Math.round(lerp(88, 128, endLock));
+            if (mode === 'loop') {
+              const clipW = lerp(740, 2, loopFold);
+              ctx.save(); ctx.beginPath(); ctx.rect(960 - clipW / 2, 420, clipW, 240); ctx.clip();
+              drawText('NEXORA', 960, titleY, { weight: 900, size: titleSize, color: PALETTE.white, align: 'center', alpha: endLock * (1 - loopFold * 0.9) });
+              ctx.restore();
+              const cursorH = lerp(160, 84, loopFold);
+              drawRect(959, 540 - cursorH / 2, 2, cursorH, { fill: PALETTE.cyan, radius: 0, alpha: easeOutExpo(seg(t, 14.65, 14.98)) });
+            } else {
+              drawText('NEXORA', 960, titleY, { weight: 900, size: titleSize, color: PALETTE.white, align: 'center', alpha: endLock });
+              drawText('NỀN TẢNG HƯỚNG NGHIỆP & CHIẾN LƯỢC TUYỂN SINH ĐẠI HỌC 2026', 960, titleY + 72, { weight: 700, size: 20, color: PALETTE.cyan, align: 'center', alpha: easeOutExpo(seg(t, 14.2, 14.75)) });
+            }
+          }
+        }
+
+        function renderFrame(tInput, mode = 'interactive') {
+          const t = clamp(tInput, 0, DURATION);
+          ctx.save();
+          ctx.fillStyle = PALETTE.bg;
+          ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+          const edgeAlpha = mode === 'loop' ? seg(t, 0.02, 0.35) * (1 - seg(t, 14.65, 14.98)) : seg(t, 0.02, 0.35);
+          if (edgeAlpha > 0.01) {
+            ctx.save(); ctx.globalAlpha = edgeAlpha * 0.45; ctx.strokeStyle = PALETTE.slate; ctx.lineWidth = 1;
+            ctx.strokeRect(48, 48, STAGE_W - 96, STAGE_H - 96); ctx.restore();
+          }
+          renderBar1(t);
+          renderBar2(t);
+          renderBar3(t);
+          renderBar45(t);
+          renderBar67(t, mode);
+          ctx.restore();
+        }
+
+        let currentTime = 0;
+        let isPlaying = true;
+        let loopMode = true;
+        let audioOn = false;
+        let lastMs = null;
+
+        function updateChrome(t) {
+          const beat = Math.min(30, Math.floor(t / BEAT_SEC) + 1);
+          timecodeEl.textContent = `${t.toFixed(1)}s / 15.0s · BEAT ${String(beat).padStart(2, '0')}/30`;
+          scrubberEl.value = String(t);
+          btnPlayPause.textContent = isPlaying ? 'Tạm dừng' : 'Phát';
+          btnMode.textContent = loopMode ? 'Lặp 15s' : 'Vào trang';
+          btnMode.className = loopMode ? 'active-cyan' : '';
+        }
+
+        window.seek = function (t, modeOverride) {
+          const clamped = clamp(Number(t) || 0, 0, DURATION);
+          isPlaying = false;
+          lastMs = null;
+          currentTime = clamped;
+          const activeMode = modeOverride || (loopMode ? 'loop' : 'interactive');
+          renderFrame(clamped, activeMode);
+          updateChrome(clamped);
+        };
+
+        // Procedural Web Audio + OfflineAudioContext WAV Export
+        function createNoise(ac, sec) {
+          const len = Math.max(1, Math.floor(ac.sampleRate * sec));
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          let seed = 133742;
+          for (let i = 0; i < len; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; d[i] = (seed / 0xffffffff) * 2 - 1; }
+          return buf;
+        }
+        function schedKick(ac, dest, t, accent) {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(140 * accent, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.42 * accent, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+          o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.18);
+        }
+        function schedHit(ac, dest, t, p) {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(520 * p, t); o.frequency.exponentialRampToValueAtTime(160 * p, t + 0.09);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.18, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+          o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.14);
+        }
+        function schedRiser(ac, dest, t0, t1) {
+          const dur = Math.max(0.2, t1 - t0);
+          const n = ac.createBufferSource(); n.buffer = createNoise(ac, dur + 0.05);
+          const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(400, t0); f.frequency.exponentialRampToValueAtTime(4600, t1); f.Q.value = 3.2;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.14, t1 - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t1 + 0.02);
+          n.connect(f); f.connect(g); g.connect(dest); n.start(t0); n.stop(t1 + 0.04);
+        }
+
+        let liveAc = null, liveGain = null, nextBeat = 0, riserDone = false;
+        function stopAudio() {
+          audioOn = false;
+          if (liveAc) { liveAc.close().catch(() => {}); liveAc = null; liveGain = null; }
+          btnAudio.textContent = 'Âm thanh: Tắt';
+          btnAudio.className = '';
+        }
+        function startAudio(offsetSec) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          liveAc = new AC(); liveGain = liveAc.createGain(); liveGain.gain.value = 0.72; liveGain.connect(liveAc.destination);
+          nextBeat = Math.ceil(offsetSec / BEAT_SEC);
+          riserDone = offsetSec >= 8.0;
+          audioOn = true;
+          btnAudio.textContent = 'Âm thanh: Bật';
+          btnAudio.className = 'active-emerald';
+        }
+        function syncAudio(t) {
+          if (!audioOn || !liveAc || !liveGain) return;
+          const curBeat = Math.floor(t / BEAT_SEC);
+          if (curBeat < nextBeat - 2) { nextBeat = 0; riserDone = false; }
+          const now = liveAc.currentTime;
+          while (nextBeat <= curBeat + 1 && nextBeat < 30) {
+            const bt = nextBeat * BEAT_SEC;
+            const delta = bt - t;
+            if (delta >= -0.05) {
+              schedKick(liveAc, liveGain, now + Math.max(0, delta), nextBeat % 4 === 0 ? 1.08 : 0.92);
+              if (bt === 0 || bt === 2 || bt === 4 || bt === 6 || bt === 10 || bt === 14) {
+                schedHit(liveAc, liveGain, now + Math.max(0, delta), 1.2);
+              }
+            }
+            nextBeat++;
+          }
+          if (!riserDone && t >= 7.9 && t < 9.8) {
+            riserDone = true;
+            schedRiser(liveAc, liveGain, now + Math.max(0, 8.0 - t), now + Math.max(0.1, 10.0 - t));
+          }
+        }
+
+        btnExportWav.addEventListener('click', async () => {
+          const sr = 44100;
+          const offline = new OfflineAudioContext(2, sr * DURATION, sr);
+          const m = offline.createGain(); m.gain.value = 0.85; m.connect(offline.destination);
+          for (let b = 0; b < 30; b++) schedKick(offline, m, b * BEAT_SEC, b % 4 === 0 ? 1.08 : 0.92);
+          [0, 2, 4, 6, 10, 14].forEach((bt) => schedHit(offline, m, bt, 1.2));
+          schedRiser(offline, m, 8.0, 10.0);
+          const rendered = await offline.startRendering();
+          const frames = rendered.length, chs = 2, dataSize = frames * chs * 2;
+          const buf = new ArrayBuffer(44 + dataSize), dv = new DataView(buf);
+          const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+          ws(0, 'RIFF'); dv.setUint32(4, 36 + dataSize, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+          dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, chs, true);
+          dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true);
+          ws(36, 'data'); dv.setUint32(40, dataSize, true);
+          let off = 44;
+          for (let i = 0; i < frames; i++) {
+            for (let c = 0; c < chs; c++) {
+              const s = clamp(rendered.getChannelData(c)[i], -1, 1);
+              dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true); off += 2;
+            }
+          }
+          const url = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+          const a = document.createElement('a'); a.href = url; a.download = 'nexora-showreel-15s-120bpm.wav'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        btnPlayPause.addEventListener('click', () => {
+          if (!isPlaying && currentTime >= DURATION && !loopMode) currentTime = 0;
+          isPlaying = !isPlaying; lastMs = null;
+          if (!isPlaying && audioOn) stopAudio();
+          updateChrome(currentTime);
+        });
+        btnReplay.addEventListener('click', () => {
+          currentTime = 0; isPlaying = true; lastMs = null;
+          if (audioOn) { stopAudio(); startAudio(0); }
+          renderFrame(0, loopMode ? 'loop' : 'interactive');
+          updateChrome(0);
+        });
+        btnMode.addEventListener('click', () => {
+          loopMode = !loopMode;
+          renderFrame(currentTime, loopMode ? 'loop' : 'interactive');
+          updateChrome(currentTime);
+        });
+        btnAudio.addEventListener('click', () => { if (audioOn) stopAudio(); else startAudio(currentTime); });
+        scrubberEl.addEventListener('input', (e) => {
+          if (audioOn) stopAudio();
+          window.seek(parseFloat(e.target.value));
+        });
+
+        function tick(nowMs) {
+          if (isPlaying) {
+            if (lastMs !== null) {
+              const dt = Math.min(0.05, Math.max(0, (nowMs - lastMs) / 1000));
+              currentTime += dt;
+              if (loopMode) { if (currentTime >= DURATION) currentTime %= DURATION; }
+              else if (currentTime >= DURATION) { currentTime = DURATION; isPlaying = false; if (audioOn) stopAudio(); }
+              syncAudio(currentTime);
+            }
+            lastMs = nowMs;
+          } else {
+            lastMs = null;
+          }
+          renderFrame(currentTime, loopMode ? 'loop' : 'interactive');
+          updateChrome(currentTime);
+          window.requestAnimationFrame(tick);
+        }
+
+        renderFrame(0, loopMode ? 'loop' : 'interactive');
+        updateChrome(0);
+        window.requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>

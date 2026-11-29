@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { sfx } from '../services/soundEffects';
 import { useTheme } from '../context/ThemeContext';
-import { Bookmark, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, MessageSquare } from 'lucide-react';
+import { Bookmark, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, MessageSquare, Play } from 'lucide-react';
 
 interface BlueprintHeaderRulerProps {
   currentTab: string;
@@ -28,6 +28,7 @@ interface BlueprintHeaderRulerProps {
 export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
   currentTab,
   onOpenAIChat,
+  onTriggerIntro,
   onNavigate,
   savedCount
 }) => {
@@ -257,6 +258,25 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
                     )}
                   </button>
                 </div>
+
+                {/* Showreel 15s Replay */}
+                {onTriggerIntro && (
+                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                    <span className="text-sm text-slate-700 dark:text-slate-300">Prologue 15s</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sfx.playUiSelect();
+                        setIsA11yOpen(false);
+                        onTriggerIntro();
+                      }}
+                      className="px-3 py-1.5 rounded-xl border border-cyan-500/40 bg-cyan-950/30 hover:bg-cyan-950/60 text-xs font-semibold text-cyan-700 dark:text-cyan-300 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5" />
+                      <span>Phát Showreel</span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
