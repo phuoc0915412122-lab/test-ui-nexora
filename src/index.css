@@ -15,9 +15,30 @@ html {
 
 @layer base {
   /* =========================================================================
-     MẶC ĐỊNH: WARM LIGHT THEME (Sạch sẽ, ấm áp, dễ đọc cho học sinh & phụ huynh)
+     MẶC ĐỊNH: OBSIDIAN DARK (#07080B) — NỀN TỐI NGUYÊN BẢN
      ========================================================================= */
   :root,
+  html.dark {
+    zoom: var(--nx-ui-zoom, 1.0);
+    --bg-primary: #07080B;
+    --bg-secondary: #0F1017;
+    --bg-elevated: #161722;
+    --text-primary: #F3F4F6;
+    --text-secondary: #94A3B8;
+    --accent-primary: #2563EB;
+    --accent-primary-text: #FFFFFF;
+    --accent-secondary: #F59E0B;
+    --border-color: #262630;
+    --card-surface: #0E1117;
+    --card-border: #1E293B;
+    --card-inner-box: #0A0D14;
+    --selection-bg: #2563EB;
+    --selection-text: #FFFFFF;
+  }
+
+  /* =========================================================================
+     CHẾ ĐỘ SÁNG TÙY CHỌN (Mở từ nút Trợ năng)
+     ========================================================================= */
   html.light {
     zoom: var(--nx-ui-zoom, 1.0);
     --bg-primary: #FAF8F5;
@@ -34,27 +55,6 @@ html {
     --card-inner-box: #F8FAFC;
     --selection-bg: #DBEAFE;
     --selection-text: #0F172A;
-  }
-
-  /* =========================================================================
-     CHẾ ĐỘ TỐI TÙY CHỌN (Mở từ nút Trợ năng)
-     ========================================================================= */
-  html.dark {
-    zoom: var(--nx-ui-zoom, 1.0);
-    --bg-primary: #0B0F19;
-    --bg-secondary: #111827;
-    --bg-elevated: #1E293B;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --accent-primary: #2563EB;
-    --accent-primary-text: #FFFFFF;
-    --accent-secondary: #F59E0B;
-    --border-color: #1E293B;
-    --card-surface: #111827;
-    --card-border: #1E293B;
-    --card-inner-box: #0F172A;
-    --selection-bg: #2563EB;
-    --selection-text: #FFFFFF;
   }
 
   html.lenis, html.lenis body {
@@ -103,6 +103,23 @@ html {
   }
   html.dark ::-webkit-scrollbar-thumb {
     background: #334155;
+  }
+
+  .blueprint-fixed-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #07080B;
+    background-image:
+      radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.11) 0%, transparent 45%),
+      radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.06) 0%, transparent 35%),
+      radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+    will-change: transform;
+    transform: translateZ(0);
   }
 }
 

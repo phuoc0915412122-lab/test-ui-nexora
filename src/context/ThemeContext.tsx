@@ -13,7 +13,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
   setTheme: () => {},
   zoomLevel: 1.0,
@@ -25,10 +25,10 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     try {
-      const saved = localStorage.getItem('nexora_ui_theme_v2');
+      const saved = localStorage.getItem('nexora_ui_theme_v3');
       if (saved === 'light' || saved === 'dark') return saved;
     } catch {}
-    return 'light';
+    return 'dark';
   });
 
   const [zoomLevel, setZoomState] = useState<number>(() => {
@@ -56,7 +56,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.style.colorScheme = 'light';
     }
     try {
-      localStorage.setItem('nexora_ui_theme_v2', mode);
+      localStorage.setItem('nexora_ui_theme_v3', mode);
     } catch {}
   };
 

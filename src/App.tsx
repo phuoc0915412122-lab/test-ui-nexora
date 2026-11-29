@@ -6,6 +6,7 @@ import { getStoredApiKey, getStoredGroqKey, checkServerAIStatus } from './servic
 import { UserJourneyProvider } from './context/UserJourneyContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { SmoothScroll } from './components/SmoothScroll';
+import { ContourTerrainCanvas } from './components/ContourTerrainCanvas';
 import { RealtimeBrowserTestRunner } from './components/RealtimeBrowserTestRunner';
 import { NexoraGuideWelcome } from './components/NexoraGuideWelcome';
 
@@ -35,7 +36,13 @@ export default function App() {
     <ThemeProvider>
       <UserJourneyProvider>
         <SmoothScroll>
-          <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF8F5] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 flex flex-col relative selection:bg-blue-200 dark:selection:bg-blue-700 selection:text-slate-900 dark:selection:text-white transition-colors">
+          <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF8F5] dark:bg-[#07080B] text-slate-900 dark:text-[#EAEAE3] flex flex-col relative selection:bg-blue-200 dark:selection:bg-blue-600 selection:text-slate-900 dark:selection:text-white transition-colors">
+            {/* Background dot grid & subtle contour elevation (Obsidian Dark Theme) */}
+            <div className="blueprint-fixed-backdrop hidden dark:block" aria-hidden="true" />
+            <div className="hidden dark:block">
+              <ContourTerrainCanvas isFullPage={true} />
+            </div>
+
             {/* Primary Platform Engine: UNIROOT */}
             <div className="relative z-10 flex-1 flex flex-col min-w-0 pb-16 sm:pb-6">
               <UNIROOTPlatform 

@@ -73,7 +73,7 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
   ];
 
   return (
-    <header className="w-full max-w-full bg-white/95 dark:bg-[#0F172A]/95 border-b border-slate-200 dark:border-slate-800 backdrop-blur-md sticky top-0 z-50 select-none transition-colors">
+    <header className="w-full max-w-full bg-white/95 dark:bg-[#07080B]/95 border-b border-slate-200 dark:border-[#1E2433] backdrop-blur-md sticky top-0 z-50 select-none transition-colors">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand Logo */}
         <button
