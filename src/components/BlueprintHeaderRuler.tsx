@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { sfx } from '../services/soundEffects';
 import { useTheme } from '../context/ThemeContext';
-import { Bookmark, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Bookmark, Volume2, VolumeX, Sun, Moon, SlidersHorizontal, MessageSquare } from 'lucide-react';
 
 interface BlueprintHeaderRulerProps {
   currentTab: string;
@@ -73,8 +73,8 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
   ];
 
   return (
-    <header className="w-full max-w-full bg-white/95 dark:bg-[#07080B]/95 border-b border-slate-200 dark:border-[#1E2433] backdrop-blur-md sticky top-0 z-50 select-none transition-colors">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <header className="w-full max-w-full bg-white/95 dark:bg-[#07080B]/92 border-b border-slate-200 dark:border-[#1B2230] backdrop-blur-md sticky top-0 z-50 select-none transition-colors">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 h-15 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand Logo */}
         <button
           type="button"
@@ -85,14 +85,14 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
           }}
           className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
         >
-          <span className="w-9 h-9 rounded-xl bg-blue-700 text-white font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-800 transition-colors">
+          <span className="w-8 h-8 rounded-lg bg-blue-600 text-white font-mono font-bold text-xs flex items-center justify-center group-hover:bg-blue-500 transition-colors">
             NX
           </span>
           <div className="hidden sm:flex flex-col leading-tight">
-            <span className="font-bold text-slate-900 dark:text-white text-sm tracking-tight">
+            <span className="font-bold text-slate-900 dark:text-[#F3F4F6] text-sm tracking-tight">
               NEXORA
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 hidden md:inline">
+            <span className="text-[11px] text-slate-500 dark:text-[#9CA3AF] hidden md:inline">
               Hướng nghiệp 2026
             </span>
           </div>
@@ -113,10 +113,10 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
                   sfx.playUiSelect();
                   onNavigate?.(tab.id);
                 }}
-                className={`px-3 sm:px-3.5 py-2 whitespace-nowrap text-sm rounded-xl transition-all cursor-pointer shrink-0 ${
+                className={`px-3 sm:px-3.5 py-1.5 whitespace-nowrap text-sm rounded-lg transition-colors cursor-pointer shrink-0 ${
                   isActive
-                    ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold border border-blue-200 dark:border-blue-800'
-                    : 'bg-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 font-medium border border-transparent'
+                    ? 'bg-blue-50 dark:bg-[#111722] text-blue-700 dark:text-blue-400 font-semibold border border-blue-200 dark:border-blue-500/40'
+                    : 'bg-transparent text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] hover:bg-slate-100 dark:hover:bg-[#0C1017] font-medium border border-transparent'
                 }`}
               >
                 <span className="hidden sm:inline">{tab.full}</span>
@@ -132,10 +132,10 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
             <button
               type="button"
               onClick={() => onNavigate?.('so-sanh')}
-              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-300 transition-colors cursor-pointer"
+              className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-[#1B2230] bg-slate-50 dark:bg-[#0C1017] text-xs font-semibold text-slate-700 dark:text-[#F3F4F6] hover:border-blue-500/50 transition-colors cursor-pointer"
             >
-              <Bookmark className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-              <span>Đã lưu ({savedCount})</span>
+              <Bookmark className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" strokeWidth={1.75} />
+              <span>Đã lưu (<span className="font-mono">{savedCount}</span>)</span>
             </button>
           )}
 
@@ -150,13 +150,13 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
                 setIsA11yOpen((prev) => !prev);
               }}
               title="Tùy chỉnh cỡ chữ, giao diện sáng/tối và âm thanh"
-              className={`px-2.5 sm:px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isA11yOpen
-                  ? 'border-blue-400 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-200'
-                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'border-blue-500/60 bg-blue-50 dark:bg-[#111722] text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] text-slate-700 dark:text-[#D1D5DB] hover:bg-slate-50 dark:hover:bg-[#111722]'
               }`}
             >
-              <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-slate-300" />
+              <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-[#9CA3AF]" strokeWidth={1.75} />
               <span className="hidden md:inline">Trợ năng</span>
             </button>
 
@@ -164,7 +164,7 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
               <div
                 role="dialog"
                 aria-label="Cài đặt trợ năng"
-                className="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl p-4 space-y-3.5 z-50"
+                className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] shadow-xl p-4 space-y-3.5 z-50"
               >
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                   <span className="text-sm font-bold text-slate-900 dark:text-white">Tùy chỉnh hiển thị</span>
@@ -268,9 +268,9 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
               sfx.playActionSuccess();
               onOpenAIChat();
             }}
-            className="px-3.5 sm:px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow-sm nx-solid-cta"
+            className="px-3.5 sm:px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center gap-1.5 shrink-0 whitespace-nowrap nx-solid-cta"
           >
-            <Sparkles className="w-3.5 h-3.5 text-white hidden sm:inline" />
+            <MessageSquare className="w-3.5 h-3.5 text-white hidden sm:inline" strokeWidth={1.75} />
             <span>Tham vấn ngay</span>
           </button>
         </div>

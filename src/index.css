@@ -21,17 +21,17 @@ html {
   html.dark {
     zoom: var(--nx-ui-zoom, 1.0);
     --bg-primary: #07080B;
-    --bg-secondary: #0F1017;
-    --bg-elevated: #161722;
+    --bg-secondary: #0C1017;
+    --bg-elevated: #111722;
     --text-primary: #F3F4F6;
-    --text-secondary: #94A3B8;
+    --text-secondary: #9CA3AF;
     --accent-primary: #2563EB;
     --accent-primary-text: #FFFFFF;
     --accent-secondary: #F59E0B;
-    --border-color: #262630;
-    --card-surface: #0E1117;
-    --card-border: #1E293B;
-    --card-inner-box: #0A0D14;
+    --border-color: #1B2230;
+    --card-surface: #0C1017;
+    --card-border: #1B2230;
+    --card-inner-box: #0A0E15;
     --selection-bg: #2563EB;
     --selection-text: #FFFFFF;
   }
@@ -77,6 +77,10 @@ html {
   body {
     max-width: 100%;
     overflow-x: clip;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 
   body {
@@ -135,6 +139,7 @@ html.light [class*="bg-[#0A0D14]"],
 html.light [class*="bg-[#0A0E15]"],
 html.light [class*="bg-[#0B0F16]"],
 html.light [class*="bg-[#0B0F19]"],
+html.light [class*="bg-[#0C1017]"],
 html.light [class*="bg-[#0D121D]"],
 html.light [class*="bg-[#0E1117]"],
 html.light [class*="bg-[#0E131A]"],
@@ -146,6 +151,7 @@ html.light [class*="bg-[#111520]"] {
   color: #0F172A;
 }
 
+html.light [class*="bg-[#111722]"],
 html.light [class*="bg-[#121622]"],
 html.light [class*="bg-[#121722]"],
 html.light [class*="bg-[#121723]"],
@@ -167,6 +173,7 @@ html.light [class*="bg-[#16161D]"] {
 
 html.light main [class*="border-slate-800"],
 html.light main [class*="border-slate-700"],
+html.light main [class*="border-[#1B2230]"],
 html.light main [class*="border-[#262630]"],
 html.light main [class*="border-white/"] {
   border-color: #E2E8F0 !important;

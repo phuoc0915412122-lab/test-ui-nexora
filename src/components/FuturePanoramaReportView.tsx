@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Sparkles,
   Printer,
   RefreshCw,
   Target,
@@ -87,25 +86,21 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
   const activeMajorLabel = selectedMajorName || report.majorGroups[0]?.majors[0] || 'Chưa chọn';
 
   return (
-    <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm space-y-6 text-slate-900 dark:text-slate-100">
+    <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6 text-slate-900 dark:text-[#F3F4F6]">
       {/* 1. TỔNG QUAN QUYẾT ĐỊNH (NGÀNH + TỔ HỢP + TRƯỜNG MỤC TIÊU) */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1B2230] pb-5">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              Hồ sơ tuyển sinh 1 trang
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">{report.reportDate}</span>
+          <div className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF]">
+            Ngày lập: {report.reportDate}
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
             {report.studentName} — {activeMajorLabel}
             {activeComboLabel ? (
-              <span className="ml-2 font-mono text-lg text-blue-700 dark:text-blue-300">({activeComboLabel})</span>
+              <span className="ml-2 font-mono text-lg text-blue-700 dark:text-blue-400">({activeComboLabel})</span>
             ) : null}
           </h2>
           {selectedSchoolName && (
-            <p className="text-sm text-emerald-700 dark:text-emerald-300 font-semibold">
+            <p className="text-sm text-emerald-700 dark:text-emerald-400 font-semibold">
               Trường mục tiêu: {selectedSchoolName}
               {selectedSchoolCode ? <span className="font-mono ml-1">[{selectedSchoolCode}]</span> : null}
               {selectedTargetJob ? ` · Nghề hướng tới: ${selectedTargetJob}` : ''}
@@ -119,18 +114,18 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
               type="button"
               disabled={isRefreshingAI}
               onClick={onRefreshWithDeepSeek}
-              className="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer nx-solid-cta"
+              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer nx-solid-cta"
             >
-              <RefreshCw className={`w-4 h-4 ${isRefreshingAI ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isRefreshingAI ? 'animate-spin' : ''}`} strokeWidth={1.75} />
               <span>{isRefreshingAI ? 'Đang cập nhật...' : 'Cập nhật gợi ý AI'}</span>
             </button>
           )}
           <button
             type="button"
             onClick={handlePrintReport}
-            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-slate-800 dark:text-[#D1D5DB] text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+            <Printer className="w-4 h-4 text-blue-700 dark:text-blue-400" strokeWidth={1.75} />
             <span>In / Lưu PDF</span>
           </button>
         </div>
@@ -138,29 +133,29 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
 
       {/* 4 THẺ TÓM TẮT GỌN */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-        <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-          <span className="text-xs text-slate-500 dark:text-slate-400 block">Tính cách &amp; Sở thích</span>
+        <div className="rounded-xl bg-slate-50 dark:bg-[#111722] border border-slate-200 dark:border-[#1B2230] p-3.5">
+          <span className="text-xs text-slate-500 dark:text-[#9CA3AF] block">Tính cách &amp; Sở thích</span>
           <strong className="text-base font-mono text-amber-700 dark:text-amber-300 mt-0.5 block">
             {report.identitySection.mbtiCode} · {report.identitySection.hollandCode}
           </strong>
         </div>
-        <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-          <span className="text-xs text-slate-500 dark:text-slate-400 block">Điểm lớp 12 / Dự kiến</span>
-          <strong className="text-base font-mono text-blue-700 dark:text-blue-300 mt-0.5 block">
+        <div className="rounded-xl bg-slate-50 dark:bg-[#111722] border border-slate-200 dark:border-[#1B2230] p-3.5">
+          <span className="text-xs text-slate-500 dark:text-[#9CA3AF] block">Điểm lớp 12 / Dự kiến</span>
+          <strong className="text-base font-mono text-blue-700 dark:text-blue-400 mt-0.5 block">
             {report.academicSection.grade12ComboScore > 0
               ? `${report.academicSection.grade12ComboScore}đ → ${report.academicSection.estimatedExamRange[0]}–${report.academicSection.estimatedExamRange[1]}đ`
               : 'Chưa nhập điểm'}
           </strong>
         </div>
-        <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-          <span className="text-xs text-slate-500 dark:text-slate-400 block">Ngân sách / năm</span>
-          <strong className="text-base font-mono text-emerald-700 dark:text-emerald-300 mt-0.5 block">
+        <div className="rounded-xl bg-slate-50 dark:bg-[#111722] border border-slate-200 dark:border-[#1B2230] p-3.5">
+          <span className="text-xs text-slate-500 dark:text-[#9CA3AF] block">Ngân sách / năm</span>
+          <strong className="text-base font-mono text-emerald-700 dark:text-emerald-400 mt-0.5 block">
             {report.budgetLocationSection.annualBudgetMln} triệu
           </strong>
         </div>
-        <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-          <span className="text-xs text-slate-500 dark:text-slate-400 block">Khu vực học</span>
-          <strong className="text-base text-slate-900 dark:text-white truncate block mt-0.5">
+        <div className="rounded-xl bg-slate-50 dark:bg-[#111722] border border-slate-200 dark:border-[#1B2230] p-3.5">
+          <span className="text-xs text-slate-500 dark:text-[#9CA3AF] block">Khu vực học</span>
+          <strong className="text-base text-slate-900 dark:text-[#F3F4F6] truncate block mt-0.5">
             {report.budgetLocationSection.locationNames}
           </strong>
         </div>
@@ -333,15 +328,13 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           type="button"
           onClick={() => setShowIdentityDetails((v) => !v)}
           aria-expanded={showIdentityDetails}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-blue-300 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors"
+          className="p-4 rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50 dark:bg-[#111722] hover:border-blue-500/60 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
-              <UserCheck className="w-4 h-4" />
-            </div>
+          <div className="flex items-start gap-2.5">
+            <UserCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" strokeWidth={1.75} />
             <div>
-              <div className="font-bold text-sm text-slate-900 dark:text-white">Chân dung tính cách &amp; nghề nghiệp phù hợp</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Xem giải thích MBTI, Holland và mức lương tham khảo</div>
+              <div className="font-bold text-sm text-slate-900 dark:text-[#F3F4F6]">Chân dung tính cách &amp; nghề nghiệp phù hợp</div>
+              <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Xem giải thích MBTI, Holland và mức lương tham khảo</div>
             </div>
           </div>
           {showIdentityDetails ? <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />}
@@ -351,15 +344,13 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           type="button"
           onClick={() => setShowTimelineDetails((v) => !v)}
           aria-expanded={showTimelineDetails}
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 hover:border-blue-300 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors"
+          className="p-4 rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50 dark:bg-[#111722] hover:border-blue-500/60 text-left flex items-center justify-between gap-3 cursor-pointer transition-colors"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
-              <CalendarClock className="w-4 h-4" />
-            </div>
+          <div className="flex items-start gap-2.5">
+            <CalendarClock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" strokeWidth={1.75} />
             <div>
-              <div className="font-bold text-sm text-slate-900 dark:text-white">Lộ trình chuẩn bị 4 chặng</div>
-              <div className="text-xs text-slate-500 dark:text-slate-400">Các mốc ôn thi, nộp hồ sơ và rèn kỹ năng</div>
+              <div className="font-bold text-sm text-slate-900 dark:text-[#F3F4F6]">Lộ trình chuẩn bị 4 chặng</div>
+              <div className="text-xs text-slate-500 dark:text-[#9CA3AF]">Các mốc ôn thi, nộp hồ sơ và rèn kỹ năng</div>
             </div>
           </div>
           {showTimelineDetails ? <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />}

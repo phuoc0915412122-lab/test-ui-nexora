@@ -8,7 +8,7 @@ import {
   scoreRiasecAnswers
 } from '../services/assessment/recommendationEngine';
 import type { RiasecAnswers, RiasecProfile } from '../services/assessment/recommendationEngine';
-import { CheckCircle2, ChevronRight, ChevronLeft, RotateCcw } from 'lucide-react';
+import { CheckCircle2, ChevronRight, ChevronLeft, RotateCcw, AlertTriangle } from 'lucide-react';
 import { sfx } from '../services/soundEffects';
 
 const STORAGE_KEY = 'nexora_riasec_responses_v1';
@@ -256,7 +256,7 @@ export const RiasecAssessment: React.FC<RiasecAssessmentProps> = ({ onProfileCha
       {/* Validation alert */}
       {pageError && (
         <div className="mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-sm flex items-center gap-2">
-          <span>⚠️</span>
+          <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.75} />
           <span>{pageError}</span>
         </div>
       )}

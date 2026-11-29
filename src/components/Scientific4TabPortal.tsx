@@ -13,7 +13,28 @@ import {
   type GeminiDiagnosisResponse,
   type GeneratedUniversityRecommendation
 } from '../services/geminiService';
-import { Loader2, Sparkles, Bookmark, Scale, X, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
+import {
+  Loader2,
+  Bookmark,
+  Scale,
+  X,
+  ChevronDown,
+  ChevronUp,
+  AlertCircle,
+  ClipboardList,
+  SlidersHorizontal,
+  Target,
+  BarChart3,
+  Check,
+  Info,
+  BookOpen,
+  Palette,
+  Globe,
+  Star,
+  Compass,
+  ArrowRight,
+  ArrowLeft
+} from 'lucide-react';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import {
   MBTI_PROFILES_CATALOG,
@@ -1533,21 +1554,21 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
           {(hasMajorChoice === 'YES' || hasMajorChoice === 'NO') && (
             <div className="space-y-6">
               {/* THANH TIẾN TRÌNH 4 BƯỚC GỌN GÀNG */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-sm space-y-3">
+              <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                      Tìm ngành hợp với bạn · 4 bước
+                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                      Tìm ngành hợp với bạn
                     </h2>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
-                      Bước {currentStepNumber} / 4 — Bạn có thể quay lại chỉnh bất kỳ bước nào bất cứ lúc nào
+                    <p className="text-sm text-slate-500 dark:text-[#9CA3AF]">
+                      Bước <span className="font-mono font-semibold text-slate-700 dark:text-[#D1D5DB]">{currentStepNumber}/4</span> — Có thể chọn lại hoặc chỉnh sửa bất kỳ bước nào
                     </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleResetCleanDossier}
-                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium cursor-pointer transition-colors"
+                    className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-slate-700 dark:text-[#D1D5DB] text-xs font-medium cursor-pointer transition-colors"
                     title="Xóa dữ liệu đã nhập để làm lại từ đầu"
                   >
                     Làm lại từ đầu
@@ -1555,14 +1576,14 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                 </div>
 
                 {/* Linear progress bar */}
-                <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div className="w-full h-1 bg-slate-100 dark:bg-[#111722] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-blue-700 transition-all duration-300 rounded-full"
+                    className="h-full bg-blue-600 transition-all duration-300 rounded-full"
                     style={{ width: `${(currentStepNumber / 4) * 100}%` }}
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   {[
                     {
                       step: 1,
@@ -1600,15 +1621,15 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         sfx.playUiClick();
                         setStep1Node(item.target);
                       }}
-                      className={`px-3.5 py-2 rounded-xl border font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-lg border font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                         item.active
-                          ? 'bg-blue-700 border-blue-700 text-white shadow-sm nx-solid-cta'
+                          ? 'bg-blue-600 border-blue-600 text-white nx-solid-cta font-semibold'
                           : item.done
-                          ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 hover:border-emerald-400'
-                          : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-300'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 hover:border-emerald-500/60'
+                          : 'bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#1B2230] text-slate-600 dark:text-[#9CA3AF] hover:border-blue-500/50 hover:text-slate-900 dark:hover:text-[#F3F4F6]'
                       }`}
                     >
-                      {item.done && !item.active && <span className="text-emerald-600 dark:text-emerald-400">✓</span>}
+                      {item.done && !item.active && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" strokeWidth={2} />}
                       <span>{item.label}</span>
                     </button>
                   ))}
@@ -1619,27 +1640,25 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   BƯỚC 1: NHÓM SỞ THÍCH NGHỀ NGHIỆP (HOLLAND)
                   ========================================================================= */}
               {step1Node === 'holland-pick' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-8">
-                  <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 inline-block">
-                      Bước 1 / 4 · Nhóm sở thích nghề nghiệp (Holland)
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                      Khám phá nhóm sở thích nghề nghiệp của bạn
-                    </h2>
-                    <p className="text-base text-slate-600 dark:text-slate-300">
-                      Chọn cách phù hợp với thời gian của bạn để xác định 3 nhóm sở thích nổi bật nhất.
-                    </p>
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1B2230] pb-4">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                        Khám phá nhóm sở thích nghề nghiệp (Holland)
+                      </h2>
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-[#9CA3AF]">
+                        Chọn phương thức phù hợp với quỹ thời gian để xác định 3 nhóm sở thích nổi bật nhất.
+                      </p>
+                    </div>
                     {dominantRiasec && (
-                      <div className="pt-1">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-700 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                          ✓ Nhóm nổi bật hiện tại: <span className="font-mono font-bold">{dominantRiasec}</span>
-                        </span>
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">
+                        <Check className="w-3.5 h-3.5" strokeWidth={2} />
+                        Nhóm nổi bật: <span className="font-mono font-bold">{dominantRiasec}</span>
+                      </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Lựa chọn 1: 60 câu hỏi */}
                     <button
                       type="button"
@@ -1648,29 +1667,26 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setRiasecMode('survey');
                         setStep1Node('holland-input');
                       }}
-                      className="group rounded-2xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-800 hover:border-blue-500 p-6 text-left flex flex-col justify-between min-h-[230px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="group rounded-xl border border-blue-200 dark:border-blue-500/40 bg-blue-50/40 dark:bg-[#111722] hover:bg-blue-50 dark:hover:bg-[#161E2E] hover:border-blue-500 p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="px-2.5 py-0.5 rounded-full bg-blue-700 text-white text-xs font-semibold nx-solid-cta">
-                            Khuyên dùng · Chính xác nhất
-                          </span>
-                          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            ~5 phút
-                          </span>
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400">
+                            <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                            <span className="text-xs font-semibold">Chuẩn O*NET · Khuyên dùng</span>
+                          </div>
+                          <span className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF]">~5 phút</span>
                         </div>
-                        <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-2xl">
-                          📋
-                        </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Làm 60 câu hỏi trắc nghiệm Holland
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Trả lời lần lượt 6 câu mỗi trang theo chuẩn quốc tế O*NET để đo chính xác 6 nhóm sở thích của bạn.
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                          Trả lời lần lượt 6 câu mỗi trang để đo chính xác 6 nhóm sở thích nghề nghiệp của bạn.
                         </p>
                       </div>
-                      <span className="mt-5 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Bắt đầu 60 câu hỏi →
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 group-hover:underline">
+                        <span>Bắt đầu 60 câu hỏi</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
 
@@ -1682,41 +1698,42 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setRiasecMode('sliders');
                         setStep1Node('holland-input');
                       }}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 hover:bg-slate-100/70 dark:hover:bg-slate-800 hover:border-blue-400 p-6 text-left flex flex-col justify-between min-h-[230px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="group rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50/70 dark:bg-[#111722] hover:bg-slate-100/70 dark:hover:bg-[#161E2E] hover:border-blue-500/60 p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-semibold">
-                            Nhanh · 15 giây
-                          </span>
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 text-slate-700 dark:text-[#D1D5DB]">
+                            <SlidersHorizontal className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={1.75} />
+                            <span className="text-xs font-semibold">Tự thiết lập nhanh</span>
+                          </div>
+                          <span className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF]">~15 giây</span>
                         </div>
-                        <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-2xl">
-                          ⚡
-                        </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Tự chỉnh nhanh 6 nhóm sở thích
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Kéo thanh điểm 0–100 hoặc chọn sẵn mẫu định hướng (Kỹ thuật, Kinh doanh, Sáng tạo, Xã hội).
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                          Kéo thanh điểm 0–100 hoặc chọn nhanh mẫu định hướng có sẵn (Kỹ thuật, Kinh doanh, Sáng tạo, Xã hội).
                         </p>
                       </div>
-                      <span className="mt-5 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Tự chỉnh nhanh →
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 group-hover:underline">
+                        <span>Tự chỉnh nhanh</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
                   </div>
 
                   {/* Bỏ qua nhẹ nhàng ở dưới hàng thẻ chính */}
-                  <div className="text-center pt-1">
+                  <div className="flex items-center justify-end pt-1">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('mbti-pick');
                       }}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white underline underline-offset-4 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition-colors cursor-pointer"
                     >
-                      Tôi muốn bỏ qua bước này và chuyển sang chọn nhóm tính cách →
+                      <span>Bỏ qua bước này, chuyển sang nhóm tính cách</span>
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </button>
                   </div>
                 </div>
@@ -1726,27 +1743,25 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   BƯỚC 2A: CHỌN NHÓM TÍNH CÁCH MBTI (3 CÁCH CHÍNH + LINK BỎ QUA)
                   ========================================================================= */}
               {step1Node === 'mbti-pick' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-8">
-                  <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 inline-block">
-                      Bước 2 / 4 · Nhóm tính cách (MBTI)
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                      Xác định nhóm tính cách của bạn
-                    </h2>
-                    <p className="text-base text-slate-600 dark:text-slate-300">
-                      Trước khi ghi Sở thích và Điểm yếu, hãy chọn một trong các cách bên dưới để xác định phong cách làm việc hợp với bạn.
-                    </p>
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1B2230] pb-4">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                        Xác định nhóm tính cách (MBTI)
+                      </h2>
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-[#9CA3AF]">
+                        Chọn một trong ba cách dưới đây để xác định phong cách làm việc trước khi ghi Sở thích và Điểm yếu.
+                      </p>
+                    </div>
                     {mbtiType && (
-                      <div className="pt-1">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-700 text-sm font-semibold text-amber-800 dark:text-amber-300">
-                          ✓ Hiện đang chọn: <span className="font-mono font-bold">{mbtiType}</span>
-                        </span>
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">
+                        <Check className="w-3.5 h-3.5" strokeWidth={2} />
+                        Đang chọn: <span className="font-mono font-bold">{mbtiType}</span>
+                      </span>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {/* Cách 1 */}
                     <button
                       type="button"
@@ -1755,22 +1770,23 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setMbtiInputMode('axes');
                         setStep1Node('mbti-input');
                       }}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-500 p-5 text-left flex flex-col justify-between min-h-[220px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="group rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50/70 dark:bg-[#111722] hover:bg-slate-100/70 dark:hover:bg-[#161E2E] hover:border-blue-500/60 p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 block">Cách 1 · 4 cặp lựa chọn</span>
-                        <div className="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-xl">
-                          ⚖️
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400">
+                          <Scale className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                          <span className="text-xs font-semibold">Cách 1 · 4 cặp lựa chọn</span>
                         </div>
-                        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Tự chọn theo 4 cặp đặc điểm
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Chọn nhanh từng cặp E/I · S/N · T/F · J/P có mô tả dễ hiểu bằng tiếng Việt.
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                          Chọn nhanh từng cặp E/I · S/N · T/F · J/P có mô tả rõ ràng bằng tiếng Việt.
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Chọn cách 1 →
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 group-hover:underline">
+                        <span>Chọn cách 1</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
 
@@ -1782,22 +1798,23 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setMbtiInputMode('quiz');
                         setStep1Node('mbti-input');
                       }}
-                      className="group rounded-2xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-slate-800/70 hover:border-blue-500 p-5 text-left flex flex-col justify-between min-h-[220px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="group rounded-xl border border-blue-200 dark:border-blue-500/40 bg-blue-50/40 dark:bg-[#111722] hover:bg-blue-50 dark:hover:bg-[#161E2E] hover:border-blue-500 p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 block">Cách 2 · 12 tình huống (Gợi ý)</span>
-                        <div className="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-xl">
-                          📋
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400">
+                          <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                          <span className="text-xs font-semibold">Cách 2 · 12 tình huống (Gợi ý)</span>
                         </div>
-                        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Làm 12 câu hỏi tình huống
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Trả lời 12 tình huống thực tế để hệ thống chấm tự động nhóm tính cách của bạn.
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                          Trả lời 12 tình huống thực tế để hệ thống tự động xác định nhóm tính cách của bạn.
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Làm bài kiểm tra →
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 group-hover:underline">
+                        <span>Làm bài kiểm tra</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
 
@@ -1809,36 +1826,38 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setMbtiInputMode('select');
                         setStep1Node('mbti-input');
                       }}
-                      className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-500 p-5 text-left flex flex-col justify-between min-h-[220px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="group rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50/70 dark:bg-[#111722] hover:bg-slate-100/70 dark:hover:bg-[#161E2E] hover:border-blue-500/60 p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <span className="text-xs font-semibold text-amber-700 dark:text-amber-300 block">Cách 3 · Chọn trực tiếp</span>
-                        <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-xl">
-                          🎯
+                      <div className="space-y-2.5">
+                        <div className="flex items-center gap-2 text-slate-700 dark:text-[#D1D5DB]">
+                          <Target className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={1.75} />
+                          <span className="text-xs font-semibold">Cách 3 · Chọn trực tiếp</span>
                         </div>
-                        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Chọn sẵn trong 16 nhóm MBTI
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
                           Dành cho bạn đã biết sẵn mã tính cách của mình (như ESTP, INTJ, ESFJ...).
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Chọn từ danh sách →
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 group-hover:underline">
+                        <span>Chọn từ danh sách</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 max-w-4xl mx-auto">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('holland-pick');
                       }}
-                      className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-[#1B2230] bg-white dark:bg-[#111722] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] hover:bg-slate-50 dark:hover:bg-[#161E2E] inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      ← Quay lại Bước 1
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Quay lại Bước 1</span>
                     </button>
                     <button
                       type="button"
@@ -1848,9 +1867,10 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         setPanoramaReport(null);
                         setStep1Node('traits-input');
                       }}
-                      className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition-colors cursor-pointer"
                     >
-                      Bỏ qua chọn tính cách, sang nhập Sở thích &amp; Điểm yếu →
+                      <span>Bỏ qua chọn tính cách, sang nhập Sở thích &amp; Điểm yếu</span>
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </button>
                   </div>
                 </div>
@@ -1860,65 +1880,63 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   BƯỚC 3A: CHỌN NHẬP ĐIỂM HOẶC BỎ QUA
                   ========================================================================= */}
               {step1Node === 'scores-pick' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-8">
-                  <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 inline-block">
-                      Bước 3 / 4 · Điểm học tập
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                      Nhập điểm học tập để đối chiếu trường phù hợp
-                    </h2>
-                    <p className="text-base text-slate-600 dark:text-slate-300">
-                      Bạn có thể nhập nhanh 1 cột điểm trung bình hoặc bảng điểm 6 học kỳ. Nếu chưa có điểm sẵn, bạn có thể bỏ qua bước này.
-                    </p>
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1B2230] pb-4">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                        Nhập điểm học tập để đối chiếu trường phù hợp
+                      </h2>
+                      <p className="text-sm sm:text-base text-slate-600 dark:text-[#9CA3AF]">
+                        Nhập nhanh 1 cột điểm trung bình hoặc bảng điểm 6 học kỳ. Nếu chưa có điểm sẵn, bạn có thể bỏ qua bước này.
+                      </p>
+                    </div>
                     {isScoresDone && (
-                      <div className="pt-1">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-700 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                          ✓ Hiện đã nhập {totalScoresCount} môn có điểm
-                        </span>
-                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300 shrink-0">
+                        <Check className="w-3.5 h-3.5" strokeWidth={2} />
+                        Đã nhập <span className="font-mono font-bold">{totalScoresCount}</span> môn
+                      </span>
                     )}
                   </div>
 
-                  <div className="max-w-md mx-auto">
+                  <div>
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiSelect();
                         setStep1Node('scores-input');
                       }}
-                      className="w-full group rounded-2xl border-2 border-blue-200 dark:border-blue-800 bg-blue-50/40 dark:bg-slate-800/70 hover:bg-blue-50 dark:hover:bg-slate-800 hover:border-blue-500 p-6 text-left flex flex-col justify-between min-h-[210px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+                      className="w-full max-w-xl group rounded-xl border border-blue-200 dark:border-blue-500/40 bg-blue-50/40 dark:bg-[#111722] hover:bg-blue-50 dark:hover:bg-[#161E2E] hover:border-blue-500 p-5 text-left flex flex-wrap items-center justify-between gap-4 transition-colors cursor-pointer"
                     >
-                      <div className="space-y-3">
-                        <span className="px-2.5 py-0.5 rounded-full bg-blue-700 text-white text-xs font-semibold inline-block nx-solid-cta">
-                          Nên nhập để tính đúng điểm chuẩn
-                        </span>
-                        <div className="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-2xl">
-                          📊
+                      <div className="space-y-1.5 max-w-md">
+                        <div className="flex items-center gap-2 text-blue-700 dark:text-blue-400">
+                          <BarChart3 className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                          <span className="text-xs font-semibold">Nên nhập để tính đúng độ chênh điểm chuẩn</span>
                         </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">
                           Nhập điểm học tập &amp; môn năng khiếu
                         </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Tính điểm tự động cho {VERIFIED_COMBINATIONS_219.length} tổ hợp xét tuyển và xem trường nào vừa sức với bạn.
+                        <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                          Tính điểm tự động cho <span className="font-mono font-semibold">{VERIFIED_COMBINATIONS_219.length}</span> tổ hợp xét tuyển và phân tầng trường vừa sức.
                         </p>
                       </div>
-                      <span className="mt-5 inline-flex items-center text-sm font-semibold text-blue-700 dark:text-blue-300 group-hover:underline">
-                        Mở bảng nhập điểm →
+                      <span className="px-4 py-2 rounded-lg bg-blue-600 group-hover:bg-blue-500 text-white text-sm font-semibold inline-flex items-center gap-1.5 shrink-0 nx-solid-cta">
+                        <span>Mở bảng nhập điểm</span>
+                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                       </span>
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 max-w-2xl mx-auto">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('traits-input');
                       }}
-                      className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-[#1B2230] bg-white dark:bg-[#111722] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] hover:bg-slate-50 dark:hover:bg-[#161E2E] inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      ← Quay lại Sở thích &amp; Điểm yếu
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Quay lại Sở thích &amp; Điểm yếu</span>
                     </button>
                     <button
                       type="button"
@@ -1926,9 +1944,10 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                         sfx.playUiClick();
                         setStep1Node('diagnose-card');
                       }}
-                      className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-4 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-[#F3F4F6] transition-colors cursor-pointer"
                     >
-                      Bỏ qua phần điểm số, xem gợi ý ngành ngay →
+                      <span>Bỏ qua phần điểm số, xem gợi ý ngành ngay</span>
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </button>
                   </div>
                 </div>
@@ -1938,95 +1957,77 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   BƯỚC 4: XEM GỢI Ý NGÀNH + KẾT QUẢ 9 NGÀNH
                   ========================================================================= */}
               {step1Node === 'diagnose-card' && (
-                <div className="space-y-6">
-                  <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 shadow-sm space-y-6 text-center">
-                    <div className="space-y-2.5 max-w-xl mx-auto">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 inline-block">
-                        Bước 4 / 4 · Tổng hợp hồ sơ
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                        Sẵn sàng xem gợi ý ngành cho bạn
-                      </h2>
-                      <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm">
-                        <span className={`px-3 py-1 rounded-xl border ${isHollandDone ? 'bg-emerald-50 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-semibold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'}`}>
-                          Sở thích Holland: <span className="font-mono">{dominantRiasec || 'Chưa chọn'}</span>
-                        </span>
-                        <span className={`px-3 py-1 rounded-xl border ${mbtiType ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-semibold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'}`}>
-                          Tính cách: <span className="font-mono">{mbtiType || 'Chưa chọn'}</span>
-                        </span>
-                        <span className={`px-3 py-1 rounded-xl border ${isScoresDone ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-700 text-blue-700 dark:text-blue-300 font-semibold' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500'}`}>
-                          Điểm học tập: {isScoresDone ? `${totalScoresCount} môn` : 'Chưa nhập'}
-                        </span>
+                <div className="space-y-5">
+                  <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="space-y-2">
+                        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                          Tổng hợp hồ sơ &amp; Gợi ý ngành phù hợp
+                        </h2>
+                        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                          <span className={`px-2.5 py-1 rounded-lg border ${isHollandDone ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 font-semibold' : 'bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#1B2230] text-slate-500 dark:text-[#9CA3AF]'}`}>
+                            Sở thích Holland: <span className="font-mono font-bold">{dominantRiasec || 'Chưa chọn'}</span>
+                          </span>
+                          <span className={`px-2.5 py-1 rounded-lg border ${mbtiType ? 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 font-semibold' : 'bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#1B2230] text-slate-500 dark:text-[#9CA3AF]'}`}>
+                            Tính cách: <span className="font-mono font-bold">{mbtiType || 'Chưa chọn'}</span>
+                          </span>
+                          <span className={`px-2.5 py-1 rounded-lg border ${isScoresDone ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 font-semibold' : 'bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#1B2230] text-slate-500 dark:text-[#9CA3AF]'}`}>
+                            Điểm học tập: <span className="font-mono font-bold">{isScoresDone ? `${totalScoresCount} môn` : 'Chưa nhập'}</span>
+                          </span>
+                        </div>
                       </div>
-                    </div>
 
-                    {/* 1 LỰA CHỌN DUY NHẤT: XEM GỢI Ý NGÀNH */}
-                    <div className="max-w-md mx-auto">
+                      {/* 1 LỰA CHỌN DUY NHẤT: XEM GỢI Ý NGÀNH (THANH HÀNH ĐỘNG TINH GỌN) */}
                       <button
                         type="button"
+                        data-testid="diagnose-card"
                         disabled={isAnalyzingWithGemini}
                         onClick={() => {
                           sfx.playUiClick();
                           handleRunGeminiAnalysis();
                         }}
-                        className={`w-full rounded-3xl p-7 flex flex-col items-center justify-center text-center min-h-[240px] border-2 transition-all duration-200 shadow-sm cursor-pointer hover:-translate-y-0.5 ${
+                        className={`px-5 py-3 rounded-xl font-semibold text-sm sm:text-base transition-colors cursor-pointer inline-flex items-center gap-2 shrink-0 ${
                           isAnalyzingWithGemini
-                            ? 'bg-blue-50 dark:bg-blue-950/90 border-blue-400 text-blue-900 dark:text-blue-100'
+                            ? 'bg-blue-50 dark:bg-blue-950/70 border border-blue-400 text-blue-900 dark:text-blue-100'
                             : hasAnalyzedMajor && readyInputsCount > 0
-                            ? 'bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-400 text-slate-900 dark:text-white'
-                            : 'bg-blue-700 hover:bg-blue-800 border-blue-700 text-white shadow-md nx-solid-cta'
+                            ? 'bg-emerald-600 hover:bg-emerald-500 text-white nx-solid-cta'
+                            : 'bg-blue-600 hover:bg-blue-500 text-white nx-solid-cta'
                         }`}
                       >
                         {isAnalyzingWithGemini ? (
                           <>
-                            <Loader2 className="w-10 h-10 animate-spin text-blue-700 dark:text-blue-300 mb-3" />
-                            <span className="text-xl font-bold">Đang tổng hợp gợi ý ngành...</span>
-                            <span className="text-sm text-blue-700 dark:text-blue-300 mt-1.5">
-                              Đang đối chiếu sở thích, tính cách và năng lực học tập của bạn
-                            </span>
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Đang tổng hợp gợi ý ngành...</span>
                           </>
                         ) : hasAnalyzedMajor && readyInputsCount > 0 ? (
                           <>
-                            <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-600 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-2xl mb-3">
-                              ✓
-                            </div>
-                            <span className="text-xl font-bold">
-                              Cập nhật lại gợi ý ngành
-                            </span>
-                            <span className="mt-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-700 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                              Đã hiện danh sách gợi ý bên dưới
-                            </span>
+                            <Check className="w-4 h-4" strokeWidth={2} />
+                            <span>Cập nhật lại gợi ý ngành</span>
                           </>
                         ) : (
                           <>
-                            <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center text-2xl mb-3">
-                              ✨
-                            </div>
-                            <span className="text-2xl font-bold text-white">
-                              Xem gợi ý ngành
-                            </span>
-                            <p className="mt-2 text-sm text-blue-100 leading-relaxed">
-                              Bấm vào đây để xem danh sách các ngành học phù hợp nhất với hồ sơ của bạn.
-                            </p>
+                            <Compass className="w-4 h-4" strokeWidth={1.75} />
+                            <span>Xem gợi ý ngành</span>
                           </>
                         )}
                       </button>
                     </div>
 
                     {analysisError && (
-                      <p className="text-sm text-amber-700 dark:text-amber-300 font-medium max-w-md mx-auto">{analysisError}</p>
+                      <p className="text-sm text-amber-700 dark:text-amber-300 font-medium">{analysisError}</p>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-[#1B2230]">
                       <button
                         type="button"
                         onClick={() => {
                           sfx.playUiClick();
                           setStep1Node('scores-pick');
                         }}
-                        className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+                        className="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-[#1B2230] bg-white dark:bg-[#111722] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] hover:bg-slate-50 dark:hover:bg-[#161E2E] inline-flex items-center gap-1.5 cursor-pointer"
                       >
-                        ← Quay lại Điểm học tập
+                        <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                        <span>Quay lại Điểm học tập</span>
                       </button>
                       {readyInputsCount === 0 && (
                         <button
@@ -2035,9 +2036,10 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                             sfx.playUiClick();
                             setStep1Node('holland-pick');
                           }}
-                          className="px-4 py-2 rounded-xl border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/40 text-sm font-semibold text-blue-700 dark:text-blue-300 cursor-pointer"
+                          className="px-3.5 py-2 rounded-lg border border-blue-300 dark:border-blue-500/40 bg-blue-50 dark:bg-[#111722] text-sm font-semibold text-blue-700 dark:text-blue-400 inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          Điền thông tin từ Bước 1 →
+                          <span>Điền thông tin từ Bước 1</span>
+                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                         </button>
                       )}
                     </div>
@@ -2045,15 +2047,15 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
 
                   {/* KHI ĐÃ TỔNG HỢP XONG: HIỂN THỊ KẾT QUẢ ĐẦY ĐỦ */}
                   {hasAnalyzedMajor && (
-                    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-5">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                    <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-6 space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-[#1B2230] pb-4">
                         <div>
-                          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-[#F3F4F6]">
                             {diagnosisUsedRealAI
                               ? 'Gợi ý 9 ngành học phù hợp nhất dành cho bạn'
                               : 'Gợi ý 9 ngành học phù hợp với hồ sơ hiện tại'}
                           </h3>
-                          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                          <p className="text-sm text-slate-600 dark:text-[#9CA3AF] mt-1">
                             Dựa trên thông tin bạn đã cung cấp ({[
                               hasHollandData ? `Sở thích ${dominantRiasec}` : null,
                               mbtiType ? `Tính cách ${mbtiType}` : null,
@@ -2064,19 +2066,19 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
 
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           {savedMajorCodes.length > 0 && (
-                            <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold flex items-center gap-1.5">
-                              <Bookmark className="w-3.5 h-3.5" />
-                              Đã lưu: {savedMajorCodes.length} ngành
+                            <span className="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-[#111722] border border-blue-200 dark:border-blue-500/40 text-blue-700 dark:text-blue-400 font-semibold flex items-center gap-1.5">
+                              <Bookmark className="w-3.5 h-3.5" strokeWidth={1.75} />
+                              Đã lưu: <span className="font-mono">{savedMajorCodes.length}</span> ngành
                             </span>
                           )}
                           {comparedMajorCodes.length > 0 && (
                             <button
                               type="button"
                               onClick={() => setIsCompareModalOpen(true)}
-                              className="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-semibold flex items-center gap-1.5 cursor-pointer"
+                              className="px-3.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 border border-amber-300 dark:border-amber-700/60 text-amber-800 dark:text-amber-300 font-semibold flex items-center gap-1.5 cursor-pointer"
                             >
-                              <Scale className="w-3.5 h-3.5" />
-                              <span>So sánh ({comparedMajorCodes.length}/3)</span>
+                              <Scale className="w-3.5 h-3.5" strokeWidth={1.75} />
+                              <span>So sánh (<span className="font-mono">{comparedMajorCodes.length}/3</span>)</span>
                             </button>
                           )}
                         </div>
@@ -2084,10 +2086,10 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
 
                       {/* TÓM TẮT NHẬN ĐỊNH HỒ SƠ */}
                       {geminiDiagnosis?.user_profile_summary && (
-                        <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-sm text-slate-800 dark:text-slate-200 leading-relaxed flex items-start gap-3">
-                          <span className="text-lg mt-0.5">💡</span>
+                        <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-[#111722] border border-blue-200 dark:border-[#1B2230] text-sm text-slate-800 dark:text-[#D1D5DB] leading-relaxed flex items-start gap-3">
+                          <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" strokeWidth={1.75} />
                           <div>
-                            <span className="font-bold text-blue-800 dark:text-blue-300 block mb-1">
+                            <span className="font-semibold text-blue-800 dark:text-blue-400 block mb-1">
                               Tóm tắt gợi ý cho bạn:
                             </span>
                             <p>{geminiDiagnosis.user_profile_summary}</p>
@@ -2244,39 +2246,39 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                 return (
                                   <div
                                     key={majorKey || index}
-                                    className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 p-4 sm:p-5 space-y-3 flex flex-col justify-between hover:border-blue-400 transition-colors shadow-sm"
+                                    className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50/50 dark:bg-[#111722] p-4 sm:p-5 space-y-3 flex flex-col justify-between hover:border-blue-500/60 transition-colors"
                                   >
                                     <div className="space-y-3">
                                       <div className="flex items-center justify-between gap-2">
-                                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Gợi ý #{index + 1}</span>
-                                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${tierClass}`}>
+                                        <span className="text-xs font-mono font-semibold text-slate-500 dark:text-[#9CA3AF]">#{index + 1}</span>
+                                        <span className={`px-2.5 py-0.5 rounded-md text-xs font-semibold border font-mono ${tierClass}`}>
                                           {hasScoreOrHolland ? `${tierBadge} · ${matchScore}%` : tierBadge}
                                         </span>
                                       </div>
 
                                       <div>
-                                        <h4 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">{major.name}</h4>
-                                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-2 gap-y-0.5">
-                                          <span>Mã: <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">{major.codeTT09 || 'Chuẩn'}</span></span>
+                                        <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F3F4F6] leading-snug">{major.name}</h4>
+                                        <div className="text-xs text-slate-500 dark:text-[#9CA3AF] mt-1 flex flex-wrap gap-x-2 gap-y-0.5">
+                                          <span>Mã: <span className="font-mono font-semibold text-slate-700 dark:text-[#D1D5DB]">{major.codeTT09 || 'Chuẩn'}</span></span>
                                           {major.suitableCombos?.length ? (
-                                            <span>· Tổ hợp: <span className="font-mono font-semibold text-blue-700 dark:text-blue-300">{major.suitableCombos.slice(0, 4).join(', ')}</span></span>
+                                            <span>· Tổ hợp: <span className="font-mono font-semibold text-blue-700 dark:text-blue-400">{major.suitableCombos.slice(0, 4).join(', ')}</span></span>
                                           ) : null}
                                         </div>
                                       </div>
 
                                       {/* Lý do phù hợp cá nhân hóa */}
-                                      <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                                      <p className="text-sm text-slate-700 dark:text-[#D1D5DB] leading-relaxed">
                                         {major.reason}
                                       </p>
 
                                       {/* Điểm cộng & Lưu ý */}
                                       {major.advantages && major.advantages.length > 0 && (
-                                        <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700/70">
+                                        <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-[#1B2230]">
                                           <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 block">Điểm thuận lợi:</span>
-                                          <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                                          <ul className="text-xs text-slate-600 dark:text-[#9CA3AF] space-y-1">
                                             {major.advantages.slice(0, 2).map((adv: string, i: number) => (
                                               <li key={i} className="flex items-start gap-1.5">
-                                                <span className="text-emerald-600 dark:text-emerald-400 shrink-0">✓</span>
+                                                <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" strokeWidth={2} />
                                                 <span>{adv}</span>
                                               </li>
                                             ))}
@@ -2285,9 +2287,9 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                       )}
 
                                       {major.considerations && major.considerations.length > 0 && (
-                                        <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700/70">
+                                        <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-[#1B2230]">
                                           <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 block">Cần lưu ý:</span>
-                                          <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                                          <ul className="text-xs text-slate-600 dark:text-[#9CA3AF] space-y-1">
                                             {major.considerations.slice(0, 2).map((con: string, i: number) => (
                                               <li key={i} className="flex items-start gap-1.5">
                                                 <span className="text-amber-600 dark:text-amber-400 shrink-0">•</span>
@@ -2299,26 +2301,26 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                       )}
 
                                       {/* Triển vọng & vị trí việc làm (không cắt cụt chữ) */}
-                                      <div className="pt-2 border-t border-slate-200 dark:border-slate-700/70 space-y-1.5 text-xs">
+                                      <div className="pt-2 border-t border-slate-200 dark:border-[#1B2230] space-y-1.5 text-xs">
                                         <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                          <span className="text-slate-600 dark:text-slate-300 font-medium">
-                                            Lĩnh vực: <strong className="text-slate-900 dark:text-white">{prospect.sectorTitle}</strong>
+                                          <span className="text-slate-600 dark:text-[#9CA3AF] font-medium">
+                                            Lĩnh vực: <strong className="text-slate-900 dark:text-[#F3F4F6]">{prospect.sectorTitle}</strong>
                                           </span>
                                           {prospect.salaryRange && (
-                                            <span className="text-blue-700 dark:text-blue-300 font-mono font-semibold bg-blue-50 dark:bg-blue-950/50 px-2 py-0.5 rounded-lg border border-blue-200 dark:border-blue-800">
+                                            <span className="text-blue-700 dark:text-blue-400 font-mono font-semibold bg-blue-50 dark:bg-[#0C1017] px-2 py-0.5 rounded-md border border-blue-200 dark:border-[#1B2230]">
                                               {prospect.salaryRange.fresher}
                                             </span>
                                           )}
                                         </div>
-                                        <div className="text-slate-600 dark:text-slate-400 leading-relaxed break-words">
-                                          <span className="font-semibold text-slate-700 dark:text-slate-300">Vị trí: </span>
+                                        <div className="text-slate-600 dark:text-[#9CA3AF] leading-relaxed break-words">
+                                          <span className="font-semibold text-slate-700 dark:text-[#D1D5DB]">Vị trí: </span>
                                           <span>{prospect.directlyRelatedJobs.slice(0, 2).join(' · ')}</span>
                                         </div>
                                       </div>
 
                                       {/* Chỉ hiển thị % thành phần khi người dùng thực sự đã làm bước đó */}
                                       {(riasecScore !== null || academicScore !== null) && (
-                                        <div className="pt-2 border-t border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+                                        <div className="pt-2 border-t border-slate-200 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-[#9CA3AF]">
                                           {riasecScore !== null && (
                                             <span>Sở thích Holland: <strong className="font-mono text-amber-700 dark:text-amber-300">{riasecScore}%</strong></span>
                                           )}
@@ -2335,26 +2337,26 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                           type="button"
                                           onClick={() => toggleSaveMajor(majorKey)}
                                           aria-pressed={isSaved}
-                                          className={`py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                                          className={`py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                                             isSaved
-                                              ? 'bg-blue-50 dark:bg-blue-950 border-blue-300 dark:border-blue-700 text-blue-700 dark:text-blue-300'
-                                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-300'
+                                              ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-500/50 text-blue-700 dark:text-blue-300'
+                                              : 'bg-white dark:bg-[#0C1017] border-slate-200 dark:border-[#1B2230] text-slate-600 dark:text-[#9CA3AF] hover:border-blue-500/50'
                                           }`}
                                         >
-                                          <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                                          <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} strokeWidth={1.75} />
                                           <span>{isSaved ? 'Đã lưu' : 'Lưu ngành'}</span>
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => toggleCompareMajor(majorKey)}
                                           aria-pressed={isCompared}
-                                          className={`py-2 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                                          className={`py-2 px-3 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                                             isCompared
-                                              ? 'bg-amber-50 dark:bg-amber-950/70 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300'
-                                              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-300'
+                                              ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-600/60 text-amber-800 dark:text-amber-300'
+                                              : 'bg-white dark:bg-[#0C1017] border-slate-200 dark:border-[#1B2230] text-slate-600 dark:text-[#9CA3AF] hover:border-amber-500/50'
                                           }`}
                                         >
-                                          <Scale className="w-3.5 h-3.5" />
+                                          <Scale className="w-3.5 h-3.5" strokeWidth={1.75} />
                                           <span>{isCompared ? 'Đang so sánh' : 'So sánh'}</span>
                                         </button>
                                       </div>
@@ -2362,9 +2364,10 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                       <button
                                         type="button"
                                         onClick={() => handleSelectMajor(majorKey, 'tab-combo')}
-                                        className="min-h-11 w-full rounded-xl bg-blue-700 hover:bg-blue-800 px-4 text-sm font-semibold text-white transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-sm nx-solid-cta"
+                                        className="min-h-10 w-full rounded-lg bg-blue-600 hover:bg-blue-500 px-4 text-sm font-semibold text-white transition-colors cursor-pointer flex items-center justify-center gap-1.5 nx-solid-cta"
                                       >
-                                        <span>Chọn ngành này để xem tổ hợp &amp; trường →</span>
+                                        <span>Chọn ngành này để xem tổ hợp &amp; trường</span>
+                                        <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                                       </button>
                                     </div>
                                   </div>
@@ -2480,98 +2483,97 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   TRANG 1B: LÀM NHÓM SỞ THÍCH HOLLAND (60 CÂU HỎI HOẶC TỰ CHỈNH 6 NHÓM)
                   ========================================================================= */}
               {step1Node === 'holland-input' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-6 shadow-sm">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
                   {/* Thanh điều hướng */}
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1B2230]">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('holland-pick');
                       }}
-                      className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>← Đổi cách làm</span>
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Đổi cách làm</span>
                     </button>
-                    <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800">
-                      Bước 1 / 4 · Sở thích Holland
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <div>
-                      <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Khám phá nhóm sở thích nghề nghiệp</h2>
-                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-                        Tìm ra 3 nhóm sở thích nổi bật nhất của bạn theo mô hình 6 nhóm nghề nghiệp Holland.
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-xs text-slate-500 dark:text-slate-400">Nhóm nổi bật:</span>
+                    <div className="flex items-center gap-2 bg-slate-50 dark:bg-[#111722] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1B2230]">
+                      <span className="text-xs text-slate-500 dark:text-[#9CA3AF]">Nhóm nổi bật:</span>
                       {dominantRiasec ? (
-                        <span className="px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-sm">
+                        <span className="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-xs">
                           {dominantRiasec}
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-300 font-semibold text-xs">
-                          Chưa có (0/6)
+                        <span className="text-xs font-mono text-amber-700 dark:text-amber-300 font-semibold">
+                          0/6
                         </span>
                       )}
                     </div>
                   </div>
 
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">Khám phá nhóm sở thích nghề nghiệp</h2>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-[#9CA3AF] max-w-2xl">
+                      Tìm ra 3 nhóm sở thích nổi bật nhất của bạn theo mô hình 6 nhóm nghề nghiệp Holland.
+                    </p>
+                  </div>
+
                   {/* Giải thích ngắn gọn */}
-                  <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 overflow-hidden">
+                  <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-slate-50/70 dark:bg-[#111722] overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setShowHollandPurposeInfo(!showHollandPurposeInfo)}
-                      className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-100/70 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-100/70 dark:hover:bg-[#161E2E] transition-colors cursor-pointer"
                     >
-                      <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">
-                        💡 Bài trắc nghiệm này giúp ích gì cho bạn?
+                      <span className="text-sm font-semibold text-blue-700 dark:text-blue-400 inline-flex items-center gap-2">
+                        <Info className="w-4 h-4 shrink-0" strokeWidth={1.75} />
+                        <span>Bài trắc nghiệm này giúp ích gì cho bạn?</span>
                       </span>
-                      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                        {showHollandPurposeInfo ? 'Thu gọn ▲' : 'Xem giải thích ▼'}
+                      <span className="text-xs font-medium text-slate-500 dark:text-[#9CA3AF] inline-flex items-center gap-1">
+                        <span>{showHollandPurposeInfo ? 'Thu gọn' : 'Xem giải thích'}</span>
+                        {showHollandPurposeInfo ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </span>
                     </button>
 
                     {showHollandPurposeInfo && (
-                      <div className="p-4 pt-2 border-t border-slate-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-300">
-                        <div className="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700 space-y-1">
-                          <div className="font-bold text-slate-900 dark:text-white">Tại sao nên làm bước này?</div>
+                      <div className="p-4 pt-2 border-t border-slate-200 dark:border-[#1B2230] grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-[#9CA3AF]">
+                        <div className="rounded-lg bg-white dark:bg-[#0C1017] p-3.5 border border-slate-200 dark:border-[#1B2230] space-y-1">
+                          <div className="font-bold text-slate-900 dark:text-[#F3F4F6]">Tại sao nên làm bước này?</div>
                           <p>Giúp bạn nhận diện mình thích làm việc với con người, số liệu, kỹ thuật hay sáng tạo thay vì chọn ngành theo cảm tính.</p>
                         </div>
-                        <div className="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700 space-y-1">
-                          <div className="font-bold text-slate-900 dark:text-white">Kết quả dùng làm gì?</div>
-                          <p>Mã 3 chữ cái (ví dụ: <span className="font-mono font-semibold">IRC</span>, <span className="font-mono font-semibold">SAE</span>) sẽ kết hợp cùng tính cách và điểm thi để lọc ra các ngành sát nhất.</p>
+                        <div className="rounded-lg bg-white dark:bg-[#0C1017] p-3.5 border border-slate-200 dark:border-[#1B2230] space-y-1">
+                          <div className="font-bold text-slate-900 dark:text-[#F3F4F6]">Kết quả dùng làm gì?</div>
+                          <p>Mã 3 chữ cái (ví dụ: <span className="font-mono font-semibold text-slate-800 dark:text-[#D1D5DB]">IRC</span>, <span className="font-mono font-semibold text-slate-800 dark:text-[#D1D5DB]">SAE</span>) sẽ kết hợp cùng tính cách và điểm thi để lọc ra các ngành sát nhất.</p>
                         </div>
                       </div>
                     )}
                   </div>
 
                   {/* Chuyển đổi: Trắc nghiệm 60 câu vs Tự chỉnh 6 nhóm */}
-                  <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                  <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-[#1B2230] pb-3">
                     <button
                       type="button"
                       onClick={() => setRiasecMode('survey')}
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 ${
                         riasecMode === 'survey'
-                          ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                          ? 'bg-blue-600 text-white nx-solid-cta'
+                          : 'bg-slate-100 dark:bg-[#111722] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                       }`}
                     >
-                      📋 Làm 60 câu trắc nghiệm
+                      <ClipboardList className="w-4 h-4" strokeWidth={1.75} />
+                      <span>Làm 60 câu trắc nghiệm</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setRiasecMode('sliders')}
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 ${
                         riasecMode === 'sliders'
-                          ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                          ? 'bg-blue-600 text-white nx-solid-cta'
+                          : 'bg-slate-100 dark:bg-[#111722] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                       }`}
                     >
-                      ⚡ Tự chỉnh nhanh 6 nhóm (0–100đ)
+                      <SlidersHorizontal className="w-4 h-4" strokeWidth={1.75} />
+                      <span>Tự chỉnh nhanh 6 nhóm (0–100đ)</span>
                     </button>
                   </div>
 
@@ -2691,39 +2693,34 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   TRANG 2B: XÁC ĐỊNH NHÓM TÍNH CÁCH MBTI
                   ========================================================================= */}
               {step1Node === 'mbti-input' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-6 shadow-sm">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1B2230]">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('mbti-pick');
                       }}
-                      className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>← Đổi cách xác định</span>
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Đổi cách xác định</span>
                     </button>
-                    <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-700">
-                      Bước 2A / 4 · Nhóm tính cách MBTI
-                    </span>
+                    <div className="flex items-center gap-2 bg-slate-50 dark:bg-[#111722] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1B2230]">
+                      <span className="text-xs text-slate-500 dark:text-[#9CA3AF]">Kết quả:</span>
+                      <span className="text-sm font-mono font-bold text-blue-700 dark:text-blue-400">{mbtiType || '--'}</span>
+                    </div>
                   </div>
 
                   {/* KHỐI ĐO LƯỜNG TÍNH CÁCH MBTI */}
                   <div className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                          Xác định nhóm tính cách của bạn
-                        </h3>
-                        <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
-                          Giúp hiểu cách bạn nạp năng lượng và phối hợp trong công việc qua 4 cặp đặc điểm: Năng lượng (<span className="font-mono">E/I</span>) · Thông tin (<span className="font-mono">S/N</span>) · Quyết định (<span className="font-mono">T/F</span>) · Tổ chức (<span className="font-mono">J/P</span>).
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 bg-amber-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-amber-200 dark:border-slate-700">
-                        <span className="text-xs text-slate-600 dark:text-slate-400">Kết quả:</span>
-                        <span className="text-base font-mono font-bold text-amber-800 dark:text-amber-300">{mbtiType || '--'}</span>
-                      </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">
+                        Xác định nhóm tính cách của bạn
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-[#9CA3AF] mt-1">
+                        Hiểu cách bạn nạp năng lượng và phối hợp trong công việc qua 4 cặp đặc điểm: Năng lượng (<span className="font-mono">E/I</span>) · Thông tin (<span className="font-mono">S/N</span>) · Quyết định (<span className="font-mono">T/F</span>) · Tổ chức (<span className="font-mono">J/P</span>).
+                      </p>
                     </div>
 
                     {/* 3 Chế độ xác định MBTI */}
@@ -2731,35 +2728,38 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                       <button
                         type="button"
                         onClick={() => setMbtiInputMode('axes')}
-                        className={`px-3.5 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${
+                        className={`px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 ${
                           mbtiInputMode === 'axes'
-                            ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-blue-600 text-white nx-solid-cta'
+                            : 'bg-slate-100 dark:bg-[#111722] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                         }`}
                       >
-                        ⚖️ Cách 1: Tự chọn 4 cặp đặc điểm
+                        <Scale className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Cách 1: Tự chọn 4 cặp đặc điểm</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setMbtiInputMode('quiz')}
-                        className={`px-3.5 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${
+                        className={`px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 ${
                           mbtiInputMode === 'quiz'
-                            ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-blue-600 text-white nx-solid-cta'
+                            : 'bg-slate-100 dark:bg-[#111722] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                         }`}
                       >
-                        📋 Cách 2: Làm 12 câu tình huống
+                        <ClipboardList className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Cách 2: Làm 12 câu tình huống</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setMbtiInputMode('select')}
-                        className={`px-3.5 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${
+                        className={`px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 ${
                           mbtiInputMode === 'select'
-                            ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                            ? 'bg-blue-600 text-white nx-solid-cta'
+                            : 'bg-slate-100 dark:bg-[#111722] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                         }`}
                       >
-                        🎯 Cách 3: Chọn sẵn trong 16 nhóm
+                        <Target className="w-4 h-4" strokeWidth={1.75} />
+                        <span>Cách 3: Chọn sẵn trong 16 nhóm</span>
                       </button>
                     </div>
 
@@ -2926,28 +2926,24 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   TRANG 2C: SỞ THÍCH, THẾ MẠNH & ĐIỂM YẾU CẦN TRÁNH
                   ========================================================================= */}
               {step1Node === 'traits-input' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-6 shadow-sm">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-[#1B2230]">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('mbti-pick');
                       }}
-                      className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>← Quay lại chọn tính cách</span>
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Quay lại chọn tính cách</span>
                     </button>
-                    <div className="flex items-center gap-2">
-                      {mbtiType && (
-                        <span className="text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-700">
-                          Tính cách: <span className="font-mono">{mbtiType}</span>
-                        </span>
-                      )}
-                      <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800">
-                        Bước 2B / 4 · Sở thích &amp; Điểm yếu
+                    {mbtiType && (
+                      <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-[#111722] px-3 py-1 rounded-lg border border-blue-200 dark:border-[#1B2230]">
+                        Tính cách: <span className="font-mono font-bold">{mbtiType}</span>
                       </span>
-                    </div>
+                    )}
                   </div>
 
                   <div>
@@ -3055,49 +3051,44 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   TRANG 3B: ĐIỂM SỐ HỌC TẬP & NĂNG KHIẾU
                   ========================================================================= */}
               {step1Node === 'scores-input' && (
-                <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-6 shadow-sm">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-7 space-y-6">
                   {/* Thanh điều hướng */}
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-[#1B2230]">
                     <button
                       type="button"
                       onClick={() => {
                         sfx.playUiClick();
                         setStep1Node('scores-pick');
                       }}
-                      className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-2 cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-sm font-medium text-slate-700 dark:text-[#D1D5DB] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>← Quay lại</span>
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Quay lại</span>
                     </button>
-                    <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800">
-                      Bước 3 / 4 · Điểm học tập
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-                    <div>
-                      <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Nhập điểm học tập</h2>
-                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-                        Nhập điểm các môn bạn thi hoặc điểm học bạ để hệ thống tính điểm cho {VERIFIED_COMBINATIONS_219.length} tổ hợp xét tuyển.
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <span className="text-xs text-slate-500 dark:text-slate-400">Đã nhập:</span>
-                      <span className="font-mono font-bold text-sm text-emerald-700 dark:text-emerald-300">
+                    <div className="flex items-center gap-2 bg-slate-50 dark:bg-[#111722] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1B2230]">
+                      <span className="text-xs text-slate-500 dark:text-[#9CA3AF]">Đã nhập:</span>
+                      <span className="font-mono font-bold text-xs text-emerald-700 dark:text-emerald-300">
                         {totalScoresCount} môn
                       </span>
                     </div>
                   </div>
 
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F3F4F6] tracking-tight">Nhập điểm học tập</h2>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-[#9CA3AF] max-w-2xl">
+                      Nhập điểm các môn bạn thi hoặc điểm học bạ để hệ thống tính điểm cho <span className="font-mono font-semibold">{VERIFIED_COMBINATIONS_219.length}</span> tổ hợp xét tuyển.
+                    </p>
+                  </div>
+
                   <div className="space-y-6">
                     {/* CHỌN 2 MÔN TỰ CHỌN & CHẾ ĐỘ NHẬP */}
-                    <div className="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div className="p-4 sm:p-5 rounded-xl bg-slate-50/80 dark:bg-[#111722] border border-slate-200 dark:border-[#1B2230] space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                          <h4 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6]">
                             Chọn 2 môn tự chọn và kiểu nhập điểm
                           </h4>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                          <p className="text-xs text-slate-500 dark:text-[#9CA3AF]">
                             Chương trình GDPT mới gồm Toán, Ngữ văn bắt buộc cùng 2 môn tự chọn
                           </p>
                         </div>
@@ -3105,24 +3096,26 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                           <button
                             type="button"
                             onClick={() => setScoreInputMode('single')}
-                            className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+                            className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
                               scoreInputMode === 'single'
-                                ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                ? 'bg-blue-600 text-white nx-solid-cta'
+                                : 'bg-white dark:bg-[#0C1017] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                             }`}
                           >
-                            ⚡ Nhập nhanh 1 cột điểm
+                            <SlidersHorizontal className="w-3.5 h-3.5" strokeWidth={1.75} />
+                            <span>Nhập nhanh 1 cột điểm</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => setScoreInputMode('6semesters')}
-                            className={`px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+                            className={`px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-1.5 ${
                               scoreInputMode === '6semesters'
-                                ? 'bg-blue-700 text-white shadow-sm nx-solid-cta'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                ? 'bg-blue-600 text-white nx-solid-cta'
+                                : 'bg-white dark:bg-[#0C1017] text-slate-700 dark:text-[#D1D5DB] border border-slate-200 dark:border-[#1B2230]'
                             }`}
                           >
-                            📋 Bảng điểm 6 học kỳ
+                            <ClipboardList className="w-3.5 h-3.5" strokeWidth={1.75} />
+                            <span>Bảng điểm 6 học kỳ</span>
                           </button>
                         </div>
                       </div>
@@ -3213,11 +3206,11 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                           {scoreInputMode === '6semesters' ? (
                             <div className="space-y-3">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                  <span>📚</span>
-                                  <span>Bảng điểm 6 học kỳ ({visibleSubjects.length}/{CULTURAL_SUBJECTS_META.length} môn)</span>
+                                <h4 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] flex items-center gap-2">
+                                  <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={1.75} />
+                                  <span>Bảng điểm 6 học kỳ (<span className="font-mono">{visibleSubjects.length}/{CULTURAL_SUBJECTS_META.length}</span> môn)</span>
                                 </h4>
-                                <span className="text-xs text-slate-500 dark:text-slate-400">
+                                <span className="text-xs text-slate-500 dark:text-[#9CA3AF]">
                                   Mặc định hiện 5 môn chính của bạn · Các môn không học có thể tick &ldquo;Không học&rdquo;
                                 </span>
                               </div>
@@ -3326,17 +3319,17 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                           ) : (
                             <div className="space-y-3">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                  <span>📚</span>
-                                  <span>Điểm các môn học văn hóa ({visibleSubjects.length}/{CULTURAL_SUBJECTS_META.length} môn)</span>
+                                <h4 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] flex items-center gap-2">
+                                  <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={1.75} />
+                                  <span>Điểm các môn học văn hóa (<span className="font-mono">{visibleSubjects.length}/{CULTURAL_SUBJECTS_META.length}</span> môn)</span>
                                 </h4>
-                                <span className="text-xs text-slate-500 dark:text-slate-400">
+                                <span className="text-xs text-slate-500 dark:text-[#9CA3AF]">
                                   Mặc định hiển thị Toán, Ngữ văn, Tiếng Anh và 2 môn tự chọn
                                 </span>
                               </div>
                               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                                 {visibleSubjects.map((subject) => (
-                                  <label key={subject.key} className="space-y-1.5 text-sm font-semibold text-slate-800 dark:text-white block bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                                  <label key={subject.key} className="space-y-1.5 text-sm font-semibold text-slate-800 dark:text-[#F3F4F6] block bg-slate-50 dark:bg-[#111722] p-3.5 rounded-xl border border-slate-200 dark:border-[#1B2230]">
                                     <span className="block">{subject.label}</span>
                                     <input
                                       type="number"
@@ -3351,7 +3344,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                         setHasAnalyzedMajor(false);
                                       }}
                                       placeholder="0 - 10"
-                                      className="min-h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-base text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-mono"
+                                      className="min-h-10 w-full rounded-lg border border-slate-300 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] px-3 text-base text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-blue-500 font-mono"
                                     />
                                   </label>
                                 ))}
@@ -3391,13 +3384,13 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
 
                       {(showAptitudeInputs || enteredAptitudeScoresCount > 0) && (
                         <div className="space-y-3 pt-1">
-                          <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <span>🎨</span>
+                          <h4 className="text-base font-bold text-slate-900 dark:text-[#F3F4F6] flex items-center gap-2">
+                            <Palette className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" strokeWidth={1.75} />
                             <span>Điểm môn năng khiếu</span>
                           </h4>
                           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {APTITUDE_SUBJECTS_METADATA.map((subject) => (
-                              <label key={subject.key} className="space-y-1.5 text-sm font-semibold text-slate-800 dark:text-white block bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                              <label key={subject.key} className="space-y-1.5 text-sm font-semibold text-slate-800 dark:text-[#F3F4F6] block bg-slate-50 dark:bg-[#111722] p-3.5 rounded-xl border border-slate-200 dark:border-[#1B2230]">
                                 <span className="block">{subject.label}</span>
                                 <input
                                   type="number"
@@ -3411,7 +3404,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                     setHasAnalyzedMajor(false);
                                   }}
                                   placeholder="0 - 10"
-                                  className="min-h-10 w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-base text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 font-mono"
+                                  className="min-h-10 w-full rounded-lg border border-slate-300 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] px-3 text-base text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-blue-500 font-mono"
                                 />
                               </label>
                             ))}
@@ -3453,25 +3446,25 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       {activeTab === 'tab-combo' && (
         <section ref={activeSelectionRef} className="space-y-5 scroll-mt-24">
           {/* Header Info */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 flex items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-[#0C1017] border border-blue-200 dark:border-[#1B2230] flex items-center justify-between gap-3">
             <div>
-              <span className="text-xs text-blue-700 dark:text-blue-300 font-semibold block">Đang xét cho ngành:</span>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">
+              <h3 className="font-bold text-lg text-slate-900 dark:text-[#F3F4F6]">
                 {currentMajor?.name}
-                {currentMajor?.isOfficialCode ? <span className="font-mono text-sm text-slate-600 dark:text-slate-300 ml-2">· Mã {currentMajor.codeTT09}</span> : ''}
+                {currentMajor?.isOfficialCode ? <span className="font-mono text-sm text-blue-700 dark:text-blue-400 ml-2">· {currentMajor.codeTT09}</span> : ''}
               </h3>
             </div>
             <button
               type="button"
               onClick={() => setActiveTab('tab-major')}
-              className="text-sm font-medium text-blue-700 dark:text-blue-300 hover:underline cursor-pointer shrink-0"
+              className="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
             >
-              ← Đổi ngành khác
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Đổi ngành khác</span>
             </button>
           </div>
 
           {/* Combinations Comparison & Selection Table */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div className="p-5 sm:p-6 rounded-xl bg-white dark:bg-[#0C1017] border border-slate-200 dark:border-[#1B2230] space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
               <div>
                 <h4 className="font-bold text-base text-slate-900 dark:text-white">
@@ -3603,12 +3596,11 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       {activeTab === 'tab-university' && (
         <section ref={activeSelectionRef} className="space-y-5 scroll-mt-24">
           {/* Header Info */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-[#0C1017] border border-blue-200 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-xs text-blue-700 dark:text-blue-300 font-semibold block">Mục tiêu đang xét:</span>
-              <h3 className="font-bold text-lg text-slate-900 dark:text-white">
+              <h3 className="font-bold text-lg text-slate-900 dark:text-[#F3F4F6]">
                 Ngành {currentMajor?.name} · Tổ hợp{' '}
-                <span className="font-mono text-blue-700 dark:text-blue-300">
+                <span className="font-mono text-blue-700 dark:text-blue-400">
                   {selectedComboCode || (topCombo?.hasSubjectScores ? topCombo.code : (validCombosForMajor[0] || 'chưa chọn'))}
                 </span>
                 {topCombo?.hasData ? <span className="font-mono"> · {topCombo.officialScore} điểm</span> : ''}
@@ -3617,24 +3609,25 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('tab-combo')}
-              className="text-sm font-medium text-blue-700 dark:text-blue-300 hover:underline cursor-pointer"
+              className="text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              ← Đổi tổ hợp khác
+              <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <span>Đổi tổ hợp khác</span>
             </button>
           </div>
 
           {/* Thông tin cá nhân hóa hồ sơ */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#0C1017] border border-slate-200 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <span className="text-xs text-blue-700 dark:text-blue-300 font-semibold block">
+              <span className="text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] block">
                 Cá nhân hóa hồ sơ tuyển sinh
               </span>
-              <span className="text-sm text-slate-600 dark:text-slate-300">
+              <span className="text-xs sm:text-sm text-slate-600 dark:text-[#9CA3AF]">
                 Nhập tên của bạn, ngân sách học phí dự kiến và khu vực muốn học để hệ thống lọc danh sách trường phù hợp nhất.
               </span>
             </div>
-            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-900 dark:text-white">
-              <span className="text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">Tên của bạn:</span>
+            <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-900 dark:text-[#F3F4F6]">
+              <span className="text-xs text-slate-600 dark:text-[#9CA3AF] whitespace-nowrap">Tên của bạn:</span>
               <input
                 type="text"
                 value={studentName}
@@ -3643,7 +3636,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   setPanoramaReport(null);
                 }}
                 placeholder="Ví dụ: Minh Khang"
-                className="w-56 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-blue-600"
+                className="w-56 h-10 rounded-lg bg-slate-50 dark:bg-[#111722] border border-slate-300 dark:border-[#1B2230] px-3 text-sm font-semibold text-slate-900 dark:text-[#F3F4F6] focus:outline-none focus:border-blue-500"
               />
             </label>
           </div>
@@ -3707,13 +3700,14 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   type="button"
                   onClick={selectAllRegions}
                   aria-pressed={isAllRegionsSelected}
-                  className={`col-span-2 sm:col-span-1 min-h-11 px-2 rounded-xl border text-center transition-colors cursor-pointer ${
+                  className={`col-span-2 sm:col-span-1 min-h-10 px-2 rounded-lg border text-center transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                     isAllRegionsSelected
-                      ? 'bg-blue-700 border-blue-700 text-white font-semibold shadow-sm nx-solid-cta'
-                      : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                      ? 'bg-blue-600 border-blue-600 text-white font-semibold nx-solid-cta'
+                      : 'bg-slate-50 dark:bg-[#111722] border-slate-200 dark:border-[#1B2230] text-slate-700 dark:text-[#D1D5DB]'
                   }`}
                 >
-                  {isAllRegionsSelected ? '✓ ' : ''}🌏 Cả nước
+                  <Globe className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                  <span>Cả nước</span>
                 </button>
                 {[
                   { id: 'DBSCL' as const, label: 'Cần Thơ' },
@@ -3745,22 +3739,22 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-5">
+          <div className="rounded-xl border border-slate-200 dark:border-[#1B2230] bg-white dark:bg-[#0C1017] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="max-w-2xl">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-blue-700 dark:text-blue-400" />
-                  Đề xuất trường đại học phù hợp
+                <h3 className="text-xl font-bold text-slate-900 dark:text-[#F3F4F6] flex items-center gap-2">
+                  <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" strokeWidth={1.75} />
+                  <span>Đề xuất trường đại học phù hợp</span>
                 </h3>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Đối chiếu ngành <strong className="text-slate-900 dark:text-white">{currentMajor?.name}</strong>, tổ hợp <strong className="text-blue-700 dark:text-blue-300 font-mono">{selectedComboCode || (topCombo?.hasSubjectScores ? topCombo.code : (validCombosForMajor[0] || 'đang chọn'))}</strong> và khu vực <strong className="text-slate-900 dark:text-white">({regionSummaryLabel})</strong>.
+                <p className="mt-1 text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                  Đối chiếu ngành <strong className="text-slate-900 dark:text-[#F3F4F6]">{currentMajor?.name}</strong>, tổ hợp <strong className="text-blue-700 dark:text-blue-400 font-mono">{selectedComboCode || (topCombo?.hasSubjectScores ? topCombo.code : (validCombosForMajor[0] || 'đang chọn'))}</strong> và khu vực <strong className="text-slate-900 dark:text-[#F3F4F6]">({regionSummaryLabel})</strong>.
                 </p>
               </div>
               <button
                 type="button"
                 disabled={isAnalyzingSchoolsWithAI}
                 onClick={handleRunAIUniversityRecommendation}
-                className="min-h-11 rounded-xl bg-blue-700 hover:bg-blue-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0 nx-solid-cta"
+                className="min-h-10 rounded-lg bg-blue-600 hover:bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0 nx-solid-cta"
               >
                 {isAnalyzingSchoolsWithAI ? (
                   <>
@@ -3769,7 +3763,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-white" />
+                    <Compass className="w-4 h-4 text-white" strokeWidth={1.75} />
                     <span>{hasGeneratedSchools ? 'Cập nhật danh sách trường' : 'Tìm trường phù hợp'}</span>
                   </>
                 )}
@@ -3904,8 +3898,9 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                             </p>
 
                             {school.programHighlights && (
-                              <p className="text-xs text-blue-800 dark:text-blue-200 bg-blue-50 dark:bg-blue-950/40 p-2.5 rounded-xl border border-blue-200 dark:border-blue-800">
-                                ★ {school.programHighlights}
+                              <p className="text-xs text-blue-800 dark:text-blue-200 bg-blue-50 dark:bg-[#0C1017] p-2.5 rounded-lg border border-blue-200 dark:border-[#1B2230] flex items-start gap-1.5">
+                                <Star className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" strokeWidth={1.75} />
+                                <span>{school.programHighlights}</span>
                               </p>
                             )}
                           </div>
@@ -4229,14 +4224,11 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       {activeTab === 'tab-domino' && (
         <section ref={activeSelectionRef} className="space-y-4 scroll-mt-24">
           {/* Header Summary + Back to School Info */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-xl bg-blue-50/70 dark:bg-[#0C1017] border border-blue-200 dark:border-[#1B2230] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-xs text-blue-700 dark:text-blue-300 font-semibold block">
-                Hồ sơ tuyển sinh 1 trang
-              </span>
-              <h3 className="font-bold text-base text-slate-900 dark:text-white">
+              <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-[#F3F4F6]">
                 {currentMajor?.name} ·{' '}
-                <span className="font-mono text-blue-700 dark:text-blue-300">
+                <span className="font-mono text-blue-700 dark:text-blue-400">
                   {selectedComboCode || (gradebookSummary.grade12ComboScore > 0 && validCombosForMajor.includes(gradebookSummary.primaryComboCode) ? gradebookSummary.primaryComboCode : (topCombo?.hasSubjectScores ? topCombo.code : (validCombosForMajor[0] || 'Tổ hợp mở')))}
                 </span>{' '}
                 · {currentSchool ? (currentSchool.official_name || currentSchool.name || currentSchool.schoolName) : 'Chưa chọn trường cụ thể'}
@@ -4246,14 +4238,15 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('tab-university')}
-                className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="px-3.5 py-2 rounded-lg bg-white dark:bg-[#111722] hover:bg-slate-100 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-xs font-semibold text-slate-700 dark:text-[#D1D5DB] inline-flex items-center gap-1.5 cursor-pointer"
               >
-                ← Xem lại thông tin trường
+                <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
+                <span>Xem lại thông tin trường</span>
               </button>
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
+                className="px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-[#111722] hover:bg-slate-200 dark:hover:bg-[#161E2E] border border-slate-200 dark:border-[#1B2230] text-slate-700 dark:text-[#D1D5DB] text-xs font-semibold cursor-pointer"
               >
                 Làm lại từ đầu
               </button>
