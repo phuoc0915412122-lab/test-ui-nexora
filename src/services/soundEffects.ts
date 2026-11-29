@@ -225,10 +225,6 @@ class SoundEffectsEngine {
     } catch {}
   }
 
-  public playUiClick() {
-    this.playUiSelect();
-  }
-
   // Convenient generic play dispatcher
   public play(name: string = 'click') {
     if (name === 'click' || name === 'select') {
@@ -242,27 +238,9 @@ class SoundEffectsEngine {
     }
   }
 
-  public playActionStart() {
-    this.playUiClick();
-  }
-
-  public playActionError() {
-    this.playUiClick();
-  }
-
   public playActionSuccess() {
     this.playPillChime();
   }
 }
 
-// Resilient Proxy: ensures any missing sound method fails gracefully without throwing
-const rawEngine = new SoundEffectsEngine();
-export const sfx: SoundEffectsEngine & Record<string, any> = new Proxy(rawEngine, {
-  get(target: any, prop: string | symbol, receiver: any) {
-    if (prop in target) {
-      const val = target[prop];
-      return typeof val === 'function' ? val.bind(target) : val;
-    }
-    return () => {};
-  }
-});
+export const sfx = new SoundEffectsEngine();

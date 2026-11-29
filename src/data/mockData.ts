@@ -271,54 +271,6 @@ export const SUBJECT_COMBINATIONS: SubjectCombination[] = [
     description: 'Tổ hợp Báo chí điều tra, Báo ảnh, Biên tập truyền hình Học viện Báo chí & Tuyên truyền.',
     majorCount: 32,
     benchmarkRange: '22.0 - 28.5'
-  },
-  {
-    code: 'N00',
-    name: 'Ngữ văn - Năng khiếu Âm nhạc 1 - Năng khiếu Âm nhạc 2',
-    subjects: ['Ngữ văn', 'Năng khiếu Âm nhạc 1 (Hát/Xướng âm)', 'Năng khiếu Âm nhạc 2 (Nhạc lý/Thẩm âm)'],
-    description: 'Tổ hợp chuẩn quốc gia ngành Thanh nhạc, Biểu diễn âm nhạc, Sư phạm Âm nhạc và Chỉ huy âm nhạc.',
-    majorCount: 42,
-    benchmarkRange: '20.0 - 27.5'
-  },
-  {
-    code: 'N01',
-    name: 'Ngữ văn - Xướng âm - Biểu diễn nhạc cụ',
-    subjects: ['Ngữ văn', 'Xướng âm', 'Biểu diễn nhạc cụ'],
-    description: 'Tổ hợp chuyên sâu cho Biểu diễn nhạc cụ phương Tây (Piano, Violin...), Biểu diễn nhạc cụ truyền thống dân tộc.',
-    majorCount: 36,
-    benchmarkRange: '21.0 - 28.0'
-  },
-  {
-    code: 'N02',
-    name: 'Ngữ văn - Ký xướng âm - Hát hoặc Biểu diễn nhạc cụ',
-    subjects: ['Ngữ văn', 'Ký xướng âm', 'Hát hoặc Biểu diễn nhạc cụ'],
-    description: 'Tổ hợp xét tuyển ngành Sư phạm Âm nhạc, Nhạc nhẹ ứng dụng và Quản lý văn hóa nghệ thuật.',
-    majorCount: 30,
-    benchmarkRange: '19.5 - 26.5'
-  },
-  {
-    code: 'N03',
-    name: 'Ngữ văn - Ghi âm & Biên tập âm nhạc - Xướng âm',
-    subjects: ['Ngữ văn', 'Ghi âm & Biên tập âm nhạc', 'Xướng âm'],
-    description: 'Tổ hợp xét tuyển ngành Kỹ thuật Âm thanh, Sản xuất âm nhạc (Music Production) và Biên tập âm nhạc phát thanh - truyền hình.',
-    majorCount: 25,
-    benchmarkRange: '20.5 - 27.0'
-  },
-  {
-    code: 'N04',
-    name: 'Ngữ văn - Năng khiếu Thuyết minh - Năng khiếu Âm nhạc',
-    subjects: ['Ngữ văn', 'Năng khiếu Thuyết minh', 'Năng khiếu Âm nhạc'],
-    description: 'Tổ hợp xét tuyển Dẫn chương trình ca nhạc (MC Âm nhạc), Biên tập viên và Tổ chức sự kiện biểu diễn nghệ thuật.',
-    majorCount: 22,
-    benchmarkRange: '19.0 - 25.5'
-  },
-  {
-    code: 'N05',
-    name: 'Ngữ văn - Xướng âm - Chuyên môn Âm nhạc',
-    subjects: ['Ngữ văn', 'Xướng âm', 'Chuyên môn Âm nhạc'],
-    description: 'Tổ hợp xét tuyển Sáng tác âm nhạc, Âm nhạc học và Đạo diễn sân khấu âm nhạc chuyên nghiệp.',
-    majorCount: 28,
-    benchmarkRange: '20.0 - 27.0'
   }
 ];
 

@@ -18,14 +18,17 @@ export const CompileIntroPreloader: React.FC<CompileIntroPreloaderProps> = ({
 }) => {
   const [percent, setPercent] = useState(0);
   const [isLifting, setIsLifting] = useState(false);
-  const [isHidden, setIsHidden] = useState(!forceShow);
+  const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    // Non-blocking fast entry by default unless user explicitly replays intro (forceShow=true)
+    // If not forced and already seen in current session, bypass
     if (!forceShow) {
-      setIsHidden(true);
-      if (onComplete) onComplete();
-      return;
+      const seen = sessionStorage.getItem('pier_gorelli_intro_seen');
+      if (seen === 'true') {
+        setIsHidden(true);
+        if (onComplete) onComplete();
+        return;
+      }
     }
 
     setIsHidden(false);

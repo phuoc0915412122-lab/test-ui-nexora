@@ -468,7 +468,7 @@ function careerAiBackendPlugin(): Plugin {
           req.on('end', async () => {
             try {
               const parsed = JSON.parse(body || '{}');
-              const { handleDossierAnalysisRequest } = await import('./src/services/counselorBackend.ts');
+              const { handleDossierAnalysisRequest } = await import('./scripts/counselor_backend.mjs');
               const result = await handleDossierAnalysisRequest({
                 body: parsed,
                 headers: req.headers,
