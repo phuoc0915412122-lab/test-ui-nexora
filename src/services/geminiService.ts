@@ -2705,7 +2705,8 @@ export async function requestGeminiUniversityRecommendations(params: {
   const comboUpper = (params.comboCode || '').trim().toUpperCase();
   const majorLower = (params.majorName || '').toLowerCase();
   const reg = (params.region || 'ALL').toUpperCase();
-  const candScore = typeof params.candidateScore === 'number' ? params.candidateScore : 25.4;
+  const hasCandidateScore = typeof params.candidateScore === 'number' && Number.isFinite(params.candidateScore) && params.candidateScore > 0;
+  const candScore = hasCandidateScore ? (params.candidateScore as number) : 0;
   const maxT = params.maxTuition || 80;
 
   const institutionMap = new Map(
@@ -2955,9 +2956,9 @@ export async function requestGeminiUniversityRecommendations(params: {
     .map(p => `- [${p.schoolCode}] ${p.schoolName} (${p.city}): ${p.programName} | Điểm chuẩn: ${p.benchmarkDisplay} (~${p.benchmarkScale30Equiv}/30) | Học phí: ${p.tuitionDisplay} | Lưu ý: ${p.strategicNote}`)
     .join('\n');
 
-  const examRangeNote = params.estimatedExamRange
-    ? `Điểm TB học bạ lớp 12 tổ hợp: ${params.grade12ComboScore ?? params.candidateScore}/30 -> Điểm thi THPT thực tế ước tính: ${params.estimatedExamRange[0]} – ${params.estimatedExamRange[1]}/30`
-    : `${typeof params.candidateScore === 'number' ? params.candidateScore.toFixed(2) + ' điểm' : '26.5 điểm (tham chiếu)'}`;
+  const examRangeNote = params.estimatedExamRange && params.grade12ComboScore && params.grade12ComboScore > 0
+    ? `Điểm TB học bạ lớp 12 tổ hợp: ${params.grade12ComboScore}/30 -> Điểm thi THPT thực tế ước tính: ${params.estimatedExamRange[0]} – ${params.estimatedExamRange[1]}/30`
+    : (hasCandidateScore ? `${candScore.toFixed(2)} điểm` : 'Chưa nhập điểm thi (KHÔNG tính độ chênh điểm — đặt margin là null, phân tầng theo ngưỡng điểm chuẩn chung)');
 
   const userPrompt = `BẢNG THÔNG TIN HỒ SƠ THÍ SINH CẦN PHÂN LOẠI & ĐỀ XUẤT TRƯỜNG ĐẠI HỌC:
 - Ngành đào tạo mục tiêu: ${params.majorName} (Mã ngành: ${params.majorCode || 'Chuẩn Bộ GD&ĐT'})
@@ -2996,9 +2997,11 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
 }`;
 
   const toRecommendationFromSeed = (s: CandidateSchoolSeed): GeneratedUniversityRecommendation => {
-    const margin = Number((candScore - s.benchmark).toFixed(2));
+    const margin = hasCandidateScore ? Number((candScore - s.benchmark).toFixed(2)) : null;
     const tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' =
-      margin >= 1.5 ? 'An toàn' : margin >= -0.7 ? 'Vừa sức' : 'Mơ ước';
+      margin !== null
+        ? (margin >= 1.5 ? 'An toàn' : margin >= -0.7 ? 'Vừa sức' : 'Mơ ước')
+        : (s.benchmark >= 25.5 ? 'Mơ ước' : s.benchmark >= 21 ? 'Vừa sức' : 'An toàn');
     const isBudgetFeasible = s.estimatedTuitionMln <= maxT;
     return {
       code: s.code,
@@ -3047,13 +3050,13 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
           : (Number.isFinite(parsedTuition) && parsedTuition >= 0
               ? parsedTuition
               : (typeof anchor?.avgTuitionMln === 'number' ? anchor.avgTuitionMln : 22));
-        const margin = typeof params.candidateScore === 'number'
-          ? Number((params.candidateScore - benchmark).toFixed(2))
-          : (typeof s.margin === 'number' ? s.margin : null);
+        const margin = hasCandidateScore
+          ? Number((candScore - benchmark).toFixed(2))
+          : null;
         const tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' =
           margin !== null
             ? (margin < -0.7 ? 'Mơ ước' : margin >= 1.5 ? 'An toàn' : 'Vừa sức')
-            : ((s.tier === 'Mơ ước' || s.tier === 'Vừa sức' || s.tier === 'An toàn') ? s.tier : 'Vừa sức');
+            : (benchmark >= 25.5 ? 'Mơ ước' : benchmark >= 21 ? 'Vừa sức' : 'An toàn');
 
         const rawReason = String(s.fitReason || s.whyFit || '').trim();
         const isGenericUnverifiedReason = /chưa (có thông tin )?xác nhận|chỉ là gợi ý|tìm hiểu thêm/i.test(rawReason);
@@ -4208,14 +4211,18 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
 
   // 2. Budget filter check and consistent margin-based tier assignment
   let localPool: GeneratedUniversityRecommendation[] = filtered.map(s => {
-    const margin = Number((candScore - s.benchmark).toFixed(2));
+    const margin = hasCandidateScore ? Number((candScore - s.benchmark).toFixed(2)) : null;
     let tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' = 'Vừa sức';
-    if (margin >= 1.5) {
-      tier = 'An toàn';
-    } else if (margin >= -0.7) {
-      tier = 'Vừa sức';
+    if (margin !== null) {
+      if (margin >= 1.5) {
+        tier = 'An toàn';
+      } else if (margin >= -0.7) {
+        tier = 'Vừa sức';
+      } else {
+        tier = 'Mơ ước';
+      }
     } else {
-      tier = 'Mơ ước';
+      tier = s.benchmark >= 25.5 ? 'Mơ ước' : s.benchmark >= 21 ? 'Vừa sức' : 'An toàn';
     }
 
     const isBudgetFeasible = s.estimatedTuitionMln <= maxT;

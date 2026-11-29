@@ -2,12 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { UNIROOTPlatform } from './components/UNIROOTPlatform';
 import { AICareerCopilot } from './components/AICareerCopilot';
 import { DataIntegrityModal } from './components/DataIntegrityModal';
-import { CompileIntroPreloader } from './components/CompileIntroPreloader';
 import { getStoredApiKey, getStoredGroqKey, checkServerAIStatus } from './services/geminiService';
 import { UserJourneyProvider } from './context/UserJourneyContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { SmoothScroll } from './components/SmoothScroll';
-import { ContourTerrainCanvas } from './components/ContourTerrainCanvas';
 import { RealtimeBrowserTestRunner } from './components/RealtimeBrowserTestRunner';
 import { NexoraGuideWelcome } from './components/NexoraGuideWelcome';
 
@@ -17,7 +15,7 @@ export default function App() {
   const [isDataModalOpen, setIsDataModalOpen] = useState(false);
   const [isTestRunnerOpen, setIsTestRunnerOpen] = useState(false);
   const [hasApiKey, setHasApiKey] = useState(false);
-  const [forceShowIntro, setForceShowIntro] = useState(false);
+  const [, setForceShowIntro] = useState(false);
 
   useEffect(() => {
     const key = getStoredApiKey() || getStoredGroqKey();
@@ -37,20 +35,8 @@ export default function App() {
     <ThemeProvider>
       <UserJourneyProvider>
         <SmoothScroll>
-          <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#07080B] text-[#EAEAE3] flex flex-col relative selection:bg-[#C6F135] selection:text-[#0C0D0E]">
-            {/* Hardware-accelerated GPU Backdrop Layer (Pier Gorelli Dot & Linear Grid) - Live HMR Active */}
-            <div className="blueprint-fixed-backdrop" aria-hidden="true" />
-
-            {/* Authentic Pier Gorelli Topographic Contour Elevation Canvas (Full Page Fixed Background) */}
-            <ContourTerrainCanvas isFullPage={true} />
-
-            {/* Pier Gorelli Compile Intro Preloader */}
-            <CompileIntroPreloader 
-              forceShow={forceShowIntro} 
-              onComplete={() => setForceShowIntro(false)} 
-            />
-
-            {/* Primary Platform Engine: UNIROOT (Technical Blueprint Design) */}
+          <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAF8F5] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 flex flex-col relative selection:bg-blue-200 dark:selection:bg-blue-700 selection:text-slate-900 dark:selection:text-white transition-colors">
+            {/* Primary Platform Engine: UNIROOT */}
             <div className="relative z-10 flex-1 flex flex-col min-w-0 pb-16 sm:pb-6">
               <UNIROOTPlatform 
                 onOpenAIChat={handleOpenAIConsult}

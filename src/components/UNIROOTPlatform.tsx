@@ -64,10 +64,7 @@ import {
   VerifiedCombination,
   VERIFIED_PROGRAMS_DATABASE
 } from '../data/verifiedAdmissionDatabase';
-import { ContourTerrainCanvas } from './ContourTerrainCanvas';
 import { BlueprintHeaderRuler } from './BlueprintHeaderRuler';
-import { BlueprintGridOverlay } from './BlueprintGridOverlay';
-import { BlueprintCursor } from './BlueprintCursor';
 import { BlueprintCommandPalette } from './BlueprintCommandPalette';
 import { PierGorelliMotionSuite } from './PierGorelliMotionSuite';
 import { PageTransitionShutter } from './PageTransitionShutter';
@@ -402,11 +399,8 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
   }, []);
 
   return (
-    <div className="min-h-screen bg-transparent text-[#EAEAE3] flex flex-col relative font-sans selection:bg-[#3B82F6] selection:text-white">
-      {/* 1. Technical Blueprint Coordinate Cursor (Handled by ContourTerrainCanvas) */}
-      <BlueprintCursor />
-
-      {/* Pier Gorelli View Transition Shutter */}
+    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 flex flex-col relative font-sans selection:bg-blue-600 selection:text-white">
+      {/* View Transition Shutter */}
       <PageTransitionShutter
         isActive={isPageTransitionActive}
         targetLabel={transitionTargetLabel}
@@ -414,13 +408,7 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
         onAnimationComplete={handleTransitionComplete}
       />
 
-      {/* 2. 12-Column Blueprint Grid Overlay */}
-      <BlueprintGridOverlay 
-        isVisible={isGridActive} 
-        onClose={() => setIsGridActive(false)} 
-      />
-
-      {/* 3. Command Palette Modal (⌘K) */}
+      {/* Command Palette Modal (⌘K) */}
       <BlueprintCommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
@@ -430,7 +418,7 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
         onTriggerIntro={onTriggerIntro}
       />
 
-      {/* 4. Consolidated Single-Row Header */}
+      {/* Consolidated Single-Row Header */}
       <BlueprintHeaderRuler
         currentTab={currentRoute}
         isGridActive={isGridActive}

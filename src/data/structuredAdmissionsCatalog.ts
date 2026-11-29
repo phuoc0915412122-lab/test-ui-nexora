@@ -76,7 +76,7 @@ export interface MBTIProfileMeta {
 export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   ESFJ: {
     code: 'ESFJ',
-    title: 'Người Quan Tâm & Kết Nối Tập Thể (The Consul)',
+    title: 'Người Quan Tâm & Kết Nối Tập Thể',
     archetype: 'Hướng ngoại · Thực tế · Cảm xúc · Nguyên tắc',
     summary:
       'ESFJ là người hướng ngoại, ấm áp, chu đáo, có trách nhiệm và thích môi trường ổn định, rõ vai trò. Người ESFJ coi trọng sự hòa hợp trong tập thể, làm việc nhóm tốt, có tổ chức và thường là "chất keo" gắn kết mọi người.',
@@ -100,7 +100,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ENFJ: {
     code: 'ENFJ',
-    title: 'Người Truyền Cảm Hứng & Dẫn Dắt (The Protagonist)',
+    title: 'Người Truyền Cảm Hứng & Dẫn Dắt',
     archetype: 'Hướng ngoại · Trực giác · Cảm xúc · Nguyên tắc',
     summary: 'ENFJ có tầm nhìn xa, khả năng thấu cảm mạnh mẽ và năng lượng dẫn dắt đội nhóm hướng tới mục tiêu chung.',
     coreTraits: ['Truyền cảm hứng và dẫn dắt tự nhiên', 'Nhạy bén với tiềm năng của người khác', 'Tư duy chiến lược gắn với giá trị con người'],
@@ -113,7 +113,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ESTJ: {
     code: 'ESTJ',
-    title: 'Nhà Quản Lý Thực Thi (The Executive)',
+    title: 'Nhà Quản Lý Thực Thi',
     archetype: 'Hướng ngoại · Thực tế · Lý trí · Nguyên tắc',
     summary: 'ESTJ quyết đoán, thực tế, yêu thích trật tự, quy chuẩn rõ ràng và luôn hướng tới hiệu suất thực thi cao nhất.',
     coreTraits: ['Tổ chức hệ thống chặt chẽ', 'Quyết đoán, rõ ràng, trọng kết quả', 'Kỷ luật và đáng tin cậy'],
@@ -126,7 +126,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ENTJ: {
     code: 'ENTJ',
-    title: 'Nhà Chỉ Huy Chiến Lược (The Commander)',
+    title: 'Nhà Chỉ Huy Chiến Lược',
     archetype: 'Hướng ngoại · Trực giác · Lý trí · Nguyên tắc',
     summary: 'ENTJ có tư duy hệ thống sắc bén, tầm nhìn dài hạn và khát vọng giải quyết các bài toán quy mô lớn.',
     coreTraits: ['Tư duy chiến lược và tối ưu hóa hệ thống', 'Quyết đoán, tự tin trước thử thách khó', 'Khả năng tổ chức nguồn lực xuất sắc'],
@@ -139,7 +139,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   INTJ: {
     code: 'INTJ',
-    title: 'Kiến Trúc Sư Tư Duy (The Architect)',
+    title: 'Kiến Trúc Sư Tư Duy',
     archetype: 'Hướng nội · Trực giác · Lý trí · Nguyên tắc',
     summary: 'INTJ độc lập, sâu sắc, yêu thích phân tích bản chất nguyên lý và thiết kế các hệ thống phức tạp tối ưu.',
     coreTraits: ['Tư duy logic trừu tượng và chiều sâu học thuật', 'Làm việc độc lập với độ tập trung cực cao', 'Luôn tìm cách cải tiến và tự động hóa'],
@@ -152,9 +152,9 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   INTP: {
     code: 'INTP',
-    title: 'Nhà Tư Duy Logic (The Logician)',
+    title: 'Nhà Tư Duy Logic',
     archetype: 'Hướng nội · Trực giác · Lý trí · Linh hoạt',
-    summary: 'INTP đam mê khám phá lý thuyết, thuật toán, giải mã các bài toán hóc búa bằng tư duy phân tích độc창.',
+    summary: 'INTP đam mê khám phá lý thuyết, thuật toán, giải mã các bài toán hóc búa bằng tư duy phân tích độc đáo.',
     coreTraits: ['Tò mò tri thức và khả năng tự học vượt trội', 'Phân tích logic khách quan', 'Sáng tạo giải pháp kỹ thuật đột phá'],
     workplaceStrengths: ['Nghiên cứu R&D', 'Lập trình thuật toán & AI/ML', 'An toàn thông tin'],
     blindspots: 'Dễ mải mê nghiên cứu ý tưởng mới mà xao nhãng việc hoàn thiện chi tiết hành chính.',
@@ -165,7 +165,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ISTJ: {
     code: 'ISTJ',
-    title: 'Chuyên Gia Chuẩn Mực & Tin Cậy (The Logistician)',
+    title: 'Chuyên Gia Chuẩn Mực & Tin Cậy',
     archetype: 'Hướng nội · Thực tế · Lý trí · Nguyên tắc',
     summary: 'ISTJ cẩn trọng, chính xác, làm việc có quy trình rõ ràng và cực kỳ đáng tin cậy trong các hệ thống đòi hỏi độ chuẩn xác cao.',
     coreTraits: ['Tỉ mỉ, chính xác đến từng chi tiết', 'Kiên trì, có kỷ luật tự giác cao', 'Tôn trọng dữ liệu thực chứng'],
@@ -178,7 +178,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ISFJ: {
     code: 'ISFJ',
-    title: 'Người Bảo Vệ Tận Tâm (The Defender)',
+    title: 'Người Bảo Vệ Tận Tâm',
     archetype: 'Hướng nội · Thực tế · Cảm xúc · Nguyên tắc',
     summary: 'ISFJ chu đáo, kiên nhẫn, tỉ mỉ và luôn âm thầm đảm bảo mọi khâu trong dự án vận hành trơn tru, hỗ trợ tốt nhất cho người dùng.',
     coreTraits: ['Chu đáo, cẩn thận và đáng tin cậy', 'Lắng nghe sâu và thấu hiểu người khác', 'Làm việc bền bỉ, có trách nhiệm'],
@@ -191,7 +191,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ENTP: {
     code: 'ENTP',
-    title: 'Nhà Cách Tân Sáng Tạo (The Debater)',
+    title: 'Nhà Cách Tân Sáng Tạo',
     archetype: 'Hướng ngoại · Trực giác · Lý trí · Linh hoạt',
     summary: 'ENTP nhạy bén, giàu ý tưởng đột phá, thích thử thách các giới hạn cũ và kết nối đa lĩnh vực.',
     coreTraits: ['Tư duy phản biện và sáng tạo nhanh', 'Thích nghi linh hoạt với công nghệ mới', 'Khả năng thuyết trình, tranh biện tốt'],
@@ -204,7 +204,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ENFP: {
     code: 'ENFP',
-    title: 'Người Truyền Lửa Sáng Tạo (The Campaigner)',
+    title: 'Người Truyền Lửa Sáng Tạo',
     archetype: 'Hướng ngoại · Trực giác · Cảm xúc · Linh hoạt',
     summary: 'ENFP nhiệt huyết, giàu trí tưởng tượng, kết nối con người xuất sắc và luôn mang lại năng lượng tích cực cho đội nhóm.',
     coreTraits: ['Sáng tạo và giàu cảm xúc', 'Kết nối giao tiếp tự nhiên', 'Nhạy bén với xu hướng xã hội'],
@@ -217,7 +217,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   INFJ: {
     code: 'INFJ',
-    title: 'Người Cố Vấn Sâu Sắc (The Advocate)',
+    title: 'Người Cố Vấn Sâu Sắc',
     archetype: 'Hướng nội · Trực giác · Cảm xúc · Nguyên tắc',
     summary: 'INFJ có chiều sâu nội tâm, tầm nhìn nhân văn và mong muốn dùng tri thức/công nghệ để tạo ra giá trị ý nghĩa cho xã hội.',
     coreTraits: ['Tư duy sâu sắc và thấu cảm cao', 'Làm việc có mục đích và lý tưởng rõ ràng', 'Kết hợp trực giác với sự chuẩn bị kỹ lưỡng'],
@@ -230,7 +230,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   INFP: {
     code: 'INFP',
-    title: 'Người Kiến Tạo Giá Trị (The Mediator)',
+    title: 'Người Kiến Tạo Giá Trị',
     archetype: 'Hướng nội · Trực giác · Cảm xúc · Linh hoạt',
     summary: 'INFP giàu trí tưởng tượng, tinh tế, yêu thích sự sáng tạo độc lập và những công việc mang đậm dấu ấn cá nhân.',
     coreTraits: ['Sáng tạo nội dung và thẩm mỹ tinh tế', 'Thấu cảm với trải nghiệm con người', 'Trung thành với giá trị cốt lõi'],
@@ -243,7 +243,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ISTP: {
     code: 'ISTP',
-    title: 'Kỹ Sư Thực Chiến (The Virtuoso)',
+    title: 'Kỹ Sư Thực Chiến',
     archetype: 'Hướng nội · Thực tế · Lý trí · Linh hoạt',
     summary: 'ISTP thực tế, bình tĩnh, cực giỏi tìm hiểu cơ chế vận hành của máy móc, phần cứng, mã nguồn và xử lý sự cố tức thời.',
     coreTraits: ['Tư duy kỹ thuật thực hành sắc bén', 'Giải quyết sự cố nhanh gọn, thực tế', 'Thích làm việc với công cụ, phần cứng, code'],
@@ -251,12 +251,12 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
     blindspots: 'Ít nói và không thích các cuộc họp dài dòng nhiều thủ tục.',
     generalFitCareers: ['Kỹ thuật Máy tính & Vi mạch', 'An toàn Thông tin', 'Tự động hóa & Robot', 'Kỹ thuật Phần mềm'],
     techHybridRoles: ['Embedded & IoT Engineer', 'Cybersecurity / Penetration Tester', 'DevOps & Infrastructure Engineer', 'IC Design Engineer'],
-    businessHybridRoles: ['Technical Support Lead', 'Logistics Operations Engineer', ' Quantitative Trader'],
+    businessHybridRoles: ['Technical Support Lead', 'Logistics Operations Engineer', 'Phân tích định lượng'],
     communicationAdvice: 'Rèn kỹ năng báo cáo ngắn gọn tiến độ dự án để đồng đội dễ dàng phối hợp cùng bạn.'
   },
   ISFP: {
     code: 'ISFP',
-    title: 'Nghệ Sĩ Thực Hành (The Adventurer)',
+    title: 'Nghệ Sĩ Thực Hành',
     archetype: 'Hướng nội · Thực tế · Cảm xúc · Linh hoạt',
     summary: 'ISFP có gu thẩm mỹ thực tế, khéo léo, thích tạo ra những sản phẩm trực quan sinh động và trải nghiệm tinh tế.',
     coreTraits: ['Thẩm mỹ thị giác và thực hành tốt', 'Linh hoạt, cởi mở với trải nghiệm mới', 'Khiêm tốn, hòa đồng'],
@@ -269,7 +269,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ESTP: {
     code: 'ESTP',
-    title: 'Người Tiên Phong Hành Động (The Entrepreneur)',
+    title: 'Người Tiên Phong Hành Động',
     archetype: 'Hướng ngoại · Thực tế · Lý trí · Linh hoạt',
     summary: 'ESTP năng động, quyết đoán, nhạy bén với cơ hội thực tế và cực giỏi ứng biến trong môi trường tốc độ cao.',
     coreTraits: ['Hành động nhanh, thực tế', 'Giao tiếp trực diện, thuyết phục', 'Bình tĩnh xử lý khủng hoảng'],
@@ -282,7 +282,7 @@ export const MBTI_PROFILES_CATALOG: Record<string, MBTIProfileMeta> = {
   },
   ESFP: {
     code: 'ESFP',
-    title: 'Người Kết Nối Năng Động (The Entertainer)',
+    title: 'Người Kết Nối Năng Động',
     archetype: 'Hướng ngoại · Thực tế · Cảm xúc · Linh hoạt',
     summary: 'ESFP cởi mở, thân thiện, thực tế và luôn tạo bầu không khí hào hứng, gắn kết mọi người trong tập thể.',
     coreTraits: ['Giao tiếp tự nhiên, giàu năng lượng', 'Thực tế và nhạy bén với cảm xúc người đối diện', 'Hợp tác nhóm tích cực'],
@@ -1497,13 +1497,18 @@ export function buildStructuredFuturePanorama(params: {
   };
   const domainLabel = activeMajorName || domainDisplayMap[detectedDomain];
 
-  const effectiveComboCode = (params.chosenComboCode || params.gradebookSummary.primaryComboCode || '').trim().toUpperCase();
+  const hasRealGradebookScore = params.gradebookSummary.grade12ComboScore > 0;
+  const effectiveComboCode = (
+    params.chosenComboCode ||
+    (hasRealGradebookScore ? params.gradebookSummary.primaryComboCode : '') ||
+    ''
+  ).trim().toUpperCase();
   const effectiveScore = typeof params.chosenScore === 'number' && Number.isFinite(params.chosenScore) && params.chosenScore > 0
     ? params.chosenScore
     : params.gradebookSummary.grade12ComboScore;
   const synthesisInsight = activeMajorName
-    ? `Định hướng trọng tâm ngành ${activeMajorName} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}${params.chosenSchoolName ? ` · Mục tiêu: ${params.chosenSchoolName}` : ''}); hồ sơ ${mbti.code} và Holland ${top2Holland} phù hợp phát triển thế mạnh "${strength}".`
-    : `Khớp nhóm ngành ${domainLabel} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}); tính cách ${mbti.code} hợp phát triển thế mạnh "${strength}".`;
+    ? `Định hướng trọng tâm ngành ${activeMajorName}${effectiveComboCode ? ` (${effectiveComboCode}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''})` : ''}${params.chosenSchoolName ? ` · Mục tiêu: ${params.chosenSchoolName}` : ''}; hồ sơ ${mbti.code} và Holland ${top2Holland} phù hợp phát triển thế mạnh "${strength}".`
+    : `Khớp nhóm ngành ${domainLabel}${effectiveComboCode ? ` (${effectiveComboCode}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''})` : ''}; tính cách ${mbti.code} hợp phát triển thế mạnh "${strength}".`;
 
   const domainMajorGroupsMap: Record<CuratedUniversityProgram['domain'], MajorPriorityGroup[]> = {
     BUSINESS_ECONOMICS: [
