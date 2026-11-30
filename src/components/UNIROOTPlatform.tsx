@@ -788,11 +788,11 @@ const HomeView: React.FC<{
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="advisor-card-board grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Gateway 1: Bản đồ tổ hợp */}
           <div 
             onClick={() => onNavigate('to-hop')}
-            className="p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
+            className="advisor-choice-card p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#888888] mb-3">
@@ -818,7 +818,7 @@ const HomeView: React.FC<{
           {/* Gateway 2: Tính thử điểm */}
           <div 
             onClick={() => onNavigate('tinh-diem')}
-            className="p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
+            className="advisor-choice-card p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#888888] mb-3">
@@ -844,7 +844,7 @@ const HomeView: React.FC<{
           {/* Gateway 3: Tìm theo ngân sách */}
           <div 
             onClick={() => onNavigate('hoc-phi')}
-            className="p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
+            className="advisor-choice-card p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#888888] mb-3">
@@ -870,7 +870,7 @@ const HomeView: React.FC<{
           {/* Gateway 4: Tìm theo địa điểm */}
           <div 
             onClick={() => onNavigate('ban-do')}
-            className="p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
+            className="advisor-choice-card p-5 bg-[#121316] hover:bg-[#181920] border border-[#262630] hover:border-[#C6F135] transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#888888] mb-3">
