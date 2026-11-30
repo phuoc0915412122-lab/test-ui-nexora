@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { ShieldCheck, CheckCircle2, AlertTriangle, FileText, Database, X, ExternalLink } from 'lucide-react';
 
@@ -8,6 +9,15 @@ interface DataIntegrityModalProps {
 }
 
 export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const dataSources = [
@@ -37,12 +47,16 @@ export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, 
     },
   ];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+  const modalNode = (
+    <div
+      className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+      onClick={onClose}
+    >
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
+        onClick={(e) => e.stopPropagation()}
         className="w-full max-w-3xl max-h-[85vh] overflow-y-auto bg-[#0A0E15] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl relative"
       >
         <button
@@ -120,7 +134,7 @@ export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, 
         <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-[#C5A880] text-[#07090D] font-bold text-xs hover:bg-[#D4B384]"
+            className="px-6 py-2.5 rounded-xl bg-[#C5A880] text-[#07090D] font-bold text-xs hover:bg-[#D4B384] cursor-pointer"
           >
             Đã Hiểu Nguyên Tắc
           </button>
@@ -128,4 +142,6 @@ export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, 
       </motion.div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode;
 };

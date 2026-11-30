@@ -472,3 +472,369 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
     };
   }
 }
+
+const CAMPUS_LIFE_CACHE_TTL_MS = 30 * 60 * 1000;
+const campusLifeRateWindows = new Map();
+
+function takeCampusLifeRateLimit(clientKey, now = Date.now()) {
+  const key = String(clientKey || 'anonymous');
+  const windowMs = 10 * 60 * 1000;
+  const maxRequests = 5;
+  const recent = (campusLifeRateWindows.get(key) || []).filter((ts) => now - ts < windowMs);
+  if (recent.length >= maxRequests) {
+    const oldest = recent[0];
+    return {
+      allowed: false,
+      retryAfterSeconds: Math.max(1, Math.ceil((oldest + windowMs - now) / 1000))
+    };
+  }
+  recent.push(now);
+  campusLifeRateWindows.set(key, recent);
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
+export function sanitizeYouTubeUrl(rawUrl) {
+  const trimmed = cleanScalarText(rawUrl, 300);
+  if (!trimmed) return '';
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return '';
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  if (host === 'youtu.be') {
+    const videoId = parsed.pathname.replace(/^\/+/, '').split('/')[0] || '';
+    if (!/^[A-Za-z0-9_-]{6,32}$/.test(videoId)) return '';
+    return `https://youtu.be/${videoId}`;
+  }
+  if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+    const pathname = parsed.pathname;
+    if (pathname === '/watch') {
+      const v = parsed.searchParams.get('v') || '';
+      if (!/^[A-Za-z0-9_-]{6,32}$/.test(v)) return '';
+      return `https://www.youtube.com/watch?v=${v}`;
+    }
+    if (
+      /^\/shorts\/[A-Za-z0-9_-]{6,32}\/?$/.test(pathname) ||
+      /^\/@[A-Za-z0-9._-]{2,80}\/?$/.test(pathname) ||
+      /^\/channel\/[A-Za-z0-9_-]{6,80}\/?$/.test(pathname) ||
+      /^\/c\/[A-Za-z0-9._-]{2,80}\/?$/.test(pathname) ||
+      /^\/user\/[A-Za-z0-9._-]{2,80}\/?$/.test(pathname)
+    ) {
+      return `https://www.youtube.com${pathname.replace(/\/+$/, '')}`;
+    }
+  }
+  return '';
+}
+
+function extractYoutubeCandidates(searchPayloads) {
+  const candidates = [];
+  const seen = new Set();
+  for (const payload of searchPayloads) {
+    const rows = Array.isArray(payload?.results)
+      ? payload.results
+      : Array.isArray(payload?.items)
+        ? payload.items
+        : Array.isArray(payload?.data)
+          ? payload.data
+          : [];
+    for (const row of rows) {
+      const cleanUrl = sanitizeYouTubeUrl(row?.url || row?.link || '');
+      if (!cleanUrl || seen.has(cleanUrl)) continue;
+      seen.add(cleanUrl);
+      candidates.push({
+        url: cleanUrl,
+        title: cleanScalarText(row?.title || row?.name || 'Video YouTube', 140),
+        snippet: cleanText(row?.snippet || row?.description || row?.content || '', 260)
+      });
+      if (candidates.length >= 8) return candidates;
+    }
+  }
+  return candidates;
+}
+
+export async function researchSchoolCampusLife({
+  body,
+  clientKey = 'anonymous',
+  clientDeepSeekKey = '',
+  env = process.env,
+  fetchImpl = globalThis.fetch,
+  loadInstitutions,
+  loadPolicy
+} = {}) {
+  const institutionCode = cleanScalarText(body?.institutionCode, 24).toUpperCase();
+  if (!institutionCode) {
+    return { status: 400, body: { success: false, error: 'Thiếu mã trường cần tra cứu đời sống và học phí.' } };
+  }
+
+  const cacheKey = `campus_life:${institutionCode}`;
+  const cached = researchCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return { status: 200, body: { ...cached.payload, cached: true } };
+  }
+
+  const resolvedApiKey =
+    cleanScalarText(clientDeepSeekKey, 256) ||
+    (typeof resolveServerDeepSeekKey === 'function' ? resolveServerDeepSeekKey(env) : '');
+  if (!resolvedApiKey) {
+    return {
+      status: 503,
+      body: {
+        success: false,
+        error: 'Thiếu DEEPSEEK_API_KEY trên máy chủ. Hãy nhập DeepSeek API Key cá nhân hoặc cấu hình máy chủ.'
+      }
+    };
+  }
+
+  const rate = takeCampusLifeRateLimit(clientKey);
+  if (!rate.allowed) {
+    return {
+      status: 429,
+      headers: { 'Retry-After': String(rate.retryAfterSeconds) },
+      body: {
+        success: false,
+        error: `Bạn đã tra cứu nhiều lần liên tiếp. Vui lòng thử lại sau ${rate.retryAfterSeconds} giây.`
+      }
+    };
+  }
+
+  if (typeof fetchImpl !== 'function') {
+    return { status: 500, body: { success: false, error: 'Môi trường không hỗ trợ fetch.' } };
+  }
+
+  const institutions = typeof loadInstitutions === 'function' ? await loadInstitutions() : [];
+  const institution = (Array.isArray(institutions) ? institutions : []).find(
+    (item) => String(item?.institution_code || '').toUpperCase() === institutionCode
+  );
+  if (!institution) {
+    return { status: 404, body: { success: false, error: `Không tìm thấy trường mã ${institutionCode}.` } };
+  }
+
+  const policy = typeof loadPolicy === 'function' ? await loadPolicy(institutionCode) : null;
+  const officialWebsite = cleanScalarText(
+    policy?.official_website ||
+      policy?.source_url ||
+      institution?.official_website ||
+      institution?.official_scheme_or_cutoff_url ||
+      '',
+    240
+  );
+  const trustedRootDomains = new Set(GOVERNMENT_ROOTS);
+  const officialRoot = rootFromUrl(officialWebsite);
+  if (officialRoot) trustedRootDomains.add(officialRoot);
+  if (trustedRootDomains.size <= GOVERNMENT_ROOTS.size) {
+    return {
+      status: 422,
+      body: {
+        success: false,
+        error: 'Trường này chưa có tên miền website chính thức để kiểm chứng chéo thông tin.'
+      }
+    };
+  }
+
+  const institutionName = cleanScalarText(institution.official_name || institutionCode, 160);
+  const searchQueries = [
+    `"${institutionName}" ("đời sống sinh viên" OR "ký túc xá" OR "câu lạc bộ" OR "hoạt động sinh viên") site:${officialRoot}`,
+    `"${institutionName}" ("quy chế đào tạo" OR "tín chỉ" OR "thi kết thúc học phần" OR "cảnh báo học vụ" OR "chuẩn đầu ra") site:${officialRoot}`,
+    `"${institutionName}" ("học phí" "học kỳ" OR "tín chỉ" "năm học 2025" OR "năm học 2026") site:${officialRoot}`,
+    `site:youtube.com "${institutionName}" ("review" OR "cuộc sống sinh viên" OR "campus tour" OR "sinh viên")`
+  ];
+
+  try {
+    const searchPayloads = await Promise.all(
+      searchQueries.map((query) =>
+        requestJson(
+          fetchImpl,
+          'https://api.deepseek.com/tools/search',
+          resolvedApiKey,
+          { query },
+          18000
+        )
+      )
+    );
+
+    const officialSources = prepareOfficialSources(
+      [
+        { category: 'campus_life', payload: searchPayloads[0] },
+        { category: 'exams_challenges', payload: searchPayloads[1] },
+        { category: 'tuition_semester', payload: searchPayloads[2] }
+      ],
+      trustedRootDomains
+    );
+    const youtubeCandidates = extractYoutubeCandidates([searchPayloads[3], searchPayloads[0]]);
+
+    if (!Array.isArray(officialSources) || officialSources.length === 0) {
+      return {
+        status: 422,
+        body: {
+          success: false,
+          error: `Không tìm thấy trích dẫn từ trang chính thức (${officialRoot}) cho đời sống, bài kiểm tra hoặc học phí của ${institutionName}.`
+        }
+      };
+    }
+
+    const promptSources = officialSources.slice(0, 8).map((src, idx) => ({
+      index: idx + 1,
+      url: src.url,
+      title: cleanScalarText(src.title, 120),
+      excerpt: cleanText(src.evidenceText || src.snippet || src.text || src.content || '', 650)
+    }));
+
+    const completion = await requestJson(
+      fetchImpl,
+      'https://api.deepseek.com/chat/completions',
+      resolvedApiKey,
+      {
+        model: 'deepseek-chat',
+        temperature: 0.1,
+        response_format: { type: 'json_object' },
+        messages: [
+          {
+            role: 'system',
+            content:
+              'Bạn là chuyên viên tổng hợp thông tin đại học Việt Nam. Chỉ được trích xuất thông tin có bằng chứng nguyên văn (evidenceQuote) từ các nguồn chính thức đã cấp và chỉ được chọn URL YouTube từ danh sách ứng viên đã cấp. Không tự bịa số liệu hay đường link. Trả về đúng JSON.'
+          },
+          {
+            role: 'user',
+            content: JSON.stringify({
+              institutionCode,
+              institutionName,
+              officialWebsite,
+              officialSources: promptSources,
+              youtubeCandidates,
+              requiredJsonShape: {
+                campusLifeHighlights: [{ title: 'string', detail: 'string', evidenceQuote: 'string', sourceUrl: 'string' }],
+                examsAndChallenges: [{ title: 'string', detail: 'string', evidenceQuote: 'string', sourceUrl: 'string' }],
+                tuitionByMajorSemester: [
+                  {
+                    majorOrProgram: 'string',
+                    perSemesterEstimate: 'string',
+                    perCreditOrYear: 'string',
+                    notes: 'string',
+                    evidenceQuote: 'string',
+                    sourceUrl: 'string'
+                  }
+                ],
+                youtubeVideos: [{ title: 'string', channelName: 'string', url: 'string', summary: 'string' }]
+              }
+            })
+          }
+        ]
+      },
+      26000
+    );
+
+    const rawContent = completion?.choices?.[0]?.message?.content || '{}';
+    const parsed = parseModelJson(rawContent) || {};
+    const sourceByUrl = new Map(officialSources.map((src) => [src.url, src]));
+
+    const getSourceEvidence = (source) =>
+      cleanText(source?.evidenceText || source?.snippet || source?.text || source?.content || '', 1500);
+
+    const verifyOfficialItems = (items, textKey = 'detail') => {
+      const verified = [];
+      for (const item of Array.isArray(items) ? items : []) {
+        const source = sourceByUrl.get(item?.sourceUrl) || officialSources.find((s) => s.url === item?.sourceUrl);
+        if (!source) continue;
+        const evidenceText = getSourceEvidence(source);
+        const quote = cleanText(item?.evidenceQuote || '', 260);
+        const bodyText = cleanText(item?.[textKey] || '', 360);
+        if (!quote || !bodyText) continue;
+        if (!evidenceContains(source, quote)) continue;
+        if (!evidenceContainsClaimNumbers(bodyText, evidenceText)) continue;
+        verified.push({
+          ...item,
+          title: item?.title ? cleanScalarText(item.title, 120) : undefined,
+          [textKey]: bodyText,
+          evidenceQuote: quote,
+          sourceUrl: source.url
+        });
+      }
+      return verified;
+    };
+
+    const campusLifeHighlights = verifyOfficialItems(parsed.campusLifeHighlights, 'detail').slice(0, 6);
+    const examsAndChallenges = verifyOfficialItems(parsed.examsAndChallenges, 'detail').slice(0, 6);
+    const tuitionByMajorSemester = (Array.isArray(parsed.tuitionByMajorSemester) ? parsed.tuitionByMajorSemester : [])
+      .map((row) => {
+        const source = sourceByUrl.get(row?.sourceUrl);
+        if (!source) return null;
+        const evidenceText = getSourceEvidence(source);
+        const quote = cleanText(row?.evidenceQuote || '', 260);
+        const perSem = cleanScalarText(row?.perSemesterEstimate || '', 120);
+        if (!quote || !perSem || !evidenceContains(source, quote) || !evidenceContainsClaimNumbers(perSem, evidenceText)) {
+          return null;
+        }
+        return {
+          majorOrProgram: cleanScalarText(row?.majorOrProgram || 'Chương trình chuẩn', 140),
+          perSemesterEstimate: perSem,
+          perCreditOrYear: cleanScalarText(row?.perCreditOrYear || '', 120),
+          notes: cleanText(row?.notes || '', 220),
+          evidenceQuote: quote,
+          sourceUrl: source.url
+        };
+      })
+      .filter(Boolean)
+      .slice(0, 8);
+
+    const candidateUrlMap = new Map(youtubeCandidates.map((c) => [c.url, c]));
+    const verifiedYoutube = [];
+    const seenVideoUrls = new Set();
+    for (const vid of Array.isArray(parsed.youtubeVideos) ? parsed.youtubeVideos : []) {
+      const sanitized = sanitizeYouTubeUrl(vid?.url || '');
+      if (!sanitized || !candidateUrlMap.has(sanitized) || seenVideoUrls.has(sanitized)) continue;
+      seenVideoUrls.add(sanitized);
+      const fallback = candidateUrlMap.get(sanitized);
+      verifiedYoutube.push({
+        title: cleanScalarText(vid?.title || fallback.title, 140),
+        channelName: cleanScalarText(vid?.channelName || 'YouTube', 80),
+        url: sanitized,
+        summary: cleanText(vid?.summary || fallback.snippet, 220)
+      });
+    }
+    for (const cand of youtubeCandidates) {
+      if (verifiedYoutube.length >= 4) break;
+      if (seenVideoUrls.has(cand.url)) continue;
+      seenVideoUrls.add(cand.url);
+      verifiedYoutube.push({
+        title: cand.title,
+        channelName: 'YouTube Search',
+        url: cand.url,
+        summary: cand.snippet || `Video tìm kiếm về ${institutionName}`
+      });
+    }
+
+    const responsePayload = {
+      success: true,
+      institutionCode,
+      institutionName,
+      officialWebsite,
+      campusLifeHighlights,
+      examsAndChallenges,
+      tuitionByMajorSemester,
+      officialSources: officialSources.slice(0, 6).map((src) => ({
+        title: cleanScalarText(src.title || src.url, 140),
+        url: src.url
+      })),
+      youtubeVideos: verifiedYoutube,
+      checkedAt: new Date().toISOString()
+    };
+
+    researchCache.set(cacheKey, {
+      expiresAt: Date.now() + CAMPUS_LIFE_CACHE_TTL_MS,
+      payload: responsePayload
+    });
+
+    return { status: 200, body: responsePayload };
+  } catch (error) {
+    console.warn('[School campus life research]', error?.message);
+    const failure = getDeepSeekFailure(error);
+    return {
+      status: failure.status,
+      headers: failure.retryAfterSeconds ? { 'Retry-After': String(failure.retryAfterSeconds) } : undefined,
+      body: { success: false, error: failure.error }
+    };
+  }
+}

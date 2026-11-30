@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import { researchSchoolProfile } from './school_profile_research.mjs';
+import {
+  researchSchoolCampusLife,
+  researchSchoolProfile,
+  sanitizeYouTubeUrl
+} from './school_profile_research.mjs';
 
 const school = {
   institution_code: 'ABC',
@@ -156,4 +160,135 @@ const untrustedResult = await researchSchoolProfile({
 assert.equal(untrustedResult.status, 422);
 assert.equal(untrustedCalls.filter((call) => call.url.endsWith('/chat/completions')).length, 0);
 
-console.log('school_profile_research: DeepSeek search, official-source filtering, citations, and missing-key checks passed');
+// Campus life, exam challenges, per-semester tuition & YouTube sanitization checks
+assert.equal(
+  sanitizeYouTubeUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=tracking'),
+  'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+);
+assert.equal(sanitizeYouTubeUrl('https://youtu.be/abcDEF12?t=5'), 'https://youtu.be/abcDEF12');
+assert.equal(sanitizeYouTubeUrl('https://www.youtube.com/@hust-bachkhoahanoi7719/'), 'https://www.youtube.com/@hust-bachkhoahanoi7719');
+assert.equal(sanitizeYouTubeUrl('https://evil.example.com/watch?v=dQw4w9WgXcQ'), '');
+assert.equal(sanitizeYouTubeUrl('javascript:alert(1)'), '');
+
+const campusSchool = {
+  institution_code: 'CLIFE',
+  official_name: 'Trường Đại học Đời Sống Mẫu',
+  official_scheme_or_cutoff_url: 'https://life.edu.vn/tuyen-sinh'
+};
+const campusEvidence = {
+  life: 'Ký túc xá khu A có sức chứa 2000 sinh viên và hơn 30 câu lạc bộ học thuật.',
+  exams: 'Sinh viên ngành kỹ thuật thi giữa kỳ và cuối kỳ tín chỉ, yêu cầu TOEIC 550 trước tốt nghiệp.',
+  tuition: 'Học phí chương trình chuẩn học kỳ 1 năm học 2026 là 14 triệu đồng cho 16 tín chỉ.'
+};
+
+const campusMockFetch = async (url, options = {}) => {
+  const payload = JSON.parse(options.body || '{}');
+  if (url.endsWith('/tools/search')) {
+    const q = String(payload.query || '');
+    if (q.includes('site:youtube.com')) {
+      return new Response(
+        JSON.stringify({
+          results: [
+            {
+              url: 'https://www.youtube.com/watch?v=CampusTour99&si=abc',
+              title: 'Campus Tour Đại học Đời Sống Mẫu',
+              snippet: 'Review ký túc xá và thư viện'
+            },
+            {
+              url: 'https://not-youtube.example.org/video/123',
+              title: 'Link giả mạo không phải YouTube',
+              snippet: 'Phải bị lọc bỏ'
+            }
+          ]
+        }),
+        { status: 200 }
+      );
+    }
+    const items = [];
+    if (q.includes('ký túc xá')) {
+      items.push({ url: 'https://life.edu.vn/ktx', title: 'Đời sống sinh viên', snippet: campusEvidence.life });
+    }
+    if (q.includes('quy chế đào tạo')) {
+      items.push({ url: 'https://life.edu.vn/quy-che', title: 'Quy chế đào tạo', snippet: campusEvidence.exams });
+    }
+    if (q.includes('học phí')) {
+      items.push({ url: 'https://life.edu.vn/hoc-phi', title: 'Thông báo học phí', snippet: campusEvidence.tuition });
+    }
+    return new Response(JSON.stringify({ results: items }), { status: 200 });
+  }
+  if (url.endsWith('/chat/completions')) {
+    return new Response(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                campusLifeHighlights: [
+                  {
+                    title: 'Ký túc xá & CLB',
+                    detail: 'KTX có sức chứa 2000 sinh viên cùng hơn 30 câu lạc bộ.',
+                    evidenceQuote: campusEvidence.life,
+                    sourceUrl: 'https://life.edu.vn/ktx'
+                  }
+                ],
+                examsAndChallenges: [
+                  {
+                    title: 'Thi tín chỉ & Ngoại ngữ',
+                    detail: 'Thi giữa kỳ và cuối kỳ tín chỉ, chuẩn đầu ra TOEIC 550.',
+                    evidenceQuote: campusEvidence.exams,
+                    sourceUrl: 'https://life.edu.vn/quy-che'
+                  }
+                ],
+                tuitionByMajorSemester: [
+                  {
+                    majorOrProgram: 'Chương trình chuẩn',
+                    perSemesterEstimate: '14 triệu đồng / học kỳ 1',
+                    perCreditOrYear: '16 tín chỉ',
+                    notes: 'Thu theo từng học kỳ.',
+                    evidenceQuote: campusEvidence.tuition,
+                    sourceUrl: 'https://life.edu.vn/hoc-phi'
+                  }
+                ],
+                youtubeVideos: [
+                  {
+                    title: 'Campus Tour Đại học Đời Sống Mẫu',
+                    channelName: 'Sinh viên Review',
+                    url: 'https://www.youtube.com/watch?v=CampusTour99&si=abc',
+                    summary: 'Review ký túc xá và thư viện'
+                  },
+                  {
+                    title: 'Video ngoài YouTube phải bị lọc',
+                    channelName: 'Fake',
+                    url: 'https://not-youtube.example.org/video/123',
+                    summary: 'Fake'
+                  }
+                ]
+              })
+            }
+          }
+        ]
+      }),
+      { status: 200 }
+    );
+  }
+  throw new Error(`Unexpected URL: ${url}`);
+};
+
+const campusResult = await researchSchoolCampusLife({
+  body: { institutionCode: 'CLIFE' },
+  clientKey: 'campus-life-test',
+  env: { DEEPSEEK_API_KEY: 'test-key' },
+  fetchImpl: campusMockFetch,
+  loadInstitutions: async () => [campusSchool],
+  loadPolicy: async () => ({ official_website: 'https://life.edu.vn' })
+});
+
+assert.equal(campusResult.status, 200);
+assert.equal(campusResult.body.success, true);
+assert.equal(campusResult.body.campusLifeHighlights.length, 1);
+assert.equal(campusResult.body.examsAndChallenges.length, 1);
+assert.equal(campusResult.body.tuitionByMajorSemester.length, 1);
+assert.equal(campusResult.body.youtubeVideos.length, 1);
+assert.equal(campusResult.body.youtubeVideos[0].url, 'https://www.youtube.com/watch?v=CampusTour99');
+
+console.log('school_profile_research: DeepSeek search, official-source filtering, citations, campus-life & YouTube checks passed');

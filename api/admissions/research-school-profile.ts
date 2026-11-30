@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import auditedInstitutionsJson from '../../src/data/audited_dist/02_institutions.json' with { type: 'json' };
-import { researchSchoolProfile as staticResearchSchoolProfile } from '../../scripts/school_profile_research.mjs';
+import {
+  researchSchoolCampusLife as staticResearchSchoolCampusLife,
+  researchSchoolProfile as staticResearchSchoolProfile
+} from '../../scripts/school_profile_research.mjs';
 import { getInstitutionPolicyByCode } from '../../src/data/institutionPolicyDirectory.js';
 
 export const maxDuration = 60;
@@ -45,9 +48,15 @@ export default async function handler(req: ApiReq, res: ApiRes) {
     const forwarded = req.headers?.['x-forwarded-for'];
     const clientKey = (Array.isArray(forwarded) ? forwarded[0] : forwarded || req.socket?.remoteAddress || 'vercel-client').toString();
 
-    const researchFn = typeof staticResearchSchoolProfile === 'function'
-      ? staticResearchSchoolProfile
-      : (await import('../../scripts/school_profile_research.mjs')).researchSchoolProfile;
+    const mode = String((body as { mode?: unknown })?.mode || '').trim().toLowerCase();
+    const researchFn =
+      mode === 'campus_life'
+        ? (typeof staticResearchSchoolCampusLife === 'function'
+            ? staticResearchSchoolCampusLife
+            : (await import('../../scripts/school_profile_research.mjs')).researchSchoolCampusLife)
+        : (typeof staticResearchSchoolProfile === 'function'
+            ? staticResearchSchoolProfile
+            : (await import('../../scripts/school_profile_research.mjs')).researchSchoolProfile);
 
     const rawHeaderKey = req.headers?.['x-deepseek-api-key'];
     const clientDeepSeekKey = (Array.isArray(rawHeaderKey) ? rawHeaderKey[0] : rawHeaderKey || '').toString().trim();

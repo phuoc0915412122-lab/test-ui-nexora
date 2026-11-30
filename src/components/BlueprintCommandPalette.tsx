@@ -12,7 +12,8 @@ import {
   FileText, 
   X,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Calendar
 } from 'lucide-react';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
@@ -64,6 +65,7 @@ export const BlueprintCommandPalette: React.FC<BlueprintCommandPaletteProps> = (
     { id: 'to-hop', route: '/to-hop', label: 'Danh Mục Tổ Hợp', desc: 'Tra cứu 54+ mã tổ hợp chuẩn hóa Root-to-Leaf', icon: Layers },
     { id: 'nganh', route: '/nganh', label: 'Khám Phá Ngành Học', desc: 'Lọc ngành theo 8 lĩnh vực, tổ hợp, học phí', icon: GraduationCap },
     { id: 'truong', route: '/truong', label: 'Hồ Sơ 300 Trường ĐH', desc: 'Tra cứu đề án tuyển sinh, học phí, cơ sở', icon: Building2 },
+    { id: 'lich-thi', route: '/lich-thi', label: 'Lịch Thi ĐGNL / V-SAT & Hồ Sơ 2026', desc: 'Mốc nộp hồ sơ Bộ GD&ĐT, checklist giấy tờ, lịch & địa điểm ĐGNL/V-SAT', icon: Calendar },
     { id: 'tinh-diem', route: '/tinh-diem', label: 'Máy Tính Điểm Xét Tuyển', desc: '6 bước tính điểm chuẩn xác 22 họ công thức', icon: Calculator },
     { id: 'diem-chuan', route: '/diem-chuan', label: 'Điểm Chuẩn Lịch Sử', desc: 'Phân tách thang 30, 40, 100, 1200, 130', icon: Scale },
     { id: 'hoc-phi', route: '/hoc-phi', label: 'Học Phí & Chi Phí', desc: 'Lọc theo ngân sách, chương trình, tách sinh hoạt phí', icon: DollarSign },

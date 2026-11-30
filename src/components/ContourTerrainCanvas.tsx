@@ -6,21 +6,14 @@ interface ContourTerrainCanvasProps {
 }
 
 /**
- * Topographic Contour Map Canvas (Pier Gorelli Portfolio Replica) - High Performance Edition
- * - 60+ FPS butter-smooth GPU-friendly execution (< 1.5ms CPU time per frame)
- * - Sub-pixel linear interpolation with STEP=18 maintaining 100% authentic visual curves
- * - Batched canvas stroke paths (4 layer batches vs 28 unbatched flushes)
- * - Selective localized mouse impulse & distance culling
- * - Adaptive idle frame pacing to save battery & CPU
- * - Exact Pier Gorelli visual replica:
- *   * Concentric elevation contour rings matching reference peaks
- *   * Crisp monochrome white/translucent contour lines with subtle hierarchy
- *   * Full-bleed technical crosshairs across the viewport with periwinkle square marker "■" & coordinates
- *   * Deep obsidian navy backdrop with subtle focal radial illumination
+ * Topographic Contour Map Canvas & Technical Coordinate Crosshair
+ * Đồng bộ chính xác nền và hiệu ứng bản đồ địa hình Marching Squares
+ * (28 mức đường đồng mức chia 4 nhóm nét, 2 cụm sáng radial xanh navy,
+ * và thước ngắm tọa độ tối giản #818CF8) từ nexora-taupe-delta.vercel.app.
  */
 export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
   className = '',
-  isFullPage = false
+  isFullPage = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -31,12 +24,9 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
     targetX: 526,
     targetY: 220,
     isHovered: false,
-    lastRenderedX: 0,
-    lastRenderedY: 0
   });
 
   const scrollRef = useRef(0);
-  const lastScrollY = useRef(0);
   const animFrameId = useRef<number | null>(null);
 
   useEffect(() => {
@@ -59,8 +49,7 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
         height = parent?.clientHeight || window.innerHeight;
       }
 
-      // Cap DPR at 1.25 for crisp lines without 4K GPU fillrate overhead
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -70,7 +59,6 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
 
-      // Initial default coordinate location matching reference image (approx X: 526, Y: 220)
       if (mouseRef.current.targetX === 526 && mouseRef.current.targetY === 220) {
         mouseRef.current.targetX = Math.round(width * 0.36);
         mouseRef.current.targetY = Math.round(height * 0.24);
@@ -80,7 +68,7 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
     };
 
     resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
     const handleMouseMove = (e: MouseEvent) => {
       let clientX = e.clientX;
@@ -105,62 +93,68 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       mouseRef.current.targetY = Math.round(height * 0.24);
     };
 
-    const handleScroll = () => {
-      scrollRef.current = window.scrollY || window.pageYOffset || 0;
+    const handleNativeScroll = () => {
+      if (!(window as any).__lenis) {
+        scrollRef.current = window.scrollY || window.pageYOffset || 0;
+      }
+    };
+
+    const lenis = (window as any).__lenis;
+    const handleLenisScroll = (e: any) => {
+      if (typeof e?.scroll === 'number') {
+        scrollRef.current = e.scroll;
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleNativeScroll, { passive: true });
+    if (lenis && typeof lenis.on === 'function') {
+      lenis.on('scroll', handleLenisScroll);
+    }
 
-    // 20 Elevation levels spanning valley to peaks (visually identical to 28 levels with sub-pixel interpolation)
-    const numLevels = 20;
-    const minLevel = 0.14;
+    // 28 contour levels spanning 0.12 -> 1.15 matching nexora-taupe-delta.vercel.app
+    const numLevels = 28;
+    const minLevel = 0.12;
     const maxLevel = 1.15;
     const levels: number[] = new Array(numLevels);
     for (let i = 0; i < numLevels; i++) {
       levels[i] = minLevel + (i / (numLevels - 1)) * (maxLevel - minLevel);
     }
 
-    // Grid step size: 18px delivers razor-sharp sub-pixel interpolated lines at 60+ FPS
-    const STEP = 18;
+    const STEP = 14;
     let time = 0;
-    let idleCounter = 0;
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let grid = new Float32Array(0);
 
     const render = () => {
       time += 0.005;
 
-      // Smooth lerp mouse tracking
       const dx = mouseRef.current.targetX - mouseRef.current.x;
       const dy = mouseRef.current.targetY - mouseRef.current.y;
-      const isMouseMoving = Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1;
-      const isScrolling = Math.abs(scrollRef.current - lastScrollY.current) > 0.5;
-
-      mouseRef.current.x += dx * 0.09;
-      mouseRef.current.y += dy * 0.09;
-      lastScrollY.current = scrollRef.current;
+      mouseRef.current.x += dx * 0.08;
+      mouseRef.current.y += dy * 0.08;
 
       const curX = mouseRef.current.x;
       const curY = mouseRef.current.y;
       const scrollOffset = (scrollRef.current * 0.12) % 400;
 
-      // Adaptive idle check: if idle for 60 frames, render every 2nd frame to save CPU
-      if (!isMouseMoving && !isScrolling) {
-        idleCounter++;
-        if (idleCounter > 60 && idleCounter % 2 !== 0) {
-          animFrameId.current = requestAnimationFrame(render);
-          return;
-        }
-      } else {
-        idleCounter = 0;
-      }
-
       ctx.clearRect(0, 0, width, height);
+
+      if (width <= 0 || height <= 0) {
+        animFrameId.current = requestAnimationFrame(render);
+        return;
+      }
 
       // 1. Subtle ambient radial blue illumination behind main elevation clusters
       const radGrad1 = ctx.createRadialGradient(
-        width * 0.28, height * 0.24, 30,
-        width * 0.28, height * 0.24, width * 0.42
+        width * 0.28,
+        height * 0.24,
+        30,
+        width * 0.28,
+        height * 0.24,
+        width * 0.42
       );
       radGrad1.addColorStop(0, 'rgba(37, 99, 235, 0.09)');
       radGrad1.addColorStop(0.5, 'rgba(29, 78, 216, 0.03)');
@@ -169,44 +163,47 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       ctx.fillRect(0, 0, width, height);
 
       const radGrad2 = ctx.createRadialGradient(
-        width * 0.78, height * 0.26, 20,
-        width * 0.78, height * 0.26, width * 0.35
+        width * 0.78,
+        height * 0.26,
+        20,
+        width * 0.78,
+        height * 0.26,
+        width * 0.35
       );
       radGrad2.addColorStop(0, 'rgba(59, 130, 246, 0.06)');
       radGrad2.addColorStop(1, 'rgba(7, 8, 11, 0)');
       ctx.fillStyle = radGrad2;
       ctx.fillRect(0, 0, width, height);
 
-      // Grid dimensions
+      // 2. Scalar elevation field for Marching Squares
       const cols = Math.ceil(width / STEP) + 1;
       const rows = Math.ceil(height / STEP) + 1;
       const totalCells = cols * rows;
+      if (lastWidth !== width || lastHeight !== height || grid.length !== totalCells) {
+        grid = new Float32Array(totalCells);
+        lastWidth = width;
+        lastHeight = height;
+      }
 
-      // Compute scalar elevation field
-      const grid = new Float32Array(totalCells);
-
-      // Primary Elevation Peak 1: Upper-left / center
       const peak1BaseX = width * 0.28;
       const peak1BaseY = height * 0.22 - scrollOffset * 0.2;
       const peak1X = peak1BaseX + (curX - peak1BaseX) * 0.04;
       const peak1Y = peak1BaseY + (curY - peak1BaseY) * 0.04;
 
-      // Secondary Summit Loop: Upper-right
       const peak2BaseX = width * 0.78;
       const peak2BaseY = height * 0.24 - scrollOffset * 0.15;
       const peak2X = peak2BaseX + (curX - peak2BaseX) * 0.03;
       const peak2Y = peak2BaseY + (curY - peak2BaseY) * 0.03;
 
-      // Tertiary Ridge: Flowing down right
       const peak3BaseX = width * 0.68;
       const peak3BaseY = height * 0.75 - scrollOffset * 0.1;
 
-      const scaleX1 = 1 / (width * 0.22);
-      const scaleY1 = 1 / (height * 0.30);
-      const scaleX2 = 1 / (width * 0.16);
-      const scaleY2 = 1 / (height * 0.22);
-      const scaleX3 = 1 / (width * 0.26);
-      const scaleY3 = 1 / (height * 0.36);
+      const scaleX1 = 1 / Math.max(width * 0.22, 1);
+      const scaleY1 = 1 / Math.max(height * 0.30, 1);
+      const scaleX2 = 1 / Math.max(width * 0.16, 1);
+      const scaleY2 = 1 / Math.max(height * 0.22, 1);
+      const scaleX3 = 1 / Math.max(width * 0.26, 1);
+      const scaleY3 = 1 / Math.max(height * 0.36, 1);
 
       const isMouseHovered = mouseRef.current.isHovered;
 
@@ -219,7 +216,6 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
           const x = c * STEP;
           const u = x / width;
 
-          // 1. Primary Elevation Peak in Upper-Left
           const dx1 = (x - peak1X) * scaleX1;
           const dy1 = (y - peak1Y) * scaleY1;
           const dist1Sq = dx1 * dx1 + dy1 * dy1;
@@ -227,16 +223,16 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
           if (dist1Sq < 6.0) {
             const dist1 = Math.sqrt(dist1Sq);
             const theta1 = Math.atan2(dy1, dx1);
-            const ridge1 = 1.0 + 
-              0.18 * Math.cos(2 * theta1 - 0.3) + 
-              0.12 * Math.sin(3 * theta1 + 0.7) + 
+            const ridge1 =
+              1.0 +
+              0.18 * Math.cos(2 * theta1 - 0.3) +
+              0.12 * Math.sin(3 * theta1 + 0.7) +
               0.06 * Math.cos(5 * theta1) +
               0.02 * Math.sin(theta1 + time);
             const effDist1 = dist1 * ridge1;
             p1 = 1.15 / (1.0 + 2.1 * effDist1 * effDist1);
           }
 
-          // 2. Secondary Summit in Upper-Right
           const dx2 = (x - peak2X) * scaleX2;
           const dy2 = (y - peak2Y) * scaleY2;
           const dist2Sq = dx2 * dx2 + dy2 * dy2;
@@ -249,20 +245,18 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
             p2 = 0.95 / (1.0 + 3.2 * effDist2 * effDist2);
           }
 
-          // 3. Gentle rolling ridge in Bottom-Right
           const dx3 = (x - peak3BaseX) * scaleX3;
           const dy3 = (y - peak3BaseY) * scaleY3;
           const dist3Sq = dx3 * dx3 + dy3 * dy3;
-          const p3 = dist3Sq < 8.0 ? (0.42 / (1.0 + 2.8 * dist3Sq)) : 0;
+          const p3 = dist3Sq < 8.0 ? 0.42 / (1.0 + 2.8 * dist3Sq) : 0;
 
-          // 4. Sweeping organic terrain waves passing across the center
-          const wave = 0.08 * Math.sin(u * 4.8 + v * 3.5 + time * 0.25) +
-                       0.05 * Math.cos(u * 8.2 - v * 5.0 + time * 0.2);
+          const wave =
+            0.08 * Math.sin(u * 4.8 + v * 3.5 + time * 0.25) +
+            0.05 * Math.cos(u * 8.2 - v * 5.0 + time * 0.2);
 
-          // 5. Interactive cursor gravitational indentation (culled outside 160px)
           let mouseImpulse = 0;
           if (isMouseHovered && Math.abs(x - curX) < 180 && Math.abs(y - curY) < 180) {
-            const dmx = (x - curX) * 0.00625; // / 160
+            const dmx = (x - curX) * 0.00625;
             const dmy = (y - curY) * 0.00625;
             const mDistSq = dmx * dmx + dmy * dmy;
             if (mDistSq < 4.0) {
@@ -274,8 +268,7 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
         }
       }
 
-      // Group Marching Squares paths into 4 stylistic batches to avoid GPU state changes
-      // 0: Summit, 1: Major Index, 2: Upper Slope, 3: Regular Base
+      // 3. Batch Marching Squares paths into 4 stroke weight tiers
       const pathSummit = new Path2D();
       const pathMajorIndex = new Path2D();
       const pathUpperSlope = new Path2D();
@@ -283,13 +276,12 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
 
       for (let k = 0; k < levels.length; k++) {
         const L = levels[k];
-
         let targetPath = pathBase;
-        if (k >= 17) {
+        if (k >= 24) {
           targetPath = pathSummit;
         } else if (k % 4 === 0) {
           targetPath = pathMajorIndex;
-        } else if (k >= 11) {
+        } else if (k >= 16) {
           targetPath = pathUpperSlope;
         }
 
@@ -306,24 +298,20 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
             const v2 = grid[nextROffset + c + 1];
             const v3 = grid[nextROffset + c];
 
-            const cellCode = 
-              (v0 >= L ? 1 : 0) | 
-              (v1 >= L ? 2 : 0) | 
-              (v2 >= L ? 4 : 0) | 
+            const cellCode =
+              (v0 >= L ? 1 : 0) |
+              (v1 >= L ? 2 : 0) |
+              (v2 >= L ? 4 : 0) |
               (v3 >= L ? 8 : 0);
 
             if (cellCode === 0 || cellCode === 15) continue;
 
-            // Linear interpolation of edge crossings
             const xTop = x + ((L - v0) / (v1 - v0 || 0.0001)) * STEP;
             const yTop = y;
-
             const xRight = x + STEP;
             const yRight = y + ((L - v1) / (v2 - v1 || 0.0001)) * STEP;
-
             const xBottom = x + ((L - v3) / (v2 - v3 || 0.0001)) * STEP;
             const yBottom = y + STEP;
-
             const xLeft = x;
             const yLeft = y + ((L - v0) / (v3 - v0 || 0.0001)) * STEP;
 
@@ -375,7 +363,6 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
         }
       }
 
-      // Draw batches (4 GPU state switches total)
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
       ctx.lineWidth = 0.75;
       ctx.stroke(pathBase);
@@ -392,24 +379,16 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       ctx.lineWidth = 1.35;
       ctx.stroke(pathSummit);
 
-      // =======================================================================
-      // 2. Technical HUD Coordinate Crosshairs (Exact replica of Image reference)
-      // =======================================================================
-      // Full-bleed horizontal hairline across the entire canvas at curY
+      // 4. Minimalist Technical HUD Coordinate Crosshairs matching nexora-taupe-delta
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 0.75;
       ctx.beginPath();
       ctx.moveTo(0, curY);
       ctx.lineTo(width, curY);
-      ctx.stroke();
-
-      // Full-bleed vertical hairline across the entire canvas at curX
-      ctx.beginPath();
       ctx.moveTo(curX, 0);
       ctx.lineTo(curX, height);
       ctx.stroke();
 
-      // Subtle tick marks along crosshairs
       const tickSpacing = 96;
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.beginPath();
@@ -427,18 +406,16 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       }
       ctx.stroke();
 
-      // Small periwinkle/cyan square coordinate marker box "■"
+      // 7x7 square coordinate marker & minimal floating coordinate readout
       ctx.fillStyle = '#818CF8';
       ctx.fillRect(curX - 3.5, curY - 3.5, 7, 7);
 
-      // Coordinate Text Label: "X 0526 · Y 0220"
       const xStr = String(Math.max(0, Math.round(curX))).padStart(4, '0');
       const yStr = String(Math.max(0, Math.round(curY))).padStart(4, '0');
-      const labelText = `X ${xStr} · Y ${yStr}`;
-
-      ctx.font = '10px "Space Mono", monospace';
+      ctx.font = '10px "Space Mono", ui-monospace, monospace';
       ctx.fillStyle = 'rgba(228, 228, 231, 0.88)';
-      ctx.fillText(labelText, curX + 10, curY + 14);
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(`X ${xStr} · Y ${yStr}`, curX + 10, curY + 14);
 
       animFrameId.current = requestAnimationFrame(render);
     };
@@ -449,22 +426,22 @@ export const ContourTerrainCanvas: React.FC<ContourTerrainCanvasProps> = ({
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scroll', handleNativeScroll);
+      if (lenis && typeof lenis.off === 'function') {
+        lenis.off('scroll', handleLenisScroll);
+      }
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
   }, [isFullPage]);
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       className={`${isFullPage ? 'fixed inset-0' : 'absolute inset-0'} pointer-events-none select-none overflow-hidden ${className}`}
       aria-hidden="true"
       style={{ willChange: 'transform', transform: 'translateZ(0)' }}
     >
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full block"
-      />
+      <canvas ref={canvasRef} className="w-full h-full block" />
     </div>
   );
 };

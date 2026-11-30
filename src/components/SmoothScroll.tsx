@@ -11,32 +11,44 @@ interface SmoothScrollProps {
 
 export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
   useEffect(() => {
-    // Initialize Lenis smooth scrolling with optimized performance
+    // Khởi tạo Lenis với quán tính vật lý (Momentum Scrolling) êm dịu, không autoResize để tránh nhảy cuộn về 0 khi mở dropdown/gõ tìm kiếm
     const lenis = new Lenis({
-      duration: 1.0,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential decay curve
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.0,
+      syncTouch: false,
+      autoResize: false,
+      prevent: (node) =>
+        Boolean(node?.closest?.('textarea, input, select, [contenteditable="true"], [data-lenis-prevent]'))
     });
 
-    // Synchronize Lenis with GSAP ScrollTrigger
+    // Đồng bộ trạng thái cuộn với GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
-    const tickerCb = (time: number) => {
-      lenis.raf(time * 1000);
+    // Vòng lặp RAF độc lập dùng performance.now() chuẩn xác của trình duyệt
+    let rafId: number;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     };
-    gsap.ticker.add(tickerCb);
-    // Standard lag smoothing prevents stuttering on frame drop
-    gsap.ticker.lagSmoothing(500, 33);
+    rafId = requestAnimationFrame(raf);
 
-    // Make lenis globally accessible for programmatic smooth scrolls
+    // Tự động căn chỉnh kích thước scroll buffer khi zoom hoặc resize cửa sổ
+    const handleResize = () => {
+      lenis.resize();
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    // Gắn Lenis vào biến toàn cục để các component (Canvas, Parallax) đồng bộ vị trí cuộn
     (window as any).__lenis = lenis;
 
     return () => {
-      gsap.ticker.remove(tickerCb);
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(rafId);
       lenis.destroy();
       delete (window as any).__lenis;
     };

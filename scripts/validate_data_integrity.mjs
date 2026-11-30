@@ -50,11 +50,24 @@ if (!combosMatch) {
   ok(`Zero duplicate subject combinations (${sigMap.size} unique subject tuples)`);
 
   const legacyCount = combos.filter(c => c.isLegacy2006 === true).length;
-  const unflaggedLegacy = combos.filter(
-    c => !c.isLegacy2006 && (c.subjects || []).some(s => /^(GDCD|KHTN|KHXH|Khoa học tự nhiên|Khoa học xã hội)$/i.test(s.trim()))
+  const unflaggedKhtnKhxh = combos.filter(
+    c => !c.isLegacy2006 && (c.subjects || []).some(s => /^(KHTN|KHXH|Khoa học tự nhiên|Khoa học xã hội)$/i.test(s.trim()))
   );
-  if (unflaggedLegacy.length > 0) fail(`Unflagged legacy 2006 combos: ${unflaggedLegacy.map(c => c.code).join(',')}`);
-  else ok(`All ${legacyCount} GDCD/KHTN/KHXH combinations explicitly flagged isLegacy2006=true`);
+  if (unflaggedKhtnKhxh.length > 0) fail(`Unflagged legacy 2006 KHTN/KHXH combos: ${unflaggedKhtnKhxh.map(c => c.code).join(',')}`);
+  else ok(`All ${legacyCount} KHTN/KHXH legacy 2006 combinations explicitly flagged isLegacy2006=true`);
+
+  const gdcdStillLegacy = combos.filter(
+    c => c.isLegacy2006 === true && !(c.subjects || []).some(s => /^(KHTN|KHXH|Khoa học tự nhiên|Khoa học xã hội)$/i.test(s.trim()))
+  );
+  if (gdcdStillLegacy.length > 0) fail(`GDCD->GDKT&PL transition combos wrongly flagged isLegacy2006=true: ${gdcdStillLegacy.map(c => c.code).join(',')}`);
+  else ok('All GDCD -> GDKT&PL transition combinations accurately classified under GDPT 2018');
+
+  const missingCa = ['CA1', 'CA2', 'CA3', 'CA4'].filter(code => {
+    const item = combos.find(c => c.code === code);
+    return !item || item.isLegacy2006 === true;
+  });
+  if (missingCa.length > 0) fail(`CA1-CA4 invalid or marked legacy 2006: ${missingCa.join(',')}`);
+  else ok('All 4 Bộ Công an exam combinations (CA1-CA4) active for 2026');
 }
 
 // 2. Validate auditedMajorScoringDatabase.ts
@@ -65,6 +78,41 @@ if (!scoringMatch) {
 } else {
   const db = eval('(' + scoringMatch[1] + ')');
   ok(`Loaded ${db.length} scoring records`);
+
+  // Zero duplicate record_ids across all 300 schools
+  const seenRecordIds = new Set();
+  const dupRecordIds = [];
+  for (const r of db) {
+    if (seenRecordIds.has(r.record_id)) dupRecordIds.push(r.record_id);
+    else seenRecordIds.add(r.record_id);
+  }
+  if (dupRecordIds.length > 0) {
+    fail(`Duplicate record_ids in scoring DB: ${dupRecordIds.join(', ')}`);
+  } else {
+    ok(`Zero duplicate record_ids across all ${db.length} scoring records`);
+  }
+
+  // Verify JSON export is synced with TS DB and BKA has no duplicate THPT program codes
+  const jsonDb = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/05_major_method_scoring.json'), 'utf8'));
+  const jsonIds = new Set(jsonDb.map(r => r.record_id));
+  if (jsonDb.length !== db.length || jsonIds.size !== jsonDb.length) {
+    fail(`05_major_method_scoring.json out of sync or has duplicates (${jsonDb.length} rows, ${jsonIds.size} unique vs TS ${db.length})`);
+  } else {
+    ok(`05_major_method_scoring.json synced with TS DB (${jsonDb.length} unique records)`);
+  }
+
+  const bkaThptCodes = db
+    .filter(r => r.institution_code === 'BKA' && r.method_id === 'PT100_THPT')
+    .map(r => {
+      const m = String(r.audited_major_name || '').match(/\(([A-Z]{2,4}-?[A-Z0-9]{1,3})(?:\s*-|\))/i);
+      return m ? m[1].toUpperCase() : r.program_id;
+    });
+  const uniqueBkaCodes = new Set(bkaThptCodes);
+  if (uniqueBkaCodes.size !== bkaThptCodes.length) {
+    fail(`Duplicate BKA PT100 program codes detected: ${bkaThptCodes.join(', ')}`);
+  } else {
+    ok(`BKA has ${uniqueBkaCodes.size} unique PT100 program codes with zero duplicates`);
+  }
 
   const synth = db.filter(r => /_[A-Z]\d+_M\d+$/.test(r.record_id));
   if (synth.length > 0) fail(`Found ${synth.length} synthetic _X#_M# records`);
