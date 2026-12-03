@@ -70,6 +70,7 @@ interface MapChatMessage {
   originalQuery?: string;
   usedFallback?: boolean;
   fallbackNotice?: string;
+  aliasNotice?: string;
 }
 
 const SAMPLE_PROMPTS = [
@@ -269,8 +270,7 @@ function createPinIcon(category: CampusCategory, isSelected: boolean): L.DivIcon
 }
 
 export const CampusMapWorkspace: React.FC<CampusMapWorkspaceProps> = ({ onSelectSchool }) => {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLightSurface: isLight } = useTheme();
 
   const defaultItems = useMemo(() => toDefaultResultItems(getActiveMapCampuses()), []);
   const [mapState, setMapState] = useState<CampusMapViewState>({
@@ -701,7 +701,8 @@ export const CampusMapWorkspace: React.FC<CampusMapWorkspaceProps> = ({ onSelect
         nationwideCount: result.nationwideCount,
         originalQuery: trimmed,
         usedFallback: result.usedFallback,
-        fallbackNotice: result.fallbackNotice
+        fallbackNotice: result.fallbackNotice,
+        aliasNotice: result.aliasNotice
       };
       setMessages((prev) => [...prev, assistantMsg]);
       setMapState({
@@ -721,7 +722,8 @@ export const CampusMapWorkspace: React.FC<CampusMapWorkspaceProps> = ({ onSelect
       text: result.summary,
       items: result.items,
       usedFallback: result.usedFallback,
-      fallbackNotice: result.fallbackNotice
+      fallbackNotice: result.fallbackNotice,
+      aliasNotice: result.aliasNotice
     };
     setMessages((prev) => [...prev, assistantMsg]);
     setMapState({
@@ -893,6 +895,12 @@ export const CampusMapWorkspace: React.FC<CampusMapWorkspaceProps> = ({ onSelect
                       }`}
                     >
                       <p>{msg.text}</p>
+
+                      {msg.aliasNotice && (
+                        <div className="mt-1.5 text-[11px] font-medium text-sky-400">
+                          {msg.aliasNotice}
+                        </div>
+                      )}
 
                       {msg.usedFallback && msg.fallbackNotice && (
                         <div className="mt-2 pt-1.5 border-t border-slate-700/60 flex items-center gap-1.5 text-[11px] text-slate-400">

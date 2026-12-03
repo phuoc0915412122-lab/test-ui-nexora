@@ -343,3 +343,79 @@ test('API key thiếu hoặc provider trả lỗi được báo rõ, không có 
   assert.match(limited.data.error, /HTTP 429 \(RESOURCE_EXHAUSTED\)/);
   assert.match(limited.data.error, /cùng project không cộng dồn hạn mức/);
 });
+
+test('TT 06/2026 Case A: Toán 4 + Văn 4 (thiếu môn thứ 3) bị chặn gợi ý đỗ đại học và cảnh báo cần >= 7,0', async () => {
+  const result = await handleAdmissionsLookup({
+    body: schoolBody({
+      studentProfile: {
+        ...schoolBody().studentProfile,
+        scores: { math: 4, literature: 4 },
+        selectedCombination: 'D01',
+        userEnteredExpectedScore: null
+      }
+    }),
+    env
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.data.eligibleForUniversity, false);
+  assert.equal(result.data.analysis.recommendedSchools.length, 0);
+  assert.equal(result.data.analysis.recommendedUniversities.length, 0);
+  assert.ok(
+    result.data.analysis.warnings.some((w) => w.includes('06/2026/TT-BGDĐT') && w.includes('7,0')),
+    `Expected TT 06/2026 & >= 7,0 warning, got: ${JSON.stringify(result.data.analysis.warnings)}`
+  );
+});
+
+test('TT 06/2026 Case B: Toán 4 + Văn 4 + Anh 4 (tổng 12,0 < 15,0) bị chặn gợi ý đỗ đại học', async () => {
+  const result = await handleAdmissionsLookup({
+    body: schoolBody({
+      studentProfile: {
+        ...schoolBody().studentProfile,
+        scores: { math: 4, literature: 4, english: 4 },
+        selectedCombination: 'D01',
+        userEnteredExpectedScore: 12
+      }
+    }),
+    env
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.data.eligibleForUniversity, false);
+  assert.equal(result.data.analysis.recommendedSchools.length, 0);
+  assert.equal(result.data.analysis.recommendedUniversities.length, 0);
+});
+
+test('TT 06/2026 Case C: Toán 1 + Văn 8 + Anh 8 (tổng 17,0 nhưng có điểm liệt <= 1,0) bị chặn gợi ý đỗ đại học', async () => {
+  const result = await handleAdmissionsLookup({
+    body: schoolBody({
+      studentProfile: {
+        ...schoolBody().studentProfile,
+        scores: { math: 1, literature: 8, english: 8 },
+        selectedCombination: 'D01',
+        userEnteredExpectedScore: 17
+      }
+    }),
+    env
+  });
+  assert.equal(result.status, 200);
+  assert.equal(result.data.eligibleForUniversity, false);
+  assert.equal(result.data.analysis.recommendedSchools.length, 0);
+  assert.equal(result.data.analysis.recommendedUniversities.length, 0);
+});
+
+test('TT 06/2026 Case D: Toán 6 + Văn 5 + Anh 5 (tổng 16,0 >= 15,0, không điểm liệt) được tra cứu trường bình thường', async () => {
+  mockProviders({ gemini: geminiResponse(schoolData()) });
+  const result = await handleAdmissionsLookup({
+    body: schoolBody({
+      studentProfile: {
+        ...schoolBody().studentProfile,
+        scores: { math: 6, literature: 5, english: 5 },
+        selectedCombination: 'A01',
+        userEnteredExpectedScore: 16
+      }
+    }),
+    env
+  });
+  assert.equal(result.status, 200);
+  assert.notEqual(result.data.eligibleForUniversity, false);
+  assert.ok(result.data.analysis.recommendedSchools.length > 0);
+});

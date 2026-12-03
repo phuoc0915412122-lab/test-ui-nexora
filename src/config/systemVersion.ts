@@ -3,7 +3,7 @@
  * Tự động đồng bộ số lần cập nhật trên thanh trạng thái hệ thống
  */
 export const ACTIVE_SEASON_YEAR = 2027;
-export const SYSTEM_UPDATE_COUNT = 85;
-export const SYSTEM_LAST_UPDATED = '03/12/2026';
+export const SYSTEM_UPDATE_COUNT = 86;
+export const SYSTEM_LAST_UPDATED = '04/12/2026';
 export const SYSTEM_STATUS_TEXT =
-  'Cập nhật #85: Mặt nạ bản đồ chỉ hiển thị lãnh thổ & hải đảo Việt Nam (Hoàng Sa, Trường Sa), đồng bộ animation lưới pixel sóng chéo thuần GPU, kho 3.000 ảnh thực tế (10 ảnh/trường) cùng giao diện Xem Chi Tiết Trường 2 cột xoay vòng 3s, bổ sung 6 ngoại ngữ N2–N7 cho 129 tổ hợp và tối ưu 5 điểm nghẽn lag nền ContourTerrainCanvas';
+  'Cập nhật #86: Giao diện xanh–trắng ĐH chính quy + Bộ chọn màu nhấn + Banner logo ĐH Việt Nam, bảng màu swatch dưới Footer, 34 tỉnh/thành NQ 202/2025/QH15 kèm alias tỉnh cũ, ngưỡng sàn 15,0/30 TT 06/2026/TT-BGDĐT, mô-đun Học phần & CTĐT kiểu ĐH Cần Thơ và component ExpandableText Xem thêm/Thu gọn';

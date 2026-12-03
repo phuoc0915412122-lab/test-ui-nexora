@@ -14,6 +14,13 @@ import { OCCUPATIONS_DATA, MAJORS_DATA } from '../data/mockData';
 import { CAREER_ECOSYSTEM_BY_MAJOR } from './roiAndFallbackEngine';
 import { VERIFIED_PROGRAMS_DATABASE } from '../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
+import {
+  evaluateMoetEligibility,
+  parseSubjectScoresFromText,
+  type MoetEligibilityResult
+} from '../utils/moetEligibility.js';
+
+export { evaluateMoetEligibility, parseSubjectScoresFromText, type MoetEligibilityResult };
 
 // ============================================================================
 // 1. DATA TYPES & EVIDENCE ACCUMULATOR
@@ -138,6 +145,7 @@ export interface AdaptiveDecisionResult {
   suggestedCombos?: Array<{ code: string; matchPercent: number; reason: string; matchLabel?: string }>;
   majorMapping?: MajorMappingPathway;
   admissionsPlan?: AdmissionsOption[];
+  moetEligibility?: MoetEligibilityResult;
   evidenceSummary: {
     selfReported: string[];
     verified: string[];
@@ -701,6 +709,42 @@ export function processDecisionTurn(
   if (realityAnswer && !profile.realityCheckAnswer) {
     profile.realityCheckAnswer = realityAnswer;
     profile.verifiedEvidence.push(`Tâm thế đối diện thực tế: "${realityAnswer}"`);
+  }
+
+  // Kiểm tra ngưỡng sàn xét tuyển đại học & điểm liệt theo Thông tư 06/2026/TT-BGDĐT
+  const parsedScoresFromTurn = parseSubjectScoresFromText(text);
+  const hasTurnScores =
+    Object.keys(parsedScoresFromTurn.scores).length > 0 ||
+    parsedScoresFromTurn.explicitTotalScore !== null;
+  if (hasTurnScores) {
+    const combinedParsed = parseSubjectScoresFromText((profile.rawInputs || []).join(' '));
+    const elig = evaluateMoetEligibility({
+      scores: { ...combinedParsed.scores, ...parsedScoresFromTurn.scores },
+      explicitComboScore: parsedScoresFromTurn.explicitTotalScore ?? combinedParsed.explicitTotalScore
+    });
+    if (!elig.eligibleForUniversity) {
+      profile.currentStage = 'STATE_E_ADMISSIONS';
+      saveLearnerProfile(profile);
+      return {
+        action: 'ADMISSIONS_PLAN',
+        stage: 'STATE_E_ADMISSIONS',
+        replyText: `⚠️ **${elig.warningTitle}**\n\n${elig.warningMessage}\n\n🧭 **Lộ trình thay thế phù hợp:** ${elig.alternativePathHint}`,
+        primaryQuestion: 'Bạn muốn xem chi tiết các trường Cao đẳng thực hành, Trung cấp nghề hoặc lộ trình ôn thi cải thiện điểm môn thứ 3?',
+        quickReplies: [
+          'Xem lộ trình Cao đẳng thực hành & Liên thông',
+          'Cách ôn thi nâng điểm môn thứ 3 đạt ngưỡng sàn ≥ 15,0đ'
+        ],
+        admissionsPlan: [],
+        moetEligibility: elig,
+        evidenceSummary: {
+          selfReported: profile.rawInputs,
+          verified: [elig.regulationRef],
+          hypotheses: [],
+          missing: elig.neededThirdSubjectScore ? [`Môn thứ 3 đạt từ ${elig.neededThirdSubjectScore} điểm trở lên`] : []
+        },
+        updatedProfile: profile
+      };
+    }
   }
 
   // =========================================================================
@@ -1918,7 +1962,21 @@ export function mapCareerToMajors(careerTitleOrId: string | AdaptiveCareerPropos
 // 6. TRẠNG THÁI E: CHIẾN LƯỢC TUYỂN SINH (ADMISSIONS STRATEGY)
 // ============================================================================
 
-export function mapMajorToAdmissions(majorCode: string, studentProfile?: LearnerEvidenceProfile): AdmissionsOption[] {
+export function mapMajorToAdmissions(
+  majorCode: string,
+  studentProfile?: LearnerEvidenceProfile & { subjectScores?: Record<string, number | ''>; explicitComboScore?: number | null }
+): AdmissionsOption[] {
+  if (studentProfile) {
+    const parsedFromText = parseSubjectScoresFromText((studentProfile.rawInputs || []).join(' '));
+    const combinedScores = { ...parsedFromText.scores, ...(studentProfile.subjectScores || {}) };
+    const elig = evaluateMoetEligibility({
+      scores: combinedScores,
+      explicitComboScore: studentProfile.explicitComboScore ?? parsedFromText.explicitTotalScore
+    });
+    if (!elig.eligibleForUniversity) {
+      return [];
+    }
+  }
   const options: AdmissionsOption[] = [];
 
   // Tra cứu các trường tiêu biểu từ CSDL đã được kiểm toán (Audited 300 Institutions)
@@ -1927,7 +1985,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'YHN',
       schoolName: 'Đại học Y Hà Nội (HMU)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Y khoa (Bác sĩ Đa khoa)',
       majorCode,
       admissionCombinations: ['B00 (Toán - Hóa - Sinh)'],
@@ -1954,7 +2012,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'MDA',
       schoolName: 'Trường Đại học Mỏ - Địa chất (HUMG)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Kỹ thuật Trắc địa - Bản đồ / Địa tin học (GIS)',
       majorCode,
       admissionCombinations: ['A00 (Toán - Lý - Hóa)', 'A01 (Toán - Lý - Anh)', 'B00 (Toán - Hóa - Sinh)', 'D01 (Toán - Văn - Anh)'],
@@ -1967,7 +2025,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'DMT',
       schoolName: 'Trường Đại học Tài nguyên và Môi trường Hà Nội (HUNRE)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Quản lý Đất đai / Hệ thống Thông tin Địa lý (GIS)',
       majorCode,
       admissionCombinations: ['A00', 'A01', 'B00', 'D01'],
@@ -1994,7 +2052,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'BKA',
       schoolName: 'Đại học Bách Khoa Hà Nội',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Kỹ thuật Phần mềm & Hệ thống Thông tin',
       majorCode,
       admissionCombinations: ['A00 (Toán - Lý - Hóa)', 'A01 (Toán - Lý - Anh)', 'K01 (Toán - Tin/Lý)'],
@@ -2020,7 +2078,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'TCT',
       schoolName: 'Trường Đại học Cần Thơ',
-      city: 'Cần Thơ',
+      city: 'TP. Cần Thơ',
       majorName: 'Công nghệ Thông tin / Kỹ thuật Phần mềm',
       majorCode,
       admissionCombinations: ['A00', 'A01', 'D01'],
@@ -2034,7 +2092,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'KHA',
       schoolName: 'Đại học Kinh tế Quốc dân (NEU)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Hệ thống Thông tin Quản lý & Kinh doanh Số',
       majorCode,
       admissionCombinations: ['A00 (Toán - Lý - Hóa)', 'A01 (Toán - Lý - Anh)', 'D01 (Toán - Văn - Anh)', 'D07 (Toán - Hóa - Anh)'],
@@ -2061,7 +2119,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'SPH',
       schoolName: 'Trường Đại học Sư phạm Hà Nội (HNUE)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Sư phạm Địa lý / Khoa học Xã hội',
       majorCode,
       admissionCombinations: ['C00 (Văn - Sử - Địa)', 'D01 (Toán - Văn - Anh)', 'C19'],
@@ -2088,7 +2146,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'HVN',
       schoolName: 'Học viện Nông nghiệp Việt Nam (VNUA)',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: majorCode.startsWith('764') ? 'Bác sĩ Thú y' : 'Công nghệ Sinh học',
       majorCode,
       admissionCombinations: ['B00 (Toán - Hóa - Sinh)', 'A00 (Toán - Lý - Hóa)', 'D08 (Toán - Sinh - Anh)'],
@@ -2115,7 +2173,7 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
     options.push({
       schoolCode: 'QHX',
       schoolName: 'Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQGHN',
-      city: 'Hà Nội',
+      city: 'TP. Hà Nội',
       majorName: 'Báo chí & Truyền thông Đa phương tiện',
       majorCode,
       admissionCombinations: ['C00 (Văn - Sử - Địa)', 'D01 (Toán - Văn - Anh)', 'D04 (Toán - Văn - Trung)'],
@@ -2127,4 +2185,40 @@ export function mapMajorToAdmissions(majorCode: string, studentProfile?: Learner
   }
 
   return options;
+}
+
+export function evaluateUniversityAdmissionsPlan(params: {
+  majorCode?: string;
+  scores?: Record<string, number | '' | null | undefined>;
+  aptitudeScores?: Record<string, number | '' | null | undefined>;
+  comboSubjects?: string[];
+  explicitComboScore?: number | null;
+  studentProfile?: LearnerEvidenceProfile;
+}): {
+  eligibleForUniversity: boolean;
+  eligibility: MoetEligibilityResult;
+  recommendedUniversities: AdmissionsOption[];
+  warningMessage: string;
+} {
+  const eligibility = evaluateMoetEligibility({
+    scores: params.scores,
+    aptitudeScores: params.aptitudeScores,
+    comboSubjects: params.comboSubjects,
+    explicitComboScore: params.explicitComboScore
+  });
+  if (!eligibility.eligibleForUniversity) {
+    return {
+      eligibleForUniversity: false,
+      eligibility,
+      recommendedUniversities: [],
+      warningMessage: eligibility.warningMessage
+    };
+  }
+  const recommendedUniversities = mapMajorToAdmissions(params.majorCode || '7480201', params.studentProfile);
+  return {
+    eligibleForUniversity: true,
+    eligibility,
+    recommendedUniversities,
+    warningMessage: ''
+  };
 }

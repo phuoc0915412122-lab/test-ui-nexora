@@ -360,30 +360,58 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#121723] border border-cyan-500/30 overflow-hidden">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="bg-[#182032] border-b border-slate-700 text-slate-300 font-mono">
-                <th className="py-2 px-3">NV</th>
-                <th className="py-2 px-3">Trường &amp; Ngành</th>
-                <th className="py-2 px-3">Mốc &amp; Lý do</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/70">
-              {report.preferenceRoadmap.map((nv) => (
-                <tr key={nv.order}>
-                  <td className="py-2 px-3 whitespace-nowrap">
-                    <span className="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-mono font-bold">
-                      NV{nv.order}
-                    </span>
-                  </td>
-                  <td className="py-2 px-3 font-bold text-white">{nv.targetProgram}</td>
-                  <td className="py-2 px-3 text-slate-300 leading-relaxed">{nv.rationale}</td>
+        {report.preferenceRoadmap.length === 0 ? (
+          <div className="rounded-xl bg-rose-950/35 border border-rose-500/45 p-4 space-y-2.5 text-xs">
+            <div className="flex items-start gap-2.5">
+              <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <div className="font-bold text-rose-300 text-sm">
+                  {report.universityTiers.avoidWarnings[0]?.schoolAndProgram ||
+                    'Chưa đủ ngưỡng đảm bảo chất lượng đầu vào Đại học (TT 06/2026/TT-BGDĐT)'}
+                </div>
+                <p className="text-slate-200 leading-relaxed">
+                  {report.universityTiers.avoidWarnings[0]?.reason ||
+                    'Hệ thống tạm khóa danh sách nguyện vọng Đại học vì mức điểm hiện tại chưa đạt ngưỡng sàn tối thiểu 15,0/30,0 hoặc chưa đủ dữ liệu 3 môn.'}
+                </p>
+              </div>
+            </div>
+            {onOpenPathwaysHub && (
+              <button
+                type="button"
+                onClick={onOpenPathwaysHub}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold cursor-pointer transition-colors"
+              >
+                <span>Xem Cao đẳng, Trung cấp &amp; Hướng đi thực tế (05)</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-xl bg-[#121723] border border-cyan-500/30 overflow-hidden">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="bg-[#182032] border-b border-slate-700 text-slate-300 font-mono">
+                  <th className="py-2 px-3">NV</th>
+                  <th className="py-2 px-3">Trường &amp; Ngành</th>
+                  <th className="py-2 px-3">Mốc &amp; Lý do</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70">
+                {report.preferenceRoadmap.map((nv) => (
+                  <tr key={nv.order}>
+                    <td className="py-2 px-3 whitespace-nowrap">
+                      <span className="px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40 font-mono font-bold">
+                        NV{nv.order}
+                      </span>
+                    </td>
+                    <td className="py-2 px-3 font-bold text-white">{nv.targetProgram}</td>
+                    <td className="py-2 px-3 text-slate-300 leading-relaxed">{nv.rationale}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
         <AnimatePresence>
           {showGradebookDetails && (

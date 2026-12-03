@@ -22,6 +22,10 @@ import {
   rankMajorsByEvidence,
   type RiasecProfile
 } from './assessment/recommendationEngine';
+import {
+  evaluateMoetEligibility,
+  parseSubjectScoresFromText
+} from '../utils/moetEligibility.js';
 export { SECTOR_RIASEC_VECTORS } from '../data/riasecSectorProfiles';
 
 export interface EvidenceProfileInput {
@@ -183,6 +187,32 @@ export async function handleCounselorChatRequest({
 
   // 2. Length Guard: Max 2000 chars per message to avoid token abuse
   const cleanMessage = message.trim().slice(0, 2000);
+
+  // 2.5 MOET TT 06/2026 Eligibility Guard on chat messages containing subject scores
+  const parsedMsgScores = parseSubjectScoresFromText(cleanMessage);
+  const profileScoreNum = profile?.score ? parseFloat(String(profile.score).replace(',', '.')) : null;
+  if (Object.keys(parsedMsgScores.scores).length > 0 || parsedMsgScores.explicitTotalScore !== null) {
+    const chatMoet = evaluateMoetEligibility({
+      scores: { ...(profile?.subjectScores || {}), ...parsedMsgScores.scores },
+      explicitComboScore: parsedMsgScores.explicitTotalScore ?? (Number.isFinite(profileScoreNum as number) ? profileScoreNum : null)
+    });
+    if (!chatMoet.eligibleForUniversity) {
+      const reply = `⚠️ **${chatMoet.warningTitle}**\n• ${chatMoet.warningMessage}\n• **Lộ trình thay thế phù hợp:** ${chatMoet.alternativePathHint}\n\n👉 **Bạn muốn xem lộ trình Cao đẳng thực hành / Học nghề hay cách ôn thi cải thiện điểm?**`;
+      return {
+        status: 200,
+        data: {
+          success: true,
+          sessionId: sessionId || `sess_${Date.now()}`,
+          modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+          provider: 'deterministic',
+          replyText: reply,
+          quickReplies: ['Xem lộ trình Cao đẳng thực hành', 'Ôn thi nâng điểm môn thứ 3 ≥ 15,0đ'],
+          eligibleForUniversity: false,
+          moetEligibility: chatMoet
+        } as any
+      };
+    }
+  }
 
   // 3. Rate Limiter Guard: Sliding window per session/IP
   const clientIdentifier = (sessionId || (headers['x-forwarded-for'] as string) || 'global_client').toString();
@@ -1044,6 +1074,11 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
   };
 
   const fallbackMajors = linkAndRankMajorsWithDossier(scores, riasec, fallbackDiagnosis, seedData.majorCatalogLevelIV);
+  const dossierMoet = evaluateMoetEligibility({ scores, aptitudeScores });
+  if (!dossierMoet.eligibleForUniversity) {
+    fallbackDiagnosis.risksAndBottlenecks = `${dossierMoet.warningMessage} ${fallbackDiagnosis.risksAndBottlenecks}`;
+    fallbackDiagnosis.universityAdvice = `${dossierMoet.warningMessage} ${dossierMoet.alternativePathHint}`;
+  }
 
   const fallbackAnalysis: AIDossierAnalysisResult = {
     ...fallbackDiagnosis,
@@ -1056,6 +1091,9 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
       success: true,
       modelUsed: 'heuristic-grounded-engine',
       provider: 'nexora',
+      eligibleForUniversity: dossierMoet.eligibleForUniversity,
+      moetEligibility: dossierMoet,
+      recommendedUniversities: dossierMoet.eligibleForUniversity ? undefined : [],
       analysis: fallbackAnalysis
     }
   };

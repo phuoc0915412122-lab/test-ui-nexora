@@ -11,7 +11,8 @@ import {
   roundScore2,
   deepMergeScoreMap
 } from '../utils/scoreUtils';
-import { getTuitionContext, linkAndRankMajorsWithDossier } from '../services/counselorBackend';
+import { getTuitionContext, linkAndRankMajorsWithDossier, COMBINATION_SUBJECTS_MAP } from '../services/counselorBackend';
+import { evaluateMoetEligibility } from '../utils/moetEligibility.js';
 import {
   requestGeminiDossierDiagnosis,
   requestGeminiUniversityRecommendations,
@@ -63,6 +64,7 @@ import {
   getSelectableMajorKey
 } from '../services/careerCatalog';
 import { MajorPixelReveal } from './MajorPixelReveal';
+import { ExpandableText } from './ExpandableText';
 import { SchoolDetailHero } from './SchoolDetailHero';
 import { useTheme } from '../context/ThemeContext';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
@@ -253,8 +255,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
   const [hasGeneratedSchools, setHasGeneratedSchools] = useState(false);
   const [aiSchoolSummary, setAiSchoolSummary] = useState<string | null>(null);
 
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLightSurface: isLight } = useTheme();
   const [savedSchoolCodesLocal, setSavedSchoolCodesLocal] = useState<string[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -948,6 +949,23 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
     return analyzeSemesterGradebook(activeBook, scores, electiveSubjects);
   }, [scoreInputMode, semesterGradebook, scores, electiveSubjects]);
 
+  // MOET TT 06/2026/TT-BGDĐT University Floor (>= 15.0/30.0) & Failing Score (<= 1.0) Guard
+  const moetEligibility = useMemo(() => {
+    const typedExpected = parseVietnameseScore(expectedScoreInput);
+    const hasExpectedErr = Boolean(scoreValidationErrors.expectedScore);
+    const explicitScore = !hasExpectedErr && typedExpected !== null && typedExpected >= 0 && typedExpected <= 30
+      ? typedExpected
+      : null;
+    const comboKey = (selectedComboCode || '').trim().toUpperCase();
+    const comboSubjects = comboKey ? COMBINATION_SUBJECTS_MAP[comboKey] : undefined;
+    return evaluateMoetEligibility({
+      scores,
+      aptitudeScores,
+      comboSubjects,
+      explicitComboScore: explicitScore
+    });
+  }, [scores, aptitudeScores, expectedScoreInput, scoreValidationErrors.expectedScore, selectedComboCode]);
+
   // Sync 6-semester Grade 12 averages into `scores` when in 6-semester mode so all combinations stay updated
   useEffect(() => {
     if (scoreInputMode !== '6semesters') return;
@@ -1025,7 +1043,8 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       chosenScore: hasExpected ? typedExpected : undefined,
       chosenSchoolName: resolvedSchoolName,
       chosenSchoolCode: chosenSchoolObj?.institution_code || selectedSchoolCode || undefined,
-      chosenTargetJob: resolvedTargetJob
+      chosenTargetJob: resolvedTargetJob,
+      scores
     });
   }, [
     panoramaReport,
@@ -1044,7 +1063,8 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
     expectedScoreInput,
     selectedSchoolCode,
     selectedCampusProfile,
-    targetJob
+    targetJob,
+    scores
   ]);
 
   const handleRefreshPanoramaWithDeepSeek = async () => {
@@ -1071,7 +1091,9 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
         chosenScore: hasExpected ? typedExpected : undefined,
         chosenSchoolName: selectedCampusProfile?.displayName || chosenSchoolObj?.official_name,
         chosenSchoolCode: chosenSchoolObj?.institution_code || selectedSchoolCode || undefined,
-        chosenTargetJob: targetJob || getTargetJobsForMajor(currentMajor)[0] || undefined
+        chosenTargetJob: targetJob || getTargetJobsForMajor(currentMajor)[0] || undefined,
+        scores,
+        aptitudeScores
       });
       setPanoramaReport(enriched);
       sfx.playActionSuccess();
@@ -1333,12 +1355,27 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
           ? (gradebookSummary.grade12ComboScore > 0 ? gradebookSummary.estimatedExamMidpoint : undefined)
           : (selectedEvaluation?.officialScore ?? undefined));
 
+    if (!moetEligibility.eligibleForUniversity) {
+      setSchoolsUsedRealAI(false);
+      setAiGeneratedSchools([]);
+      setAiSchoolSummary(moetEligibility.warningMessage);
+      setVisibleSchoolLimit(9);
+      setSchoolTierFilter('ALL');
+      setHasGeneratedSchools(true);
+      setShowSuggestedSchools(true);
+      setIsAnalyzingSchoolsWithAI(false);
+      return;
+    }
+
     try {
       const res = await requestGeminiUniversityRecommendations({
         majorName: currentMajor.name,
         majorCode: currentMajor.codeTT09,
         comboCode: chosenCombo,
         candidateScore: candScore,
+        scores,
+        aptitudeScores,
+        comboSubjects: COMBINATION_SUBJECTS_MAP[chosenCombo?.toUpperCase() || ''],
         region: effectiveIsAll ? 'ALL' : (effectiveRegions.length === 1 ? effectiveRegions[0] : targetRegionFilter),
         selectedRegions: effectiveRegions,
         selectedProvince: effectiveProvince,
@@ -1424,7 +1461,9 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       gradebookSummary,
       maxTuitionMln: maxTuition ?? 400,
       selectedRegions,
-      chosenMajorName: currentMajor?.name
+      chosenMajorName: currentMajor?.name,
+      scores,
+      aptitudeScores
     })
       .then((enrichedPanorama) => {
         if (enrichedPanorama) {
@@ -1785,7 +1824,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       return true;
     });
 
-    if (!currentMajor) {
+    if (!currentMajor || !moetEligibility.eligibleForUniversity) {
       return { dream: [], target: [], safe: [], schools: [], hasScore: false, totalSchools: 0, matchingSchoolCount: 0, tuitionBenchmark: null };
     }
 
@@ -1881,7 +1920,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
       matchingSchoolCount: matchedByCode.size,
       tuitionBenchmark
     };
-  }, [currentMajor, selectedComboCode, topCombo, evaluatedCombos, expectedScoreInput, selectedRegions, selectedLocationFilter, isAllRegionsSelected, schoolSearchQuery, schoolMatchFilter, maxTuition]);
+  }, [currentMajor, selectedComboCode, topCombo, evaluatedCombos, expectedScoreInput, selectedRegions, selectedLocationFilter, isAllRegionsSelected, schoolSearchQuery, schoolMatchFilter, maxTuition, moetEligibility.eligibleForUniversity]);
 
   const suggestedSchoolCandidates = useMemo(
     () => stratifiedSchools.schools.filter((school) => school.hasMajorData).slice(0, 5),
@@ -1904,6 +1943,67 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
     setStep1Phase('holland');
     setStep1Node('holland-pick');
     setActiveTab('tab-major');
+  };
+
+  const renderMoetBlockedAlertBanner = () => {
+    if (moetEligibility.eligibleForUniversity) return null;
+    return (
+      <div
+        role="alert"
+        className="rounded-xl border-2 border-rose-500/80 bg-rose-950/75 p-4 sm:p-5 space-y-3 text-left shadow-lg"
+      >
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <div className="space-y-1.5 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm sm:text-base font-extrabold text-rose-200">
+                {moetEligibility.warningTitle}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-rose-900/90 border border-rose-400/50 text-[11px] font-mono font-bold text-rose-100">
+                {moetEligibility.regulationRef}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-rose-100 leading-relaxed font-medium">
+              {moetEligibility.warningMessage}
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-amber-400/50 bg-amber-950/50 p-3.5 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-mono font-bold uppercase text-amber-200">
+              Lộ trình thay thế phù hợp (Đã chặn gợi ý đỗ đại học)
+            </span>
+            {onNavigateToPathways && (
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.playUiClick();
+                  onNavigateToPathways();
+                }}
+                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer transition-colors"
+              >
+                Mở 05 Lao Động &amp; Phân Luồng →
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-amber-100 leading-relaxed">
+            {moetEligibility.alternativePathHint}
+          </p>
+          <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span className="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-400/40 text-amber-200">
+              Cao đẳng chính quy (70% thực hành)
+            </span>
+            <span className="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-400/40 text-amber-200">
+              Trung cấp &amp; Học nghề (NĐ 238/2025)
+            </span>
+            <span className="px-2 py-0.5 rounded bg-slate-900/80 border border-amber-400/40 text-amber-200">
+              Liên thông Đại học sau 2 năm
+            </span>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   if (hasMajorChoice === null) {
@@ -2604,6 +2704,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                       </div>
 
                       {/* TÓM TẮT ĐÁNH GIÁ HỒ SƠ TỪ AI NẾU CÓ */}
+                      {renderMoetBlockedAlertBanner()}
                       {geminiDiagnosis?.user_profile_summary && (
                         <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-500/30 text-xs sm:text-sm text-slate-200 leading-relaxed flex items-start gap-2.5">
                           <span className="text-base text-blue-400 mt-0.5">🧠</span>
@@ -2771,9 +2872,12 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                                           </span>
                                         </div>
 
-                                        <p className="text-sm text-slate-300 leading-relaxed font-sans">
-                                          {String(major.reason || '').replace(/(^|[\s,(/:–-])tiếng Anh\b/g, '$1Tiếng Anh')}
-                                        </p>
+                                        <ExpandableText
+                                          text={String(major.reason || '').replace(/(^|[\s,(/:–-])tiếng Anh\b/g, '$1Tiếng Anh')}
+                                          maxLines={2}
+                                          charThreshold={120}
+                                          className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans"
+                                        />
 
                                         {major.advantages && major.advantages.length > 0 && (
                                           <div className="space-y-1 pt-1 border-t border-slate-800">
@@ -4232,6 +4336,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
 
 
           {/* Combinations Comparison & Selection Table */}
+          {renderMoetBlockedAlertBanner()}
           <div className="p-5 rounded-2xl bg-[#0E1117] border border-slate-800 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
               <div>
@@ -4566,7 +4671,8 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
               </button>
             </div>
 
-            {!hasGeneratedSchools && !isAnalyzingSchoolsWithAI && (
+            {renderMoetBlockedAlertBanner()}
+            {!hasGeneratedSchools && !isAnalyzingSchoolsWithAI && moetEligibility.eligibleForUniversity && (
               <div className="rounded-xl border border-dashed border-slate-700 bg-[#141923]/75 p-4 text-sm text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span>
                   Chọn ngân sách học phí và khu vực học dự kiến ở trên, sau đó bấm nút <strong className="text-blue-300">Gợi ý trường</strong> để hệ thống đối chiếu danh sách trường cho ngành <strong className="text-white">{currentMajor?.name}</strong>.
@@ -4591,7 +4697,7 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
               </div>
             )}
 
-            {hasGeneratedSchools && (() => {
+            {hasGeneratedSchools && moetEligibility.eligibleForUniversity && (() => {
               const filteredAiSchools = aiGeneratedSchools.filter((s) => {
                 if (schoolTierFilter === 'ALL') return true;
                 if (schoolTierFilter === 'BUDGET_OK') return s.isBudgetFeasible;
@@ -4774,14 +4880,24 @@ export const Scientific4TabPortal: React.FC<Scientific4TabPortalProps> = ({
                               </div>
                             </div>
 
-                            <p className="mt-2 text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2 italic">
-                              &ldquo;{school.fitReason}&rdquo;
-                            </p>
+                            <div className="mt-2 border-t border-slate-800/80 pt-2">
+                              <ExpandableText
+                                text={`“${school.fitReason}”`}
+                                maxLines={2}
+                                charThreshold={120}
+                                className="text-xs text-slate-300 leading-relaxed italic"
+                              />
+                            </div>
 
                             {school.programHighlights && (
-                              <p className="text-[11px] text-blue-300 bg-blue-950/40 p-2 rounded-lg border border-blue-500/20">
-                                {school.programHighlights}
-                              </p>
+                              <div className="bg-blue-950/40 p-2 rounded-lg border border-blue-500/20">
+                                <ExpandableText
+                                  text={school.programHighlights}
+                                  maxLines={2}
+                                  charThreshold={110}
+                                  className="text-[11px] text-blue-300 leading-relaxed"
+                                />
+                              </div>
                             )}
                           </div>
 

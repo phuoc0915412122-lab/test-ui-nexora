@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import official2026ProgramEvidence from '../src/data/official2026ProgramEvidence.json' with { type: 'json' };
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
+import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
 
 const REQUEST_TIMEOUT_MS = 45_000;
 const DEEPSEEK_TIMEOUT_MS = 40_000;
@@ -573,6 +574,38 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
     ? Boolean(profile.major.name && profile.selectedCombination)
     : Boolean(profile.interests || profile.strengths || Object.keys(profile.scores).length || Object.keys(profile.aptitudeScores).length);
   if (!hasInput) return { status: 400, data: { success: false, code: type === 'schools' ? 'SCHOOL_PROFILE_INCOMPLETE' : 'PROFILE_REQUIRED', error: type === 'schools' ? 'Hãy chọn ngành và tổ hợp trước khi gợi ý trường.' : 'Hãy nhập sở thích, thế mạnh hoặc điểm số trước khi phân tích.' } };
+
+  const moetEligibility = evaluateMoetEligibility({
+    scores: profile.scores || {},
+    aptitudeScores: profile.aptitudeScores || {},
+    explicitComboScore: type === 'schools' ? (profile.calculatedSubjectScore ?? profile.userEnteredExpectedScore ?? null) : null
+  });
+  if (type === 'schools' && !moetEligibility.eligibleForUniversity) {
+    return {
+      status: 200,
+      data: {
+        success: true,
+        provider: 'moet-eligibility-guard',
+        analyzer: 'deterministic',
+        modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+        fromCache: false,
+        eligibleForUniversity: false,
+        moetEligibility,
+        analysis: {
+          headline: moetEligibility.warningTitle,
+          summary: `${moetEligibility.warningMessage} ${moetEligibility.alternativePathHint}`,
+          scoreAnalysis: moetEligibility.warningMessage,
+          budgetNote: moetEligibility.alternativePathHint,
+          recommendedSchools: [],
+          recommendedUniversities: [],
+          unverifiedCount: 0,
+          warnings: [moetEligibility.warningMessage, moetEligibility.alternativePathHint],
+          academicYear: year
+        }
+      }
+    };
+  }
+
   if (!resolveServerDeepSeekKey(env)) return failure(Object.assign(new Error('DEEPSEEK_NOT_CONFIGURED'), { status: 503 }), type, 0);
 
   const key = createHash('sha256').update(JSON.stringify({ type, year, profile })).digest('hex');

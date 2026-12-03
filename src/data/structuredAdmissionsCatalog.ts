@@ -17,6 +17,7 @@ import {
 } from '../services/careerCatalog';
 import { resolveAuditedCareerProspects } from '../services/careerProspectsService';
 import { getRegionFromProvinceCity } from '../services/unifiedSearchEngine';
+import { evaluateMoetEligibility } from '../utils/moetEligibility.js';
 
 export type SemesterKey = 'hk1_10' | 'hk2_10' | 'hk1_11' | 'hk2_11' | 'hk1_12' | 'hk2_12';
 
@@ -1471,6 +1472,8 @@ export function buildStructuredFuturePanorama(params: {
   chosenSchoolName?: string;
   chosenSchoolCode?: string;
   chosenTargetJob?: string;
+  scores?: Record<string, number | ''>;
+  aptitudeScores?: Record<string, number | ''>;
 }): FuturePanoramaReport {
   const name = (params.studentName || '').trim() || 'Học sinh NEXORA';
   const mbtiKey = (params.mbtiType || '').trim().toUpperCase();
@@ -2279,18 +2282,37 @@ export function buildStructuredFuturePanorama(params: {
     };
   })();
 
+  const panoramaMoet = evaluateMoetEligibility({
+    scores: params.scores || {},
+    aptitudeScores: params.aptitudeScores || {},
+    explicitComboScore:
+      typeof params.chosenScore === 'number' && Number.isFinite(params.chosenScore)
+        ? params.chosenScore
+        : (params.gradebookSummary.grade12ComboScore > 0 ? params.gradebookSummary.estimatedExamMidpoint : null)
+  });
+
   const futureTimeline = [
-    {
-      phase: 'Giai đoạn 1: Trước kỳ thi THPT',
-      title: `Khóa ${effectiveComboCode || 'tổ hợp'} & thi đa phương thức`,
-      actions: [
-        `Ôn trọng tâm tổ hợp ${effectiveComboCode || params.gradebookSummary.primaryComboCode} và ${supplementaryExamNote}.`,
-        `Sắp xếp NV hợp lý từ ${firstTargetSchool} tới điểm tựa an toàn ${firstSafeSchool}.`
-      ],
-      expectedOutcome: effectiveScore > 0
-        ? `Chạm mốc ${effectiveScore}/30 cho ngành ${activeMajorName || domainLabel}.`
-        : `Chốt tổ hợp ${effectiveComboCode || 'ưu thế'} & phương thức xét tuyển.`
-    },
+    !panoramaMoet.eligibleForUniversity
+      ? {
+          phase: 'Giai đoạn 1: Cảnh báo ngưỡng sàn TT 06/2026',
+          title: panoramaMoet.warningTitle,
+          actions: [
+            panoramaMoet.warningMessage,
+            panoramaMoet.alternativePathHint
+          ],
+          expectedOutcome: 'Đạt tối thiểu 15,0/30,0 (TT 06/2026) và không môn nào ≤ 1,0 trước khi xét tuyển Đại học.'
+        }
+      : {
+          phase: 'Giai đoạn 1: Trước kỳ thi THPT',
+          title: `Khóa ${effectiveComboCode || 'tổ hợp'} & thi đa phương thức`,
+          actions: [
+            `Ôn trọng tâm tổ hợp ${effectiveComboCode || params.gradebookSummary.primaryComboCode} và ${supplementaryExamNote}.`,
+            `Sắp xếp NV hợp lý từ ${firstTargetSchool} tới điểm tựa an toàn ${firstSafeSchool}.`
+          ],
+          expectedOutcome: effectiveScore > 0
+            ? `Chạm mốc ${effectiveScore}/30 cho ngành ${activeMajorName || domainLabel}.`
+            : `Chốt tổ hợp ${effectiveComboCode || 'ưu thế'} & phương thức xét tuyển.`
+        },
     {
       phase: 'Giai đoạn 2: Năm 1–2 Đại học',
       title: curriculumProfile.phase2Title,
@@ -2339,13 +2361,19 @@ export function buildStructuredFuturePanorama(params: {
     return `Xây kế hoạch khắc phục từng bước nhỏ đối với "${barrier}" gắn với kỹ năng cốt lõi của ngành ${activeMajorName || domainLabel}.`;
   })();
 
-  const immediateActions = [
-    effectiveScore > 0
-      ? `Chốt tổ hợp ${effectiveComboCode || params.gradebookSummary.primaryComboCode} (${effectiveScore}/30) và ${supplementaryExamNote}.`
-      : `Khóa tổ hợp ${effectiveComboCode || 'ưu thế'}, nhập đủ điểm học tập và ${supplementaryExamNote}.`,
-    barrierActionAdvice,
-    `Đối chiếu đề án tuyển sinh, học phí và tổ hợp ${effectiveComboCode || ''} của ${firstTargetSchool} trước khi đặt nguyện vọng.`
-  ];
+  const immediateActions = !panoramaMoet.eligibleForUniversity
+    ? [
+        panoramaMoet.warningMessage,
+        panoramaMoet.alternativePathHint,
+        barrierActionAdvice
+      ]
+    : [
+        effectiveScore > 0
+          ? `Chốt tổ hợp ${effectiveComboCode || params.gradebookSummary.primaryComboCode} (${effectiveScore}/30) và ${supplementaryExamNote}.`
+          : `Khóa tổ hợp ${effectiveComboCode || 'ưu thế'}, nhập đủ điểm học tập và ${supplementaryExamNote}.`,
+        barrierActionAdvice,
+        `Đối chiếu đề án tuyển sinh, học phí và tổ hợp ${effectiveComboCode || ''} của ${firstTargetSchool} trước khi đặt nguyện vọng.`
+      ];
 
   return {
     generatedBy: 'NEXORA 360° Career & Admissions Intelligence',
@@ -2393,13 +2421,29 @@ export function buildStructuredFuturePanorama(params: {
       budgetEvaluation,
       locationComparison
     },
-    universityTiers: {
-      safeGroup,
-      targetGroup,
-      reachGroup,
-      avoidWarnings
-    },
-    preferenceRoadmap,
+    universityTiers: (() => {
+      if (!panoramaMoet.eligibleForUniversity) {
+        return {
+          safeGroup: [],
+          targetGroup: [],
+          reachGroup: [],
+          avoidWarnings: [
+            {
+              schoolAndProgram: panoramaMoet.warningTitle,
+              benchmarkDisplay: 'Ngưỡng sàn ≥ 15,0/30,0 (TT 06/2026)',
+              reason: `${panoramaMoet.warningMessage} ${panoramaMoet.alternativePathHint}`
+            }
+          ]
+        };
+      }
+      return {
+        safeGroup,
+        targetGroup,
+        reachGroup,
+        avoidWarnings
+      };
+    })(),
+    preferenceRoadmap: panoramaMoet.eligibleForUniversity ? preferenceRoadmap : [],
     futureTimeline,
     immediateActions
   };

@@ -1653,6 +1653,71 @@ try {
     } else {
       ok('#85 6 foreign languages (D02–D06, DD2 across F01/F02_W2/F04_FTU/F06_HANU/F28_HB) & ContourTerrainCanvas (ambientCanvas, cachedRect, batched Float32Array, contain:strict) pass');
     }
+
+    // #86 34-province check (Nghị quyết 202/2025/QH15) & old-province search aliases
+    const VALID_PROVINCES_34 = new Set([
+      'TP. Hà Nội', 'TP. Huế', 'Cao Bằng', 'Điện Biên', 'Hà Tĩnh',
+      'Lai Châu', 'Lạng Sơn', 'Nghệ An', 'Quảng Ninh', 'Sơn La', 'Thanh Hóa',
+      'Tuyên Quang', 'Lào Cai', 'Thái Nguyên', 'Phú Thọ', 'Bắc Ninh',
+      'Hưng Yên', 'TP. Hải Phòng', 'Ninh Bình', 'Quảng Trị', 'TP. Đà Nẵng',
+      'Quảng Ngãi', 'Gia Lai', 'Khánh Hòa', 'Lâm Đồng', 'Đắk Lắk',
+      'TP. Hồ Chí Minh', 'Đồng Nai', 'Tây Ninh', 'TP. Cần Thơ', 'Vĩnh Long',
+      'Đồng Tháp', 'Cà Mau', 'An Giang',
+    ]);
+    const badProvinces34 = inst80.filter(i => !VALID_PROVINCES_34.has(i.verified_province_city));
+    const aliasBinhDinh = searchMod.resolveProvinceAlias('Bình Định');
+    const aliasSocTrang = searchMod.resolveProvinceAlias('Sóc Trăng');
+    const aliasHue = searchMod.resolveProvinceAlias('Thừa Thiên Huế');
+    const binhDinhHits = searchMod.searchInstitutions({ searchQuery: 'Bình Định' });
+    const socTrangHits = searchMod.searchInstitutions({ location: 'Sóc Trăng' });
+    if (
+      badProvinces34.length > 0 ||
+      aliasBinhDinh.province34 !== 'Gia Lai' ||
+      aliasSocTrang.province34 !== 'TP. Cần Thơ' ||
+      aliasHue.province34 !== 'TP. Huế' ||
+      !binhDinhHits.some(s => s.provinceAliasNote === '(nay thuộc Gia Lai)') ||
+      socTrangHits.length === 0
+    ) {
+      fail(`#86 34-province integrity failed: invalid=${badProvinces34.length}, binhDinh=${aliasBinhDinh.province34}, socTrang=${aliasSocTrang.province34}`);
+    } else {
+      ok('#86 34-province check passes: 100% of 02_institutions.json belong to NQ 202/2025 34-province list & old province aliases map cleanly');
+    }
+
+    // #86 Build 86 Curriculum, ExpandableText, Official Theme, Swatch Bar & Title checks
+    const curriculumBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/curriculumService.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const curriculumMod = await import('data:text/javascript;base64,' + Buffer.from(curriculumBundle.outputFiles[0].text).toString('base64'));
+    const tctCur = curriculumMod.getInstitutionCurriculum('TCT');
+    const bkaCur = curriculumMod.getInstitutionCurriculum('BKA');
+    const otherCur = curriculumMod.getInstitutionCurriculum('DTU');
+    const indexHtmlSrc = fs.readFileSync(path.join(nxRoot, 'index.html'), 'utf8');
+    const themeCtxSrc = fs.readFileSync(path.join(nxRoot, 'src/context/ThemeContext.tsx'), 'utf8');
+    const platformSrc86 = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
+    const sysVerSrc = fs.readFileSync(path.join(nxRoot, 'src/config/systemVersion.ts'), 'utf8');
+
+    if (
+      tctCur.faculties.length < 3 ||
+      !tctCur.allMajors.some(m => m.sourceLabel === 'Chính thức từ trường' && m.courses.length >= 10) ||
+      !bkaCur.allMajors.some(m => m.sourceLabel === 'Chính thức từ trường') ||
+      !otherCur.allMajors.some(m => m.sourceLabel === 'Khung chuẩn nhóm ngành Bộ GD&ĐT') ||
+      !indexHtmlSrc.includes('<title>NEXORA | Cổng Tra Cứu Tuyển Sinh Đại Học Việt Nam</title>') ||
+      !themeCtxSrc.includes("'official'") ||
+      !platformSrc86.includes('HeroUniversityBanner') ||
+      !platformSrc86.includes('Bảng màu đang sử dụng:') ||
+      !platformSrc86.includes('CurriculumPortalModule') ||
+      !platformSrc86.includes('ExpandableText') ||
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 86')
+    ) {
+      fail('#86 feature integration check failed (curriculum/theme/hero/swatches/expandable/version)');
+    } else {
+      ok('#86 Build #86 features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText & Build #86');
+    }
   }
 } catch (err) {
   fail(`ESBuild runtime audit error: ${err?.message || err}`);

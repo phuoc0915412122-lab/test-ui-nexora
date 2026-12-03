@@ -10,8 +10,7 @@ interface DataIntegrityModalProps {
 }
 
 export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, onClose }) => {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLightSurface: isLight } = useTheme();
 
   useEffect(() => {
     if (!isOpen) return;

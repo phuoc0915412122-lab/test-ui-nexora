@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NX NEXORA | Cố Vấn Hướng Nghiệp & Tuyển Sinh Đại Học 2027</title>
+    <title>NEXORA | Cổng Tra Cứu Tuyển Sinh Đại Học Việt Nam</title>
     <meta name="description" content="Nền tảng cố vấn hướng nghiệp và tính điểm xét tuyển 300 trường đại học Việt Nam theo mô hình ROOT-LOOP kết hợp trắc nghiệm Holland RIASEC, 204 tổ hợp môn và AI." />
     <meta name="keywords" content="hướng nghiệp 2027, chọn ngành đại học, trắc nghiệm holland, riasec, tính điểm xét tuyển đại học 2027, tra cứu tổ hợp môn, 300 trường đại học, học phí đại học" />
     <meta name="robots" content="index, follow" />
@@ -69,15 +69,21 @@
       (function () {
         try {
           var mode = localStorage.getItem('nexora_theme_mode');
+          var accent = localStorage.getItem('nexora_accent_color');
           var root = document.documentElement;
-          if (mode === 'dark') {
-            root.classList.add('dark');
-            root.classList.remove('light');
+          root.classList.remove('dark', 'light', 'official', 'light-classic', 'dark-classic');
+          if (mode === 'dark' || mode === 'dark-classic') {
+            root.classList.add('dark', 'dark-classic');
             root.style.colorScheme = 'dark';
-          } else {
-            root.classList.add('light');
-            root.classList.remove('dark');
+          } else if (mode === 'light' || mode === 'light-classic') {
+            root.classList.add('light', 'light-classic');
             root.style.colorScheme = 'light';
+          } else {
+            root.classList.add('light', 'official');
+            root.style.colorScheme = 'light';
+          }
+          if (accent && /^#[0-9A-Fa-f]{6}$/.test(accent)) {
+            root.style.setProperty('--nx-accent', accent.toUpperCase());
           }
         } catch (e) {}
       })();

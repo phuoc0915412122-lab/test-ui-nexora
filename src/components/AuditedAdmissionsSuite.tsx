@@ -125,8 +125,7 @@ const PriorityDecayCurveSvg: React.FC<{
   scaleMax: number;
   isCalculated: boolean;
 }> = ({ rawScore, basePriority, effectivePriority, scaleMax, isCalculated }) => {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLightSurface: isLight } = useTheme();
   const threshold = scaleMax * 0.75;
   const maxP = Math.max(basePriority, 0.75);
   const w = 320;

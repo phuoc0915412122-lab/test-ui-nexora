@@ -152,8 +152,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
   subtitle,
   className = '',
 }) => {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
+  const { isLightSurface: isLight } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [draggingCode, setDraggingCode] = useState<RiasecCode | null>(null);

@@ -14,7 +14,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { ALTERNATIVE_PATHS_DATA, OCCUPATIONS_DATA } from '../data/mockData';
-
+import { ExpandableText } from './ExpandableText';
 import { sfx } from '../services/soundEffects';
 
 interface AlternativePathsPlannerProps {
@@ -68,8 +68,8 @@ export const AlternativePathsPlanner: React.FC<AlternativePathsPlannerProps> = (
         <h2 className="font-syne font-black text-3xl sm:text-4xl text-[#ECEEF2]">
           Các Lộ Trình Thay Thế & Chiến Lược Dự Phòng
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-[#8E9BAE] max-w-3xl leading-relaxed">
-          Không đỗ đại học không đồng nghĩa với thất bại giáo dục. Một bản đồ hướng nghiệp hoàn chỉnh phải cho phép bạn chọn mục tiêu nghề nghiệp trước, rồi mở ra mọi con đường khả thi: Cao đẳng thực hành, học nghề tại doanh nghiệp, tích lũy mô-đun kỹ năng và liên thông đại học khi đã đi làm.
+        <p className="mt-2 text-xs sm:text-sm text-[#8E9BAE] max-w-2xl leading-relaxed">
+          Chọn mục tiêu nghề nghiệp trước, sau đó đối chiếu lộ trình Cao đẳng thực hành, đào tạo tại doanh nghiệp, chứng chỉ ngắn hạn và liên thông đại học.
         </p>
       </div>
 
@@ -84,9 +84,12 @@ export const AlternativePathsPlanner: React.FC<AlternativePathsPlannerProps> = (
             Chính sách Nhà nước
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-[#D8DFEB] leading-relaxed">
-          Theo <strong className="text-white">Quyết định 522/QĐ-TTg</strong> của Thủ tướng Chính phủ về <em>“Giáo dục hướng nghiệp và định hướng phân luồng học sinh trong giáo dục phổ thông giai đoạn 2018–2025, tầm nhìn sau 2025”</em>, lộ trình nghề nghiệp không đóng khung ở duy nhất cổng Đại học: học sinh THPT (mục tiêu 45%+) được khuyến khích phân luồng vào <strong className="text-emerald-300">Giáo dục nghề nghiệp (Trung cấp, Cao đẳng thực hành 70%)</strong> với chính sách miễn/giảm học phí theo Nghị định 238/2025/NĐ-CP và quyền <strong className="text-cyan-300">liên thông liên cấp lên Đại học</strong> ngay khi có bằng nghề và tích lũy tín chỉ chuẩn.
-        </p>
+        <ExpandableText
+          text="Theo Quyết định 522/QĐ-TTg của Thủ tướng Chính phủ về Giáo dục hướng nghiệp và phân luồng học sinh phổ thông, học sinh THPT (mục tiêu 45%+) được khuyến khích phân luồng vào Giáo dục nghề nghiệp (Trung cấp, Cao đẳng thực hành 70%) với chính sách miễn/giảm học phí theo Nghị định 238/2025/NĐ-CP và quyền liên thông liên cấp lên Đại học ngay khi có bằng nghề và tích lũy tín chỉ chuẩn."
+          maxLines={2}
+          charThreshold={140}
+          className="text-xs sm:text-sm text-[#D8DFEB] leading-relaxed"
+        />
       </div>
 
       {/* Realistic comparative paths overview with interactive selection */}
@@ -174,16 +177,26 @@ export const AlternativePathsPlanner: React.FC<AlternativePathsPlannerProps> = (
 
               <div className="space-y-2 text-xs">
                 <h5 className="font-semibold text-[#ECEEF2]">Lợi thế cạnh tranh ban đầu:</h5>
-                <p className="text-[#8E9BAE] leading-relaxed p-3.5 rounded-xl bg-[#121822]">
-                  {activePath.startingAdvantage}
-                </p>
+                <div className="p-3.5 rounded-xl bg-[#121822]">
+                  <ExpandableText
+                    text={activePath.startingAdvantage}
+                    maxLines={2}
+                    charThreshold={120}
+                    className="text-xs text-[#8E9BAE] leading-relaxed"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2 text-xs">
                 <h5 className="font-semibold text-[#7FAFA0]">Hệ số chuyển đổi & Cơ hội học tiếp (Liên thông):</h5>
-                <p className="text-[#ECEEF2] leading-relaxed p-3.5 rounded-xl bg-[#13221C] border border-[#7FAFA0]/20">
-                  {activePath.transferabilityIndex}
-                </p>
+                <div className="p-3.5 rounded-xl bg-[#13221C] border border-[#7FAFA0]/20">
+                  <ExpandableText
+                    text={activePath.transferabilityIndex}
+                    maxLines={2}
+                    charThreshold={120}
+                    className="text-xs text-[#ECEEF2] leading-relaxed"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2 text-xs">

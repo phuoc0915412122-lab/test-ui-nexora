@@ -105,6 +105,9 @@ import { PageTransitionShutter } from './PageTransitionShutter';
 import { CareerPathwayNavigator } from './CareerPathwayNavigator';
 import { Scientific4TabPortal } from './Scientific4TabPortal';
 import { SchoolDetailHero } from './SchoolDetailHero';
+import { HeroUniversityBanner } from './HeroUniversityBanner';
+import { ExpandableText } from './ExpandableText';
+import { CurriculumPortalModule } from './CurriculumPortalModule';
 import { useTheme } from '../context/ThemeContext';
 import { LaborAndPathwaysHubView } from './LaborAndPathwaysHubView';
 import { AIMajorSchoolAssistant } from './AIMajorSchoolAssistant';
@@ -256,6 +259,8 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
   onTriggerIntro,
   onOpenTestRunner
 }) => {
+  const { activeSwatches, isLightSurface, accentColor } = useTheme();
+  const [copiedSwatchHex, setCopiedSwatchHex] = useState<string | null>(null);
   const initialHashState = useMemo(() => parseHashRouteState(), []);
 
   // Navigation & Route states (initialized cleanly from URL hash)
@@ -1047,6 +1052,67 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Item 3: Dynamic Color Palette Swatch Bar right below NEXORA VIỆT NAM */}
+        <div
+          className={`max-w-7xl mx-auto mt-5 pt-4 border-t flex flex-wrap items-center gap-2 sm:gap-2.5 ${
+            isLightSurface ? 'border-slate-200' : 'border-[#262630]'
+          }`}
+          aria-label="Bảng màu đang sử dụng"
+        >
+          <span
+            className={`text-[11px] font-sans font-semibold mr-1 ${
+              isLightSurface ? 'text-slate-600' : 'text-slate-400'
+            }`}
+          >
+            Bảng màu đang sử dụng:
+          </span>
+          {activeSwatches.map((swatch) => {
+            const isCopied = copiedSwatchHex === swatch.hex;
+            return (
+              <button
+                key={`${swatch.role}-${swatch.hex}`}
+                type="button"
+                onClick={() => {
+                  try {
+                    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                      void navigator.clipboard.writeText(swatch.hex);
+                    }
+                  } catch {
+                    // ignore clipboard restrictions
+                  }
+                  setCopiedSwatchHex(swatch.hex);
+                  setTimeout(() => {
+                    setCopiedSwatchHex((prev) => (prev === swatch.hex ? null : prev));
+                  }, 1400);
+                }}
+                title={`Bấm để sao chép ${swatch.hex}`}
+                className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-sans transition-colors cursor-pointer ${
+                  isLightSurface
+                    ? 'bg-white border-slate-200 hover:border-[#0B66B2] text-slate-800'
+                    : 'bg-[#141821] border-[#2A303E] hover:border-blue-400 text-slate-200'
+                }`}
+              >
+                <span
+                  className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0"
+                  style={{ backgroundColor: swatch.hex }}
+                />
+                <span className="font-medium">{swatch.name}</span>
+                <span
+                  className="font-mono text-[11px] tabular-nums"
+                  style={{ color: isLightSurface ? accentColor : '#93C5FD' }}
+                >
+                  {swatch.hex}
+                </span>
+                {isCopied && (
+                  <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-semibold">
+                    Đã chép
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </footer>
 
       <BlueprintCommandPalette
@@ -1076,24 +1142,20 @@ const HomeView: React.FC<{
   onTriggerIntro?: () => void;
 }> = ({ stats, onNavigate, onOpenAIChat }) => {
   return (
-    <div className="space-y-6 pb-16">
-      <header className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 sm:pt-6">
-        <div className="px-1 py-0.5 sm:py-1.5">
-          <div className="space-y-1 sm:space-y-1.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#60A5FA]">
-              <span>NEXORA {ACTIVE_SEASON_YEAR}</span>
-              <span>·</span>
-              <span>{stats.totalSchools} TRƯỜNG ĐẠI HỌC</span>
-              <span>·</span>
-              <span>{stats.totalRecords.toLocaleString('vi-VN')} BẢN GHI NGÀNH XÉT TUYỂN</span>
-            </div>
-            <h1 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug">
-              Hệ Thống Cố Vấn Hướng Nghiệp &amp; Đối Chiếu Tuyển Sinh 300 Đại Học
-            </h1>
-            <p className="hidden sm:block text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Khám phá mật mã Holland RIASEC, MBTI và học bạ 6 học kỳ để định vị ngành học chuẩn Thông tư 06/2026 &amp; tìm trường phù hợp ngân sách.
-            </p>
+    <div className="space-y-5 pb-16">
+      <header className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 sm:pt-5 space-y-3">
+        <HeroUniversityBanner />
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#60A5FA]">
+            <span>NEXORA {ACTIVE_SEASON_YEAR}</span>
+            <span>·</span>
+            <span>{stats.totalSchools} TRƯỜNG ĐẠI HỌC</span>
+            <span>·</span>
+            <span>{stats.totalRecords.toLocaleString('vi-VN')} BẢN GHI NGÀNH XÉT TUYỂN</span>
           </div>
+          <span className="text-[11px] font-sans text-slate-400">
+            Đối chiếu Thông tư 06/2026/TT-BGDĐT · RIASEC &amp; 34 tỉnh/thành
+          </span>
         </div>
       </header>
 
@@ -1720,9 +1782,12 @@ const CombinationsCatalogView: React.FC<{
                       })}
                     </div>
 
-                    <p className="text-[11px] text-[#8E929F] line-clamp-2 leading-relaxed mt-2">
-                      {combo.description || `Tổ hợp xét tuyển gồm các môn ${combo.subjects.join(', ')}.`}
-                    </p>
+                    <ExpandableText
+                      text={combo.description || `Tổ hợp xét tuyển gồm các môn ${combo.subjects.join(', ')}.`}
+                      maxLines={2}
+                      charThreshold={100}
+                      className="text-[11px] text-[#8E929F] leading-relaxed mt-2"
+                    />
 
                     {/* Sample Schools in location */}
                     {sampleSchools.length > 0 && (
@@ -2906,6 +2971,9 @@ const MajorsExplorerView: React.FC<{
   onSelectMajor: (code: string) => void;
   onSelectSchool: (code: string) => void;
 }> = ({ onSelectMajor, onSelectSchool }) => {
+  const [explorerMode, setExplorerMode] = useState<'catalog' | 'curriculum'>('catalog');
+  const [curriculumSchoolCode, setCurriculumSchoolCode] = useState<string>('TCT');
+  const [curriculumMajorHint, setCurriculumMajorHint] = useState<string>('');
   const [selectedSector, setSelectedSector] = useState<string>('All');
   const [selectedCombo, setSelectedCombo] = useState<string>('All');
   const [searchMajor, setSearchMajor] = useState<string>('');
@@ -3054,21 +3122,56 @@ const MajorsExplorerView: React.FC<{
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       {/* Header */}
-      <div>
-        <div className="flex items-center gap-2 text-xs font-mono text-[#888888] mb-1">
-          <span>DANH MỤC {allAuditedMajors.length} NHÓM NGÀNH ({AUDITED_MAJOR_METHOD_SCORING_DB.length} CHỈ TIÊU)</span>
-          <span>·</span>
-          <span className="text-[#C6F135]">THÔNG TƯ 74/2026/TT-BGDĐT</span>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-mono text-[#888888] mb-1">
+            <span>DANH MỤC {allAuditedMajors.length} NHÓM NGÀNH ({AUDITED_MAJOR_METHOD_SCORING_DB.length} CHỈ TIÊU)</span>
+            <span>·</span>
+            <span className="text-[#C6F135]">THÔNG TƯ 74/2026/TT-BGDĐT</span>
+          </div>
+          <h1 className="text-2xl sm:text-4xl font-bold font-sans text-white">
+            Khám Phá Ngành Học &amp; Chương Trình Đào Tạo
+          </h1>
+          <p className="text-xs sm:text-sm text-[#999999] mt-1 max-w-2xl">
+            Tra cứu công thức xét tuyển, điểm chuẩn từng ngành hoặc xem khung học phần – tín chỉ chi tiết theo từng khoa/trường.
+          </p>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-bold font-sans text-white">
-          Khám Phá Ngành Học &amp; Điều Kiện Xét Tuyển
-        </h1>
-        <p className="text-xs sm:text-sm text-[#999999] mt-1 max-w-2xl">
-          Một ngành không dùng chung một công thức toàn quốc. Công thức điểm và điểm chuẩn gắn liền với từng trường và từng phương thức.
-        </p>
+
+        <div className="inline-flex items-center p-1 rounded-xl border border-[#262630] bg-[#121316] gap-1 shrink-0 self-start">
+          <button
+            type="button"
+            onClick={() => setExplorerMode('catalog')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              explorerMode === 'catalog'
+                ? 'bg-[#0B66B2] text-white'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            Danh mục Ngành
+          </button>
+          <button
+            type="button"
+            onClick={() => setExplorerMode('curriculum')}
+            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              explorerMode === 'curriculum'
+                ? 'bg-[#0B66B2] text-white'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            Chương trình đào tạo &amp; Học phần
+          </button>
+        </div>
       </div>
 
-      {/* Two Column Layout: Filter Panel Left & Majors List Right */}
+      {explorerMode === 'curriculum' ? (
+        <CurriculumPortalModule
+          schoolCode={curriculumSchoolCode}
+          initialMajorHint={curriculumMajorHint}
+          allowSchoolSwitch
+          onSchoolChange={(next) => setCurriculumSchoolCode(next)}
+        />
+      ) : (
+      /* Two Column Layout: Filter Panel Left & Majors List Right */
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Filter Panel */}
         <div className="lg:col-span-1 p-4 bg-[#121316] border border-[#262630] space-y-5 text-xs font-mono h-fit sticky top-28">
@@ -3203,6 +3306,18 @@ const MajorsExplorerView: React.FC<{
                   <div className="text-[10px] text-[#C6F135] max-w-[180px] text-right truncate">
                     {major.tuition}
                   </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCurriculumSchoolCode(major.schools[0] || 'TCT');
+                      setCurriculumMajorHint(major.name);
+                      setExplorerMode('curriculum');
+                    }}
+                    className="mt-1 px-2.5 py-1 rounded border border-[#0B66B2]/50 bg-[#0B66B2]/15 hover:bg-[#0B66B2] text-blue-300 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                  >
+                    Học phần &amp; CTĐT →
+                  </button>
                 </div>
               </div>
             ))}
@@ -3220,6 +3335,7 @@ const MajorsExplorerView: React.FC<{
           )}
         </div>
       </div>
+      )}
     </div>
   );
 };
@@ -3321,9 +3437,12 @@ const MajorDetailView: React.FC<{
             <p className="text-xs text-slate-200 leading-relaxed">
               <strong>Nơi làm việc:</strong> {careerProspects.employers.join(', ')}.
             </p>
-            <p className="text-[11px] text-slate-400 leading-relaxed">
-              {workConditions.workEnvironment}
-            </p>
+            <ExpandableText
+              text={workConditions.workEnvironment}
+              maxLines={2}
+              charThreshold={115}
+              className="text-[11px] text-slate-400 leading-relaxed"
+            />
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#0E0F14] border border-[#232634] space-y-2">
@@ -3333,7 +3452,12 @@ const MajorDetailView: React.FC<{
               <div className="text-slate-200">3–5 năm KN: <strong className="text-cyan-300">{careerProspects.salaryRange.midLevel}</strong></div>
               <div className="text-slate-200">Chuyên gia/QL: <strong className="text-[#C6F135]">{careerProspects.salaryRange.senior}</strong></div>
             </div>
-            <p className="text-[11px] text-slate-400 leading-relaxed">{careerProspects.prospectSummary}</p>
+            <ExpandableText
+              text={careerProspects.prospectSummary}
+              maxLines={2}
+              charThreshold={115}
+              className="text-[11px] text-slate-400 leading-relaxed"
+            />
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#0E0F14] border border-[#232634] space-y-2">
@@ -4144,9 +4268,14 @@ const UniversitiesListView: React.FC<{
                   <span className="font-bold tracking-tight truncate">{tuitionInfo.text}</span>
                 </div>
 
-                <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed pt-0.5">
-                  {uni.detailed_address_and_history}
-                </p>
+                <div className="pt-0.5">
+                  <ExpandableText
+                    text={uni.detailed_address_and_history}
+                    maxLines={2}
+                    charThreshold={100}
+                    className="text-[11px] text-slate-400 leading-relaxed"
+                  />
+                </div>
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#1e1f26] flex items-center justify-between gap-2 text-xs font-mono">
@@ -4295,11 +4424,10 @@ const UniversityProfileView: React.FC<{
   onCompareSchool: () => void;
   initialMajorSearch?: string;
   focusedCampusId?: string;
-  initialTab?: 'overview' | 'majors' | 'scoring' | 'cutoffs' | 'tuition' | 'campuses' | 'campus_life';
+  initialTab?: 'overview' | 'majors' | 'curriculum' | 'scoring' | 'cutoffs' | 'tuition' | 'campuses' | 'campus_life';
 }> = ({ schoolCode, isSaved, onToggleSave, onBack, onSelectCombo, onCalculateScore, onCompareSchool, initialMajorSearch, focusedCampusId, initialTab }) => {
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
-  const [profileTab, setProfileTab] = useState<'overview' | 'majors' | 'scoring' | 'cutoffs' | 'tuition' | 'campuses' | 'campus_life'>(
+  const { isLightSurface: isLight } = useTheme();
+  const [profileTab, setProfileTab] = useState<'overview' | 'majors' | 'curriculum' | 'scoring' | 'cutoffs' | 'tuition' | 'campuses' | 'campus_life'>(
     initialMajorSearch ? 'majors' : (initialTab || 'overview')
   );
   const [majorSearchQuery, setMajorSearchQuery] = useState(initialMajorSearch || '');
@@ -4495,11 +4623,12 @@ const UniversityProfileView: React.FC<{
           </div>
         )}
 
-        {/* 7 Tabs */}
+        {/* 8 Tabs */}
         <div className="border-t border-[#222536] pt-4 flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar">
           {[
             { id: 'overview', label: '1. Tổng quan' },
             { id: 'majors', label: schoolProgramSummary.tabProgramsLabel },
+            { id: 'curriculum', label: 'Học phần & CTĐT' },
             { id: 'scoring', label: '3. Cách tính điểm' },
             { id: 'cutoffs', label: '4. Điểm chuẩn' },
             { id: 'tuition', label: '5. Học phí' },
@@ -4960,6 +5089,14 @@ const UniversityProfileView: React.FC<{
             }}
           />
         </div>
+      )}
+
+      {/* Tab 2B: Học phần & CTĐT (Kiểu cổng CTĐT ĐH Cần Thơ) */}
+      {profileTab === 'curriculum' && (
+        <CurriculumPortalModule
+          schoolCode={school.code}
+          initialMajorHint={majorSearchQuery}
+        />
       )}
 
       {/* Tab 3: Cách tính điểm (Gom nhóm theo công thức thực tế, tránh lặp lại) */}

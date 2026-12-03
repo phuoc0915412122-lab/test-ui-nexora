@@ -143,4 +143,108 @@ const verifiedDb = await loadTsModule('src/data/verifiedAdmissionDatabase.ts');
   console.log('PASS 9: D08, X74 (Địa lý), Y01 (Tiếng Nhật), Q00 (HSA), DH2 & unique CA3/CA4 retrieved cleanly');
 }
 
+// 10. #86 MOET TT 06/2026/TT-BGDĐT University Eligibility Floor (Cases A, B, C, D)
+{
+  const engine = await loadTsModule('src/engine/careerDecisionEngine.ts');
+
+  // Case A: Toán = 4, Văn = 4 (no 3rd subject)
+  const caseA = engine.evaluateUniversityAdmissionsPlan({ scores: { math: 4, literature: 4 } });
+  assert.equal(caseA.eligibleForUniversity, false, 'Case A must block university');
+  assert.equal(caseA.recommendedUniversities.length, 0, 'Case A recommendedUniversities must be empty');
+  assert.ok(caseA.warningMessage.includes('06/2026/TT-BGDĐT') && caseA.warningMessage.includes('7,0'), `Case A warning mismatch: ${caseA.warningMessage}`);
+  const replyA = gemini.buildSmartAdvisorReply('Toán 4đ và Văn 4đ thì đỗ đại học trường nào?');
+  assert.ok(replyA.includes('06/2026/TT-BGDĐT') && !replyA.includes('Vừa sức (NV3–NV5)'), `Copilot Case A leaked university recommendations:\n${replyA}`);
+
+  // Case B: Toán = 4, Văn = 4, Anh = 4 (sum 12.0 < 15.0)
+  const caseB = engine.evaluateUniversityAdmissionsPlan({ scores: { math: 4, literature: 4, english: 4 } });
+  assert.equal(caseB.eligibleForUniversity, false, 'Case B must block university');
+  assert.equal(caseB.recommendedUniversities.length, 0, 'Case B recommendedUniversities must be empty');
+  const replyB = gemini.buildSmartAdvisorReply('Toán 4, Văn 4, Anh 4 gợi ý trường đại học');
+  assert.ok(replyB.includes('06/2026/TT-BGDĐT') && !replyB.includes('An toàn (NV chốt)'), `Copilot Case B leaked university recommendations:\n${replyB}`);
+
+  // Case C: Toán = 1, Văn = 8, Anh = 8 (sum 17.0, failing score <= 1.0)
+  const caseC = engine.evaluateUniversityAdmissionsPlan({ scores: { math: 1, literature: 8, english: 8 } });
+  assert.equal(caseC.eligibleForUniversity, false, 'Case C must block university due to failing score <= 1.0');
+  assert.equal(caseC.recommendedUniversities.length, 0, 'Case C recommendedUniversities must be empty');
+
+  // Case D: Toán = 6, Văn = 5, Anh = 5 (sum 16.0 >= 15.0, no failing score)
+  const caseD = engine.evaluateUniversityAdmissionsPlan({ scores: { math: 6, literature: 5, english: 5 } });
+  assert.equal(caseD.eligibleForUniversity, true, 'Case D must allow university');
+  assert.ok(caseD.recommendedUniversities.length > 0, 'Case D must return university recommendations');
+
+  console.log('PASS 10: MOET TT 06/2026 eligibility Cases A, B, C, D verified across engine & copilot');
+}
+
+// 11. Prefix/postfix Vietnamese subject-score parser + Panorama & sendAIChatMessage MOET block
+{
+  const moet = await import('../src/utils/moetEligibility.js');
+  const p1 = moet.parseSubjectScoresFromText('4đ toán 9đ văn');
+  assert.equal(p1.scores.math, 4, `Expected math=4 for "4đ toán 9đ văn", got ${JSON.stringify(p1.scores)}`);
+  assert.equal(p1.scores.literature, 9, `Expected literature=9 for "4đ toán 9đ văn", got ${JSON.stringify(p1.scores)}`);
+
+  const p2 = moet.parseSubjectScoresFromText('Toán 4,5đ Văn 9,0đ');
+  assert.equal(p2.scores.math, 4.5, `Expected math=4.5, got ${JSON.stringify(p2.scores)}`);
+  assert.equal(p2.scores.literature, 9, `Expected literature=9, got ${JSON.stringify(p2.scores)}`);
+
+  const p3 = moet.parseSubjectScoresFromText('Em được 4đ Toán, 4đ Văn muốn học CNTT');
+  assert.equal(p3.scores.math, 4);
+  assert.equal(p3.scores.literature, 4);
+  const eval3 = moet.evaluateMoetEligibility({ scores: p3.scores });
+  assert.equal(eval3.eligibleForUniversity, false);
+  assert.equal(eval3.reasonCode, 'INSUFFICIENT_2_SUBJECTS_MISSING_3RD');
+
+  const p4 = moet.parseSubjectScoresFromText('Toán = 4, Lý 5, 8đ Hóa');
+  assert.equal(p4.scores.math, 4);
+  assert.equal(p4.scores.physics, 5);
+  assert.equal(p4.scores.chemistry, 8);
+
+  const catalogMod = await loadTsModule('src/data/structuredAdmissionsCatalog.ts');
+  const panoBlocked = catalogMod.buildStructuredFuturePanorama({
+    studentName: 'Test MOET',
+    mbtiType: 'INTJ',
+    riasecScores: { R: 30, I: 45, A: 20, S: 25, E: 25, C: 30 },
+    careerInterests: 'CNTT',
+    careerStrengths: 'Toán',
+    careerWeaknesses: '',
+    gradebookSummary: {
+      primaryComboCode: 'A01',
+      primaryComboName: 'Toán - Lý - Anh',
+      grade12ComboScore: 0,
+      estimatedExamRange: [0, 0],
+      estimatedExamMidpoint: 0,
+      strongestSubjects: [],
+      weakestMandatoryNote: '',
+      seniorGrowthNote: '',
+      subjectRows: []
+    },
+    maxTuitionMln: 40,
+    selectedRegions: ['NAM'],
+    chosenMajorName: 'Công nghệ thông tin',
+    chosenMajorCode: '7480201',
+    scores: { math: 4, literature: 4 }
+  });
+  assert.equal(panoBlocked.preferenceRoadmap.length, 0, 'Panorama preferenceRoadmap must be empty when MOET blocked');
+  assert.equal(panoBlocked.universityTiers.safeGroup.length, 0, 'Panorama safeGroup must be empty');
+  assert.equal(panoBlocked.universityTiers.targetGroup.length, 0, 'Panorama targetGroup must be empty');
+  assert.equal(panoBlocked.universityTiers.reachGroup.length, 0, 'Panorama reachGroup must be empty');
+  assert.ok(
+    !panoBlocked.futureTimeline[0].actions.some((a) => a.includes('Sắp xếp NV hợp lý')),
+    `Panorama timeline[0] leaked NV advice: ${JSON.stringify(panoBlocked.futureTimeline[0])}`
+  );
+  assert.ok(
+    panoBlocked.immediateActions[0].includes('06/2026/TT-BGDĐT'),
+    `Panorama immediateActions[0] should warn TT 06/2026: ${panoBlocked.immediateActions[0]}`
+  );
+
+  const chatBlocked = await gemini.sendAIChatMessage(
+    [{ role: 'user', content: 'Nên chọn trường đại học nào?' }],
+    undefined,
+    { dossierContext: { subjectScores: { math: 4, literature: 4 } } }
+  );
+  assert.equal(chatBlocked.modelUsed, 'MOET TT 06/2026 Eligibility Guard');
+  assert.ok(chatBlocked.reply.includes('06/2026/TT-BGDĐT'));
+
+  console.log('PASS 11: Score parser prefix/postfix + Panorama & sendAIChatMessage MOET guard verified');
+}
+
 console.log('ALL COPILOT & COMBO SELF-TESTS PASSED.');

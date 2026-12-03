@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process'
 
 // Fallback site configuration so build works seamlessly in clean environments without .figma directory
 const siteConfiguration = {
-  title: "NX Nexora | Website Hỗ Trợ Hướng Nghiệp",
+  title: "NEXORA | Cổng Tra Cứu Tuyển Sinh Đại Học Việt Nam",
   description: "Bản thiết kế tổng thể nền tảng hướng nghiệp, lựa chọn ngành học và kết nối nhu cầu nhân lực Việt Nam theo mô hình rễ cây đa chiều (ROOT-LOOP).",
   language: "vi"
 }

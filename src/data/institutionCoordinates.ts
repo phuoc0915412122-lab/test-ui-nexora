@@ -44,61 +44,46 @@ interface ExactCampusSeed {
 }
 
 /**
- * Tọa độ trung tâm của 51 tỉnh/thành phố xuất hiện trong 02_institutions.json
+ * Tọa độ trung tâm của 34 đơn vị hành chính cấp tỉnh mới (Nghị quyết 202/2025/QH15, hiệu lực từ 01/07/2025)
  */
-export const PROVINCE_CENTROIDS_51: Record<string, { label: string; lat: number; lng: number }> = {
-  'an giang': { label: 'An Giang', lat: 10.3759, lng: 105.4185 },
-  'ba ria vung tau': { label: 'Bà Rịa – Vũng Tàu', lat: 10.4114, lng: 107.1362 },
-  'binh duong': { label: 'Bình Dương', lat: 10.9804, lng: 106.6519 },
-  'binh thuan': { label: 'Bình Thuận', lat: 10.9277, lng: 108.1017 },
-  'binh dinh': { label: 'Bình Định', lat: 13.7829, lng: 109.2196 },
-  'bac lieu': { label: 'Bạc Liêu', lat: 9.2940, lng: 105.7216 },
-  'bac giang': { label: 'Bắc Giang', lat: 21.2731, lng: 106.1946 },
-  'bac ninh': { label: 'Bắc Ninh', lat: 21.1861, lng: 106.0763 },
-  'ben tre': { label: 'Bến Tre', lat: 10.2434, lng: 106.3756 },
-  'can tho': { label: 'Cần Thơ', lat: 10.0371, lng: 105.7883 },
-  'gia lai': { label: 'Gia Lai', lat: 13.9833, lng: 108.0000 },
-  'ha giang': { label: 'Hà Giang', lat: 22.8233, lng: 104.9836 },
-  'ha nam': { label: 'Hà Nam', lat: 20.5435, lng: 105.9228 },
-  'ha noi': { label: 'Hà Nội', lat: 21.0285, lng: 105.8342 },
+export const PROVINCE_CENTROIDS_34: Record<string, { label: string; lat: number; lng: number }> = {
+  'ha noi': { label: 'TP. Hà Nội', lat: 21.0285, lng: 105.8342 },
+  'hue': { label: 'TP. Huế', lat: 16.4637, lng: 107.5909 },
+  'cao bang': { label: 'Cao Bằng', lat: 22.6657, lng: 106.2579 },
+  'dien bien': { label: 'Điện Biên', lat: 21.3860, lng: 103.0230 },
   'ha tinh': { label: 'Hà Tĩnh', lat: 18.3428, lng: 105.9057 },
-  'hung yen': { label: 'Hưng Yên', lat: 20.6464, lng: 106.0511 },
-  'hai duong': { label: 'Hải Dương', lat: 20.9373, lng: 106.3146 },
-  'hai phong': { label: 'Hải Phòng', lat: 20.8449, lng: 106.6881 },
-  'hau giang': { label: 'Hậu Giang', lat: 9.7845, lng: 105.4701 },
-  'khanh hoa': { label: 'Khánh Hòa', lat: 12.2388, lng: 109.1967 },
-  'kien giang': { label: 'Kiên Giang', lat: 10.0125, lng: 105.0809 },
-  'kon tum': { label: 'Kon Tum', lat: 14.3497, lng: 108.0005 },
-  'long an': { label: 'Long An', lat: 10.5359, lng: 106.4137 },
-  'lao cai': { label: 'Lào Cai', lat: 22.4809, lng: 103.9755 },
-  'lam dong': { label: 'Lâm Đồng', lat: 11.9404, lng: 108.4583 },
-  'nam dinh': { label: 'Nam Định', lat: 20.4388, lng: 106.1621 },
+  'lai chau': { label: 'Lai Châu', lat: 22.3964, lng: 103.4582 },
+  'lang son': { label: 'Lạng Sơn', lat: 21.8537, lng: 106.7615 },
   'nghe an': { label: 'Nghệ An', lat: 18.6796, lng: 105.6813 },
-  'ninh binh': { label: 'Ninh Bình', lat: 20.2506, lng: 105.9745 },
-  'ninh thuan': { label: 'Ninh Thuận', lat: 11.5675, lng: 108.9882 },
-  'phu tho': { label: 'Phú Thọ', lat: 21.3227, lng: 105.4019 },
-  'phu yen': { label: 'Phú Yên', lat: 13.0955, lng: 109.3209 },
-  'quang binh': { label: 'Quảng Bình', lat: 17.4676, lng: 106.6223 },
-  'quang nam': { label: 'Quảng Nam', lat: 15.5736, lng: 108.4740 },
-  'quang ngai': { label: 'Quảng Ngãi', lat: 15.1214, lng: 108.8044 },
   'quang ninh': { label: 'Quảng Ninh', lat: 20.9599, lng: 107.0425 },
-  'quang tri': { label: 'Quảng Trị', lat: 16.8163, lng: 107.1003 },
   'son la': { label: 'Sơn La', lat: 21.3256, lng: 103.9188 },
-  'ho chi minh': { label: 'TP. Hồ Chí Minh', lat: 10.7769, lng: 106.7009 },
   'thanh hoa': { label: 'Thanh Hóa', lat: 19.8067, lng: 105.7852 },
-  'thai binh': { label: 'Thái Bình', lat: 20.4463, lng: 106.3366 },
-  'thai nguyen': { label: 'Thái Nguyên', lat: 21.5928, lng: 105.8442 },
-  'hue': { label: 'Thừa Thiên Huế', lat: 16.4637, lng: 107.5909 },
-  'tien giang': { label: 'Tiền Giang', lat: 10.3600, lng: 106.3600 },
-  'tra vinh': { label: 'Trà Vinh', lat: 9.9347, lng: 106.3453 },
   'tuyen quang': { label: 'Tuyên Quang', lat: 21.8233, lng: 105.2140 },
-  'vinh long': { label: 'Vĩnh Long', lat: 10.2537, lng: 105.9722 },
-  'vinh phuc': { label: 'Vĩnh Phúc', lat: 21.3089, lng: 105.6049 },
-  'da nang': { label: 'Đà Nẵng', lat: 16.0544, lng: 108.2022 },
+  'lao cai': { label: 'Lào Cai', lat: 22.4809, lng: 103.9755 },
+  'thai nguyen': { label: 'Thái Nguyên', lat: 21.5928, lng: 105.8442 },
+  'phu tho': { label: 'Phú Thọ', lat: 21.3227, lng: 105.4019 },
+  'bac ninh': { label: 'Bắc Ninh', lat: 21.1861, lng: 106.0763 },
+  'hung yen': { label: 'Hưng Yên', lat: 20.6464, lng: 106.0511 },
+  'hai phong': { label: 'TP. Hải Phòng', lat: 20.8449, lng: 106.6881 },
+  'ninh binh': { label: 'Ninh Bình', lat: 20.2506, lng: 105.9745 },
+  'quang tri': { label: 'Quảng Trị', lat: 16.8163, lng: 107.1003 },
+  'da nang': { label: 'TP. Đà Nẵng', lat: 16.0544, lng: 108.2022 },
+  'quang ngai': { label: 'Quảng Ngãi', lat: 15.1214, lng: 108.8044 },
+  'gia lai': { label: 'Gia Lai', lat: 13.9833, lng: 108.0000 },
+  'khanh hoa': { label: 'Khánh Hòa', lat: 12.2388, lng: 109.1967 },
+  'lam dong': { label: 'Lâm Đồng', lat: 11.9404, lng: 108.4583 },
   'dak lak': { label: 'Đắk Lắk', lat: 12.6667, lng: 108.0378 },
+  'ho chi minh': { label: 'TP. Hồ Chí Minh', lat: 10.7769, lng: 106.7009 },
   'dong nai': { label: 'Đồng Nai', lat: 10.9574, lng: 106.8427 },
-  'dong thap': { label: 'Đồng Tháp', lat: 10.4560, lng: 105.6331 }
+  'tay ninh': { label: 'Tây Ninh', lat: 11.3100, lng: 106.0983 },
+  'can tho': { label: 'TP. Cần Thơ', lat: 10.0371, lng: 105.7883 },
+  'vinh long': { label: 'Vĩnh Long', lat: 10.2537, lng: 105.9722 },
+  'dong thap': { label: 'Đồng Tháp', lat: 10.4560, lng: 105.6331 },
+  'ca mau': { label: 'Cà Mau', lat: 9.1768, lng: 105.1524 },
+  'an giang': { label: 'An Giang', lat: 10.3759, lng: 105.4185 },
 };
+
+export const PROVINCE_CENTROIDS_51 = PROVINCE_CENTROIDS_34;
 
 /**
  * Tọa độ thực tế xác minh cho 13 trường đa cơ sở + nhóm trường trọng điểm toàn quốc
@@ -109,7 +94,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'FPT_HA_NOI',
       campusName: 'Đại học FPT — Cơ sở Hòa Lạc (Hà Nội)',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Khu Giáo dục và Đào tạo, Khu Công nghệ cao Hòa Lạc, Km29 Đại lộ Thăng Long, Thạch Thất, Hà Nội',
       lat: 21.0133,
       lng: 105.5270,
@@ -127,7 +112,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'FPT_DA_NANG',
       campusName: 'Đại học FPT — Phân hiệu Đà Nẵng',
-      province: 'Đà Nẵng',
+      province: 'TP. Đà Nẵng',
       address: 'Khu đô thị công nghệ FPT Đà Nẵng, P. Hòa Hải, Q. Ngũ Hành Sơn, TP. Đà Nẵng',
       lat: 15.9689,
       lng: 108.2609,
@@ -136,7 +121,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'FPT_CAN_THO',
       campusName: 'Đại học FPT — Phân hiệu Cần Thơ',
-      province: 'Cần Thơ',
+      province: 'TP. Cần Thơ',
       address: 'Số 600 Nguyễn Văn Cừ nối dài, P. An Bình, Q. Ninh Kiều, TP. Cần Thơ',
       lat: 10.0124,
       lng: 105.7324,
@@ -145,7 +130,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'FPT_QUY_NHON',
       campusName: 'Đại học FPT — Phân hiệu Quy Nhơn (Bình Định)',
-      province: 'Bình Định',
+      province: 'Gia Lai',
       address: 'Khu đô thị mới An Phú Thịnh, P. Nhơn Bình & P. Đống Đa, TP. Quy Nhơn, Bình Định',
       lat: 13.8041,
       lng: 109.2192,
@@ -165,7 +150,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'RMU_HA_NOI',
       campusName: 'Đại học RMIT Việt Nam — Cơ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Tòa nhà Handi Resco, 521 Kim Mã, Q. Ba Đình, Hà Nội',
       lat: 21.0309,
       lng: 105.8141,
@@ -185,7 +170,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'KTS_CAN_THO',
       campusName: 'ĐH Kiến trúc TP.HCM — Cơ sở Cần Thơ',
-      province: 'Cần Thơ',
+      province: 'TP. Cần Thơ',
       address: 'Khu đô thị mới Hưng Phú, Q. Cái Răng, TP. Cần Thơ',
       lat: 10.0177,
       lng: 105.7812,
@@ -205,7 +190,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'NTH_HA_NOI',
       campusName: 'Trường ĐH Ngoại thương — Trụ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: '91 Phố Chùa Láng, Láng Thượng, Đống Đa, Hà Nội',
       lat: 21.0232,
       lng: 105.8054,
@@ -234,7 +219,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'YHB_HA_NOI',
       campusName: 'Trường ĐH Y Hà Nội — Trụ sở chính',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Số 1 Tôn Thất Tùng, Trung Tự, Đống Đa, Hà Nội',
       lat: 21.0031,
       lng: 105.8304,
@@ -254,7 +239,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'SPH_HA_NOI',
       campusName: 'Trường ĐH Sư phạm Hà Nội — Trụ sở chính',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: '136 Xuân Thủy, Dịch Vọng Hậu, Cầu Giấy, Hà Nội',
       lat: 21.0369,
       lng: 105.7834,
@@ -263,7 +248,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'SPH_HA_NAM',
       campusName: 'Trường ĐH Sư phạm Hà Nội — Phân hiệu Hà Nam',
-      province: 'Hà Nam',
+      province: 'Ninh Bình',
       address: 'Khu Đại học Nam Cao, TP. Phủ Lý, Hà Nam',
       lat: 20.5698,
       lng: 105.9154,
@@ -274,7 +259,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'LPH_HA_NOI',
       campusName: 'Trường ĐH Luật Hà Nội — Trụ sở chính',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: '87 Nguyễn Chí Thanh, Thành Công, Đống Đa, Hà Nội',
       lat: 21.0239,
       lng: 105.8093,
@@ -314,7 +299,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'KMA_HA_NOI',
       campusName: 'Học viện Kỹ thuật Mật mã — Trụ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: '141 Chiến Thắng, Tân Triều, Thanh Trì, Hà Nội',
       lat: 20.9808,
       lng: 105.7962,
@@ -334,7 +319,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'DKK_NAM_DINH',
       campusName: 'ĐH Kinh tế Kỹ thuật Công nghiệp — Cơ sở Nam Định',
-      province: 'Nam Định',
+      province: 'Ninh Bình',
       address: '353 Trần Hưng Đạo, TP. Nam Định, tỉnh Nam Định',
       lat: 20.4227,
       lng: 106.1678,
@@ -343,7 +328,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'DKK_HA_NOI',
       campusName: 'ĐH Kinh tế Kỹ thuật Công nghiệp — Cơ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: '456 Minh Khai, Vĩnh Tuy, Hai Bà Trưng, Hà Nội',
       lat: 20.9961,
       lng: 105.8620,
@@ -354,7 +339,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'LCH_HA_NOI',
       campusName: 'Học viện Chính sách & Phát triển / Cơ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Khu đô thị Nam An Khánh, Hoài Đức, Hà Nội',
       lat: 21.0038,
       lng: 105.7165,
@@ -383,7 +368,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'DCA_HA_NOI',
       campusName: 'ĐH Tài chính - Quản trị Kinh doanh — Cơ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Khu vực Long Biên / Gia Lâm, Hà Nội',
       lat: 21.0285,
       lng: 105.8842,
@@ -403,7 +388,7 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
     {
       campusId: 'DDA_HA_NOI',
       campusName: 'ĐH Công nghệ Đông Á — Cơ sở Hà Nội',
-      province: 'Hà Nội',
+      province: 'TP. Hà Nội',
       address: 'Tòa nhà Polyco, Đường Trịnh Văn Bô, Nam Từ Liêm, Hà Nội',
       lat: 21.0398,
       lng: 105.7470,
@@ -412,26 +397,26 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
   ],
 
   // === NHÓM TRƯỜNG TRỌNG ĐIỂM QUỐC GIA ===
-  BKA: [{ campusId: 'BKA_MAIN', campusName: 'Đại học Bách khoa Hà Nội', province: 'Hà Nội', address: 'Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội', lat: 21.0073, lng: 105.8431, isPrimaryCampus: true }],
-  KHA: [{ campusId: 'KHA_MAIN', campusName: 'Đại học Kinh tế Quốc dân', province: 'Hà Nội', address: '207 Giải Phóng, Hai Bà Trưng, Hà Nội', lat: 21.0001, lng: 105.8425, isPrimaryCampus: true }],
-  QHI: [{ campusId: 'QHI_MAIN', campusName: 'ĐH Công nghệ — ĐHQGHN (UET)', province: 'Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0381, lng: 105.7827, isPrimaryCampus: true }],
-  QHT: [{ campusId: 'QHT_MAIN', campusName: 'ĐH Khoa học Tự nhiên — ĐHQGHN (HUS)', province: 'Hà Nội', address: '334 Nguyễn Trãi, Thanh Xuân, Hà Nội', lat: 20.9963, lng: 105.8080, isPrimaryCampus: true }],
-  QHX: [{ campusId: 'QHX_MAIN', campusName: 'ĐH KHXH&NV — ĐHQGHN (USSH)', province: 'Hà Nội', address: '336 Nguyễn Trãi, Thanh Xuân, Hà Nội', lat: 20.9958, lng: 105.8065, isPrimaryCampus: true }],
-  QHF: [{ campusId: 'QHF_MAIN', campusName: 'ĐH Ngoại ngữ — ĐHQGHN (ULIS)', province: 'Hà Nội', address: 'Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội', lat: 21.0397, lng: 105.7812, isPrimaryCampus: true }],
-  QHL: [{ campusId: 'QHL_MAIN', campusName: 'Trường ĐH Luật — ĐHQGHN', province: 'Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0372, lng: 105.7819, isPrimaryCampus: true }],
-  QHE: [{ campusId: 'QHE_MAIN', campusName: 'Trường ĐH Kinh tế — ĐHQGHN (UEB)', province: 'Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0376, lng: 105.7845, isPrimaryCampus: true }],
-  BVH: [{ campusId: 'BVH_MAIN', campusName: 'Học viện Công nghệ Bưu chính Viễn thông', province: 'Hà Nội', address: 'Km10 Nguyễn Trãi, Hà Đông, Hà Nội', lat: 20.9806, lng: 105.7874, isPrimaryCampus: true }],
-  HTC: [{ campusId: 'HTC_MAIN', campusName: 'Học viện Tài chính', province: 'Hà Nội', address: '58 Lê Văn Hiến, Bắc Từ Liêm, Hà Nội', lat: 21.0764, lng: 105.7747, isPrimaryCampus: true }],
-  NHH: [{ campusId: 'NHH_MAIN', campusName: 'Học viện Ngân hàng', province: 'Hà Nội', address: '12 Chùa Bộc, Đống Đa, Hà Nội', lat: 21.0087, lng: 105.8286, isPrimaryCampus: true }],
-  TMU: [{ campusId: 'TMU_MAIN', campusName: 'Trường ĐH Thương mại', province: 'Hà Nội', address: '79 Hồ Tùng Mậu, Cầu Giấy, Hà Nội', lat: 21.0365, lng: 105.7746, isPrimaryCampus: true }],
-  HQT: [{ campusId: 'HQT_MAIN', campusName: 'Học viện Ngoại giao', province: 'Hà Nội', address: '69 Chùa Láng, Đống Đa, Hà Nội', lat: 21.0226, lng: 105.8045, isPrimaryCampus: true }],
-  HBT: [{ campusId: 'HBT_MAIN', campusName: 'Học viện Báo chí và Tuyên truyền', province: 'Hà Nội', address: '36 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0362, lng: 105.7897, isPrimaryCampus: true }],
-  GHA: [{ campusId: 'GHA_MAIN', campusName: 'Trường ĐH Giao thông Vận tải (Hà Nội)', province: 'Hà Nội', address: 'Số 3 Cầu Giấy, Đống Đa, Hà Nội', lat: 21.0281, lng: 105.8034, isPrimaryCampus: true }],
-  KTA: [{ campusId: 'KTA_MAIN', campusName: 'Trường ĐH Kiến trúc Hà Nội', province: 'Hà Nội', address: 'Km10 Nguyễn Trãi, Hà Đông, Hà Nội', lat: 20.9803, lng: 105.7894, isPrimaryCampus: true }],
-  DCN: [{ campusId: 'DCN_MAIN', campusName: 'Trường ĐH Công nghiệp Hà Nội', province: 'Hà Nội', address: '298 Cầu Diễn, Bắc Từ Liêm, Hà Nội', lat: 21.0537, lng: 105.7351, isPrimaryCampus: true }],
-  PKA: [{ campusId: 'PKA_MAIN', campusName: 'Trường ĐH Phenikaa', province: 'Hà Nội', address: 'Yên Nghĩa, Hà Đông, Hà Nội', lat: 20.9626, lng: 105.7486, isPrimaryCampus: true }],
-  DTL: [{ campusId: 'DTL_MAIN', campusName: 'Trường ĐH Thăng Long', province: 'Hà Nội', address: 'Nghiêm Xuân Yêm, Hoàng Mai, Hà Nội', lat: 20.9756, lng: 105.8154, isPrimaryCampus: true }],
-  VIN: [{ campusId: 'VIN_MAIN', campusName: 'Trường ĐH VinUni', province: 'Hà Nội', address: 'KĐT Vinhomes Ocean Park, Gia Lâm, Hà Nội', lat: 20.9885, lng: 105.9457, isPrimaryCampus: true }],
+  BKA: [{ campusId: 'BKA_MAIN', campusName: 'Đại học Bách khoa Hà Nội', province: 'TP. Hà Nội', address: 'Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội', lat: 21.0073, lng: 105.8431, isPrimaryCampus: true }],
+  KHA: [{ campusId: 'KHA_MAIN', campusName: 'Đại học Kinh tế Quốc dân', province: 'TP. Hà Nội', address: '207 Giải Phóng, Hai Bà Trưng, Hà Nội', lat: 21.0001, lng: 105.8425, isPrimaryCampus: true }],
+  QHI: [{ campusId: 'QHI_MAIN', campusName: 'ĐH Công nghệ — ĐHQGHN (UET)', province: 'TP. Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0381, lng: 105.7827, isPrimaryCampus: true }],
+  QHT: [{ campusId: 'QHT_MAIN', campusName: 'ĐH Khoa học Tự nhiên — ĐHQGHN (HUS)', province: 'TP. Hà Nội', address: '334 Nguyễn Trãi, Thanh Xuân, Hà Nội', lat: 20.9963, lng: 105.8080, isPrimaryCampus: true }],
+  QHX: [{ campusId: 'QHX_MAIN', campusName: 'ĐH KHXH&NV — ĐHQGHN (USSH)', province: 'TP. Hà Nội', address: '336 Nguyễn Trãi, Thanh Xuân, Hà Nội', lat: 20.9958, lng: 105.8065, isPrimaryCampus: true }],
+  QHF: [{ campusId: 'QHF_MAIN', campusName: 'ĐH Ngoại ngữ — ĐHQGHN (ULIS)', province: 'TP. Hà Nội', address: 'Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội', lat: 21.0397, lng: 105.7812, isPrimaryCampus: true }],
+  QHL: [{ campusId: 'QHL_MAIN', campusName: 'Trường ĐH Luật — ĐHQGHN', province: 'TP. Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0372, lng: 105.7819, isPrimaryCampus: true }],
+  QHE: [{ campusId: 'QHE_MAIN', campusName: 'Trường ĐH Kinh tế — ĐHQGHN (UEB)', province: 'TP. Hà Nội', address: '144 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0376, lng: 105.7845, isPrimaryCampus: true }],
+  BVH: [{ campusId: 'BVH_MAIN', campusName: 'Học viện Công nghệ Bưu chính Viễn thông', province: 'TP. Hà Nội', address: 'Km10 Nguyễn Trãi, Hà Đông, Hà Nội', lat: 20.9806, lng: 105.7874, isPrimaryCampus: true }],
+  HTC: [{ campusId: 'HTC_MAIN', campusName: 'Học viện Tài chính', province: 'TP. Hà Nội', address: '58 Lê Văn Hiến, Bắc Từ Liêm, Hà Nội', lat: 21.0764, lng: 105.7747, isPrimaryCampus: true }],
+  NHH: [{ campusId: 'NHH_MAIN', campusName: 'Học viện Ngân hàng', province: 'TP. Hà Nội', address: '12 Chùa Bộc, Đống Đa, Hà Nội', lat: 21.0087, lng: 105.8286, isPrimaryCampus: true }],
+  TMU: [{ campusId: 'TMU_MAIN', campusName: 'Trường ĐH Thương mại', province: 'TP. Hà Nội', address: '79 Hồ Tùng Mậu, Cầu Giấy, Hà Nội', lat: 21.0365, lng: 105.7746, isPrimaryCampus: true }],
+  HQT: [{ campusId: 'HQT_MAIN', campusName: 'Học viện Ngoại giao', province: 'TP. Hà Nội', address: '69 Chùa Láng, Đống Đa, Hà Nội', lat: 21.0226, lng: 105.8045, isPrimaryCampus: true }],
+  HBT: [{ campusId: 'HBT_MAIN', campusName: 'Học viện Báo chí và Tuyên truyền', province: 'TP. Hà Nội', address: '36 Xuân Thủy, Cầu Giấy, Hà Nội', lat: 21.0362, lng: 105.7897, isPrimaryCampus: true }],
+  GHA: [{ campusId: 'GHA_MAIN', campusName: 'Trường ĐH Giao thông Vận tải (Hà Nội)', province: 'TP. Hà Nội', address: 'Số 3 Cầu Giấy, Đống Đa, Hà Nội', lat: 21.0281, lng: 105.8034, isPrimaryCampus: true }],
+  KTA: [{ campusId: 'KTA_MAIN', campusName: 'Trường ĐH Kiến trúc Hà Nội', province: 'TP. Hà Nội', address: 'Km10 Nguyễn Trãi, Hà Đông, Hà Nội', lat: 20.9803, lng: 105.7894, isPrimaryCampus: true }],
+  DCN: [{ campusId: 'DCN_MAIN', campusName: 'Trường ĐH Công nghiệp Hà Nội', province: 'TP. Hà Nội', address: '298 Cầu Diễn, Bắc Từ Liêm, Hà Nội', lat: 21.0537, lng: 105.7351, isPrimaryCampus: true }],
+  PKA: [{ campusId: 'PKA_MAIN', campusName: 'Trường ĐH Phenikaa', province: 'TP. Hà Nội', address: 'Yên Nghĩa, Hà Đông, Hà Nội', lat: 20.9626, lng: 105.7486, isPrimaryCampus: true }],
+  DTL: [{ campusId: 'DTL_MAIN', campusName: 'Trường ĐH Thăng Long', province: 'TP. Hà Nội', address: 'Nghiêm Xuân Yêm, Hoàng Mai, Hà Nội', lat: 20.9756, lng: 105.8154, isPrimaryCampus: true }],
+  VIN: [{ campusId: 'VIN_MAIN', campusName: 'Trường ĐH VinUni', province: 'TP. Hà Nội', address: 'KĐT Vinhomes Ocean Park, Gia Lâm, Hà Nội', lat: 20.9885, lng: 105.9457, isPrimaryCampus: true }],
   BUV: [{ campusId: 'BUV_MAIN', campusName: 'Trường ĐH Anh Quốc Việt Nam (BUV)', province: 'Hưng Yên', address: 'KĐT Ecopark, Văn Giang, Hưng Yên', lat: 20.9602, lng: 105.9325, isPrimaryCampus: true }],
 
   // TP.HCM & Phía Nam
@@ -452,33 +437,33 @@ export const EXACT_CAMPUS_COORDINATES: Record<string, ExactCampusSeed[]> = {
   NTT: [{ campusId: 'NTT_MAIN', campusName: 'Trường ĐH Nguyễn Tất Thành', province: 'TP. Hồ Chí Minh', address: '300A Nguyễn Tất Thành, Quận 4, TP. Hồ Chí Minh', lat: 10.7611, lng: 106.7103, isPrimaryCampus: true }],
 
   // Cần Thơ, Đà Nẵng, Huế, Hải Phòng & Vùng
-  TCT: [{ campusId: 'TCT_MAIN', campusName: 'Đại học Cần Thơ', province: 'Cần Thơ', address: 'Khu II, Đường 3/2, P. Xuân Khánh, Q. Ninh Kiều, TP. Cần Thơ', lat: 10.0299, lng: 105.7706, isPrimaryCampus: true }],
-  YCT: [{ campusId: 'YCT_MAIN', campusName: 'Trường ĐH Y Dược Cần Thơ', province: 'Cần Thơ', address: '179 Nguyễn Văn Cừ, P. An Khánh, Q. Ninh Kiều, TP. Cần Thơ', lat: 10.0338, lng: 105.7555, isPrimaryCampus: true }],
+  TCT: [{ campusId: 'TCT_MAIN', campusName: 'Đại học Cần Thơ', province: 'TP. Cần Thơ', address: 'Khu II, Đường 3/2, P. Xuân Khánh, Q. Ninh Kiều, TP. Cần Thơ', lat: 10.0299, lng: 105.7706, isPrimaryCampus: true }],
+  YCT: [{ campusId: 'YCT_MAIN', campusName: 'Trường ĐH Y Dược Cần Thơ', province: 'TP. Cần Thơ', address: '179 Nguyễn Văn Cừ, P. An Khánh, Q. Ninh Kiều, TP. Cần Thơ', lat: 10.0338, lng: 105.7555, isPrimaryCampus: true }],
   QSA: [{ campusId: 'QSA_MAIN', campusName: 'Trường ĐH An Giang — ĐHQG-HCM', province: 'An Giang', address: '18 Ung Văn Khiêm, P. Đông Xuyên, TP. Long Xuyên, An Giang', lat: 10.3712, lng: 105.4328, isPrimaryCampus: true }],
-  DDK: [{ campusId: 'DDK_MAIN', campusName: 'Trường ĐH Bách khoa — ĐH Đà Nẵng', province: 'Đà Nẵng', address: '54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng', lat: 16.0738, lng: 108.1499, isPrimaryCampus: true }],
-  DDQ: [{ campusId: 'DDQ_MAIN', campusName: 'Trường ĐH Kinh tế — ĐH Đà Nẵng', province: 'Đà Nẵng', address: '71 Ngũ Hành Sơn, Ngũ Hành Sơn, Đà Nẵng', lat: 16.0468, lng: 108.2392, isPrimaryCampus: true }],
-  DDS: [{ campusId: 'DDS_MAIN', campusName: 'Trường ĐH Sư phạm — ĐH Đà Nẵng', province: 'Đà Nẵng', address: '459 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng', lat: 16.0617, lng: 108.1592, isPrimaryCampus: true }],
-  DTU: [{ campusId: 'DTU_MAIN', campusName: 'Đại học Duy Tân', province: 'Đà Nẵng', address: '254 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng', lat: 16.0602, lng: 108.2096, isPrimaryCampus: true }],
-  DHS: [{ campusId: 'DHS_MAIN', campusName: 'Trường ĐH Sư phạm — ĐH Huế', province: 'Thừa Thiên Huế', address: '34 Lê Lợi, Phú Hội, TP. Huế', lat: 16.4673, lng: 107.5892, isPrimaryCampus: true }],
-  DHY: [{ campusId: 'DHY_MAIN', campusName: 'Trường ĐH Y - Dược — ĐH Huế', province: 'Thừa Thiên Huế', address: '06 Ngô Quyền, Vĩnh Ninh, TP. Huế', lat: 16.4586, lng: 107.5877, isPrimaryCampus: true }],
-  HHP: [{ campusId: 'HHP_MAIN', campusName: 'Trường ĐH Hàng hải Việt Nam', province: 'Hải Phòng', address: '484 Lạch Tray, Lê Chân, Hải Phòng', lat: 20.8364, lng: 106.6945, isPrimaryCampus: true }],
-  YHP: [{ campusId: 'YHP_MAIN', campusName: 'Trường ĐH Y Dược Hải Phòng', province: 'Hải Phòng', address: '72A Nguyễn Bỉnh Khiêm, Ngô Quyền, Hải Phòng', lat: 20.8482, lng: 106.7061, isPrimaryCampus: true }],
+  DDK: [{ campusId: 'DDK_MAIN', campusName: 'Trường ĐH Bách khoa — ĐH Đà Nẵng', province: 'TP. Đà Nẵng', address: '54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng', lat: 16.0738, lng: 108.1499, isPrimaryCampus: true }],
+  DDQ: [{ campusId: 'DDQ_MAIN', campusName: 'Trường ĐH Kinh tế — ĐH Đà Nẵng', province: 'TP. Đà Nẵng', address: '71 Ngũ Hành Sơn, Ngũ Hành Sơn, Đà Nẵng', lat: 16.0468, lng: 108.2392, isPrimaryCampus: true }],
+  DDS: [{ campusId: 'DDS_MAIN', campusName: 'Trường ĐH Sư phạm — ĐH Đà Nẵng', province: 'TP. Đà Nẵng', address: '459 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng', lat: 16.0617, lng: 108.1592, isPrimaryCampus: true }],
+  DTU: [{ campusId: 'DTU_MAIN', campusName: 'Đại học Duy Tân', province: 'TP. Đà Nẵng', address: '254 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng', lat: 16.0602, lng: 108.2096, isPrimaryCampus: true }],
+  DHS: [{ campusId: 'DHS_MAIN', campusName: 'Trường ĐH Sư phạm — ĐH Huế', province: 'TP. Huế', address: '34 Lê Lợi, Phú Hội, TP. Huế', lat: 16.4673, lng: 107.5892, isPrimaryCampus: true }],
+  DHY: [{ campusId: 'DHY_MAIN', campusName: 'Trường ĐH Y - Dược — ĐH Huế', province: 'TP. Huế', address: '06 Ngô Quyền, Vĩnh Ninh, TP. Huế', lat: 16.4586, lng: 107.5877, isPrimaryCampus: true }],
+  HHP: [{ campusId: 'HHP_MAIN', campusName: 'Trường ĐH Hàng hải Việt Nam', province: 'TP. Hải Phòng', address: '484 Lạch Tray, Lê Chân, Hải Phòng', lat: 20.8364, lng: 106.6945, isPrimaryCampus: true }],
+  YHP: [{ campusId: 'YHP_MAIN', campusName: 'Trường ĐH Y Dược Hải Phòng', province: 'TP. Hải Phòng', address: '72A Nguyễn Bỉnh Khiêm, Ngô Quyền, Hải Phòng', lat: 20.8482, lng: 106.7061, isPrimaryCampus: true }],
 
   // Công an & Quân đội (CAND & BQP)
-  ANH: [{ campusId: 'ANH_MAIN', campusName: 'Học viện An ninh Nhân dân', province: 'Hà Nội', address: '125 Trần Phú, Văn Quán, Hà Đông, Hà Nội', lat: 20.9794, lng: 105.7885, isPrimaryCampus: true }],
-  CSH: [{ campusId: 'CSH_MAIN', campusName: 'Học viện Cảnh sát Nhân dân', province: 'Hà Nội', address: 'P. Cổ Nhuế 2, Bắc Từ Liêm, Hà Nội', lat: 21.0706, lng: 105.7689, isPrimaryCampus: true }],
-  HCA: [{ campusId: 'HCA_MAIN', campusName: 'Học viện Chính trị Công an Nhân dân', province: 'Hà Nội', address: 'Tiên Dược, Sóc Sơn, Hà Nội', lat: 21.2481, lng: 105.8470, isPrimaryCampus: true }],
-  PCH: [{ campusId: 'PCH_MAIN', campusName: 'Trường ĐH Phòng cháy Chữa cháy (Hà Nội)', province: 'Hà Nội', address: '243 Khuất Duy Tiến, Thanh Xuân, Hà Nội', lat: 20.9969, lng: 105.7982, isPrimaryCampus: true }],
+  ANH: [{ campusId: 'ANH_MAIN', campusName: 'Học viện An ninh Nhân dân', province: 'TP. Hà Nội', address: '125 Trần Phú, Văn Quán, Hà Đông, Hà Nội', lat: 20.9794, lng: 105.7885, isPrimaryCampus: true }],
+  CSH: [{ campusId: 'CSH_MAIN', campusName: 'Học viện Cảnh sát Nhân dân', province: 'TP. Hà Nội', address: 'P. Cổ Nhuế 2, Bắc Từ Liêm, Hà Nội', lat: 21.0706, lng: 105.7689, isPrimaryCampus: true }],
+  HCA: [{ campusId: 'HCA_MAIN', campusName: 'Học viện Chính trị Công an Nhân dân', province: 'TP. Hà Nội', address: 'Tiên Dược, Sóc Sơn, Hà Nội', lat: 21.2481, lng: 105.8470, isPrimaryCampus: true }],
+  PCH: [{ campusId: 'PCH_MAIN', campusName: 'Trường ĐH Phòng cháy Chữa cháy (Hà Nội)', province: 'TP. Hà Nội', address: '243 Khuất Duy Tiến, Thanh Xuân, Hà Nội', lat: 20.9969, lng: 105.7982, isPrimaryCampus: true }],
   HCB: [{ campusId: 'HCB_MAIN', campusName: 'Trường ĐH Kỹ thuật - Hậu cần CAND', province: 'Bắc Ninh', address: 'Thị trấn Hồ, TX. Thuận Thành, Bắc Ninh', lat: 21.0518, lng: 106.0853, isPrimaryCampus: true }],
   ANS: [{ campusId: 'ANS_MAIN', campusName: 'Trường ĐH An ninh Nhân dân (Phía Nam)', province: 'TP. Hồ Chí Minh', address: 'Km18 Xa lộ Hà Nội, P. Linh Trung, TP. Thủ Đức, TP. Hồ Chí Minh', lat: 10.8655, lng: 106.7924, isPrimaryCampus: true }],
   CSS: [{ campusId: 'CSS_MAIN', campusName: 'Trường ĐH Cảnh sát Nhân dân (Phía Nam)', province: 'TP. Hồ Chí Minh', address: '36 Nguyễn Hữu Thọ, Tân Phong, Quận 7, TP. Hồ Chí Minh', lat: 10.7336, lng: 106.7019, isPrimaryCampus: true }],
   PCS: [{ campusId: 'PCS_MAIN', campusName: 'Trường ĐH PCCC — Cơ sở phía Nam (Đồng Nai)', province: 'Đồng Nai', address: 'Xã An Phước, Long Thành, Đồng Nai', lat: 10.8065, lng: 106.9422, isPrimaryCampus: true }],
-  KQH: [{ campusId: 'KQH_MAIN', campusName: 'Học viện Kỹ thuật Quân sự', province: 'Hà Nội', address: '236 Hoàng Quốc Việt, Bắc Từ Liêm, Hà Nội', lat: 21.0468, lng: 105.7862, isPrimaryCampus: true }],
-  YQH: [{ campusId: 'YQH_MAIN', campusName: 'Học viện Quân y', province: 'Hà Nội', address: '160 Phùng Hưng, Phúc La, Hà Đông, Hà Nội', lat: 20.9675, lng: 105.7867, isPrimaryCampus: true }],
-  SKD: [{ campusId: 'SKD_MAIN', campusName: 'Trường ĐH Sân khấu - Điện ảnh Hà Nội', province: 'Hà Nội', address: 'Khu Văn hóa Nghệ thuật, Mai Dịch, Cầu Giấy, Hà Nội', lat: 21.0389, lng: 105.7712, isPrimaryCampus: true }],
+  KQH: [{ campusId: 'KQH_MAIN', campusName: 'Học viện Kỹ thuật Quân sự', province: 'TP. Hà Nội', address: '236 Hoàng Quốc Việt, Bắc Từ Liêm, Hà Nội', lat: 21.0468, lng: 105.7862, isPrimaryCampus: true }],
+  YQH: [{ campusId: 'YQH_MAIN', campusName: 'Học viện Quân y', province: 'TP. Hà Nội', address: '160 Phùng Hưng, Phúc La, Hà Đông, Hà Nội', lat: 20.9675, lng: 105.7867, isPrimaryCampus: true }],
+  SKD: [{ campusId: 'SKD_MAIN', campusName: 'Trường ĐH Sân khấu - Điện ảnh Hà Nội', province: 'TP. Hà Nội', address: 'Khu Văn hóa Nghệ thuật, Mai Dịch, Cầu Giấy, Hà Nội', lat: 21.0389, lng: 105.7712, isPrimaryCampus: true }],
   DSD: [{ campusId: 'DSD_MAIN', campusName: 'Trường ĐH Sân khấu - Điện ảnh TP.HCM', province: 'TP. Hồ Chí Minh', address: '125 Cống Quỳnh, Quận 1, TP. Hồ Chí Minh', lat: 10.7681, lng: 106.6889, isPrimaryCampus: true }],
   NVS: [{ campusId: 'NVS_MAIN', campusName: 'Nhạc viện TP.HCM', province: 'TP. Hồ Chí Minh', address: '112 Nguyễn Du, Bến Thành, Quận 1, TP. Hồ Chí Minh', lat: 10.7747, lng: 106.6952, isPrimaryCampus: true }],
-  NVH: [{ campusId: 'NVH_MAIN', campusName: 'Học viện Âm nhạc Quốc gia Việt Nam', province: 'Hà Nội', address: '77 Hào Nam, Đống Đa, Hà Nội', lat: 21.0252, lng: 105.8257, isPrimaryCampus: true }]
+  NVH: [{ campusId: 'NVH_MAIN', campusName: 'Học viện Âm nhạc Quốc gia Việt Nam', province: 'TP. Hà Nội', address: '77 Hào Nam, Đống Đa, Hà Nội', lat: 21.0252, lng: 105.8257, isPrimaryCampus: true }]
 };
 
 function resolveCategory(inst: (typeof AUDITED_INSTITUTIONS_300)[number], isPrimaryCampus: boolean): CampusCategory {
@@ -490,10 +475,10 @@ function resolveCategory(inst: (typeof AUDITED_INSTITUTIONS_300)[number], isPrim
 
 function resolveCentroid(provinceName: string): { label: string; lat: number; lng: number } {
   const key = normalizeProvinceKey(provinceName);
-  if (key && PROVINCE_CENTROIDS_51[key]) {
-    return PROVINCE_CENTROIDS_51[key];
+  if (key && PROVINCE_CENTROIDS_34[key]) {
+    return PROVINCE_CENTROIDS_34[key];
   }
-  return PROVINCE_CENTROIDS_51['ha noi'];
+  return PROVINCE_CENTROIDS_34['ha noi'];
 }
 
 function applyGoldenAngleJitter(lat: number, lng: number, slotIndex: number): { lat: number; lng: number } {

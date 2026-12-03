@@ -1,0 +1,676 @@
+{
+  "version": "2026.1",
+  "officialSchools": {
+    "TCT": {
+      "schoolName": "Đại học Cần Thơ",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://www.ctu.edu.vn/dao-tao/chuong-trinh-dao-tao.html",
+      "faculties": [
+        {
+          "facultyId": "TCT_CICT",
+          "facultyName": "Trường Công nghệ thông tin và Truyền thông",
+          "majors": [
+            {
+              "majorCode": "7480201",
+              "majorName": "Công nghệ thông tin",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 146,
+              "courses": [
+                { "code": "CT101", "name": "Lập trình căn bản A", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Ngôn ngữ lập trình C/C++, cấu trúc điều khiển, hàm, mảng, con trỏ và tập tin." },
+                { "code": "TN001", "name": "Vi - Tích phân A1", "credits": 3, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Giới hạn, đạo hàm, vi phân và tích phân hàm một biến phục vụ kỹ thuật." },
+                { "code": "TN010", "name": "Xác suất thống kê", "credits": 3, "semester": 2, "group": "Đại cương", "prereq": "TN001", "desc": "Không gian xác suất, biến ngẫu nhiên, ước lượng và kiểm định giả thuyết thống kê." },
+                { "code": "CT172", "name": "Toán rời rạc", "credits": 4, "semester": 2, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Logic mệnh đề, vị từ, tập hợp, quan hệ, đồ thị và cây ứng dụng trong khoa học máy tính." },
+                { "code": "CT173", "name": "Kiến trúc máy tính", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "CT101", "desc": "Biểu diễn dữ liệu, mạch logic số, tập lệnh MIPS và tổ chức bộ xử lý." },
+                { "code": "CT177", "name": "Cấu trúc dữ liệu", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CT101", "desc": "Danh sách, ngăn xếp, hàng đợi, cây nhị phân tìm kiếm, cây cân bằng và bảng băm." },
+                { "code": "CT176", "name": "Lập trình hướng đối tượng", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CT101", "desc": "Lớp, đóng gói, kế thừa, đa hình và thiết kế hướng đối tượng bằng Java/C++." },
+                { "code": "CT174", "name": "Phân tích và thiết kế thuật toán", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT177", "desc": "Độ phức tạp thuật toán, chia để trị, tham lam, quy hoạch động và quay lui." },
+                { "code": "CT180", "name": "Cơ sở dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT177", "desc": "Mô hình ER, đại số quan hệ, chuẩn hóa lược đồ và ngôn ngữ truy vấn SQL." },
+                { "code": "CT112", "name": "Mạng máy tính", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT173", "desc": "Mô hình TCP/IP, giao thức HTTP, DNS, định tuyến IP và lập trình socket." },
+                { "code": "CT178", "name": "Nguyên lý hệ điều hành", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT173", "desc": "Quản lý tiến trình, luồng, đồng bộ hóa, cấp phát bộ nhớ và hệ thống tập tin." },
+                { "code": "CT190", "name": "Nhập môn Trí tuệ nhân tạo", "credits": 2, "semester": 5, "group": "Chuyên ngành", "prereq": "CT174", "desc": "Tìm kiếm heuristic, biểu diễn tri thức, suy diễn logic và học máy cơ bản." },
+                { "code": "CT275", "name": "Công nghệ Web", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CT180", "desc": "HTML5, CSS3, JavaScript, kiến trúc ứng dụng Web phía máy khách và máy chủ." },
+                { "code": "CT222", "name": "An toàn hệ thống", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT112", "desc": "Mật mã học ứng dụng, xác thực, tường lửa và phòng chống lỗ hổng phần mềm." },
+                { "code": "CT296", "name": "Phân tích và thiết kế hệ thống thông tin", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT180", "desc": "Phân tích yêu cầu, biểu đồ UML và thiết kế kiến trúc hệ thống thông tin." },
+                { "code": "CT240", "name": "Nguyên lý xây dựng phần mềm", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT176", "desc": "Quy trình Agile/Scrum, kiểm thử phần mềm và quản lý cấu hình dự án." },
+                { "code": "CT466", "name": "Niên luận Công nghệ thông tin", "credits": 3, "semester": 7, "group": "Chuyên ngành", "prereq": "CT275", "desc": "Xây dựng đề tài ứng dụng hoàn chỉnh theo nhóm dưới hướng dẫn giảng viên." },
+                { "code": "CT474", "name": "Thực tập thực tế - CNTT", "credits": 4, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Thực tập quy trình phát triển và vận hành hệ thống tại doanh nghiệp công nghệ." },
+                { "code": "CT594", "name": "Luận văn tốt nghiệp - CNTT", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "CT466", "desc": "Nghiên cứu khoa học hoặc thiết kế giải pháp công nghệ và bảo vệ trước hội đồng." }
+              ]
+            },
+            {
+              "majorCode": "7480103",
+              "majorName": "Kỹ thuật phần mềm",
+              "programType": "Chất lượng cao",
+              "totalCreditsTarget": 146,
+              "courses": [
+                { "code": "CT101", "name": "Lập trình căn bản A", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Tư duy giải thuật và kỹ năng lập trình cấu trúc chuẩn." },
+                { "code": "CT172", "name": "Toán rời rạc", "credits": 4, "semester": 2, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Cơ sở toán học cho tin học và lý thuyết đồ thị." },
+                { "code": "CT177", "name": "Cấu trúc dữ liệu", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CT101", "desc": "Cài đặt và phân tích các cấu trúc dữ liệu cốt lõi." },
+                { "code": "CT176", "name": "Lập trình hướng đối tượng", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CT101", "desc": "Thiết kế lớp, mẫu thiết kế (Design Patterns) cơ bản." },
+                { "code": "CT180", "name": "Cơ sở dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT177", "desc": "Thiết kế CSDL quan hệ, giao dịch và tối ưu truy vấn." },
+                { "code": "CT240", "name": "Nguyên lý xây dựng phần mềm", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CT176", "desc": "Quy trình phát triển phần mềm chuyên nghiệp và CI/CD." },
+                { "code": "CT242", "name": "Kiến trúc và thiết kế phần mềm", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CT240", "desc": "Microservices, Clean Architecture và đánh giá chất lượng kiến trúc." },
+                { "code": "CT243", "name": "Đảm bảo chất lượng và kiểm thử phần mềm", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT240", "desc": "Unit test, integration test, kiểm thử tự động và quản lý lỗi." },
+                { "code": "CT244", "name": "Bảo trì phần mềm", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT242", "desc": "Tái cấu trúc mã nguồn, quản lý nợ kỹ thuật và nâng cấp hệ thống." },
+                { "code": "CT245", "name": "Tương tác người máy", "credits": 2, "semester": 6, "group": "Chuyên ngành", "prereq": "CT275", "desc": "Nguyên lý thiết kế giao diện người dùng (UI/UX) và đánh giá khả dụng." },
+                { "code": "CT449", "name": "Phát triển ứng dụng Web", "credits": 3, "semester": 7, "group": "Chuyên ngành", "prereq": "CT275", "desc": "Xây dựng ứng dụng Web hiện đại với REST API và SPA framework." },
+                { "code": "CT484", "name": "Phát triển ứng dụng trên thiết bị di động", "credits": 3, "semester": 7, "group": "Chuyên ngành", "prereq": "CT176", "desc": "Phát triển ứng dụng di động đa nền tảng Android/iOS." },
+                { "code": "CT593", "name": "Luận văn tốt nghiệp - KTPM", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 120 TC", "desc": "Thiết kế, kiểm thử và triển khai sản phẩm phần mềm quy mô hoàn chỉnh." }
+              ]
+            },
+            {
+              "majorCode": "7480202",
+              "majorName": "An toàn thông tin",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 146,
+              "courses": [
+                { "code": "CT101", "name": "Lập trình căn bản A", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Lập trình C/C++ làm nền tảng phân tích bộ nhớ và mã nguồn." },
+                { "code": "CT112", "name": "Mạng máy tính", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CT173", "desc": "Giao thức mạng, phân tích gói tin và định tuyến." },
+                { "code": "CT222", "name": "An toàn hệ thống", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CT112", "desc": "Củng cố an toàn hệ điều hành, quản trị quyền và dịch vụ mạng." },
+                { "code": "CT223", "name": "Quản lý dự án phần mềm", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CT180", "desc": "Lập kế hoạch, đánh giá rủi ro và điều phối dự án CNTT." },
+                { "code": "CT335", "name": "Thiết kế và cài đặt mạng", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CT112", "desc": "VLAN, VPN, chuyển mạch lớp 3 và hạ tầng mạng doanh nghiệp." },
+                { "code": "CT481", "name": "Mật mã học và an toàn dữ liệu", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT172", "desc": "Mã hóa đối xứng, bất đối xứng RSA/ECC, hàm băm và chữ ký số." },
+                { "code": "CT482", "name": "Phát hiện và phòng chống xâm nhập mạng", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CT222", "desc": "IDS/IPS, phân tích log SIEM và điều tra sự cố an ninh mạng." },
+                { "code": "CT483", "name": "Kiểm thử xâm nhập hệ thống Web", "credits": 3, "semester": 7, "group": "Chuyên ngành", "prereq": "CT275", "desc": "Đánh giá OWASP Top 10, SQL Injection, XSS và vá lỗ hổng bảo mật." },
+                { "code": "CT596", "name": "Luận văn tốt nghiệp - ATTT", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 120 TC", "desc": "Xây dựng giải pháp bảo vệ hệ thống hoặc nghiên cứu phân tích mã độc." }
+              ]
+            }
+          ]
+        },
+        {
+          "facultyId": "TCT_ECO",
+          "facultyName": "Trường Kinh tế",
+          "majors": [
+            {
+              "majorCode": "7340101",
+              "majorName": "Quản trị kinh doanh",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 135,
+              "courses": [
+                { "code": "KT101", "name": "Kinh tế vi mô 1", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Cung cầu thị trường, hành vi người tiêu dùng và cấu trúc cạnh tranh." },
+                { "code": "KT102", "name": "Kinh tế vĩ mô 1", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "KT101", "desc": "Tổng sản phẩm quốc nội, lạm phát, chính sách tài khóa và tiền tệ." },
+                { "code": "KT103", "name": "Quản trị học", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Chức năng hoạch định, tổ chức, lãnh đạo và kiểm soát doanh nghiệp." },
+                { "code": "KT105", "name": "Nguyên lý kế toán", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hệ thống tài khoản, ghi sổ kép và lập báo cáo tài chính cơ bản." },
+                { "code": "KT118", "name": "Marketing căn bản", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "KT103", "desc": "Nghiên cứu thị trường, phân khúc, định vị và chiến lược 4P." },
+                { "code": "KT212", "name": "Quản trị tài chính", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "KT105", "desc": "Giá trị thời gian của tiền, chi phí vốn và thẩm định dự án đầu tư." },
+                { "code": "KT215", "name": "Quản trị nguồn nhân lực", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "KT103", "desc": "Hoạch định nhân sự, tuyển dụng, đánh giá KPI và đãi ngộ." },
+                { "code": "KT314", "name": "Quản trị chiến lược", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "KT212", "desc": "Phân tích môi trường cạnh tranh, ma trận SWOT/BCG và thực thi chiến lược." },
+                { "code": "KT499", "name": "Luận văn tốt nghiệp - QTKD", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Phân tích thực trạng và đề xuất giải pháp quản trị tại doanh nghiệp thực tế." }
+              ]
+            },
+            {
+              "majorCode": "7340201",
+              "majorName": "Tài chính - Ngân hàng",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 135,
+              "courses": [
+                { "code": "KT101", "name": "Kinh tế vi mô 1", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Phân tích quyết định kinh tế của hộ gia đình và doanh nghiệp." },
+                { "code": "KT106", "name": "Lý thuyết tài chính - tiền tệ", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "KT102", "desc": "Cung cầu tiền tệ, lãi suất, ngân hàng trung ương và hệ thống tài chính." },
+                { "code": "KT212", "name": "Quản trị tài chính", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "KT105", "desc": "Cơ cấu vốn doanh nghiệp, quản trị vốn lưu động và cổ tức." },
+                { "code": "KT320", "name": "Nghiệp vụ ngân hàng thương mại", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "KT106", "desc": "Huy động vốn, cấp tín dụng, thanh toán quốc tế và quản trị rủi ro." },
+                { "code": "KT325", "name": "Thị trường chứng khoán", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "KT212", "desc": "Định giá cổ phiếu, trái phiếu, phái sinh và quản lý danh mục đầu tư." },
+                { "code": "KT332", "name": "Thanh toán quốc tế", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "KT320", "desc": "Thư tín dụng (L/C), nhờ thu, chuyển tiền SWIFT và UCP 600." },
+                { "code": "KT498", "name": "Luận văn tốt nghiệp - TCNH", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Nghiên cứu định lượng hoạt động tín dụng, đầu tư hoặc rủi ro tài chính." }
+              ]
+            }
+          ]
+        },
+        {
+          "facultyId": "TCT_ENG",
+          "facultyName": "Trường Bách khoa",
+          "majors": [
+            {
+              "majorCode": "7520201",
+              "majorName": "Kỹ thuật điện",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 152,
+              "courses": [
+                { "code": "KC101", "name": "Mạch điện 1", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "TN001", "desc": "Mạch điện một chiều, xoay chiều hình sin và các định lý mạch tuyến tính." },
+                { "code": "KC102", "name": "Trường điện từ", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "KC101", "desc": "Hệ phương trình Maxwell và lan truyền sóng điện từ trong kỹ thuật." },
+                { "code": "KC111", "name": "Đo lường điện", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "KC101", "desc": "Sai số đo, cảm biến điện và kỹ thuật đo các đại lượng công suất." },
+                { "code": "KC210", "name": "Máy điện", "credits": 4, "semester": 4, "group": "Chuyên ngành", "prereq": "KC101", "desc": "Máy biến áp, động cơ không đồng bộ, máy điện đồng bộ và một chiều." },
+                { "code": "KC225", "name": "Điện tử công suất", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "KC101", "desc": "Bộ chỉnh lưu, nghịch lưu, băm xung DC-DC và điều khiển công suất." },
+                { "code": "KC310", "name": "Hệ thống cung cấp điện", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "KC210", "desc": "Tính toán phụ tải, thiết kế trạm biến áp và mạng phân phối công nghiệp." },
+                { "code": "KC322", "name": "Bảo vệ rơ le và tự động hóa hệ thống điện", "credits": 3, "semester": 7, "group": "Chuyên ngành", "prereq": "KC310", "desc": "Bảo vệ quá dòng, so lệch, khoảng cách và lưới điện thông minh SCADA." },
+                { "code": "KC590", "name": "Luận văn tốt nghiệp - Kỹ thuật điện", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 125 TC", "desc": "Thiết kế hệ thống điện nhà máy hoặc tích hợp năng lượng tái tạo." }
+              ]
+            },
+            {
+              "majorCode": "7520103",
+              "majorName": "Kỹ thuật cơ khí",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 152,
+              "courses": [
+                { "code": "KC105", "name": "Vẽ kỹ thuật cơ khí", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Tiêu chuẩn TCVN/ISO, hình chiếu thẳng góc, mặt cắt và AutoCAD/SolidWorks." },
+                { "code": "KC107", "name": "Cơ kỹ thuật", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "TN001", "desc": "Tĩnh học, động học và động lực học vật rắn cơ khí." },
+                { "code": "KC109", "name": "Sức bền vật liệu", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "KC107", "desc": "Ứng suất, biến dạng kéo nén, xoắn, uốn và ổn định thanh." },
+                { "code": "KC205", "name": "Chi tiết máy", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "KC109", "desc": "Tính toán truyền động đai, bánh răng, trục, ổ lăn và mối ghép cơ khí." },
+                { "code": "KC305", "name": "Công nghệ chế tạo máy", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "KC205", "desc": "Độ chính xác gia công, chuẩn định vị, đồ gá và lập quy trình CNC." },
+                { "code": "KC591", "name": "Luận văn tốt nghiệp - Cơ khí", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 125 TC", "desc": "Thiết kế máy chuyên dụng hoặc tối ưu dây chuyền sản xuất cơ khí." }
+              ]
+            }
+          ]
+        },
+        {
+          "facultyId": "TCT_EDU",
+          "facultyName": "Khoa Sư phạm",
+          "majors": [
+            {
+              "majorCode": "7140209",
+              "majorName": "Sư phạm Toán học",
+              "programType": "Chương trình chuẩn (NĐ 116)",
+              "totalCreditsTarget": 135,
+              "courses": [
+                { "code": "SP101", "name": "Giải tích 1", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Số thực, dãy số, hàm liên tục và phép tính vi tích phân một biến." },
+                { "code": "SP105", "name": "Đại số tuyến tính", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Ma trận, định thức, không gian vectơ và ánh xạ tuyến tính." },
+                { "code": "SP202", "name": "Tâm lý học sư phạm", "credits": 3, "semester": 3, "group": "Nghiệp vụ sư phạm", "prereq": "Không có", "desc": "Tâm lý lứa tuổi học sinh THCS/THPT và tâm lý hoạt động dạy học." },
+                { "code": "SP215", "name": "Hình học vi phân và Topo", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "SP101", "desc": "Đường cong, mặt cong trong không gian và không gian topo cơ bản." },
+                { "code": "SP310", "name": "Lý luận và phương pháp dạy học môn Toán", "credits": 4, "semester": 5, "group": "Nghiệp vụ sư phạm", "prereq": "SP202", "desc": "Thiết kế kế hoạch bài dạy theo chương trình GDPT 2018." },
+                { "code": "SP450", "name": "Thực tập sư phạm phổ thông", "credits": 5, "semester": 7, "group": "Tốt nghiệp", "prereq": "SP310", "desc": "Giảng dạy và chủ nhiệm thực tế tại trường THPT." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "BKA": {
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://ts.hust.edu.vn/dao-tao/chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "BKA_SOICT",
+          "facultyName": "Trường Công nghệ Thông tin và Truyền thông (SOICT)",
+          "majors": [
+            {
+              "majorCode": "7480101",
+              "majorName": "Khoa học máy tính (IT1)",
+              "programType": "Cử nhân / Kỹ sư chuẩn",
+              "totalCreditsTarget": 132,
+              "courses": [
+                { "code": "MI1111", "name": "Giải tích I", "credits": 4, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Phép tính vi tích phân hàm một biến, chuỗi số và chuỗi hàm." },
+                { "code": "MI1141", "name": "Đại số", "credits": 4, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Logic, ma trận, không gian vectơ, ánh xạ tuyến tính và dạng toàn phương." },
+                { "code": "IT1110", "name": "Tin học đại cương", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Nền tảng khoa học máy tính và lập trình C căn bản." },
+                { "code": "IT3011", "name": "Cấu trúc dữ liệu và thuật toán", "credits": 2, "semester": 3, "group": "Cơ sở ngành", "prereq": "IT1110", "desc": "Đánh giá thuật toán, đệ quy, cây tìm kiếm, đồ thị và sắp xếp." },
+                { "code": "IT3020", "name": "Toán rời rạc", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "MI1141", "desc": "Tổ hợp đếm, quan hệ truy hồi, lý thuyết đồ thị và cây khung nhỏ nhất." },
+                { "code": "IT3030", "name": "Kiến trúc máy tính", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "IT1110", "desc": "Tổ chức bộ xử lý RISC-V/MIPS, đường ống lệnh và phân cấp bộ nhớ cache." },
+                { "code": "IT3070", "name": "Nguyên lý hệ điều hành", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "IT3030", "desc": "Điều phối CPU, đồng bộ tiến trình, bộ nhớ ảo và hệ thống tệp." },
+                { "code": "IT3080", "name": "Mạng máy tính", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "IT3030", "desc": "Kiến trúc phân tầng, TCP/UDP, định tuyến và ứng dụng mạng." },
+                { "code": "IT3090", "name": "Cơ sở dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "IT3011", "desc": "Mô hình quan hệ, SQL, chỉ mục B+Tree và kiểm soát đồng thời." },
+                { "code": "IT3160", "name": "Nhập môn Trí tuệ nhân tạo", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "IT3011", "desc": "Tìm kiếm không gian trạng thái, CSP, Bayes và học tăng cường cơ bản." },
+                { "code": "IT3190", "name": "Nhập môn Học máy và Khai phá dữ liệu", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "IT3160", "desc": "Hồi quy, phân loại SVM, cây quyết định, cụm dữ liệu và mạng nơ-ron." },
+                { "code": "IT4060", "name": "Lập trình mạng", "credits": 2, "semester": 6, "group": "Chuyên ngành", "prereq": "IT3080", "desc": "Lập trình Socket C/C++ đa luồng, giao thức tầng ứng dụng." },
+                { "code": "IT4991", "name": "Thực tập kỹ thuật", "credits": 2, "semester": 7, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 95 TC", "desc": "Thực tập tại phòng lab SOICT hoặc doanh nghiệp công nghệ đối tác." },
+                { "code": "IT4995", "name": "Đồ án tốt nghiệp Cử nhân KHMT", "credits": 6, "semester": 8, "group": "Tốt nghiệp", "prereq": "IT4991", "desc": "Nghiên cứu và xây dựng hệ thống phần mềm/AI có kiểm chứng thực nghiệm." }
+              ]
+            },
+            {
+              "majorCode": "7480104",
+              "majorName": "Kỹ thuật máy tính (IT2)",
+              "programType": "Cử nhân / Kỹ sư chuẩn",
+              "totalCreditsTarget": 132,
+              "courses": [
+                { "code": "IT1110", "name": "Tin học đại cương", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Lập trình C và tư duy thuật toán." },
+                { "code": "ET2031", "name": "Kỹ thuật số", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Đại số Boole, mạch tổ hợp, mạch dãy và thiết kế trên FPGA/Verilog." },
+                { "code": "IT3030", "name": "Kiến trúc máy tính", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "IT1110", "desc": "Thiết kế datapath, bộ điều khiển pipeline và bộ nhớ đệm." },
+                { "code": "IT4210", "name": "Hệ thống nhúng", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "IT3030", "desc": "Vi điều khiển ARM/RISC-V, RTOS, giao tiếp SPI/I2C/UART." },
+                { "code": "IT4250", "name": "Thiết kế vi mạch số (VLSI)", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "ET2031", "desc": "Quy trình RTL-to-GDSII, tổng hợp logic và kiểm tra thời gian tĩnh STA." },
+                { "code": "IT4995", "name": "Đồ án tốt nghiệp KTMT", "credits": 6, "semester": 8, "group": "Tốt nghiệp", "prereq": "IT4210", "desc": "Thiết kế hệ thống nhúng IoT hoặc lõi IP phần cứng hoàn chỉnh." }
+              ]
+            }
+          ]
+        },
+        {
+          "facultyId": "BKA_SME",
+          "facultyName": "Trường Cơ khí (SME)",
+          "majors": [
+            {
+              "majorCode": "7520103",
+              "majorName": "Kỹ thuật cơ khí (ME2)",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 132,
+              "courses": [
+                { "code": "ME2011", "name": "Đồ họa kỹ thuật I", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hình học họa hình và vẽ kỹ thuật cơ khí bằng CAD." },
+                { "code": "ME2015", "name": "Cơ học kỹ thuật I", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "MI1111", "desc": "Tĩnh học và động học chất điểm, cơ hệ." },
+                { "code": "ME2101", "name": "Sức bền vật liệu I", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "ME2015", "desc": "Ứng suất biến dạng, uốn phẳng, xoắn và tiêu chuẩn bền." },
+                { "code": "ME3101", "name": "Chi tiết máy", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "ME2101", "desc": "Tính toán thiết kế các bộ truyền cơ khí và trục máy." },
+                { "code": "ME4120", "name": "Công nghệ CAD/CAM/CNC", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "ME3101", "desc": "Mô hình hóa 3D tham số và lập trình gia công phay/tiện CNC nhiều trục." },
+                { "code": "ME4995", "name": "Đồ án tốt nghiệp Cơ khí", "credits": 6, "semester": 8, "group": "Tốt nghiệp", "prereq": "ME4120", "desc": "Thiết kế kết cấu máy hoặc quy trình chế tạo sản phẩm công nghiệp." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "QHI": {
+      "schoolName": "Trường ĐH Công nghệ — ĐHQG Hà Nội (UET)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://uet.vnu.edu.vn/chuong-trinh-dao-tao/",
+      "faculties": [
+        {
+          "facultyId": "QHI_FIT",
+          "facultyName": "Khoa Công nghệ thông tin",
+          "majors": [
+            {
+              "majorCode": "7480201",
+              "majorName": "Công nghệ thông tin (CN1)",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 140,
+              "courses": [
+                { "code": "INT1008", "name": "Nhập môn lập trình", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Nền tảng giải thuật và lập trình C++." },
+                { "code": "INT2204", "name": "Lập trình hướng đối tượng", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "INT1008", "desc": "Phân tích và lập trình hướng đối tượng với Java." },
+                { "code": "INT2210", "name": "Cấu trúc dữ liệu và giải thuật", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "INT1008", "desc": "Danh sách, cây, đồ thị, sắp xếp và tìm kiếm tối ưu." },
+                { "code": "INT2211", "name": "Cơ sở dữ liệu", "credits": 4, "semester": 4, "group": "Cơ sở ngành", "prereq": "INT2210", "desc": "Thiết kế CSDL quan hệ, SQL nâng cao và quản trị giao dịch." },
+                { "code": "INT3306", "name": "Phát triển ứng dụng Web", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "INT2211", "desc": "Kiến trúc Web full-stack, bảo mật và tối ưu hiệu năng." },
+                { "code": "INT3401", "name": "Trí tuệ nhân tạo", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "INT2210", "desc": "Giải thuật tìm kiếm, học máy và mạng nơ-ron." },
+                { "code": "INT4099", "name": "Khóa luận tốt nghiệp", "credits": 7, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 115 TC", "desc": "Nghiên cứu đề tài khoa học và bảo vệ trước hội đồng." }
+              ]
+            },
+            {
+              "majorCode": "7480107",
+              "majorName": "Trí tuệ nhân tạo (CN18)",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 140,
+              "courses": [
+                { "code": "INT1008", "name": "Nhập môn lập trình", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Lập trình C++/Python nền tảng." },
+                { "code": "MAT1093", "name": "Đại số tuyến tính", "credits": 3, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Không gian vectơ, trị riêng, phân rã SVD cho học máy." },
+                { "code": "INT3401", "name": "Trí tuệ nhân tạo", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "INT2210", "desc": "Tìm kiếm heuristic, biểu diễn tri thức và xác suất suy diễn." },
+                { "code": "INT3405", "name": "Học máy (Machine Learning)", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "MAT1093", "desc": "Học có giám sát, không giám sát, chính quy hóa và đánh giá mô hình." },
+                { "code": "INT3414", "name": "Học sâu (Deep Learning)", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "INT3405", "desc": "CNN, RNN/LSTM, Transformer và ứng dụng thị giác máy tính / NLP." },
+                { "code": "INT4099", "name": "Khóa luận tốt nghiệp - AI", "credits": 7, "semester": 8, "group": "Tốt nghiệp", "prereq": "INT3414", "desc": "Nghiên cứu mô hình AI và công bố kết quả thực nghiệm." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "QSB": {
+      "schoolName": "Trường ĐH Bách khoa — ĐHQG-HCM (HCMUT)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://aao.hcmut.edu.vn/dao-tao/chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "QSB_CSE",
+          "facultyName": "Khoa Khoa học và Kỹ thuật Máy tính",
+          "majors": [
+            {
+              "majorCode": "7480101",
+              "majorName": "Khoa học máy tính",
+              "programType": "Chương trình chuẩn / Giảng dạy bằng Tiếng Anh",
+              "totalCreditsTarget": 134,
+              "courses": [
+                { "code": "CO1005", "name": "Nhập môn Điện toán", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Tổng quan ngành điện toán, biểu diễn số và lập trình căn bản." },
+                { "code": "CO1027", "name": "Kỹ thuật lập trình", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "CO1005", "desc": "Lập trình C++ hướng đối tượng, quản lý bộ nhớ động." },
+                { "code": "CO2003", "name": "Cấu trúc dữ liệu và giải thuật", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "CO1027", "desc": "Cây AVL, Splay, đồ thị, thuật toán quy hoạch động." },
+                { "code": "CO2013", "name": "Hệ cơ sở dữ liệu", "credits": 4, "semester": 4, "group": "Cơ sở ngành", "prereq": "CO2003", "desc": "Mô hình dữ liệu quan hệ, đại số quan hệ và truy vấn SQL." },
+                { "code": "CO3001", "name": "Công nghệ phần mềm", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CO2013", "desc": "Mô hình phát triển phần mềm, thiết kế kiến trúc và kiểm thử." },
+                { "code": "CO4031", "name": "Luận văn tốt nghiệp", "credits": 6, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Đề tài nghiên cứu hoặc triển khai hệ thống kỹ thuật máy tính." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "KHA": {
+      "schoolName": "Đại học Kinh tế Quốc dân (NEU)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://daihocchinhquy.neu.edu.vn/chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "KHA_BS",
+          "facultyName": "Trường Kinh doanh — ĐH Kinh tế Quốc dân",
+          "majors": [
+            {
+              "majorCode": "7340101",
+              "majorName": "Quản trị kinh doanh",
+              "programType": "Chương trình chuẩn / POHE",
+              "totalCreditsTarget": 130,
+              "courses": [
+                { "code": "TOKT1101", "name": "Toán cao cấp cho các nhà kinh tế", "credits": 3, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Đại số tuyến tính và giải tích ứng dụng trong phân tích kinh tế." },
+                { "code": "KHMI1101", "name": "Kinh tế vi mô 1", "credits": 3, "semester": 1, "group": "Cơ sở khối", "prereq": "Không có", "desc": "Cơ chế thị trường, lựa chọn tối ưu người tiêu dùng và hãng sản xuất." },
+                { "code": "KHMA1101", "name": "Kinh tế vĩ mô 1", "credits": 3, "semester": 2, "group": "Cơ sở khối", "prereq": "KHMI1101", "desc": "Tăng trưởng kinh tế, thất nghiệp, lạm phát và chính sách vĩ mô." },
+                { "code": "NLKT1102", "name": "Nguyên lý kế toán", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Báo cáo tài chính doanh nghiệp theo chuẩn mực Việt Nam VAS/IFRS." },
+                { "code": "QTTH1101", "name": "Quản trị học", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Nguyên lý quản trị tổ chức hiện đại và ra quyết định quản trị." },
+                { "code": "MKMA1104", "name": "Nguyên lý Marketing", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "QTTH1101", "desc": "Hành vi khách hàng, định vị thương hiệu và marketing mix." },
+                { "code": "QTCL1108", "name": "Quản trị chiến lược", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "MKMA1104", "desc": "Hoạch định lợi thế cạnh tranh bền vững cho doanh nghiệp." },
+                { "code": "CHUYENDE_TN", "name": "Chuyên đề thực tập tốt nghiệp", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Thực tập và nghiên cứu giải pháp quản trị tại doanh nghiệp." }
+              ]
+            },
+            {
+              "majorCode": "7340122",
+              "majorName": "Thương mại điện tử",
+              "programType": "Chương trình chuẩn",
+              "totalCreditsTarget": 130,
+              "courses": [
+                { "code": "TIHT1101", "name": "Hệ thống thông tin quản lý", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Ứng dụng CNTT và ERP trong quản trị doanh nghiệp." },
+                { "code": "TMDI1102", "name": "Thương mại điện tử căn bản", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "TIHT1101", "desc": "Mô hình kinh doanh B2B, B2C, thanh toán số và logistics e-commerce." },
+                { "code": "MKDI1105", "name": "Digital Marketing", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "MKMA1104", "desc": "SEO, SEM, mạng xã hội và phân tích dữ liệu chuyển đổi khách hàng." },
+                { "code": "CHUYENDE_TMDT", "name": "Chuyên đề tốt nghiệp TMĐT", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Phát triển chiến lược vận hành sàn thương mại điện tử thực tế." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "NTH": {
+      "schoolName": "Đại học Ngoại thương (FTU)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://ftu.edu.vn/dao-tao/chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "NTH_KTQT",
+          "facultyName": "Khoa Kinh tế quốc tế & Kinh doanh quốc tế",
+          "majors": [
+            {
+              "majorCode": "7310106",
+              "majorName": "Kinh tế quốc tế",
+              "programType": "Chương trình chuẩn / Chất lượng cao",
+              "totalCreditsTarget": 130,
+              "courses": [
+                { "code": "KTEE201", "name": "Kinh tế học vi mô", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Phân tích hành vi kinh tế và cân bằng thị trường." },
+                { "code": "TMAE301", "name": "Thương mại quốc tế", "credits": 3, "semester": 3, "group": "Chuyên ngành", "prereq": "KTEE201", "desc": "Lý thuyết lợi thế so sánh, thuế quan và chính sách WTO/FTA." },
+                { "code": "KTEE305", "name": "Tài chính quốc tế", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "KTEE201", "desc": "Cán cân thanh toán, tỷ giá hối đoái và thị trường ngoại hối." },
+                { "code": "KDQT312", "name": "Giao dịch thương mại quốc tế (Incoterms)", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "TMAE301", "desc": "Đàm phán hợp đồng xuất nhập khẩu theo Incoterms 2020." },
+                { "code": "KHOA_LUAN", "name": "Khóa luận tốt nghiệp", "credits": 9, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Nghiên cứu chính sách thương mại, chuỗi cung ứng toàn cầu." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "YHB": {
+      "schoolName": "Đại học Y Hà Nội (HMU)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://hmu.edu.vn/news/t438/chuong-trinh-dao-tao.html",
+      "faculties": [
+        {
+          "facultyId": "YHB_Y",
+          "facultyName": "Khoa Y",
+          "majors": [
+            {
+              "majorCode": "7720101",
+              "majorName": "Y khoa (Bác sĩ đa khoa - 6 năm)",
+              "programType": "Đào tạo Bác sĩ 6 năm theo năng lực",
+              "totalCreditsTarget": 212,
+              "courses": [
+                { "code": "ANAT101", "name": "Giải phẫu học đại cương & định khu", "credits": 6, "semester": 1, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Cấu trúc hình thái hệ vận động, tuần hoàn, hô hấp, thần kinh người." },
+                { "code": "HIST102", "name": "Mô học và Phôi thai học", "credits": 4, "semester": 2, "group": "Y học cơ sở", "prereq": "ANAT101", "desc": "Cấu trúc vi thể mô cơ quan và sự phát triển phôi thai." },
+                { "code": "PHYS201", "name": "Sinh lý học y khoa", "credits": 5, "semester": 3, "group": "Y học cơ sở", "prereq": "ANAT101", "desc": "Cơ chế hoạt động sinh lý bình thường của các hệ cơ quan." },
+                { "code": "BIOC203", "name": "Hóa sinh y học", "credits": 4, "semester": 3, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Chuyển hóa glucid, lipid, protid và enzym trong chẩn đoán bệnh." },
+                { "code": "PATH301", "name": "Giải phẫu bệnh & Sinh lý bệnh", "credits": 5, "semester": 5, "group": "Y học cơ sở", "prereq": "PHYS201", "desc": "Tổn thương tế bào, viêm, u và cơ chế bệnh sinh." },
+                { "code": "PHAR305", "name": "Dược lý học lâm sàng", "credits": 4, "semester": 6, "group": "Y học cơ sở", "prereq": "PHYS201", "desc": "Dược động học, dược lực học và nguyên tắc kê đơn an toàn." },
+                { "code": "CLIN401", "name": "Nội khoa cơ sở & Bệnh học", "credits": 8, "semester": 7, "group": "Lâm sàng", "prereq": "PATH301", "desc": "Khám triệu chứng tim mạch, hô hấp, tiêu hóa, thận tiết niệu." },
+                { "code": "SURG402", "name": "Ngoại khoa cơ sở & Cấp cứu", "credits": 8, "semester": 8, "group": "Lâm sàng", "prereq": "PATH301", "desc": "Vô khuẩn, chấn thương, cấp cứu ngoại bụng và phẫu thuật thực hành." },
+                { "code": "CLIN601", "name": "Thực tập tốt nghiệp đa khoa tại bệnh viện", "credits": 14, "semester": 12, "group": "Tốt nghiệp", "prereq": "Hoàn thành các mô-đun lâm sàng", "desc": "Thực hành khám, chẩn đoán và điều trị bệnh nhân nội trú có giám sát." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "YDS": {
+      "schoolName": "Đại học Y Dược TP. Hồ Chí Minh (UMP)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://ump.edu.vn/dao-tao/chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "YDS_MED",
+          "facultyName": "Khoa Y & Khoa Dược",
+          "majors": [
+            {
+              "majorCode": "7720101",
+              "majorName": "Y khoa",
+              "programType": "Tích hợp theo năng lực (6 năm)",
+              "totalCreditsTarget": 210,
+              "courses": [
+                { "code": "MED101", "name": "Sinh học tế bào & Di truyền y học", "credits": 4, "semester": 1, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Cơ sở phân tử tế bào và bệnh lý di truyền." },
+                { "code": "MED105", "name": "Giải phẫu người & Thực hành xác", "credits": 6, "semester": 2, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Giải phẫu đại thể đầu mặt cổ, ngực, bụng và chi." },
+                { "code": "MED203", "name": "Sinh lý - Sinh lý bệnh tích hợp", "credits": 6, "semester": 3, "group": "Y học cơ sở", "prereq": "MED105", "desc": "Sinh lý và rối loạn chức năng các hệ cơ quan." },
+                { "code": "MED401", "name": "Lâm sàng Nội - Ngoại - Sản - Nhi", "credits": 12, "semester": 8, "group": "Lâm sàng", "prereq": "MED203", "desc": "Thực hành luân khoa tại các bệnh viện giảng dạy TP.HCM." }
+              ]
+            },
+            {
+              "majorCode": "7720201",
+              "majorName": "Dược học",
+              "programType": "Chương trình chuẩn (5 năm)",
+              "totalCreditsTarget": 165,
+              "courses": [
+                { "code": "PHA101", "name": "Hóa đại cương & Hóa phân tích dược", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Phân tích định lượng, chuẩn độ và kiểm nghiệm thuốc." },
+                { "code": "PHA205", "name": "Dược liệu & Hóa học hợp chất thiên nhiên", "credits": 4, "semester": 4, "group": "Chuyên ngành", "prereq": "PHA101", "desc": "Chiết xuất alkaloid, flavonoid từ dược liệu Việt Nam." },
+                { "code": "PHA308", "name": "Bào chế và Sinh dược học", "credits": 4, "semester": 6, "group": "Chuyên ngành", "prereq": "PHA205", "desc": "Công thức thuốc viên, thuốc tiêm vô khuẩn và kiểm soát giải phóng." },
+                { "code": "PHA412", "name": "Dược lâm sàng", "credits": 4, "semester": 8, "group": "Chuyên ngành", "prereq": "PHA308", "desc": "Tư vấn tương tác thuốc và tối ưu hóa phác đồ điều trị." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "FPT": {
+      "schoolName": "Đại học FPT",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://daihoc.fpt.edu.vn/nganh-hoc/",
+      "faculties": [
+        {
+          "facultyId": "FPT_IT",
+          "facultyName": "Khối ngành Công nghệ thông tin",
+          "majors": [
+            {
+              "majorCode": "7480103",
+              "majorName": "Kỹ thuật phần mềm",
+              "programType": "Chuẩn quốc tế (OJT học kỳ 6)",
+              "totalCreditsTarget": 145,
+              "courses": [
+                { "code": "CSI105", "name": "Introduction to Computer Science", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Kiến trúc máy tính, hệ nhị phân, mạng và hệ điều hành." },
+                { "code": "PRF192", "name": "Programming Fundamentals", "credits": 3, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Lập trình C chuẩn hóa và tư duy giải quyết bài toán." },
+                { "code": "PRO192", "name": "Object-Oriented Programming", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "PRF192", "desc": "Lập trình hướng đối tượng chuyên sâu bằng Java." },
+                { "code": "CSD201", "name": "Data Structures and Algorithms", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "PRO192", "desc": "Cấu trúc dữ liệu cây, đồ thị, băm và phân tích thuật toán." },
+                { "code": "DBI202", "name": "Introduction to Databases", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "PRO192", "desc": "Thiết kế ERD, SQL Server và chuẩn hóa dữ liệu." },
+                { "code": "PRJ301", "name": "Java Web Application Development", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "DBI202", "desc": "Servlet, JSP, MVC và phát triển ứng dụng doanh nghiệp." },
+                { "code": "SWP391", "name": "Application Development Project", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "PRJ301", "desc": "Dự án phần mềm theo nhóm theo quy trình Agile trước khi đi thực tập." },
+                { "code": "OJT202", "name": "On-the-Job Training (Thực tập doanh nghiệp)", "credits": 10, "semester": 6, "group": "Thực tập", "prereq": "SWP391", "desc": "Thực tập toàn thời gian 4–8 tháng tại doanh nghiệp phần mềm." },
+                { "code": "SEP490", "name": "Capstone Project (Đồ án tốt nghiệp)", "credits": 10, "semester": 9, "group": "Tốt nghiệp", "prereq": "OJT202", "desc": "Phát triển sản phẩm hoàn chỉnh theo chuẩn kỹ sư phần mềm." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "BVH": {
+      "schoolName": "Học viện Công nghệ Bưu chính Viễn thông (PTIT)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://portal.ptit.edu.vn/chuong-trinh-dao-tao/",
+      "faculties": [
+        {
+          "facultyId": "BVH_CNTT",
+          "facultyName": "Khoa Công nghệ thông tin 1",
+          "majors": [
+            {
+              "majorCode": "7480201",
+              "majorName": "Công nghệ thông tin",
+              "programType": "Chương trình chuẩn / Chất lượng cao",
+              "totalCreditsTarget": 150,
+              "courses": [
+                { "code": "INT1154", "name": "Tin học cơ sở 1", "credits": 2, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Tư duy lập trình và biểu diễn thông tin." },
+                { "code": "INT1155", "name": "Tin học cơ sở 2 (Lập trình C)", "credits": 2, "semester": 2, "group": "Cơ sở ngành", "prereq": "INT1154", "desc": "Lập trình C, con trỏ, cấu trúc và xử lý tệp." },
+                { "code": "INT1306", "name": "Cấu trúc dữ liệu và giải thuật", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "INT1155", "desc": "Thuật toán sắp xếp, tìm kiếm, cây và đồ thị." },
+                { "code": "INT1313", "name": "Cơ sở dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "INT1306", "desc": "CSDL quan hệ, đại số quan hệ và tối ưu truy vấn SQL." },
+                { "code": "INT1434", "name": "Lập trình Web", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "INT1313", "desc": "Xây dựng ứng dụng Web Fullstack và RESTful API." },
+                { "code": "INT1450", "name": "Thực tập và Đồ án tốt nghiệp", "credits": 10, "semester": 9, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 120 TC", "desc": "Triển khai hệ thống CNTT hoàn chỉnh và bảo vệ khóa luận." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "LPH": {
+      "schoolName": "Đại học Luật Hà Nội (HLU)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://hlu.edu.vn/Dao-tao/Chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "LPH_LAW",
+          "facultyName": "Khoa Pháp luật Dân sự & Pháp luật Kinh tế",
+          "majors": [
+            {
+              "majorCode": "7380101",
+              "majorName": "Luật",
+              "programType": "Cử nhân Luật chính quy",
+              "totalCreditsTarget": 135,
+              "courses": [
+                { "code": "LAW101", "name": "Lý luận nhà nước và pháp luật", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Nguồn gốc, bản chất nhà nước và hệ thống quy phạm pháp luật." },
+                { "code": "CON102", "name": "Luật Hiến pháp Việt Nam", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "LAW101", "desc": "Quyền con người, quyền công dân và tổ chức bộ máy nhà nước." },
+                { "code": "CIV201", "name": "Luật Dân sự Việt Nam 1", "credits": 3, "semester": 3, "group": "Chuyên ngành", "prereq": "LAW101", "desc": "Chủ thể pháp luật dân sự, tài sản, quyền sở hữu và thừa kế." },
+                { "code": "COM205", "name": "Luật Thương mại Việt Nam", "credits": 3, "semester": 4, "group": "Chuyên ngành", "prereq": "CIV201", "desc": "Hợp đồng thương mại, doanh nghiệp và giải quyết tranh chấp." },
+                { "code": "CRIM208", "name": "Luật Hình sự & Tố tụng hình sự", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "CON102", "desc": "Cấu thành tội phạm, hình phạt và trình tự xét xử hình sự." },
+                { "code": "LAW499", "name": "Thực tập & Khóa luận tốt nghiệp", "credits": 8, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Thực tập tại Tòa án, Viện kiểm sát hoặc Văn phòng Luật sư." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "SPH": {
+      "schoolName": "Đại học Sư phạm Hà Nội (HNUE)",
+      "sourceLabel": "Chính thức từ trường",
+      "sourceUrl": "https://hnue.edu.vn/Dao-tao/Chuong-trinh-dao-tao",
+      "faculties": [
+        {
+          "facultyId": "SPH_TOAN",
+          "facultyName": "Khoa Toán - Tin",
+          "majors": [
+            {
+              "majorCode": "7140209",
+              "majorName": "Sư phạm Toán học",
+              "programType": "Sư phạm chuẩn NĐ 116",
+              "totalCreditsTarget": 135,
+              "courses": [
+                { "code": "MATH101", "name": "Giải tích I & II", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hàm số thực, chuỗi và phép tính vi tích phân chuẩn mực." },
+                { "code": "EDUC201", "name": "Giáo dục học đại cương", "credits": 3, "semester": 3, "group": "Nghiệp vụ sư phạm", "prereq": "Không có", "desc": "Lý luận dạy học hiện đại và phát triển phẩm chất năng lực học sinh." },
+                { "code": "PEDU302", "name": "Phương pháp dạy học Toán THPT", "credits": 4, "semester": 5, "group": "Nghiệp vụ sư phạm", "prereq": "EDUC201", "desc": "Xây dựng giáo án, kiểm tra đánh giá theo Chương trình GDPT 2018." },
+                { "code": "PRAC401", "name": "Thực tập sư phạm phổ thông", "credits": 6, "semester": 7, "group": "Tốt nghiệp", "prereq": "PEDU302", "desc": "Thực hành giảng dạy 8 tuần tại các trường THPT đối tác." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "moetGroupTemplates": {
+    "7480": {
+      "groupName": "Máy tính và Công nghệ thông tin (7480xxx)",
+      "facultyFallback": "Khoa Công nghệ thông tin & Khoa học máy tính",
+      "courses": [
+        { "code": "CNTT101", "name": "Nhập môn Công nghệ thông tin & Lập trình cơ bản", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Kiến thức nền tảng hệ thống máy tính và lập trình C/Python." },
+        { "code": "CNTT102", "name": "Toán rời rạc và Logic tính toán", "credits": 3, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Logic hình thức, tổ hợp, quan hệ và lý thuyết đồ thị." },
+        { "code": "CNTT103", "name": "Đại số tuyến tính và Xác suất thống kê", "credits": 4, "semester": 2, "group": "Đại cương", "prereq": "Không có", "desc": "Ma trận, không gian vectơ và phân phối xác suất ứng dụng CNTT." },
+        { "code": "CNTT201", "name": "Cấu trúc dữ liệu và Giải thuật", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "CNTT101", "desc": "Danh sách liên kết, cây, đồ thị, quy hoạch động và độ phức tạp." },
+        { "code": "CNTT202", "name": "Lập trình hướng đối tượng", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "CNTT101", "desc": "Đóng gói, kế thừa, đa hình và mẫu thiết kế phần mềm." },
+        { "code": "CNTT203", "name": "Kiến trúc máy tính và Hệ điều hành", "credits": 4, "semester": 4, "group": "Cơ sở ngành", "prereq": "CNTT101", "desc": "Tổ chức CPU, quản lý bộ nhớ, tiến trình và hệ thống tập tin." },
+        { "code": "CNTT204", "name": "Hệ quản trị Cơ sở dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CNTT201", "desc": "Thiết kế mô hình ER, đại số quan hệ, SQL và bảo toàn giao dịch." },
+        { "code": "CNTT205", "name": "Mạng máy tính và Truyền thông dữ liệu", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "CNTT203", "desc": "Mô hình TCP/IP, định tuyến gói tin và lập trình mạng." },
+        { "code": "CNTT301", "name": "Công nghệ phần mềm", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CNTT202", "desc": "Phân tích yêu cầu, kiến trúc phần mềm và quy trình Agile/DevOps." },
+        { "code": "CNTT302", "name": "Trí tuệ nhân tạo và Học máy", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "CNTT201", "desc": "Tìm kiếm heuristic, hồi quy, phân loại và mạng nơ-ron cơ bản." },
+        { "code": "CNTT303", "name": "Phát triển ứng dụng Web & Di động", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CNTT204", "desc": "Phát triển giao diện, REST API và triển khai dịch vụ đám mây." },
+        { "code": "CNTT304", "name": "An toàn và Bảo mật thông tin", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CNTT205", "desc": "Mật mã học cơ bản, xác thực và bảo vệ hệ thống ứng dụng." },
+        { "code": "CNTT498", "name": "Thực tập chuyên ngành tại doanh nghiệp", "credits": 4, "semester": 7, "group": "Thực tập", "prereq": "Hoàn thành ≥ 100 TC", "desc": "Tham gia dự án công nghệ thực tế tại doanh nghiệp." },
+        { "code": "CNTT499", "name": "Đồ án / Khóa luận tốt nghiệp", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "CNTT498", "desc": "Nghiên cứu và triển khai sản phẩm công nghệ hoàn chỉnh." }
+      ]
+    },
+    "7520": {
+      "groupName": "Kỹ thuật và Công nghệ kỹ thuật (7520xxx)",
+      "facultyFallback": "Khoa Kỹ thuật - Công nghệ",
+      "courses": [
+        { "code": "KTCN101", "name": "Giải tích và Đại số ứng dụng kỹ thuật", "credits": 4, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Vi tích phân, phương trình vi phân và số phức trong kỹ thuật." },
+        { "code": "KTCN102", "name": "Vật lý kỹ thuật đại cương", "credits": 4, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Cơ học, nhiệt học, điện từ học và quang học ứng dụng." },
+        { "code": "KTCN103", "name": "Vẽ kỹ thuật và CAD", "credits": 3, "semester": 2, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Tiêu chuẩn bản vẽ kỹ thuật 2D/3D và thiết kế hỗ trợ máy tính." },
+        { "code": "KTCN201", "name": "Cơ học kỹ thuật & Sức bền vật liệu", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "KTCN102", "desc": "Tĩnh học, động học, ứng suất và kiểm tra độ bền kết cấu." },
+        { "code": "KTCN202", "name": "Kỹ thuật điện - Điện tử cơ bản", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "KTCN102", "desc": "Mạch điện xoay chiều, linh kiện bán dẫn và mạch khuếch đại." },
+        { "code": "KTCN203", "name": "Kỹ thuật đo lường và Cảm biến", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "KTCN202", "desc": "Nguyên lý cảm biến công nghiệp và xử lý tín hiệu đo." },
+        { "code": "KTCN301", "name": "Lý thuyết điều khiển tự động & PLC", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "KTCN202", "desc": "Hệ thống điều khiển phản hồi PID và lập trình điều khiển công nghiệp." },
+        { "code": "KTCN302", "name": "Thiết kế hệ thống kỹ thuật chuyên ngành", "credits": 4, "semester": 6, "group": "Chuyên ngành", "prereq": "KTCN201", "desc": "Tính toán thông số và mô phỏng vận hành thiết bị." },
+        { "code": "KTCN498", "name": "Thực tập kỹ sư tại nhà máy", "credits": 4, "semester": 7, "group": "Thực tập", "prereq": "Hoàn thành ≥ 110 TC", "desc": "Thực hành vận hành, bảo trì dây chuyền sản xuất." },
+        { "code": "KTCN499", "name": "Đồ án tốt nghiệp kỹ sư", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "KTCN498", "desc": "Thiết kế hoàn chỉnh thiết bị hoặc giải pháp kỹ thuật." }
+      ]
+    },
+    "7340": {
+      "groupName": "Kinh doanh và Quản lý (7340xxx)",
+      "facultyFallback": "Khoa Kinh tế - Quản trị kinh doanh",
+      "courses": [
+        { "code": "KDQL101", "name": "Kinh tế vi mô", "credits": 3, "semester": 1, "group": "Cơ sở khối", "prereq": "Không có", "desc": "Cung cầu, độ co giãn, hành vi tiêu dùng và cạnh tranh thị trường." },
+        { "code": "KDQL102", "name": "Kinh tế vĩ mô", "credits": 3, "semester": 2, "group": "Cơ sở khối", "prereq": "KDQL101", "desc": "GDP, lạm phát, tỷ giá, chính sách tiền tệ và tài khóa." },
+        { "code": "KDQL103", "name": "Xác suất thống kê trong kinh tế", "credits": 3, "semester": 2, "group": "Đại cương", "prereq": "Không có", "desc": "Thống kê mô tả, hồi quy và phân tích dữ liệu kinh doanh." },
+        { "code": "KDQL201", "name": "Quản trị học đại cương", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hoạch định, tổ chức, lãnh đạo và kiểm soát hoạt động tổ chức." },
+        { "code": "KDQL202", "name": "Nguyên lý kế toán", "credits": 3, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hạch toán nghiệp vụ kinh tế và đọc hiểu báo cáo tài chính." },
+        { "code": "KDQL203", "name": "Marketing căn bản", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "KDQL201", "desc": "Phân tích thị trường, STP và chiến lược sản phẩm - giá - phân phối." },
+        { "code": "KDQL204", "name": "Pháp luật kinh doanh", "credits": 3, "semester": 4, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Luật doanh nghiệp, hợp đồng thương mại và giải quyết tranh chấp." },
+        { "code": "KDQL301", "name": "Tài chính doanh nghiệp", "credits": 3, "semester": 5, "group": "Chuyên ngành", "prereq": "KDQL202", "desc": "Quản trị dòng tiền, chi phí vốn và đánh giá hiệu quả đầu tư." },
+        { "code": "KDQL302", "name": "Quản trị chiến lược", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "KDQL201", "desc": "Xây dựng lợi thế cạnh tranh và triển khai chiến lược doanh nghiệp." },
+        { "code": "KDQL498", "name": "Thực tập nghề nghiệp doanh nghiệp", "credits": 4, "semester": 7, "group": "Thực tập", "prereq": "Hoàn thành ≥ 95 TC", "desc": "Trải nghiệm thực tế nghiệp vụ tại doanh nghiệp/ngân hàng." },
+        { "code": "KDQL499", "name": "Khóa luận tốt nghiệp", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "KDQL498", "desc": "Nghiên cứu đề tài giải pháp kinh doanh thực tế." }
+      ]
+    },
+    "7720": {
+      "groupName": "Sức khỏe và Y Dược (7720xxx)",
+      "facultyFallback": "Khoa Y - Dược",
+      "courses": [
+        { "code": "YDUOC101", "name": "Sinh học đại cương & Di truyền y học", "credits": 4, "semester": 1, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Cấu trúc tế bào, di truyền phân tử và cơ sở bệnh lý di truyền." },
+        { "code": "YDUOC102", "name": "Giải phẫu người", "credits": 5, "semester": 1, "group": "Y học cơ sở", "prereq": "Không có", "desc": "Hình thái giải phẫu các hệ cơ quan người." },
+        { "code": "YDUOC201", "name": "Sinh lý học", "credits": 4, "semester": 2, "group": "Y học cơ sở", "prereq": "YDUOC102", "desc": "Chức năng sinh lý bình thường của cơ thể sống." },
+        { "code": "YDUOC202", "name": "Hóa sinh y học & Miễn dịch", "credits": 4, "semester": 3, "group": "Y học cơ sở", "prereq": "YDUOC101", "desc": "Chuyển hóa sinh hóa và cơ chế đáp ứng miễn dịch cơ thể." },
+        { "code": "YDUOC301", "name": "Vi sinh - Ký sinh trùng y học", "credits": 4, "semester": 4, "group": "Y học cơ sở", "prereq": "YDUOC202", "desc": "Vi khuẩn, virus gây bệnh và phòng chống nhiễm khuẩn." },
+        { "code": "YDUOC302", "name": "Dược lý học & Dược lâm sàng", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "YDUOC201", "desc": "Cơ chế tác dụng thuốc, chỉ định và tương tác thuốc an toàn." },
+        { "code": "YDUOC401", "name": "Thực hành lâm sàng tại bệnh viện", "credits": 8, "semester": 7, "group": "Lâm sàng", "prereq": "YDUOC302", "desc": "Chăm sóc, theo dõi và phối hợp điều trị người bệnh tại bệnh viện." },
+        { "code": "YDUOC499", "name": "Thực tập tốt nghiệp & Thi tốt nghiệp", "credits": 10, "semester": 10, "group": "Tốt nghiệp", "prereq": "Hoàn thành các học phần lâm sàng", "desc": "Đánh giá năng lực thực hành nghề nghiệp chuẩn Bộ Y tế." }
+      ]
+    },
+    "7140": {
+      "groupName": "Khoa học giáo dục và Đào tạo giáo viên (7140xxx)",
+      "facultyFallback": "Khoa Sư phạm",
+      "courses": [
+        { "code": "GD101", "name": "Tâm lý học đại cương & Lứa tuổi", "credits": 3, "semester": 1, "group": "Nghiệp vụ sư phạm", "prereq": "Không có", "desc": "Đặc điểm nhận thức và tâm lý học sinh phổ thông." },
+        { "code": "GD102", "name": "Giáo dục học đại cương", "credits": 3, "semester": 2, "group": "Nghiệp vụ sư phạm", "prereq": "Không có", "desc": "Nguyên lý giáo dục, thiết kế chương trình và đánh giá năng lực." },
+        { "code": "GD201", "name": "Kiến thức khoa học cơ bản chuyên ngành", "credits": 6, "semester": 3, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hệ thống kiến thức nền tảng của môn học giảng dạy." },
+        { "code": "GD301", "name": "Phương pháp dạy học bộ môn (GDPT 2018)", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "GD102", "desc": "Dạy học phát triển phẩm chất năng lực và ứng dụng công nghệ." },
+        { "code": "GD450", "name": "Thực tập sư phạm phổ thông", "credits": 6, "semester": 7, "group": "Tốt nghiệp", "prereq": "GD301", "desc": "Kiến tập và giảng dạy trực tiếp tại cơ sở giáo dục phổ thông." },
+        { "code": "GD499", "name": "Khóa luận tốt nghiệp Sư phạm", "credits": 6, "semester": 8, "group": "Tốt nghiệp", "prereq": "GD450", "desc": "Nghiên cứu phương pháp giảng dạy và kiểm tra đánh giá học sinh." }
+      ]
+    },
+    "7380": {
+      "groupName": "Pháp luật (7380xxx)",
+      "facultyFallback": "Khoa Luật",
+      "courses": [
+        { "code": "PL101", "name": "Lý luận chung về Nhà nước và Pháp luật", "credits": 4, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Hệ thống pháp luật, quy phạm và quan hệ pháp luật." },
+        { "code": "PL102", "name": "Luật Hiến pháp và Luật Hành chính", "credits": 4, "semester": 2, "group": "Cơ sở ngành", "prereq": "PL101", "desc": "Chế độ chính trị, quyền công dân và quản lý hành chính nhà nước." },
+        { "code": "PL201", "name": "Luật Dân sự và Tố tụng dân sự", "credits": 5, "semester": 3, "group": "Chuyên ngành", "prereq": "PL101", "desc": "Giao dịch dân sự, hợp đồng, thừa kế và giải quyết tranh chấp tại tòa." },
+        { "code": "PL202", "name": "Luật Hình sự và Tố tụng hình sự", "credits": 5, "semester": 4, "group": "Chuyên ngành", "prereq": "PL102", "desc": "Tội phạm học, cấu thành tội phạm và quy trình tố tụng." },
+        { "code": "PL301", "name": "Luật Kinh tế & Doanh nghiệp", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "PL201", "desc": "Thành lập doanh nghiệp, đầu tư, phá sản và trọng tài thương mại." },
+        { "code": "PL499", "name": "Thực tập & Khóa luận tốt nghiệp Luật", "credits": 8, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 100 TC", "desc": "Thực tập tại cơ quan tư pháp hoặc hãng luật." }
+      ]
+    },
+    "7220": {
+      "groupName": "Nhân văn & Ngôn ngữ học (7220xxx)",
+      "facultyFallback": "Khoa Ngoại ngữ & Nhân văn",
+      "courses": [
+        { "code": "NN101", "name": "Thực hành tiếng (Nghe - Nói - Đọc - Viết) I–IV", "credits": 12, "semester": 1, "group": "Cơ sở ngành", "prereq": "Không có", "desc": "Phát triển 4 kỹ năng ngôn ngữ chuẩn khung năng lực ngoại ngữ bậc 5." },
+        { "code": "NN201", "name": "Ngữ âm học - Âm vị học & Cú pháp học", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "NN101", "desc": "Hệ thống âm thanh, cấu trúc câu và ngữ nghĩa ngôn ngữ đích." },
+        { "code": "NN301", "name": "Biên dịch và Phiên dịch chuyên ngành", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "NN201", "desc": "Kỹ thuật dịch thuật văn bản kinh tế, pháp lý và dịch đuổi/song song." },
+        { "code": "NN302", "name": "Văn hóa - Văn học và Giao tiếp liên văn hóa", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "NN101", "desc": "Bối cảnh lịch sử văn hóa các quốc gia sử dụng ngôn ngữ." },
+        { "code": "NN499", "name": "Thực tập & Khóa luận tốt nghiệp", "credits": 8, "semester": 8, "group": "Tốt nghiệp", "prereq": "Hoàn thành ≥ 100 TC", "desc": "Thực tập biên phiên dịch hoặc nghiên cứu ngôn ngữ học ứng dụng." }
+      ]
+    },
+    "DEFAULT": {
+      "groupName": "Khung chương trình chuẩn Đại học Bộ GD&ĐT",
+      "facultyFallback": "Khoa Đào tạo Chuyên ngành",
+      "courses": [
+        { "code": "DC101", "name": "Triết học Mác - Lênin & Pháp luật đại cương", "credits": 5, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Khối kiến thức giáo dục đại cương bắt buộc theo quy định Bộ GD&ĐT." },
+        { "code": "DC102", "name": "Ngoại ngữ cơ bản & Tin học ứng dụng", "credits": 6, "semester": 1, "group": "Đại cương", "prereq": "Không có", "desc": "Năng lực ngoại ngữ chuẩn đầu ra bậc 3/6 và kỹ năng số." },
+        { "code": "CS201", "name": "Cơ sở lý thuyết chuyên ngành I", "credits": 4, "semester": 3, "group": "Cơ sở ngành", "prereq": "DC101", "desc": "Hệ thống khái niệm, phương pháp luận và công cụ phân tích ngành." },
+        { "code": "CS202", "name": "Cơ sở lý thuyết chuyên ngành II & Thực hành", "credits": 4, "semester": 4, "group": "Cơ sở ngành", "prereq": "CS201", "desc": "Bài tập thực hành phòng thí nghiệm và xử lý tình huống nghề nghiệp." },
+        { "code": "CN301", "name": "Chuyên đề chuyên ngành nâng cao", "credits": 4, "semester": 5, "group": "Chuyên ngành", "prereq": "CS202", "desc": "Kiến thức chuyên sâu gắn liền chuẩn đầu ra vị trí việc làm." },
+        { "code": "CN302", "name": "Phương pháp nghiên cứu khoa học chuyên ngành", "credits": 3, "semester": 6, "group": "Chuyên ngành", "prereq": "CS202", "desc": "Thiết kế đề cương, thu thập số liệu và phân tích kết quả." },
+        { "code": "TT498", "name": "Thực tập nghề nghiệp cuối khóa", "credits": 4, "semester": 7, "group": "Thực tập", "prereq": "Hoàn thành ≥ 95 TC", "desc": "Thực tập thực tế tại cơ quan, doanh nghiệp, đơn vị sử dụng lao động." },
+        { "code": "LV499", "name": "Khóa luận / Đồ án tốt nghiệp", "credits": 10, "semester": 8, "group": "Tốt nghiệp", "prereq": "TT498", "desc": "Đề tài tốt nghiệp tổng hợp đánh giá chuẩn đầu ra toàn khóa." }
+      ]
+    }
+  }
+}

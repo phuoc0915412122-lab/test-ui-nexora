@@ -90,7 +90,7 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
     'Must not include FPT_HA_NOI when querying Cần Thơ',
   );
   const fptCanTho = res.items.find((item) => item.campusId === 'FPT_CAN_THO');
-  assert.equal(fptCanTho.province, 'Cần Thơ');
+  assert.equal(fptCanTho.province, 'TP. Cần Thơ');
   assert.ok(Math.abs(fptCanTho.lat - 10.01) < 0.05 && Math.abs(fptCanTho.lng - 105.73) < 0.05);
   console.log('PASS 2: Multi-campus "Vị trí ĐH FPT Cần Thơ" picks FPT_CAN_THO + flyTo(15)');
 }
@@ -102,8 +102,8 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
   assert.equal(res.intent, 'specific_school');
   assert.equal(res.camera.type, 'flyTo');
   assert.ok(
-    res.items.some((item) => item.institutionCode === 'BKA' && item.province === 'Hà Nội' && item.precision === 'exact'),
-    'Expected exact BKA campus in Hà Nội',
+    res.items.some((item) => item.institutionCode === 'BKA' && item.province === 'TP. Hà Nội' && item.precision === 'exact'),
+    'Expected exact BKA campus in TP. Hà Nội',
   );
   console.log('PASS 3: Flagship "ĐH Bách khoa Hà Nội nằm ở đâu" returns exact BKA + flyTo');
 }
@@ -115,7 +115,7 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
   assert.equal(res.intent, 'location_only');
   assert.equal(res.camera.type, 'fitBounds');
   assert.ok(res.items.length >= 4, `Expected >= 4 Cần Thơ campuses, got ${res.items.length}`);
-  assert.ok(res.items.every((item) => item.province === 'Cần Thơ'), 'Every item must be in Cần Thơ');
+  assert.ok(res.items.every((item) => item.province === 'TP. Cần Thơ'), 'Every item must be in TP. Cần Thơ');
   const codes = new Set(res.items.map((item) => item.institutionCode));
   const ids = new Set(res.items.map((item) => item.campusId));
   for (const requiredCode of ['TCT', 'YCT', 'FPT']) {
@@ -147,7 +147,7 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
   assert.equal(res.intent, 'location_and_major');
   assert.ok(res.camera.type === 'fitBounds' || res.camera.type === 'flyTo');
   assert.ok(res.items.length >= 2, `Expected >= 2 IT campuses in Đà Nẵng, got ${res.items.length}`);
-  assert.ok(res.items.every((item) => item.province === 'Đà Nẵng'), 'Every item must be in Đà Nẵng');
+  assert.ok(res.items.every((item) => item.province === 'TP. Đà Nẵng'), 'Every item must be in TP. Đà Nẵng');
   const ids = new Set(res.items.map((item) => item.campusId));
   assert.ok(ids.has('DDK_MAIN') || res.items.some((item) => item.institutionCode === 'DDK'), 'Expected DDK');
   assert.ok(ids.has('FPT_DA_NANG'), 'Expected FPT_DA_NANG');
@@ -213,4 +213,18 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
   const mapSrc = fs.readFileSync(path.join(nxRoot, 'src/components/CampusMapWorkspace.tsx'), 'utf8');
   assert.ok(mapSrc.includes('vietnamMaskPane') && mapSrc.includes('maxBounds'), 'CampusMapWorkspace must mount vietnamMaskPane and maxBounds');
   console.log(`PASS 10: Vietnam-only boundary mask verified (${allPins.length}/${allPins.length} campuses inside, 4 foreign cities masked, Hoàng Sa & Trường Sa visible)`);
+}
+
+// 11. Old-province aliases (Nghị quyết 202/2025/QH15): Bình Định -> Gia Lai, Sóc Trăng -> TP. Cần Thơ
+{
+  const bdRes = await searchMod.resolveCampusMapSearch('Tìm trường ở Bình Định', { skipAI: true });
+  assert.equal(bdRes.status, 'success');
+  assert.ok(bdRes.items.some((item) => item.province === 'Gia Lai'), 'Bình Định query must resolve campuses in Gia Lai');
+  assert.ok(bdRes.aliasNotice && bdRes.aliasNotice.includes('(nay thuộc Gia Lai)'), 'Bình Định query must include aliasNotice "(nay thuộc Gia Lai)"');
+
+  const stRes = await searchMod.resolveCampusMapSearch('Tìm trường ở Sóc Trăng', { skipAI: true });
+  assert.equal(stRes.status, 'success');
+  assert.ok(stRes.items.some((item) => item.province === 'TP. Cần Thơ'), 'Sóc Trăng query must resolve campuses in TP. Cần Thơ');
+  assert.ok(stRes.aliasNotice && stRes.aliasNotice.includes('(nay thuộc TP. Cần Thơ)'), 'Sóc Trăng query must include aliasNotice "(nay thuộc TP. Cần Thơ)"');
+  console.log('PASS 11: Legacy province aliases (Bình Định -> Gia Lai, Sóc Trăng -> TP. Cần Thơ) resolve cleanly with "(nay thuộc ...)"');
 }

@@ -41,6 +41,7 @@ import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { sfx } from '../services/soundEffects';
 import { useUserJourney } from '../context/UserJourneyContext';
 import { ACTIVE_SEASON_YEAR } from '../config/systemVersion';
+import { evaluateMoetEligibility, parseSubjectScoresFromText } from '../utils/moetEligibility.js';
 
 function normalizeViText(input: string): string {
   return input
@@ -73,6 +74,20 @@ function hydrateDossierSnapshot(base: SavedDossierProfile): SavedDossierProfile 
     if (d.expectedScoreInput) {
       next.score = String(d.expectedScoreInput);
     }
+    const hydratedSubjectScores: Record<string, number> = {};
+    for (const src of [d.scores, d.thptScores, d.aptitudeScores]) {
+      if (src && typeof src === 'object') {
+        for (const [k, rawVal] of Object.entries(src)) {
+          const n = typeof rawVal === 'number' ? rawVal : parseFloat(String(rawVal ?? '').replace(',', '.'));
+          if (Number.isFinite(n) && n >= 0 && n <= 10) {
+            hydratedSubjectScores[k] = n;
+          }
+        }
+      }
+    }
+    if (Object.keys(hydratedSubjectScores).length > 0) {
+      next.subjectScores = hydratedSubjectScores;
+    }
     const syncedStrength = String(d.careerStrengths || d.careerInterests || '').trim();
     if (syncedStrength && (next.strengths === 'Chưa có dữ liệu' || !next.strengths)) {
       next.strengths = syncedStrength.slice(0, 100);
@@ -101,6 +116,7 @@ export interface SavedDossierProfile {
   combo: string;
   combos?: string[];
   score: string;
+  subjectScores?: Record<string, number>;
   targetJob: string;
   strengths: string;
   currentStep: 1 | 2 | 3 | 4;
@@ -112,6 +128,7 @@ const INITIAL_PROFILE: SavedDossierProfile = {
   combo: 'Chưa xác định',
   combos: [],
   score: '',
+  subjectScores: {},
   targetJob: 'Chưa xác định',
   strengths: 'Chưa có dữ liệu',
   currentStep: 1
@@ -286,16 +303,27 @@ Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ 
       updated.combo = uniqueCombos.join(', ');
     }
 
-    // 2. ALWAYS PARSE SCORE: 29, 29.5, 29đ, 29 điểm (loại trừ năm 2026/2027 và mã ngành 7 chữ số)
-    const cleanedForScore = userText
-      .replace(/\b(?:19|20)\d{2}\b/g, ' ')
-      .replace(/\b\d{5,7}\b/g, ' ');
-    const scoreRegex = /(?:^|\s|[^\d.,])([12][0-9](?:[.,][0-9]{1,2})?|30(?:[.,]0{1,2})?)\s*(?:đ|điểm|diem)?(?=$|\s|[,.;!?)])/i;
-    const matchScore = cleanedForScore.match(scoreRegex);
-    if (matchScore) {
-      const s = parseFloat(matchScore[1].replace(',', '.'));
-      if (s >= 10 && s <= 30) {
-        updated.score = s.toString();
+    // 2. ALWAYS PARSE SUBJECT SCORES & EXPLICIT TOTAL SCORE (0..30)
+    const parsedInputScores = parseSubjectScoresFromText(userText);
+    const mergedSubjectScores = {
+      ...(currentProf.subjectScores || {}),
+      ...parsedInputScores.scores
+    };
+    updated.subjectScores = mergedSubjectScores;
+
+    if (parsedInputScores.explicitTotalScore !== null) {
+      updated.score = String(parsedInputScores.explicitTotalScore);
+    } else {
+      const cleanedForScore = userText
+        .replace(/\b(?:19|20)\d{2}\b/g, ' ')
+        .replace(/\b\d{5,7}\b/g, ' ');
+      const scoreRegex = /(?:^|\s|[^\d.,])([12][0-9](?:[.,][0-9]{1,2})?|30(?:[.,]0{1,2})?)\s*(?:đ|điểm|diem)?(?=$|\s|[,.;!?)])/i;
+      const matchScore = cleanedForScore.match(scoreRegex);
+      if (matchScore && Object.keys(parsedInputScores.scores).length === 0) {
+        const s = parseFloat(matchScore[1].replace(',', '.'));
+        if (s >= 0 && s <= 30) {
+          updated.score = s.toString();
+        }
       }
     }
 
@@ -420,6 +448,20 @@ Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ 
   // Local deterministic fallback generator (concise, zero duplicate dossier bloat, grounded on audited DB)
   const generateDeterministicReply = (userText: string, currentProf: SavedDossierProfile): string => {
     const prof = updateProfileFromText(userText, currentProf);
+    const parsedScoreVal = prof.score ? parseFloat(prof.score.replace(',', '.')) : null;
+    const moetCheck = evaluateMoetEligibility({
+      scores: prof.subjectScores || {},
+      explicitComboScore: Number.isFinite(parsedScoreVal as number) ? parsedScoreVal : null
+    });
+    if (!moetCheck.eligibleForUniversity) {
+      return `⚠️ **${moetCheck.warningTitle}**
+• ${moetCheck.warningMessage}
+• **Lộ trình thay thế phù hợp:** ${moetCheck.alternativePathHint}
+
+👉 **[CÂU HỎI TIẾP THEO]**
+Bạn muốn xem danh sách **Cao đẳng thực hành / Trung cấp nghề** phù hợp hoặc lộ trình ôn thi nâng điểm lên từ **15,0/30,0** không?`;
+    }
+
     const matchedSchoolsByProfile = AUDITED_MAJOR_METHOD_SCORING_DB.filter((r) => {
       const mOk =
         prof.major === 'Chưa xác định' ||
@@ -479,15 +521,18 @@ Bạn muốn chốt tìm hiểu ngành nào trong 2 hướng trên để chuyể
     }
 
     if (prof.currentStep === 2) {
-      const scoreNum = parseFloat(prof.score || '24');
+      const parsedScoreNum = prof.score ? parseFloat(prof.score.replace(',', '.')) : null;
+      const hasValidScoreNum = typeof parsedScoreNum === 'number' && Number.isFinite(parsedScoreNum);
       const schoolHitsText =
         matchedSchoolsByProfile.length > 0
           ? matchedSchoolsByProfile
               .map((r) => `**[${r.institution_code}] ${r.audited_major_name}** (${r.audited_official_cutoff}/${r.scale_max})`)
               .join(' · ')
-          : scoreNum >= 26
+          : !hasValidScoreNum
+          ? 'vui lòng nhập điểm dự kiến (≥ 15,0/30,0) để phân tầng trường phù hợp'
+          : parsedScoreNum >= 26
           ? 'nhóm trường Top đầu đúng khối ngành'
-          : scoreNum >= 22
+          : parsedScoreNum >= 22
           ? 'nhóm trường vừa sức uy tín toàn quốc'
           : 'nhóm trường có ngưỡng điểm chuẩn an toàn cao';
 
@@ -540,9 +585,26 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
     }
     if (nextProf.score) {
       const parsedScore = parseFloat(nextProf.score);
-      if (!Number.isNaN(parsedScore) && parsedScore >= 10 && parsedScore <= 30) {
+      if (!Number.isNaN(parsedScore) && parsedScore >= 0 && parsedScore <= 30) {
         syncJourneyScore(parsedScore);
       }
+    }
+
+    const immediateMoet = evaluateMoetEligibility({
+      scores: nextProf.subjectScores || {},
+      explicitComboScore: nextProf.score ? parseFloat(nextProf.score.replace(',', '.')) : null
+    });
+    if (!immediateMoet.eligibleForUniversity) {
+      const blockedMsg: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: 'model',
+        content: generateDeterministicReply(text.trim(), profile),
+        modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+        timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages(prev => [...prev, blockedMsg]);
+      setIsSending(false);
+      return;
     }
 
     try {
@@ -560,7 +622,8 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
           major: nextProf.major,
           combo: nextProf.combo,
           score: nextProf.score,
-          stream: nextProf.stream
+          stream: nextProf.stream,
+          subjectScores: nextProf.subjectScores
         }
       });
 

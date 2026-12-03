@@ -215,18 +215,153 @@ export const VIETNAM_REGIONS = [
   { id: 'DBSCL', label: 'ĐBSCL' },
 ] as const;
 
+export const PROVINCES_34 = [
+  'TP. Hà Nội',
+  'TP. Huế',
+  'Cao Bằng',
+  'Điện Biên',
+  'Hà Tĩnh',
+  'Lai Châu',
+  'Lạng Sơn',
+  'Nghệ An',
+  'Quảng Ninh',
+  'Sơn La',
+  'Thanh Hóa',
+  'Tuyên Quang',
+  'Lào Cai',
+  'Thái Nguyên',
+  'Phú Thọ',
+  'Bắc Ninh',
+  'Hưng Yên',
+  'TP. Hải Phòng',
+  'Ninh Bình',
+  'Quảng Trị',
+  'TP. Đà Nẵng',
+  'Quảng Ngãi',
+  'Gia Lai',
+  'Khánh Hòa',
+  'Lâm Đồng',
+  'Đắk Lắk',
+  'TP. Hồ Chí Minh',
+  'Đồng Nai',
+  'Tây Ninh',
+  'TP. Cần Thơ',
+  'Vĩnh Long',
+  'Đồng Tháp',
+  'Cà Mau',
+  'An Giang',
+] as const;
+
+export const OLD_PROVINCE_ALIASES: Record<string, { province34: (typeof PROVINCES_34)[number]; legacyLabel: string }> = {
+  'thua thien hue': { province34: 'TP. Huế', legacyLabel: 'Thừa Thiên Huế' },
+  'ha tay': { province34: 'TP. Hà Nội', legacyLabel: 'Hà Tây' },
+  'ha giang': { province34: 'Tuyên Quang', legacyLabel: 'Hà Giang' },
+  'yen bai': { province34: 'Lào Cai', legacyLabel: 'Yên Bái' },
+  'bac kan': { province34: 'Thái Nguyên', legacyLabel: 'Bắc Kạn' },
+  'vinh phuc': { province34: 'Phú Thọ', legacyLabel: 'Vĩnh Phúc' },
+  'hoa binh': { province34: 'Phú Thọ', legacyLabel: 'Hòa Bình' },
+  'bac giang': { province34: 'Bắc Ninh', legacyLabel: 'Bắc Giang' },
+  'thai binh': { province34: 'Hưng Yên', legacyLabel: 'Thái Bình' },
+  'hai duong': { province34: 'TP. Hải Phòng', legacyLabel: 'Hải Dương' },
+  'ha nam': { province34: 'Ninh Bình', legacyLabel: 'Hà Nam' },
+  'nam dinh': { province34: 'Ninh Bình', legacyLabel: 'Nam Định' },
+  'quang binh': { province34: 'Quảng Trị', legacyLabel: 'Quảng Bình' },
+  'quang nam': { province34: 'TP. Đà Nẵng', legacyLabel: 'Quảng Nam' },
+  'kon tum': { province34: 'Quảng Ngãi', legacyLabel: 'Kon Tum' },
+  'binh dinh': { province34: 'Gia Lai', legacyLabel: 'Bình Định' },
+  'quy nhon': { province34: 'Gia Lai', legacyLabel: 'Quy Nhơn (Bình Định)' },
+  'ninh thuan': { province34: 'Khánh Hòa', legacyLabel: 'Ninh Thuận' },
+  'dak nong': { province34: 'Lâm Đồng', legacyLabel: 'Đắk Nông' },
+  'binh thuan': { province34: 'Lâm Đồng', legacyLabel: 'Bình Thuận' },
+  'phu yen': { province34: 'Đắk Lắk', legacyLabel: 'Phú Yên' },
+  'ba ria vung tau': { province34: 'TP. Hồ Chí Minh', legacyLabel: 'Bà Rịa - Vũng Tàu' },
+  'ba ria': { province34: 'TP. Hồ Chí Minh', legacyLabel: 'Bà Rịa - Vũng Tàu' },
+  'vung tau': { province34: 'TP. Hồ Chí Minh', legacyLabel: 'Vũng Tàu' },
+  'binh duong': { province34: 'TP. Hồ Chí Minh', legacyLabel: 'Bình Dương' },
+  'binh phuoc': { province34: 'Đồng Nai', legacyLabel: 'Bình Phước' },
+  'long an': { province34: 'Tây Ninh', legacyLabel: 'Long An' },
+  'soc trang': { province34: 'TP. Cần Thơ', legacyLabel: 'Sóc Trăng' },
+  'hau giang': { province34: 'TP. Cần Thơ', legacyLabel: 'Hậu Giang' },
+  'ben tre': { province34: 'Vĩnh Long', legacyLabel: 'Bến Tre' },
+  'tra vinh': { province34: 'Vĩnh Long', legacyLabel: 'Trà Vinh' },
+  'tien giang': { province34: 'Đồng Tháp', legacyLabel: 'Tiền Giang' },
+  'bac lieu': { province34: 'Cà Mau', legacyLabel: 'Bạc Liêu' },
+  'kien giang': { province34: 'An Giang', legacyLabel: 'Kiên Giang' },
+};
+
+const PROVINCE_34_BY_KEY = new Map<string, (typeof PROVINCES_34)[number]>(
+  PROVINCES_34.map((p) => [
+    removeVietnameseTones(p).replace(/\./g, ' ').replace(/^(tp|tinh|thanh pho)\s+/i, '').replace(/\s+/g, ' ').trim(),
+    p,
+  ])
+);
+
+export interface ProvinceAliasResolution {
+  matched: boolean;
+  province34: (typeof PROVINCES_34)[number] | null;
+  isLegacyAlias: boolean;
+  legacyLabel?: string;
+  note?: string;
+}
+
+export function resolveProvinceAlias(input?: string): ProvinceAliasResolution {
+  if (!input) return { matched: false, province34: null, isLegacyAlias: false };
+  const clean = removeVietnameseTones(input)
+    .replace(/[.,\-_/]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(tp|tinh|thanh pho)\s+/i, '')
+    .trim();
+  if (!clean) return { matched: false, province34: null, isLegacyAlias: false };
+
+  const legacyHit = OLD_PROVINCE_ALIASES[clean];
+  if (legacyHit) {
+    return {
+      matched: true,
+      province34: legacyHit.province34,
+      isLegacyAlias: true,
+      legacyLabel: legacyHit.legacyLabel,
+      note: `(nay thuộc ${legacyHit.province34})`,
+    };
+  }
+
+  const direct34 = PROVINCE_34_BY_KEY.get(clean);
+  if (direct34) {
+    return {
+      matched: true,
+      province34: direct34,
+      isLegacyAlias: false,
+    };
+  }
+
+  // Fallback substring check for phrases like "bình định quy nhơn" or "tỉnh sóc trăng"
+  for (const [aliasKey, info] of Object.entries(OLD_PROVINCE_ALIASES)) {
+    if (clean === aliasKey || clean.includes(aliasKey)) {
+      return {
+        matched: true,
+        province34: info.province34,
+        isLegacyAlias: true,
+        legacyLabel: info.legacyLabel,
+        note: `(nay thuộc ${info.province34})`,
+      };
+    }
+  }
+
+  return { matched: false, province34: null, isLegacyAlias: false };
+}
+
 export const POPULAR_LOCATIONS = [
   'Tất cả',
-  'Hà Nội',
+  'TP. Hà Nội',
   'TP. Hồ Chí Minh',
-  'Đà Nẵng',
-  'Cần Thơ',
-  'Hải Phòng',
-  'Thừa Thiên Huế',
+  'TP. Đà Nẵng',
+  'TP. Cần Thơ',
+  'TP. Hải Phòng',
+  'TP. Huế',
   'Thái Nguyên',
-  'Bình Dương',
   'Nghệ An',
   'Khánh Hòa',
+  'Đồng Nai',
 ] as const;
 
 export const HIGH_SCHOOL_SUBJECTS = [
@@ -268,16 +403,46 @@ export function normalizeProvinceKey(cityStr?: string): string {
   const aliasMap: Record<string, string> = {
     'thua thien hue': 'hue',
     'tp hue': 'hue',
+    'ha tay': 'ha noi',
+    'ha giang': 'tuyen quang',
+    'yen bai': 'lao cai',
+    'bac kan': 'thai nguyen',
+    'vinh phuc': 'phu tho',
+    'hoa binh': 'phu tho',
+    'bac giang': 'bac ninh',
+    'thai binh': 'hung yen',
+    'hai duong': 'hai phong',
+    'ha nam': 'ninh binh',
+    'nam dinh': 'ninh binh',
+    'quang binh': 'quang tri',
+    'quang nam': 'da nang',
+    'kon tum': 'quang ngai',
+    'binh dinh': 'gia lai',
+    'quy nhon': 'gia lai',
+    'pleiku': 'gia lai',
+    'ninh thuan': 'khanh hoa',
+    'nha trang': 'khanh hoa',
+    'dak nong': 'lam dong',
+    'binh thuan': 'lam dong',
+    'da lat': 'lam dong',
+    'phu yen': 'dak lak',
+    'buon ma thuot': 'dak lak',
+    'ba ria vung tau': 'ho chi minh',
+    'ba ria': 'ho chi minh',
+    'vung tau': 'ho chi minh',
+    'binh duong': 'ho chi minh',
     'tphcm': 'ho chi minh',
     'hcm': 'ho chi minh',
     'sai gon': 'ho chi minh',
-    'vung tau': 'ba ria vung tau',
-    'ba ria': 'ba ria vung tau',
-    'nha trang': 'khanh hoa',
-    'da lat': 'lam dong',
-    'quy nhon': 'binh dinh',
-    'buon ma thuot': 'dak lak',
-    'pleiku': 'gia lai',
+    'binh phuoc': 'dong nai',
+    'long an': 'tay ninh',
+    'soc trang': 'can tho',
+    'hau giang': 'can tho',
+    'ben tre': 'vinh long',
+    'tra vinh': 'vinh long',
+    'tien giang': 'dong thap',
+    'bac lieu': 'ca mau',
+    'kien giang': 'an giang',
     'tp vinh': 'nghe an',
     'ha long': 'quang ninh',
     'toan quoc': '',
@@ -519,6 +684,7 @@ export interface SchoolSearchResult {
   totalMajors: number;
   officialUrl?: string;
   badge?: string;
+  provinceAliasNote?: string;
 }
 
 export interface MajorSearchResult {
@@ -876,6 +1042,8 @@ export function searchInstitutions(params: SearchFilterParams): SchoolSearchResu
   const rawQuery = searchQuery.trim();
   const normQuery = removeVietnameseTones(rawQuery);
   const isAllLocation = !location || location === 'Tất cả' || location === 'ALL';
+  const locationAlias = !isAllLocation ? resolveProvinceAlias(location) : null;
+  const queryAlias = rawQuery ? resolveProvinceAlias(rawQuery) : null;
 
   // Map of institutions that offer the selected subjects
   let validInstForSubjects: Set<string> | null = null;
@@ -899,7 +1067,7 @@ export function searchInstitutions(params: SearchFilterParams): SchoolSearchResu
       continue;
     }
 
-    // B. Lọc theo Địa điểm (tỉnh/thành, extraProvinces, TP. Huế/Thừa Thiên Huế, miền)
+    // B. Lọc theo Địa điểm (tỉnh/thành 34 đơn vị, extraProvinces, alias tỉnh cũ, miền)
     if (!isAllLocation && !matchesLocationFilter(loc, location)) {
       continue;
     }
@@ -909,7 +1077,10 @@ export function searchInstitutions(params: SearchFilterParams): SchoolSearchResu
       continue;
     }
 
-    // D. Lọc theo Tên / Mã / Alias / Tên ngành / Từ khóa nhóm ngành
+    // D. Lọc theo Tên / Mã / Alias / Tên ngành / Từ khóa nhóm ngành / Tên tỉnh cũ (NQ 202/2025)
+    const provinceAliasMatch = Boolean(
+      queryAlias?.matched && queryAlias.province34 && matchesLocationFilter(loc, queryAlias.province34)
+    );
     if (normQuery) {
       const codeMatch = codeLower.includes(normQuery);
       const aliasMatch = aliasesNorm.some(a => a === normQuery || a.includes(normQuery));
@@ -917,10 +1088,17 @@ export function searchInstitutions(params: SearchFilterParams): SchoolSearchResu
       const addrMatch = normAddr.includes(normQuery);
       const majorMatch = majorsNormList.some(m => m.includes(normQuery));
       const sectorMatch = sectorKeywordsNorm.includes(normQuery);
-      if (!codeMatch && !aliasMatch && !nameMatch && !addrMatch && !majorMatch && !sectorMatch) {
+      if (!codeMatch && !aliasMatch && !nameMatch && !addrMatch && !majorMatch && !sectorMatch && !provinceAliasMatch) {
         continue;
       }
     }
+
+    const provinceAliasNote =
+      queryAlias?.isLegacyAlias && provinceAliasMatch
+        ? queryAlias.note
+        : locationAlias?.isLegacyAlias
+        ? locationAlias.note
+        : undefined;
 
     results.push({
       code: inst.code,
@@ -931,6 +1109,7 @@ export function searchInstitutions(params: SearchFilterParams): SchoolSearchResu
       matchingCombos: sampleCombos,
       totalMajors,
       officialUrl: inst.official_scheme_or_cutoff_url,
+      ...(provinceAliasNote ? { provinceAliasNote } : {}),
     });
   }
 

@@ -15,6 +15,11 @@ import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
 import { getRegionFromProvinceCity, normalizeProvinceKey, type VietnamRegion } from './unifiedSearchEngine';
 import {
+  evaluateMoetEligibility,
+  parseSubjectScoresFromText,
+  type MoetEligibilityResult
+} from '../utils/moetEligibility.js';
+import {
   getCampusesForInstitution,
   resolveCampusesForLocationFilter,
   findCampusProfileById,
@@ -841,7 +846,7 @@ export function buildSmartProfileAnalysis(profile: LearnerProfile): AIAnalysisRe
  */
 export function buildSmartAdvisorReply(
   userQuestion: string,
-  dossierContext?: AIChatOptions['dossierContext']
+  dossierContext?: AIChatOptions['dossierContext'] & { subjectScores?: Record<string, number> }
 ): string {
   const combinedQuery = [
     userQuestion || '',
@@ -850,6 +855,26 @@ export function buildSmartAdvisorReply(
     dossierContext?.score || ''
   ].filter(Boolean).join(' ');
   const q = combinedQuery.toLowerCase();
+
+  // 0. Kiểm tra ngưỡng sàn xét tuyển đại học & điểm liệt theo Thông tư 06/2026/TT-BGDĐT
+  const parsedFromQuery = parseSubjectScoresFromText(combinedQuery);
+  const scoreMapForMoet = { ...(dossierContext?.subjectScores || {}), ...parsedFromQuery.scores };
+  const explicitTotalForMoet = parsedFromQuery.explicitTotalScore ?? (dossierContext?.score ? parseFloat(String(dossierContext.score).replace(',', '.')) : null);
+  const hasAnyMoetScores = Object.keys(scoreMapForMoet).length > 0 || (typeof explicitTotalForMoet === 'number' && Number.isFinite(explicitTotalForMoet));
+  if (hasAnyMoetScores) {
+    const moetRes = evaluateMoetEligibility({
+      scores: scoreMapForMoet,
+      explicitComboScore: Number.isFinite(explicitTotalForMoet as number) ? explicitTotalForMoet : null
+    });
+    if (!moetRes.eligibleForUniversity) {
+      return `⚠️ **${moetRes.warningTitle}**
+• ${moetRes.warningMessage}
+• **Lộ trình thay thế phù hợp:** ${moetRes.alternativePathHint}
+
+👉 **[CÂU HỎI TIẾP THEO]**
+Bạn muốn tham khảo các trường Cao đẳng thực hành, Trung cấp nghề hoặc lộ trình ôn thi cải thiện điểm để đạt ngưỡng sàn ≥ 15,0/30,0?`;
+    }
+  }
 
   // 00. Xử lý câu chào hỏi tự nhiên (Xin chào, Hello, Chào bạn...)
   if (
@@ -942,12 +967,21 @@ ${matchingCaRecords.length > 0 ? matchingCaRecords.map((r) => `• **[${r.instit
 Bạn dự kiến xét nhóm ngành Công an nào (An ninh, Cảnh sát, An ninh mạng hay PCCC) và đang ở khu vực phía Bắc hay phía Nam?`;
   }
 
-  // Trích xuất điểm số (nếu người dùng hỏi kiểu "25.5 điểm", "26 điểm", "24 điểm")
-  const scoreMatch = q.match(/(\d{2}(?:[.,]\d{1,2})?)\s*(?:điểm|đ\b|khối)/i) || q.match(/điểm\s*(?:khoảng|tầm|dự kiến)?\s*(\d{2}(?:[.,]\d{1,2})?)/i);
+  // Trích xuất điểm số (nếu người dùng hỏi kiểu "25.5 điểm", "26 điểm", "12 điểm")
+  const scoreMatch = q.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*(?:điểm|đ\b|khối)/i) || q.match(/điểm\s*(?:khoảng|tầm|dự kiến)?\s*(\d{1,2}(?:[.,]\d{1,2})?)/i);
   const comboMatch = q.match(/\b([abcdhkmnqrstvxy][0-9]{2}|ca[1-4]|dd[0-2]|dh[1-5])\b/i);
 
   if (scoreMatch) {
     const score = parseFloat(scoreMatch[1].replace(',', '.'));
+    const scoreElig = evaluateMoetEligibility({ explicitComboScore: score });
+    if (!scoreElig.eligibleForUniversity) {
+      return `⚠️ **${scoreElig.warningTitle}**
+• ${scoreElig.warningMessage}
+• **Lộ trình thay thế phù hợp:** ${scoreElig.alternativePathHint}
+
+👉 **[CÂU HỎI TIẾP THEO]**
+Bạn muốn xem danh sách Cao đẳng thực hành / Học nghề hay phương án ôn thi nâng điểm?`;
+    }
     const explicitCombo = comboMatch ? comboMatch[1].toUpperCase() : null;
     const majorHintKw =
       /y khoa|bac si|rang ham mat/.test(q) ? 'y khoa' :
@@ -1378,6 +1412,7 @@ export interface AIChatOptions {
     combo?: string;
     score?: string;
     stream?: string;
+    subjectScores?: Record<string, number>;
   };
 }
 
@@ -1387,6 +1422,28 @@ export const sendAIChatMessage = async (
   options?: AIChatOptions
 ): Promise<AIChatResponse> => {
   const lastMsg = messages[messages.length - 1]?.content || '';
+  const parsedFromChat = parseSubjectScoresFromText(lastMsg);
+  const mergedChatScores: Record<string, number> = {
+    ...(options?.dossierContext?.subjectScores || {}),
+    ...(parsedFromChat.scores || {})
+  };
+  const explicitFromCtx = options?.dossierContext?.score
+    ? parseFloat(String(options.dossierContext.score).replace(',', '.'))
+    : NaN;
+  const chatMoet = evaluateMoetEligibility({
+    scores: mergedChatScores,
+    explicitComboScore:
+      parsedFromChat.explicitTotalScore !== null
+        ? parsedFromChat.explicitTotalScore
+        : (Number.isFinite(explicitFromCtx) ? explicitFromCtx : null)
+  });
+  if (!chatMoet.eligibleForUniversity) {
+    return {
+      reply: `⚠️ **${chatMoet.warningTitle}**\n• ${chatMoet.warningMessage}\n• **Lộ trình thay thế phù hợp:** ${chatMoet.alternativePathHint}`,
+      sources: [],
+      modelUsed: 'MOET TT 06/2026 Eligibility Guard'
+    };
+  }
   const isSupreme = options?.isSupremeMode ?? getStoredSupremeMode();
   const selectedModel = options?.selectedModel || getStoredSelectedModel();
   const provider = options?.provider || getStoredAiProvider();
@@ -1656,6 +1713,10 @@ export async function requestGeminiDossierDiagnosis(params: {
   const optionalForeignLangKeys = new Set(['russian', 'french', 'chinese', 'german', 'japanese', 'korean']);
   const enteredList: string[] = [];
   const missingList: string[] = [];
+  const moetDiagnosisEligibility = evaluateMoetEligibility({
+    scores: params.scores,
+    aptitudeScores: params.aptitudeScores
+  });
   const seenLabels = new Set<string>();
   for (const [key, label] of Object.entries(subjectLabels)) {
     const val = allScores[key];
@@ -2029,10 +2090,17 @@ USER_REQUEST:
     });
     const selectedPath = parsed.selected_path || null;
     const nextAction = parsed.next_action || null;
-    const dataWarnings = Array.isArray(parsed.data_warnings) ? parsed.data_warnings : [];
+    const rawWarnings = Array.isArray(parsed.data_warnings) ? parsed.data_warnings : [];
+    const dataWarnings = !moetDiagnosisEligibility.eligibleForUniversity
+      ? [moetDiagnosisEligibility.warningMessage, ...rawWarnings.filter((w: any) => String(w) !== moetDiagnosisEligibility.warningMessage)]
+      : rawWarnings;
 
-    const headline = userProfileSummary;
-    const directAnswer = userProfileSummary;
+    const headline = !moetDiagnosisEligibility.eligibleForUniversity
+      ? `${moetDiagnosisEligibility.warningTitle} — ${userProfileSummary}`
+      : userProfileSummary;
+    const directAnswer = !moetDiagnosisEligibility.eligibleForUniversity
+      ? `${moetDiagnosisEligibility.warningMessage} ${moetDiagnosisEligibility.alternativePathHint}`
+      : userProfileSummary;
     const strengthsEvaluation = keyFindings
       .filter((k: any) => k.type !== 'missing_information')
       .map((k: any) => `${k.factor}: ${k.evidence}`)
@@ -2557,11 +2625,18 @@ USER_REQUEST:
         question: 'Bạn muốn tìm hiểu sâu hơn về phương án nào?',
         options: normalizedFallbackRecs.map((r) => ({ id: r.id, label: r.name }))
       },
-      data_warnings: missingList.length > 0 ? [`Chưa có điểm các môn: ${missingList.slice(0, 3).join(', ')}`] : [],
-      headline: fallbackSummary,
-      directAnswer: 'Hệ thống đã tổng hợp cân bằng cả 3 nguồn tham số (Sở thích & Điểm yếu 40% + Điểm học tập & Năng khiếu 35% + Mật mã Holland 25%) trên toàn bộ danh mục ngành.',
+      data_warnings: [
+        ...(!moetDiagnosisEligibility.eligibleForUniversity ? [moetDiagnosisEligibility.warningMessage] : []),
+        ...(missingList.length > 0 ? [`Chưa có điểm các môn: ${missingList.slice(0, 3).join(', ')}`] : [])
+      ],
+      headline: !moetDiagnosisEligibility.eligibleForUniversity ? moetDiagnosisEligibility.warningTitle : fallbackSummary,
+      directAnswer: !moetDiagnosisEligibility.eligibleForUniversity
+        ? `${moetDiagnosisEligibility.warningMessage} ${moetDiagnosisEligibility.alternativePathHint}`
+        : 'Hệ thống đã tổng hợp cân bằng cả 3 nguồn tham số (Sở thích & Điểm yếu 40% + Điểm học tập & Năng khiếu 35% + Mật mã Holland 25%) trên toàn bộ danh mục ngành.',
       strengthsEvaluation: `Top ngành phù hợp nhất hiện tại: ${top9.slice(0, 3).map((x) => x.major.name).join(', ')}.`,
-      risksAndBottlenecks: weaknessesRaw ? `Đã tự động trừ điểm các ngành xung đột với điểm yếu: "${weaknessesRaw}".` : 'Chưa phát hiện xung đột lớn từ điểm yếu; lưu ý kiểm tra đủ tổ hợp 3 môn khi đăng ký.',
+      risksAndBottlenecks: !moetDiagnosisEligibility.eligibleForUniversity
+        ? `${moetDiagnosisEligibility.warningMessage}${weaknessesRaw ? ` | Điểm yếu: "${weaknessesRaw}".` : ''}`
+        : (weaknessesRaw ? `Đã tự động trừ điểm các ngành xung đột với điểm yếu: "${weaknessesRaw}".` : 'Chưa phát hiện xung đột lớn từ điểm yếu; lưu ý kiểm tra đủ tổ hợp 3 môn khi đăng ký.'),
       recommendedSectors: topSectors,
       avoidSectors: [],
       recommendedKeywords: normalizedFallbackRecs.map((r) => r.name),
@@ -2605,6 +2680,9 @@ export async function requestGeminiUniversityRecommendations(params: {
   majorCode?: string;
   comboCode?: string;
   candidateScore?: number;
+  scores?: Record<string, number | '' | undefined>;
+  aptitudeScores?: Record<string, number | '' | undefined>;
+  comboSubjects?: string[];
   region?: string;
   selectedRegions?: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
   selectedProvince?: string;
@@ -2619,12 +2697,36 @@ export async function requestGeminiUniversityRecommendations(params: {
 }): Promise<{
   success: boolean;
   schools: GeneratedUniversityRecommendation[];
+  eligibleForUniversity?: boolean;
+  moetEligibility?: MoetEligibilityResult;
   nationwideCount?: number;
   headline?: string;
   summary?: string;
   error?: string;
   modelUsed?: string;
 }> {
+  const hasCandidateScoreEarly =
+    typeof params.candidateScore === 'number' &&
+    Number.isFinite(params.candidateScore) &&
+    params.candidateScore >= 0;
+  const moetCheck = evaluateMoetEligibility({
+    scores: params.scores || {},
+    aptitudeScores: params.aptitudeScores || {},
+    comboSubjects: params.comboSubjects,
+    explicitComboScore: hasCandidateScoreEarly ? params.candidateScore! : null
+  });
+  if (!moetCheck.eligibleForUniversity) {
+    return {
+      success: true,
+      schools: [],
+      eligibleForUniversity: false,
+      moetEligibility: moetCheck,
+      modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+      headline: moetCheck.warningTitle,
+      summary: `${moetCheck.warningMessage} ${moetCheck.alternativePathHint}`
+    };
+  }
+
   const customKey = (params.customApiKey && params.customApiKey.trim()) || getStoredApiKey();
   const keysToTry: string[] = [];
   if (customKey) keysToTry.push(customKey);
@@ -4439,6 +4541,8 @@ export async function requestDeepSeekFullPanoramaReport(params: {
   chosenSchoolName?: string;
   chosenSchoolCode?: string;
   chosenTargetJob?: string;
+  scores?: Record<string, number | ''>;
+  aptitudeScores?: Record<string, number | ''>;
 }): Promise<FuturePanoramaReport> {
   // 1. Khởi tạo khung báo cáo chuẩn xác từ kho dữ liệu đã tổ chức
   const baseReport = buildStructuredFuturePanorama(params);
@@ -4504,6 +4608,10 @@ export async function requestDeepSeekFullPanoramaReport(params: {
       }
     }
 
+    const isMoetFloorBlocked =
+      baseReport.preferenceRoadmap.length === 0 &&
+      baseReport.universityTiers.avoidWarnings.some((w) => w.benchmarkDisplay.includes('15,0/30,0'));
+
     if (parsed && typeof parsed === 'object') {
       return {
         ...baseReport,
@@ -4518,7 +4626,7 @@ export async function requestDeepSeekFullPanoramaReport(params: {
         academicSection: {
           ...baseReport.academicSection,
           examMethodAdvice:
-            typeof parsed.examMethodAdvice === 'string' && parsed.examMethodAdvice.trim().length > 20
+            !isMoetFloorBlocked && typeof parsed.examMethodAdvice === 'string' && parsed.examMethodAdvice.trim().length > 20
               ? parsed.examMethodAdvice.trim()
               : baseReport.academicSection.examMethodAdvice
         },
@@ -4534,7 +4642,7 @@ export async function requestDeepSeekFullPanoramaReport(params: {
               : baseReport.budgetLocationSection.locationComparison
         },
         immediateActions:
-          Array.isArray(parsed.immediateActions) && parsed.immediateActions.length >= 2
+          !isMoetFloorBlocked && Array.isArray(parsed.immediateActions) && parsed.immediateActions.length >= 2
             ? parsed.immediateActions.map((a: any) => String(a))
             : baseReport.immediateActions
       };

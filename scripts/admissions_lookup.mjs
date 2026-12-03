@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
 
 const LOOKUP_TIMEOUT_MS = 15_000;
 const GEMINI_TIMEOUT_MS = 11_500;
@@ -773,6 +774,37 @@ export async function handleAdmissionsLookup({ body = {}, env = process.env }) {
         error: type === 'schools'
           ? 'Hãy chọn ngành và tổ hợp trước khi tra cứu trường.'
           : 'Hãy nhập sở thích, thế mạnh hoặc ít nhất một điểm số trước khi phân tích.'
+      }
+    };
+  }
+
+  const moetEligibility = evaluateMoetEligibility({
+    scores: profile.scores || {},
+    aptitudeScores: profile.aptitudeScores || {},
+    explicitComboScore: type === 'schools' ? (profile.calculatedSubjectScore ?? profile.userEnteredExpectedScore ?? null) : null
+  });
+  if (type === 'schools' && !moetEligibility.eligibleForUniversity) {
+    return {
+      status: 200,
+      data: {
+        success: true,
+        provider: 'moet-eligibility-guard',
+        normalizer: 'deterministic',
+        modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+        fromCache: false,
+        eligibleForUniversity: false,
+        moetEligibility,
+        analysis: {
+          headline: moetEligibility.warningTitle,
+          summary: `${moetEligibility.warningMessage} ${moetEligibility.alternativePathHint}`,
+          scoreAnalysis: moetEligibility.warningMessage,
+          budgetNote: moetEligibility.alternativePathHint,
+          recommendedSchools: [],
+          recommendedUniversities: [],
+          unverifiedCount: 0,
+          warnings: [moetEligibility.warningMessage, moetEligibility.alternativePathHint],
+          academicYear: year
+        }
       }
     };
   }

@@ -10,12 +10,12 @@ import {
   INSTITUTION_CODE_ALIASES
 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
+import { CAND_INSTITUTION_CODES } from './admissionsCalculationEngine';
 import {
+  PROVINCE_CENTROIDS_34,
   getActiveMapCampuses,
-  PROVINCE_CENTROIDS_51,
   type CampusCoordinateEntry
 } from '../data/institutionCoordinates';
-import { CAND_INSTITUTION_CODES } from './admissionsCalculationEngine';
 import {
   callDirectDeepSeekAPI,
   callDirectGeminiAPI,
@@ -28,6 +28,7 @@ import {
   getRegionFromProvinceCity,
   normalizeProvinceKey,
   removeVietnameseTones,
+  resolveProvinceAlias,
   type VietnamRegion
 } from './unifiedSearchEngine';
 
@@ -62,6 +63,7 @@ export interface CampusMapSearchResult {
   items: CampusMapResultItem[];
   camera: CampusMapCameraAction;
   summary: string;
+  aliasNotice?: string;
   usedFallback: boolean;
   fallbackNotice?: string;
   nationwideCount?: number;
@@ -146,8 +148,8 @@ for (const rec of AUDITED_MAJOR_METHOD_SCORING_DB) {
 
 const PROVINCE_PHRASE_ALIASES: Array<{ phrase: string; value: string; isBoundaryWord?: boolean }> = [
   { phrase: 'dong bang song cuu long', value: 'REGION:DBSCL' },
-  { phrase: 'ba ria vung tau', value: 'Bà Rịa – Vũng Tàu' },
-  { phrase: 'thua thien hue', value: 'Thừa Thiên Huế' },
+  { phrase: 'ba ria vung tau', value: 'TP. Hồ Chí Minh' },
+  { phrase: 'thua thien hue', value: 'TP. Huế' },
   { phrase: 'tp ho chi minh', value: 'TP. Hồ Chí Minh' },
   { phrase: 'tp hcm', value: 'TP. Hồ Chí Minh' },
   { phrase: 'ho chi minh', value: 'TP. Hồ Chí Minh' },
@@ -162,61 +164,73 @@ const PROVINCE_PHRASE_ALIASES: Array<{ phrase: string; value: string; isBoundary
   { phrase: 'tay nguyen', value: 'REGION:TRUNG' },
   { phrase: 'mien tay', value: 'REGION:DBSCL' },
   { phrase: 'dbscl', value: 'REGION:DBSCL', isBoundaryWord: true },
-  { phrase: 'can tho', value: 'Cần Thơ' },
-  { phrase: 'ha noi', value: 'Hà Nội' },
-  { phrase: 'da nang', value: 'Đà Nẵng' },
-  { phrase: 'hai phong', value: 'Hải Phòng' },
+  { phrase: 'can tho', value: 'TP. Cần Thơ' },
+  { phrase: 'ha noi', value: 'TP. Hà Nội' },
+  { phrase: 'da nang', value: 'TP. Đà Nẵng' },
+  { phrase: 'hai phong', value: 'TP. Hải Phòng' },
   { phrase: 'an giang', value: 'An Giang' },
-  { phrase: 'bac giang', value: 'Bắc Giang' },
+  { phrase: 'bac giang', value: 'Bắc Ninh' },
+  { phrase: 'bac kan', value: 'Thái Nguyên' },
   { phrase: 'bac ninh', value: 'Bắc Ninh' },
-  { phrase: 'bac lieu', value: 'Bạc Liêu' },
-  { phrase: 'ben tre', value: 'Bến Tre' },
-  { phrase: 'binh dinh', value: 'Bình Định' },
-  { phrase: 'quy nhon', value: 'Bình Định' },
-  { phrase: 'binh duong', value: 'Bình Dương' },
-  { phrase: 'binh thuan', value: 'Bình Thuận' },
+  { phrase: 'bac lieu', value: 'Cà Mau' },
+  { phrase: 'ben tre', value: 'Vĩnh Long' },
+  { phrase: 'binh dinh', value: 'Gia Lai' },
+  { phrase: 'quy nhon', value: 'Gia Lai' },
+  { phrase: 'binh duong', value: 'TP. Hồ Chí Minh' },
+  { phrase: 'binh phuoc', value: 'Đồng Nai' },
+  { phrase: 'binh thuan', value: 'Lâm Đồng' },
+  { phrase: 'ca mau', value: 'Cà Mau' },
+  { phrase: 'cao bang', value: 'Cao Bằng' },
   { phrase: 'dak lak', value: 'Đắk Lắk' },
+  { phrase: 'dak nong', value: 'Lâm Đồng' },
+  { phrase: 'dien bien', value: 'Điện Biên' },
   { phrase: 'buon ma thuot', value: 'Đắk Lắk' },
   { phrase: 'dong nai', value: 'Đồng Nai' },
   { phrase: 'dong thap', value: 'Đồng Tháp' },
   { phrase: 'gia lai', value: 'Gia Lai' },
-  { phrase: 'ha giang', value: 'Hà Giang' },
-  { phrase: 'ha nam', value: 'Hà Nam' },
+  { phrase: 'ha giang', value: 'Tuyên Quang' },
+  { phrase: 'ha nam', value: 'Ninh Bình' },
   { phrase: 'ha tinh', value: 'Hà Tĩnh' },
-  { phrase: 'hai duong', value: 'Hải Dương' },
-  { phrase: 'hau giang', value: 'Hậu Giang' },
+  { phrase: 'hai duong', value: 'TP. Hải Phòng' },
+  { phrase: 'hau giang', value: 'TP. Cần Thơ' },
+  { phrase: 'hoa binh', value: 'Phú Thọ' },
   { phrase: 'hung yen', value: 'Hưng Yên' },
   { phrase: 'khanh hoa', value: 'Khánh Hòa' },
   { phrase: 'nha trang', value: 'Khánh Hòa' },
-  { phrase: 'kien giang', value: 'Kiên Giang' },
-  { phrase: 'kon tum', value: 'Kon Tum' },
+  { phrase: 'kien giang', value: 'An Giang' },
+  { phrase: 'kon tum', value: 'Quảng Ngãi' },
+  { phrase: 'lai chau', value: 'Lai Châu' },
   { phrase: 'lam dong', value: 'Lâm Đồng' },
+  { phrase: 'lang son', value: 'Lạng Sơn' },
   { phrase: 'da lat', value: 'Lâm Đồng' },
   { phrase: 'lao cai', value: 'Lào Cai' },
-  { phrase: 'long an', value: 'Long An' },
-  { phrase: 'nam dinh', value: 'Nam Định' },
+  { phrase: 'long an', value: 'Tây Ninh' },
+  { phrase: 'nam dinh', value: 'Ninh Bình' },
   { phrase: 'nghe an', value: 'Nghệ An' },
   { phrase: 'ninh binh', value: 'Ninh Bình' },
-  { phrase: 'ninh thuan', value: 'Ninh Thuận' },
+  { phrase: 'ninh thuan', value: 'Khánh Hòa' },
   { phrase: 'phu tho', value: 'Phú Thọ' },
-  { phrase: 'phu yen', value: 'Phú Yên' },
-  { phrase: 'quang binh', value: 'Quảng Bình' },
-  { phrase: 'quang nam', value: 'Quảng Nam' },
+  { phrase: 'phu yen', value: 'Đắk Lắk' },
+  { phrase: 'quang binh', value: 'Quảng Trị' },
+  { phrase: 'quang nam', value: 'TP. Đà Nẵng' },
   { phrase: 'quang ngai', value: 'Quảng Ngãi' },
   { phrase: 'quang ninh', value: 'Quảng Ninh' },
   { phrase: 'quang tri', value: 'Quảng Trị' },
+  { phrase: 'soc trang', value: 'TP. Cần Thơ' },
   { phrase: 'son la', value: 'Sơn La' },
-  { phrase: 'thai binh', value: 'Thái Bình' },
+  { phrase: 'tay ninh', value: 'Tây Ninh' },
+  { phrase: 'thai binh', value: 'Hưng Yên' },
   { phrase: 'thai nguyen', value: 'Thái Nguyên' },
   { phrase: 'thanh hoa', value: 'Thanh Hóa' },
-  { phrase: 'tien giang', value: 'Tiền Giang' },
-  { phrase: 'tra vinh', value: 'Trà Vinh' },
+  { phrase: 'tien giang', value: 'Đồng Tháp' },
+  { phrase: 'tra vinh', value: 'Vĩnh Long' },
   { phrase: 'tuyen quang', value: 'Tuyên Quang' },
   { phrase: 'vinh long', value: 'Vĩnh Long' },
-  { phrase: 'vinh phuc', value: 'Vĩnh Phúc' },
-  { phrase: 'vung tau', value: 'Bà Rịa – Vũng Tàu' },
-  { phrase: 'tp hue', value: 'Thừa Thiên Huế' },
-  { phrase: 'hue', value: 'Thừa Thiên Huế', isBoundaryWord: true },
+  { phrase: 'vinh phuc', value: 'Phú Thọ' },
+  { phrase: 'yen bai', value: 'Lào Cai' },
+  { phrase: 'vung tau', value: 'TP. Hồ Chí Minh' },
+  { phrase: 'tp hue', value: 'TP. Huế' },
+  { phrase: 'hue', value: 'TP. Huế', isBoundaryWord: true },
   { phrase: 'hcm', value: 'TP. Hồ Chí Minh', isBoundaryWord: true }
 ];
 
@@ -378,8 +392,8 @@ export function extractLocationsFromText(rawText: string): string[] {
       for (let i = 0; i <= tokens.length - len; i++) {
         const sub = tokens.slice(i, i + len).join(' ');
         const pKey = normalizeProvinceKey(sub);
-        if (pKey && PROVINCE_CENTROIDS_51[pKey]) {
-          const label = PROVINCE_CENTROIDS_51[pKey].label;
+        if (pKey && PROVINCE_CENTROIDS_34[pKey]) {
+          const label = PROVINCE_CENTROIDS_34[pKey].label;
           if (!found.includes(label)) found.push(label);
         }
       }
@@ -450,7 +464,7 @@ export function extractSchoolQueriesFromText(rawText: string, detectedLocations:
     const hasLocationPrepositionBeforeCity = /\b(o|tai|khu vuc|vung|mien|phia)\s+/.test(norm);
     if (!hasGenericPlural) {
       for (const inst of INSTITUTION_NORMS) {
-        const isPureProvinceName = Boolean(PROVINCE_CENTROIDS_51[normalizeProvinceKey(inst.shortNormName)]);
+        const isPureProvinceName = Boolean(PROVINCE_CENTROIDS_34[normalizeProvinceKey(inst.shortNormName)]);
         if (isPureProvinceName) {
           // Chỉ coi "Đại học Cần Thơ" / "ĐH Đà Nẵng" là tên trường khi đứng liền ngay sau "đh/đại học"
           if (!hasLocationPrepositionBeforeCity && new RegExp(`\\b(dh|dai hoc)\\s+${inst.shortNormName}\\b`).test(norm)) {
@@ -533,10 +547,28 @@ function normalizeLocationToken(loc: string): string {
   if (/\b(mien nam|phia nam|dong nam bo)\b/.test(norm)) return 'REGION:NAM';
   if (/\b(dbscl|dong bang song cuu long|mien tay)\b/.test(norm)) return 'REGION:DBSCL';
   const pKey = normalizeProvinceKey(raw);
-  if (pKey && PROVINCE_CENTROIDS_51[pKey]) {
-    return PROVINCE_CENTROIDS_51[pKey].label;
+  if (pKey && PROVINCE_CENTROIDS_34[pKey]) {
+    return PROVINCE_CENTROIDS_34[pKey].label;
   }
   return raw;
+}
+
+function detectLegacyProvinceNotice(rawQuery: string): string | undefined {
+  const norm = removeVietnameseTones(rawQuery);
+  if (!norm) return undefined;
+  const notes: string[] = [];
+  for (const item of PROVINCE_PHRASE_ALIASES) {
+    if (item.value.startsWith('REGION:')) continue;
+    if (containsPhrase(norm, item.phrase, item.isBoundaryWord)) {
+      const resolved = resolveProvinceAlias(item.phrase);
+      if (resolved.isLegacyAlias && resolved.legacyLabel && resolved.note) {
+        const entry = `${resolved.legacyLabel} ${resolved.note}`;
+        if (!notes.includes(entry)) notes.push(entry);
+      }
+    }
+  }
+  if (notes.length === 0) return undefined;
+  return `Ánh xạ địa danh cũ (NQ 202/2025/QH15): ${notes.join(' · ')}.`;
 }
 
 function doesCampusMatchLocations(campus: CampusCoordinateEntry, locations: string[]): boolean {
@@ -809,6 +841,7 @@ export async function resolveCampusMapSearch(
   }
 
   const { parsed, usedFallback, fallbackNotice } = await parseCampusQueryWithAI(trimmed, options);
+  const aliasNotice = detectLegacyProvinceNotice(trimmed);
   const normalizedLocations = parsed.locations.map(normalizeLocationToken).filter(Boolean);
 
   // TRƯỜNG HỢP 1A: TÌM TRƯỜNG CỤ THỂ (ưu tiên chọn đúng phân hiệu nếu có nhắc tỉnh/vùng)
@@ -833,7 +866,8 @@ export async function resolveCampusMapSearch(
         summary: `Không tìm thấy cơ sở nào khớp "${trimmed}".`,
         emptyReason: `Không tìm thấy cơ sở giáo dục khớp tên hoặc mã "${parsed.schoolQueries.join(', ')}"${normalizedLocations.length ? ` tại ${normalizedLocations.map(formatLocationDisplay).join(', ')}` : ''}.`,
         usedFallback,
-        fallbackNotice
+        fallbackNotice,
+        aliasNotice
       };
     }
 
@@ -854,7 +888,8 @@ export async function resolveCampusMapSearch(
       camera: computeCameraForItems('specific_school', resultItems),
       summary: `Đã định vị ${resultItems.length} cơ sở của ${Array.from(matchedCodes).join(', ')}${normalizedLocations.length ? ` tại ${normalizedLocations.map(formatLocationDisplay).join(', ')}` : ''}.`,
       usedFallback,
-      fallbackNotice
+      fallbackNotice,
+      aliasNotice
     };
   }
 
@@ -871,7 +906,8 @@ export async function resolveCampusMapSearch(
         summary: `Chưa ghi nhận cơ sở đại học chính quy tại ${normalizedLocations.map(formatLocationDisplay).join(', ')} trong danh bạ 300 trường.`,
         emptyReason: `Hiện chưa có cơ sở đại học trong danh bạ 300 trường tại ${normalizedLocations.map(formatLocationDisplay).join(', ')}.`,
         usedFallback,
-        fallbackNotice
+        fallbackNotice,
+        aliasNotice
       };
     }
 
@@ -889,7 +925,8 @@ export async function resolveCampusMapSearch(
       camera: computeCameraForItems('location_only', resultItems),
       summary: `Tìm thấy ${resultItems.length} cơ sở đại học tại ${normalizedLocations.map(formatLocationDisplay).join(', ')}.`,
       usedFallback,
-      fallbackNotice
+      fallbackNotice,
+      aliasNotice
     };
   }
 
@@ -949,7 +986,7 @@ export async function resolveCampusMapSearch(
       matchReason: `${c.province} · ${(majorMatchedByCode.get(c.institutionCode) || []).slice(0, 2).join(', ')}`
     }));
 
-  if (intersectedItems.length === 0) {
+    if (intersectedItems.length === 0) {
     const nationwideCount = activeCampuses.filter((c) => majorMatchedByCode.has(c.institutionCode)).length;
     const locLabel = normalizedLocations.map(formatLocationDisplay).join(', ');
     return {
@@ -964,7 +1001,8 @@ export async function resolveCampusMapSearch(
         ? `Hiện tại chưa có trường đào tạo ${parsed.majors.join(', ')} đặt cơ sở tại ${locLabel}. Toàn quốc hiện có ${nationwideCount} cơ sở đào tạo ngành này.`
         : `Không tìm thấy trường đào tạo ${parsed.majors.join(', ')} tại ${locLabel}.`,
       usedFallback,
-      fallbackNotice
+      fallbackNotice,
+      aliasNotice
     };
   }
 
@@ -977,6 +1015,7 @@ export async function resolveCampusMapSearch(
     camera: computeCameraForItems('location_and_major', intersectedItems),
     summary: `Tìm thấy ${uniqueSchools} trường (${intersectedItems.length} cơ sở) đào tạo ${parsed.majors.join(', ')} tại ${normalizedLocations.map(formatLocationDisplay).join(', ')}.`,
     usedFallback,
-    fallbackNotice
+    fallbackNotice,
+    aliasNotice
   };
 }

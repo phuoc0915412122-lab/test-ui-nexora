@@ -8,6 +8,7 @@
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import { handleDeepSeekAnalysis } from './deepseek_analysis.mjs';
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
+import { evaluateMoetEligibility, parseSubjectScoresFromText } from '../src/utils/moetEligibility.js';
 
 const rateLimitMap = new Map();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
@@ -268,6 +269,30 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   }
 
   const cleanMessage = message.trim().slice(0, 2000);
+  const parsedMsgScores = parseSubjectScoresFromText(cleanMessage);
+  const profileScoreNum = profile?.score ? parseFloat(String(profile.score).replace(',', '.')) : null;
+  if (Object.keys(parsedMsgScores.scores).length > 0 || parsedMsgScores.explicitTotalScore !== null) {
+    const chatMoet = evaluateMoetEligibility({
+      scores: { ...(profile?.subjectScores || {}), ...parsedMsgScores.scores },
+      explicitComboScore: parsedMsgScores.explicitTotalScore ?? (Number.isFinite(profileScoreNum) ? profileScoreNum : null)
+    });
+    if (!chatMoet.eligibleForUniversity) {
+      const reply = `⚠️ **${chatMoet.warningTitle}**\n• ${chatMoet.warningMessage}\n• **Lộ trình thay thế phù hợp:** ${chatMoet.alternativePathHint}\n\n👉 **Bạn muốn xem lộ trình Cao đẳng thực hành / Học nghề hay cách ôn thi cải thiện điểm?**`;
+      return {
+        status: 200,
+        data: {
+          success: true,
+          sessionId: sessionId || `sess_${Date.now()}`,
+          modelUsed: 'MOET TT 06/2026 Eligibility Guard',
+          provider: 'deterministic',
+          replyText: reply,
+          quickReplies: ['Xem lộ trình Cao đẳng thực hành', 'Ôn thi nâng điểm môn thứ 3 ≥ 15,0đ'],
+          eligibleForUniversity: false,
+          moetEligibility: chatMoet
+        }
+      };
+    }
+  }
   const clientIdentifier = (sessionId || headers['x-forwarded-for'] || 'global_client').toString();
   const rateLimit = checkRateLimit(clientIdentifier);
   if (!rateLimit.allowed) {

@@ -16,6 +16,7 @@ import {
   Share2,
 } from 'lucide-react';
 import { MajorPixelReveal } from './MajorPixelReveal';
+import { ExpandableText } from './ExpandableText';
 import { type CampusProfileEntry } from '../data/campusNetworkCatalog';
 import {
   buildCampusFallbackSvgDataUri,
@@ -492,8 +493,13 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
                 )}
                 {displayAddress && (
                   <div className="text-slate-300 sm:col-span-2 leading-relaxed">
-                    <span className="text-slate-400">Địa chỉ: </span>
-                    {displayAddress}
+                    <span className="text-slate-400 font-medium block mb-0.5">Địa chỉ / Giới thiệu:</span>
+                    <ExpandableText
+                      text={displayAddress}
+                      maxLines={2}
+                      charThreshold={115}
+                      className="text-xs text-slate-300 leading-relaxed"
+                    />
                   </div>
                 )}
               </dl>

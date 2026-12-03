@@ -4,10 +4,12 @@
     "majorCode": "7210205",
     "name": "Thanh nhạc",
     "sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
-    "admissionsCombos": ["N00"],
+    "admissionsCombos": [
+      "N00"
+    ],
     "institutionCode": "NVH",
     "institutionName": "Học Viện Âm Nhạc Quốc Gia Việt Nam",
-    "city": "Hà Nội",
+    "city": "TP. Hà Nội",
     "region": "BAC",
     "programId": "7210205",
     "verifiedYear": 2026,
@@ -23,10 +25,12 @@
     "majorCode": "7210205",
     "name": "Thanh nhạc",
     "sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
-    "admissionsCombos": ["N00"],
+    "admissionsCombos": [
+      "N00"
+    ],
     "institutionCode": "DDT",
     "institutionName": "Đại Học Duy Tân",
-    "city": "Đà Nẵng",
+    "city": "TP. Đà Nẵng",
     "region": "TRUNG",
     "programId": "7210205",
     "verifiedYear": 2026,
@@ -41,7 +45,9 @@
     "majorCode": "7210205",
     "name": "Thanh nhạc",
     "sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
-    "admissionsCombos": ["N00"],
+    "admissionsCombos": [
+      "N00"
+    ],
     "institutionCode": "DVL",
     "institutionName": "Trường Đại Học Văn Lang",
     "city": "TP. Hồ Chí Minh",
@@ -49,14 +55,18 @@
     "programId": "7210205",
     "verifiedYear": 2026,
     "sourceTitle": "Danh mục ngành đào tạo — Trường Đại học Văn Lang",
-    "sourceUrls": ["https://www.vlu.edu.vn/dynamic/nganh-dao-tao"]
+    "sourceUrls": [
+      "https://www.vlu.edu.vn/dynamic/nganh-dao-tao"
+    ]
   },
   {
     "id": "OFFICIAL-2026:DVD:7210205",
     "majorCode": "7210205",
     "name": "Thanh nhạc",
     "sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
-    "admissionsCombos": ["N00"],
+    "admissionsCombos": [
+      "N00"
+    ],
     "institutionCode": "DVD",
     "institutionName": "Trường Đại Học Văn Hóa, Thể Thao Và Du Lịch Thanh Hóa",
     "city": "Thanh Hóa",
@@ -64,6 +74,8 @@
     "programId": "7210205",
     "verifiedYear": 2026,
     "sourceTitle": "Thông tin tuyển sinh 2026 — Trường Đại học Văn hóa, Thể thao và Du lịch Thanh Hóa",
-    "sourceUrls": ["https://tucst.edu.vn/file/download/637714398.html"]
+    "sourceUrls": [
+      "https://tucst.edu.vn/file/download/637714398.html"
+    ]
   }
 ]

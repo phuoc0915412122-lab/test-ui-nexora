@@ -91,6 +91,46 @@
       radial-gradient(ellipse 70% 50% at 12% 85%, rgba(30, 58, 95, 0.05) 0%, transparent 55%);
   }
 
+  /* Official Blue-White University Portal Theme (Default) */
+  html.official {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8FAFC;
+    --bg-elevated: #EFF6FF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --accent-primary: var(--nx-accent, #0B66B2);
+    --accent-primary-text: #FFFFFF;
+    --accent-secondary: var(--nx-accent-deep, #004A99);
+    --accent-cyan: var(--nx-accent, #0B66B2);
+    --accent-tag-bg: var(--nx-accent-soft, rgba(11, 102, 178, 0.1));
+    --accent-tag-text: var(--nx-accent-deep, #004A99);
+    --border-color: #CBD5E1;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.96);
+    --glass-elevated: rgba(248, 250, 252, 0.97);
+    --dot-grid-bg: #FFFFFF;
+    --dot-grid-dots: transparent;
+    --glow-primary: rgba(11, 102, 178, 0.07);
+    --glow-secondary: rgba(0, 74, 153, 0.05);
+    --header-bg: rgba(255, 255, 255, 0.98);
+    --dock-bg: rgba(255, 255, 255, 0.98);
+    --card-surface: #FFFFFF;
+    --card-border: #CBD5E1;
+    --card-inner-box: #F8FAFC;
+    --accent: var(--nx-accent, #0B66B2);
+    --accent-glow: rgba(11, 102, 178, 0.14);
+    --selection-bg: var(--nx-accent, #0B66B2);
+    --selection-text: #FFFFFF;
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  html.official .blueprint-fixed-backdrop {
+    background-color: #FFFFFF;
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% 0%, rgba(11, 102, 178, 0.05) 0%, transparent 65%);
+  }
+
   /* Native browser smooth scroll without overflow lock */
   html,
   body {
@@ -734,46 +774,46 @@ html.light .nx-pixel-cell--accent {
    WARM CREAM – LIGHT BROWN LIGHT MODE SEMANTIC SURFACE & TEXT OVERRIDES
    High-contrast warm linen (#F6EFE2 / #FDFBF7 / #EFE5D4) & espresso ink (#2B2118)
    ========================================================================= */
-html.light [class*="bg-[#0"],
-html.light [class*="bg-slate-950"] {
+html.light [class*="bg-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-slate-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
   background-color: #F6EFE2 !important;
   color: #2B2118;
   border-color: #D8C8B0;
 }
 
 html.light header,
-html.light [class*="bg-[#1"],
-html.light [class*="bg-[#20"],
-html.light [class*="bg-[#23"],
-html.light [class*="bg-slate-900"],
-html.light [class*="bg-slate-800"],
+html.light [class*="bg-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-[#20"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-[#23"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-slate-900"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-slate-800"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
 html.light details,
 html.light details[open],
 html.light textarea,
-html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
 html.light select {
   background-color: #FDFBF7 !important;
   color: #2B2118 !important;
   border-color: #8C7A64 !important;
 }
 
-html.light [class*="bg-gradient-to-"][class*="from-[#0"],
-html.light [class*="bg-gradient-to-"][class*="from-[#1"],
-html.light [class*="bg-gradient-to-"][class*="from-slate-9"],
-html.light [class*="bg-gradient-to-"][class*="from-slate-8"],
-html.light [class*="bg-gradient-to-"][class*="from-blue-950"],
-html.light [class*="bg-gradient-to-"][class*="from-indigo-950"],
-html.light [class*="bg-gradient-to-"][class*="from-emerald-950"],
-html.light [class*="bg-gradient-to-"][class*="from-cyan-950"],
-html.light [class*="bg-gradient-to-"][class*="from-purple-950"] {
+html.light [class*="bg-gradient-to-"][class*="from-[#0"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-[#1"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-slate-9"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-slate-8"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-blue-950"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-indigo-950"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-emerald-950"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-cyan-950"]:not(.nx-official-hero):not(.nx-official-hero *),
+html.light [class*="bg-gradient-to-"][class*="from-purple-950"]:not(.nx-official-hero):not(.nx-official-hero *) {
   background-image: none !important;
   background-color: #F2E9DA !important;
   color: #2B2118 !important;
   border-color: #CBB69A !important;
 }
 
-html.light [class*="bg-blue-950"],
-html.light [class*="bg-blue-900"] {
+html.light [class*="bg-blue-950"]:not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="bg-blue-900"]:not(.nx-official-topbar):not(.nx-official-topbar *) {
   background-color: #EFE5D4 !important;
   color: #5E3A18 !important;
   border-color: #CBB69A !important;
@@ -840,12 +880,12 @@ html.light [class*="text-[#C6F135]"] {
   color: #6F3F16 !important;
 }
 
-html.light .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-red-6"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]),
-html.light [class*="text-slate-100"],
-html.light [class*="text-[#EAEAE3]"],
-html.light [class*="text-[#ECEEF2]"],
-html.light [class*="text-[#F1F3F7]"],
-html.light [class*="text-[#F3F4F6]"] {
+html.light .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-red-6"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]):not([class*="bg-[#0B66B2]"]):not([class*="bg-[#004A99]"]):not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.light [class*="text-slate-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#EAEAE3]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#ECEEF2]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#F1F3F7]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#F3F4F6]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
   color: #2B2118 !important;
 }
 
@@ -886,12 +926,12 @@ html.light [class*="bg-purple-600/"] .text-white {
   color: #1E3A5F !important;
 }
 
-html.light [class*="text-slate-200"],
-html.light [class*="text-slate-300"],
-html.light [class*="text-[#D8DFEB]"],
-html.light [class*="text-[#D1D5DB]"],
-html.light [class*="text-zinc-200"],
-html.light [class*="text-zinc-300"] {
+html.light [class*="text-slate-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-slate-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#D8DFEB]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#D1D5DB]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-zinc-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-zinc-300"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
   color: #3E2F23 !important;
 }
 
@@ -907,22 +947,22 @@ html.light [class*="text-[#8892A4]"] {
   color: #5C4F42 !important;
 }
 
-html.light [class*="text-blue-100"],
-html.light [class*="text-blue-200"],
-html.light [class*="text-blue-300"],
-html.light [class*="text-blue-400"],
-html.light [class*="text-[#60A5FA]"] {
+html.light [class*="text-blue-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-blue-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-blue-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-blue-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-[#60A5FA]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
   color: #1E3A5F !important;
 }
 
-html.light [class*="text-cyan-100"],
-html.light [class*="text-cyan-200"],
-html.light [class*="text-cyan-300"],
-html.light [class*="text-cyan-400"],
-html.light [class*="text-sky-100"],
-html.light [class*="text-sky-200"],
-html.light [class*="text-sky-300"],
-html.light [class*="text-sky-400"] {
+html.light [class*="text-cyan-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-cyan-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-cyan-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-cyan-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-sky-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-sky-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-sky-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.light [class*="text-sky-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
   color: #0E666B !important;
 }
 
@@ -1006,6 +1046,200 @@ html.light :not(.fixed)[class*="bg-black/60"] {
   border-color: #D8C8B0 !important;
 }
 
+/* =========================================================================
+   OFFICIAL BLUE-WHITE UNIVERSITY PORTAL THEME OVERRIDES (Cascades after .light)
+   ========================================================================= */
+html.official [class*="bg-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-slate-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
+  background-color: #F8FAFC !important;
+  color: #0F172A;
+  border-color: #CBD5E1;
+}
+
+html.official header,
+html.official [class*="bg-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-[#20"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-[#23"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-slate-900"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-slate-800"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official details,
+html.official details[open],
+html.official textarea,
+html.official input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+html.official select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.official [class*="bg-gradient-to-"][class*="from-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-slate-9"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-slate-8"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-blue-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-indigo-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-emerald-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-cyan-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-gradient-to-"][class*="from-purple-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
+  background-image: none !important;
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.official [class*="bg-blue-950"]:not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="bg-blue-900"]:not(.nx-official-topbar):not(.nx-official-topbar *) {
+  background-color: #EFF6FF !important;
+  color: var(--nx-accent-deep, #004A99) !important;
+  border-color: #BFDBFE !important;
+}
+
+html.official [class*="bg-cyan-950"],
+html.official [class*="bg-cyan-900"],
+html.official [class*="bg-teal-950"],
+html.official [class*="bg-sky-950"],
+html.official [class*="bg-sky-900"] {
+  background-color: #EFF6FF !important;
+  color: var(--nx-accent-deep, #004A99) !important;
+  border-color: #BFDBFE !important;
+}
+
+html.official [class*="bg-[#C6F135]"]:not([class*="hover:bg-[#C6F135]"]) {
+  background-color: var(--nx-accent-deep, #004A99) !important;
+  color: #FFFFFF !important;
+  border-color: var(--nx-accent, #0B66B2) !important;
+}
+
+html.official [class*="text-[#C6F135]"] {
+  color: var(--nx-accent-deep, #004A99) !important;
+}
+
+html.official .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-red-6"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]):not([class*="bg-[#0B66B2]"]):not([class*="bg-[#004A99]"]):not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
+html.official [class*="text-slate-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#EAEAE3]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#ECEEF2]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#F1F3F7]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#F3F4F6]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
+  color: #0F172A !important;
+}
+
+html.official [class*="text-slate-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-slate-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#D8DFEB]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#D1D5DB]"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-zinc-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-zinc-300"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
+  color: #1E293B !important;
+}
+
+html.official [class*="text-slate-400"],
+html.official [class*="text-slate-500"],
+html.official [class*="text-zinc-400"],
+html.official [class*="text-zinc-500"],
+html.official [class*="text-[#8E9BAE]"],
+html.official [class*="text-[#94A3B8]"],
+html.official [class*="text-[#888888]"],
+html.official [class*="text-[#777777]"],
+html.official [class*="text-[#8892A4]"] {
+  color: #475569 !important;
+}
+
+html.official [class*="text-blue-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-blue-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-blue-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-blue-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-[#60A5FA]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
+  color: var(--nx-accent, #0B66B2) !important;
+}
+
+html.official [class*="text-cyan-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-cyan-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-cyan-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-cyan-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-sky-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-sky-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-sky-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
+html.official [class*="text-sky-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
+  color: var(--nx-accent, #0B66B2) !important;
+}
+
+html.official [class*="border-slate-800"],
+html.official [class*="border-slate-700"],
+html.official [class*="border-[#262630]"],
+html.official [class*="border-[#1F2433]"],
+html.official [class*="border-[#1D2230]"] {
+  border-color: #CBD5E1 !important;
+}
+
+html.official textarea::placeholder,
+html.official input::placeholder {
+  color: #64748B !important;
+}
+
+html.official .nexora-gmail-sidebar {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.official .nexora-gmail-sidebar nav button {
+  color: #1E293B !important;
+}
+
+html.official .nexora-gmail-sidebar nav button:hover {
+  background-color: #EFF6FF !important;
+  color: var(--nx-accent-deep, #004A99) !important;
+}
+
+html.official .nexora-gmail-sidebar nav button[aria-current="page"] {
+  background-color: #E0EEFF !important;
+  color: var(--nx-accent-deep, #004A99) !important;
+  border-color: #93C5FD !important;
+}
+
+html.official :not(.fixed)[class*="bg-black/30"],
+html.official :not(.fixed)[class*="bg-black/40"],
+html.official :not(.fixed)[class*="bg-black/50"],
+html.official :not(.fixed)[class*="bg-black/60"] {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Official Hero University Crest Marquee (GPU translate3d only) */
+.nx-official-hero {
+  background: linear-gradient(135deg, #06182C 0%, #092442 52%, #0B2A4A 100%);
+  color: #FFFFFF;
+}
+
+@keyframes nx-crest-stream {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.nx-crest-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: nx-crest-stream 54s linear infinite;
+}
+
+.nx-crest-track--slow {
+  animation-duration: 72s;
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-crest-track,
+  .nx-crest-track--slow {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -1074,6 +1308,10 @@ html.light .nx-leaflet-container {
   background-color: #efe7d8 !important;
 }
 
+html.official .nx-leaflet-container {
+  background-color: #f1f5f9 !important;
+}
+
 .nx-map-popup .leaflet-popup-content-wrapper {
   background-color: #141822;
   color: #f3f4f6;
@@ -1110,6 +1348,22 @@ html.light .nx-map-popup .leaflet-popup-close-button {
   color: #5c4f42 !important;
 }
 
+html.official .nx-map-popup .leaflet-popup-content-wrapper {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+}
+
+html.official .nx-map-popup .leaflet-popup-tip {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+}
+
+html.official .nx-map-popup .leaflet-popup-close-button {
+  color: #475569 !important;
+}
+
 .nx-leaflet-container .leaflet-control-zoom a {
   background-color: #141822 !important;
   color: #e2e8f0 !important;
@@ -1130,6 +1384,16 @@ html.light .nx-leaflet-container .leaflet-control-zoom a:hover {
   background-color: #f4ede0 !important;
 }
 
+html.official .nx-leaflet-container .leaflet-control-zoom a {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.official .nx-leaflet-container .leaflet-control-zoom a:hover {
+  background-color: #eff6ff !important;
+}
+
 .nx-leaflet-container .leaflet-control-attribution {
   background: rgba(16, 18, 22, 0.72) !important;
   color: #94a3b8 !important;
@@ -1139,6 +1403,11 @@ html.light .nx-leaflet-container .leaflet-control-zoom a:hover {
 html.light .nx-leaflet-container .leaflet-control-attribution {
   background: rgba(255, 254, 251, 0.85) !important;
   color: #5c4f42 !important;
+}
+
+html.official .nx-leaflet-container .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #475569 !important;
 }
 
 .nx-cluster-badge {
@@ -1177,6 +1446,12 @@ html.light .nx-sovereignty-label {
   background: rgba(255, 254, 251, 0.92);
   color: #1e3a5f;
   border-color: rgba(30, 58, 95, 0.35);
+}
+
+html.official .nx-sovereignty-label {
+  background: rgba(255, 255, 255, 0.95);
+  color: #004A99;
+  border-color: rgba(11, 102, 178, 0.35);
 }
 
 .nx-island-label {
