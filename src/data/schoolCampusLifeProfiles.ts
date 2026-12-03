@@ -95,8 +95,8 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Thu theo từng học kỳ (2 kỳ chính/năm) căn cứ số tín chỉ đăng ký thực tế. Chương trình chuẩn khoảng 26–32 triệu/năm (~13–16 triệu/kỳ); ELITECH/tiên tiến từ 35–48 triệu/năm (~17,5–24 triệu/kỳ).',
-    livingCostHint: 'KTX ĐHBK hoặc trọ quanh Bách – Kinh – Xây: khoảng 4,0 – 6,5 triệu đồng/tháng.'
+      'Thu theo từng học kỳ (2 kỳ chính/năm) căn cứ số tín chỉ đăng ký thực tế. Chương trình chuẩn khoảng 28–40 triệu/năm (~14–20 triệu/kỳ); ELITECH/tiên tiến từ 35–68 triệu/năm (~17,5–34 triệu/kỳ).',
+    livingCostHint: 'Khuôn viên Bách Khoa Hà Nội (Hai Bà Trưng): chi phí trọ hoặc KTX khoảng 4,0 – 6,5 triệu đồng/tháng.'
   },
   KHA: {
     summaryBanner:
@@ -133,7 +133,7 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Thu theo 2 học kỳ chính/năm theo số tín chỉ đăng ký. Hệ chuẩn 2025–2026 khoảng 20–24 triệu/năm (~10–12 triệu/kỳ); các ngành CLC/POHE/tiếng Anh khoảng 40–65 triệu/năm (~20–32,5 triệu/kỳ).',
+      'Thu theo 2 học kỳ chính/năm theo số tín chỉ đăng ký. Hệ chuẩn năm học 2026–2027 khoảng 20–28 triệu/năm (~10–14 triệu/kỳ); các ngành CLC/POHE/tiếng Anh khoảng 41–68 triệu/năm (~20,5–34 triệu/kỳ).',
     livingCostHint: 'Khu Trần Đại Nghĩa – Giải Phóng – Trường Chinh: khoảng 4,5 – 7,0 triệu đồng/tháng.'
   },
   NTH: {
@@ -209,7 +209,7 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Thu theo 2 học kỳ chính/năm. Theo lộ trình công lập tự chủ: khối Điều dưỡng/YTCC/Kỹ thuật y học khoảng 21–42 triệu/năm (~10,5–21 triệu/kỳ); Y khoa & Răng Hàm Mặt khoảng 55–56 triệu/năm (~27,5–28 triệu/kỳ).',
+      'Thu theo 2 học kỳ chính/năm theo biểu mức ĐH Y Hà Nội: Tâm lý học/CTXH ~19,1 triệu/năm (~9,5 tr/kỳ); Điều dưỡng/KTYH/Dinh dưỡng ~31–42 triệu/năm; Y khoa ~55,2–62,2 triệu/năm; Răng - Hàm - Mặt ~80 triệu/năm.',
     livingCostHint: 'Khu Tôn Thất Tùng – Chùa Bộc – Phương Mai: khoảng 4,0 – 6,5 triệu đồng/tháng.'
   },
   QHI: {
@@ -475,7 +475,7 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Khác đa số trường công, ĐH FPT chia **9 học kỳ chuyên ngành** (3 kỳ/năm) + các mức tiếng Anh dự bị. Học phí mỗi kỳ chuyên ngành khoảng 28,7–33,6 triệu/kỳ (tương đương ~86–100 triệu/năm nếu học 3 kỳ).',
+      'Khác đa số trường công, ĐH FPT chia 9 học kỳ chuyên ngành (3 kỳ/năm) + các mức tiếng Anh dự bị. Học phí mỗi kỳ chuyên ngành khoảng 28,7–33,6 triệu/kỳ (tương đương ~86–100 triệu/năm nếu học 3 kỳ).',
     livingCostHint: 'KTX ngay trong campus (đặc biệt Hòa Lạc / Thủ Đức / Đà Nẵng): khoảng 4,5 – 7,5 triệu đồng/tháng.'
   },
   TCT: {
@@ -513,7 +513,7 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Thu 2 học kỳ chính/năm theo tín chỉ. Mức học phí công lập rất hợp lý vùng ĐBSCL: từ 15–23 triệu/năm (~7,5–11,5 triệu/kỳ) với hệ chuẩn; Sư phạm được miễn học phí theo NĐ 116.',
+      'Thu 2 học kỳ chính/năm theo biểu mức công bố CTU 2026–2027: hệ chuẩn ~19–33,4 triệu/năm (~9,5–16,7 tr/kỳ tùy ngành); CTCLC ~44 triệu/năm; Sư phạm miễn 100% theo NĐ 116.',
     livingCostHint: 'Thành phố Cần Thơ chi phí cực kỳ dễ chịu: khoảng 2,5 – 4,5 triệu đồng/tháng.'
   },
   DDK: {
@@ -939,9 +939,12 @@ function getSectorTemplate(sector: SectorGroup, school: Institution, policy?: In
           tag: 'Thử thách'
         }
       ],
-      semesterBillingOverview: isPrivate
-        ? 'Thu 2 học kỳ/năm (hoặc 3 kỳ tùy trường tư). Khối Y khoa/Răng Hàm Mặt tư thục thường cao từ 60–180 triệu/năm (~30–90 triệu/kỳ); Dược/Điều dưỡng khoảng 32–55 triệu/năm (~16–27,5 triệu/kỳ).'
-        : 'Thu 2 học kỳ chính/năm theo tín chỉ. Trường công lập khối sức khỏe thường từ 21–56 triệu/năm (~10,5–28 triệu/kỳ) tùy Y khoa, Dược học hay Điều dưỡng.',
+      semesterBillingOverview:
+        school.code === 'YQH' || nameLower.includes('quân y') || nameLower.includes('công an')
+          ? 'Miễn 100% học phí hệ đào tạo Quân sự + cấp quân trang, ăn ở & phụ cấp hàng tháng theo chế độ Bộ Quốc phòng (hệ Dân sự nếu mở thu theo khung trường công lập Y Dược).'
+          : isPrivate
+            ? 'Thu 2 học kỳ/năm (hoặc 3 kỳ tùy trường tư). Khối Y khoa/Răng Hàm Mặt tư thục thường cao từ 60–180 triệu/năm (~30–90 triệu/kỳ); Dược/Điều dưỡng khoảng 32–55 triệu/năm (~16–27,5 triệu/kỳ).'
+            : 'Thu 2 học kỳ chính/năm theo tín chỉ. Trường công lập khối sức khỏe thường từ 21–56 triệu/năm (~10,5–28 triệu/kỳ) tùy Y khoa, Dược học hay Điều dưỡng.',
       livingCostHint: `Chi phí trọ và sinh hoạt gần khu bệnh viện tại ${province}: khoảng 3,2 – 6,5 triệu đồng/tháng.`
     };
   }
@@ -1015,7 +1018,7 @@ function getSectorTemplate(sector: SectorGroup, school: Institution, policy?: In
 
   const baseDesc = isPrivate
     ? 'Thu học phí theo từng học kỳ căn cứ số tín chỉ đăng ký (phổ biến 28–65 triệu/năm, tức ~14–32,5 triệu/kỳ chuẩn).'
-    : 'Thu theo 2 học kỳ chính/năm (15–18 tín chỉ/kỳ) theo lộ trình Nghị định 81 & 97/2023/NĐ-CP (~16–35 triệu/năm, tức ~8–17,5 triệu/kỳ hệ chuẩn).';
+    : 'Thu theo 2 học kỳ chính/năm (15–18 tín chỉ/kỳ) theo khung Nghị định 238/2025/NĐ-CP (~16–35 triệu/năm, tức ~8–17,5 triệu/kỳ hệ chuẩn).';
 
   return {
     summaryBanner: `Môi trường học thuật năng động tại ${province}, cân bằng giữa lý thuyết nền tảng, thảo luận tình huống thực tế và mạng lưới CLB sinh viên.`,
@@ -1130,6 +1133,9 @@ function getChallengeNoteForMajor(majorName: string, sector: SectorGroup): strin
   if (lower.includes('kiến trúc') || lower.includes('thiết kế') || lower.includes('mỹ thuật')) {
     return 'Đồ án studio thức đêm, chấm bảo vệ bản vẽ/mô hình';
   }
+  if (lower.includes('kế toán') || lower.includes('kiểm toán') || lower.includes('quản trị') || lower.includes('kinh tế') || lower.includes('tài chính')) {
+    return 'Thuyết trình nhóm case study, chuẩn ngoại ngữ & phân tích tài chính';
+  }
   if (sector === 'KY_THUAT_CONG_NGHE') return 'Toán–Lý đại cương nặng, đồ án thiết kế & thực hành xưởng';
   if (sector === 'KINH_TE_QUAN_TRI') return 'Thuyết trình nhóm case study & chuẩn ngoại ngữ';
   return 'Đánh giá quá trình + thi cuối kỳ tín chỉ & chuẩn đầu ra';
@@ -1188,7 +1194,7 @@ export function buildPerMajorSemesterTuitionRows(
 
     rows.push({
       programKey,
-      majorCode: rec.program_id || '—',
+      majorCode: String(rec.program_id || '—').replace(new RegExp(`^${code}_+`), ''),
       majorName: cleanName || rec.audited_major_name,
       programTrack: getProgramTrackLabel(cleanName, school.primary_sector),
       annualMln,

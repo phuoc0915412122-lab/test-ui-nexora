@@ -271,6 +271,54 @@ export const SUBJECT_COMBINATIONS: SubjectCombination[] = [
     description: 'Tổ hợp Báo chí điều tra, Báo ảnh, Biên tập truyền hình Học viện Báo chí & Tuyên truyền.',
     majorCount: 32,
     benchmarkRange: '22.0 - 28.5'
+  },
+  {
+    code: 'N00',
+    name: 'Ngữ văn - Năng khiếu Âm nhạc 1 - Năng khiếu Âm nhạc 2',
+    subjects: ['Ngữ văn', 'Năng khiếu Âm nhạc 1 (Hát/Xướng âm)', 'Năng khiếu Âm nhạc 2 (Nhạc lý/Thẩm âm)'],
+    description: 'Tổ hợp chuẩn quốc gia ngành Thanh nhạc, Biểu diễn âm nhạc, Sư phạm Âm nhạc và Chỉ huy âm nhạc.',
+    majorCount: 42,
+    benchmarkRange: '20.0 - 27.5'
+  },
+  {
+    code: 'N01',
+    name: 'Ngữ văn - Xướng âm - Biểu diễn nhạc cụ',
+    subjects: ['Ngữ văn', 'Xướng âm', 'Biểu diễn nhạc cụ'],
+    description: 'Tổ hợp chuyên sâu cho Biểu diễn nhạc cụ phương Tây (Piano, Violin...), Biểu diễn nhạc cụ truyền thống dân tộc.',
+    majorCount: 36,
+    benchmarkRange: '21.0 - 28.0'
+  },
+  {
+    code: 'N02',
+    name: 'Ngữ văn - Ký xướng âm - Hát hoặc Biểu diễn nhạc cụ',
+    subjects: ['Ngữ văn', 'Ký xướng âm', 'Hát hoặc Biểu diễn nhạc cụ'],
+    description: 'Tổ hợp xét tuyển ngành Sư phạm Âm nhạc, Nhạc nhẹ ứng dụng và Quản lý văn hóa nghệ thuật.',
+    majorCount: 30,
+    benchmarkRange: '19.5 - 26.5'
+  },
+  {
+    code: 'N03',
+    name: 'Ngữ văn - Ghi âm & Biên tập âm nhạc - Xướng âm',
+    subjects: ['Ngữ văn', 'Ghi âm & Biên tập âm nhạc', 'Xướng âm'],
+    description: 'Tổ hợp xét tuyển ngành Kỹ thuật Âm thanh, Sản xuất âm nhạc (Music Production) và Biên tập âm nhạc phát thanh - truyền hình.',
+    majorCount: 25,
+    benchmarkRange: '20.5 - 27.0'
+  },
+  {
+    code: 'N04',
+    name: 'Ngữ văn - Năng khiếu Thuyết minh - Năng khiếu Âm nhạc',
+    subjects: ['Ngữ văn', 'Năng khiếu Thuyết minh', 'Năng khiếu Âm nhạc'],
+    description: 'Tổ hợp xét tuyển Dẫn chương trình ca nhạc (MC Âm nhạc), Biên tập viên và Tổ chức sự kiện biểu diễn nghệ thuật.',
+    majorCount: 22,
+    benchmarkRange: '19.0 - 25.5'
+  },
+  {
+    code: 'N05',
+    name: 'Ngữ văn - Xướng âm - Chuyên môn Âm nhạc',
+    subjects: ['Ngữ văn', 'Xướng âm', 'Chuyên môn Âm nhạc'],
+    description: 'Tổ hợp xét tuyển Sáng tác âm nhạc, Âm nhạc học và Đạo diễn sân khấu âm nhạc chuyên nghiệp.',
+    majorCount: 28,
+    benchmarkRange: '20.0 - 27.0'
   }
 ];
 
@@ -1063,13 +1111,45 @@ export const EMPLOYER_ORDERS: EmployerOrder[] = [
 export const ALTERNATIVE_PATHS_DATA: AlternativePath[] = [
   {
     id: 'alt-caodang-kythuat',
-    targetGoal: 'Trở thành Kỹ sư Tự động hóa / Kỹ thuật viên Robot',
+    targetGoal: 'Trở thành Kỹ sư Tự động hóa / Kỹ thuật viên Robot & Cơ điện tử',
     pathType: 'Cao đẳng thực hành',
     durationMonths: 30,
     estimatedCostMln: 35,
-    startingAdvantage: 'Thời gian học thực hành máy xưởng chiếm 70%; tốt nghiệp sớm 2 năm so với đại học, có thu nhập ngay từ 20 tuổi.',
-    transferabilityIndex: 'Có thể học liên thông lên Đại học Bách Khoa hoặc ĐH Sư phạm Kỹ thuật trong 1.5 năm sau khi đi làm có kinh nghiệm.',
-    keyProgramsInVN: ['CĐ Kỹ thuật Cao Thắng', 'CĐ Nghề Công nghệ Cao Hà Nội', 'CĐ Kỹ thuật Lý Tự Trọng']
+    startingAdvantage: 'Thời gian học thực hành máy xưởng chiếm 70%; tốt nghiệp sớm 1.5–2 năm so với đại học, hưởng chế độ miễn/giảm 70% học phí nghề nặng nhọc độc hại hoặc chuyển tiếp theo Đề án 522.',
+    transferabilityIndex: 'Học liên thông lên Đại học Bách Khoa Hà Nội hoặc ĐH Sư phạm Kỹ thuật trong 1.5 năm sau khi có bằng Cao đẳng chính quy.',
+    keyProgramsInVN: ['CĐ Kỹ thuật Cao Thắng', 'CĐ Nghề Bách khoa Hà Nội (HACTECH)', 'CĐ Công thương TP.HCM (HITU)'],
+    programLinks: [
+      { name: 'CĐ Kỹ thuật Cao Thắng (caothang.edu.vn)', url: 'https://caothang.edu.vn/' },
+      { name: 'CĐ Nghề Bách khoa Hà Nội (hactech.edu.vn)', url: 'https://hactech.edu.vn/' },
+      { name: 'CĐ Công thương TP.HCM (hitu.edu.vn)', url: 'https://hitu.edu.vn/' }
+    ]
+  },
+  {
+    id: 'alt-fpt-cntt-practical',
+    targetGoal: 'Lập trình Phần mềm, Thiết kế Đồ họa & Digital Marketing Thực chiến',
+    pathType: 'Cao đẳng thực hành',
+    durationMonths: 24,
+    estimatedCostMln: 62,
+    startingAdvantage: 'Tập trung 70% thực hành dự án doanh nghiệp ngay từ học kỳ 1; rút ngắn thời gian còn 2 năm (6 học kỳ) để sớm tích lũy kinh nghiệm thực chiến tại FPT Software & SMEs.',
+    transferabilityIndex: 'Liên thông trực tiếp sang ĐH FPT (chuyển đổi tín chỉ rút gọn) hoặc hoàn tất cử nhân Top-up quốc tế.',
+    keyProgramsInVN: ['FPT Polytechnic (FPoly)', 'BTEC FPT', 'CĐ Công nghệ Thông tin TP.HCM'],
+    programLinks: [
+      { name: 'FPT Polytechnic (caodang.fpt.edu.vn)', url: 'https://caodang.fpt.edu.vn/' },
+      { name: 'CĐ Kỹ thuật Cao Thắng – CNTT', url: 'https://caothang.edu.vn/' }
+    ]
+  },
+  {
+    id: 'alt-y-te-cao-dang',
+    targetGoal: 'Điều dưỡng, Kỹ thuật Xét nghiệm Y học & Dược Cao đẳng (Chăm sóc sức khỏe)',
+    pathType: 'Liên thông đại học',
+    durationMonths: 36,
+    estimatedCostMln: 45,
+    startingAdvantage: 'Không bị áp lực điểm chuẩn Y/Dược 27–29đ, vẫn đủ chuẩn hành nghề Điều dưỡng/Kỹ thuật viên bệnh viện tuyến tỉnh/TW hoặc tu nghiệp Đức/Nhật lương 45–60 triệu/tháng.',
+    transferabilityIndex: 'Sau 12–18 tháng làm việc có chứng chỉ hành nghề, thi liên thông ĐH Y Dược / ĐH Điều dưỡng chính quy (1.5–2 năm).',
+    keyProgramsInVN: ['CĐ Y tế Hà Nội', 'CĐ Y tế Bạch Mai', 'CĐ Đại Việt / Bách Việt'],
+    programLinks: [
+      { name: 'CĐ Y tế Hà Nội (cdytehanoi.edu.vn)', url: 'https://cdytehanoi.edu.vn/' }
+    ]
   },
   {
     id: 'alt-semiconductor-short',
@@ -1079,16 +1159,23 @@ export const ALTERNATIVE_PATHS_DATA: AlternativePath[] = [
     estimatedCostMln: 12,
     startingAdvantage: 'Dành cho người đã có nền tảng CNTT/Điện tử: tập trung 100% vào công cụ EDA thực chiến của Synopsys/Cadence, bypass 4 năm lý thuyết.',
     transferabilityIndex: 'Được các công ty thiết kế chip công nhận tương đương 1 năm kinh nghiệm thực tập sinh.',
-    keyProgramsInVN: ['Trung tâm Đào tạo Khu Công nghệ Cao SHTP', 'Trung tâm Đổi mới sáng tạo Quốc gia NIC']
+    keyProgramsInVN: ['Trung tâm Đổi mới sáng tạo Quốc gia NIC', 'TT Đào tạo Khu Công nghệ Cao SHTP'],
+    programLinks: [
+      { name: 'Trung tâm Đổi mới Sáng tạo Quốc gia (nic.gov.vn)', url: 'https://nic.gov.vn/' }
+    ]
   },
   {
     id: 'alt-logistics-apprenticeship',
-    targetGoal: 'Làm việc trong ngành Logistics & Xuất nhập khẩu',
+    targetGoal: 'Làm việc trong ngành Logistics, Xuất nhập khẩu & Chuỗi cung ứng',
     pathType: 'Đào tạo nghề (Apprenticeship)',
     durationMonths: 18,
     estimatedCostMln: 22,
-    startingAdvantage: 'Vừa học vừa làm tại các tổng kho logistics 3PL và công ty Forwarding, hưởng phụ cấp hàng tháng 4-6 triệu trong thời gian học.',
-    transferabilityIndex: 'Tích lũy chứng chỉ Khai hải quan Bộ Tài chính có giá trị toàn quốc.',
-    keyProgramsInVN: ['Viện Nghiên cứu & Phát triển Logistics VLI', 'Hệ đào tạo doanh nghiệp Gemadept / ITL']
+    startingAdvantage: 'Vừa học vừa làm tại các tổng kho logistics 3PL và công ty Forwarding, hưởng phụ cấp hàng tháng 4–6 triệu trong thời gian học.',
+    transferabilityIndex: 'Tích lũy chứng chỉ Khai hải quan Bộ Tài chính & nghiệp vụ Logistics quốc tế FIATA có giá trị toàn quốc.',
+    keyProgramsInVN: ['CĐ Công thương TP.HCM – Logistics', 'CĐ Nghề Bách khoa Hà Nội'],
+    programLinks: [
+      { name: 'CĐ Công thương TP.HCM (hitu.edu.vn)', url: 'https://hitu.edu.vn/' },
+      { name: 'CĐ Nghề Bách khoa Hà Nội (hactech.edu.vn)', url: 'https://hactech.edu.vn/' }
+    ]
   }
 ];

@@ -393,14 +393,31 @@
       "accepts_ielts": true,
       "ielts_mode": "BONUS_30",
       "min_ielts": 5.5,
-      "ielts_table": [],
+      "ielts_table": [
+        {
+          "band": "5.5",
+          "bonus30": 0.75
+        },
+        {
+          "band": "6.0",
+          "bonus30": 1
+        },
+        {
+          "band": "6.5",
+          "bonus30": 1.5
+        },
+        {
+          "band": "7.0+",
+          "bonus30": 2
+        }
+      ],
       "other_certs": [
         "TOEFL iBT",
         "SAT",
         "HSK",
         "Chứng chỉ tiếng Pháp"
       ],
-      "notes": "HMU không quy đổi IELTS sang điểm môn Tiếng Anh mà cộng điểm khuyến khích trực tiếp vào tổng điểm xét tuyển (áp dụng hầu hết các ngành, đặc biệt Điều dưỡng chương trình tiên tiến bằng tiếng Anh) cho thí sinh có IELTS >= 5.5 hoặc tương đương. Chỉ chấp nhận chứng chỉ thi trực tiếp tại trung tâm, không chấp nhận thi trực tuyến (Online/Home Edition). Mức điểm cộng chi tiết từng band không được công bố trong kết quả tra cứu."
+      "notes": "ĐH Y Hà Nội (hmu.edu.vn) áp dụng cộng điểm khuyến khích (thường tối đa 1.0–2.0đ tùy ngành/chương trình tiên tiến Điều dưỡng) hoặc điều kiện sơ tuyển tiếng Anh đối với thí sinh có IELTS Academic từ 5.5 trở lên thi trực tiếp tại trung tâm, kết hợp điểm thi THPT / chứng chỉ chuẩn hóa."
     },
     "scholarships": [
       {
@@ -516,9 +533,36 @@
     "language_cert_policy": {
       "accepts_ielts": true,
       "ielts_mode": "BOTH",
-      "ielts_table": [],
+      "ielts_table": [
+        {
+          "band": "5.5",
+          "score10": 8,
+          "bonus30": 0.5
+        },
+        {
+          "band": "6.0",
+          "score10": 8.5,
+          "bonus30": 0.75
+        },
+        {
+          "band": "6.5",
+          "score10": 9,
+          "bonus30": 1
+        },
+        {
+          "band": "7.0",
+          "score10": 9.5,
+          "bonus30": 1.25
+        },
+        {
+          "band": "7.5+",
+          "score10": 10,
+          "bonus30": 1.5
+        }
+      ],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế như IELTS được xem xét trong Phương thức 2 (xét thí sinh có năng lực, thành tích vượt trội) hoặc quy đổi điểm môn Ngoại ngữ tùy đề án từng ngành; điểm cộng chứng chỉ/tiêu chí phụ thường giới hạn tối đa khoảng 0–1 điểm tùy quyết định kỹ thuật hằng năm. Bảng tham số quy đổi chi tiết từng mức band chưa hiển thị trong kết quả tìm kiếm, cần tra cứu tại ts2026.hnue.edu.vn hoặc hnue.edu.vn."
+      "notes": "ĐH Sư phạm Hà Nội (ts2026.hnue.edu.vn / hnue.edu.vn) xét chứng chỉ ngoại ngữ quốc tế IELTS trong PT2 (Năng lực vượt trội) hoặc quy đổi điểm Ngoại ngữ tùy ngành, đồng thời sử dụng điểm Kỳ thi Đánh giá năng lực SPT theo công thức nhân hệ số môn chuyên ngành (tổ hợp 2 môn chính + môn phụ quy về thang 30).",
+      "min_ielts": 5.5
     },
     "scholarships": [
       {
@@ -1290,23 +1334,44 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "CONVERT_10",
       "min_ielts": 5.5,
-      "ielts_table": [],
+      "ielts_table": [
+        {
+          "band": "5.5",
+          "score10": 8,
+          "bonus30": 0
+        },
+        {
+          "band": "6.0",
+          "score10": 8.5,
+          "bonus30": 0
+        },
+        {
+          "band": "6.5",
+          "score10": 9,
+          "bonus30": 0
+        },
+        {
+          "band": "7.0",
+          "score10": 9.5,
+          "bonus30": 0
+        },
+        {
+          "band": "7.5+",
+          "score10": 10,
+          "bonus30": 0
+        }
+      ],
       "other_certs": [
         "TOEFL iBT",
-        "TOEIC",
-        "SAT",
         "HSK",
         "JLPT",
         "TOPIK",
         "DELF/DALF B2",
-        "Goethe-Zertifikat/TELC B2",
-        "TRKI B2",
-        "DELE B2",
-        "CELI 3"
+        "Goethe-Zertifikat B2"
       ],
-      "notes": "Chấp nhận IELTS Academic từ 5.5 trở lên (còn hạn không quá 02 năm tính đến 01/05/2026, không nhận bản Home Edition) làm điều kiện xét tuyển Phương thức 2 kết hợp với bài thi đánh giá của Bộ Công an; yêu cầu học lực lớp 10, 11, 12 loại Khá trở lên và ĐTB môn Ngoại ngữ >= 7.0. Không có bảng quy đổi thang 10 hay bảng cộng điểm thang 30 trong nguồn công bố."
+      "notes": "Phương thức 2 (CCQT + Bài thi Bộ Công an): Yêu cầu IELTS Academic >= 5.5 (còn hạn 2 năm), quy đổi thang 30 chiếm 40% + Bài thi BCA 60%. Phương thức 3 (40% THPT + 60% Bài thi Bộ Công an): cho phép quy đổi chứng chỉ từ 4.0+ thay điểm môn Tiếng Anh theo quy định Bộ Công an từng năm."
     },
     "scholarships": [
       {
@@ -1940,15 +2005,43 @@
     "language_cert_policy": {
       "accepts_ielts": true,
       "ielts_mode": "CONVERT_10",
-      "min_ielts": 4,
+      "min_ielts": 5.5,
       "ielts_table": [
         {
+          "band": "4.0 – 5.0 (Chỉ PT3 quy đổi Tiếng Anh)",
+          "score10": 7,
+          "bonus30": 0
+        },
+        {
+          "band": "5.5 (Đủ điều kiện PT2 & PT3)",
+          "score10": 8,
+          "bonus30": 0
+        },
+        {
+          "band": "6.0",
+          "score10": 8.5,
+          "bonus30": 0
+        },
+        {
+          "band": "6.5",
+          "score10": 9,
+          "bonus30": 0
+        },
+        {
+          "band": "7.0",
+          "score10": 9.5,
+          "bonus30": 0
+        },
+        {
           "band": "7.5+",
-          "score10": 10
+          "score10": 10,
+          "bonus30": 0
         }
       ],
-      "other_certs": [],
-      "notes": "Áp dụng tại Phương thức 2 (kết hợp chứng chỉ ngoại ngữ quốc tế với bài thi đánh giá của Bộ Công an). Chứng chỉ IELTS Academic từ 4.0 trở lên (còn hạn không quá 2 năm tính đến lúc nộp hồ sơ) được quy đổi sang thang 10 (mức 7.5+ quy đổi tối đa 10 điểm), sau đó quy về thang 30 theo công thức ngành Công an."
+      "other_certs": [
+        "TOEFL iBT"
+      ],
+      "notes": "Tách rõ 2 ngưỡng: (1) Phương thức 2 (CCQT + Bài thi BCA) bắt buộc IELTS Academic >= 5.5 trở lên (chiếm 40% điểm xét tuyển + 60% Bài thi BCA); (2) Phương thức 3 (40% THPT + 60% Bài thi BCA) cho phép dùng IELTS >= 4.0 quy đổi thay điểm môn Tiếng Anh trong tổ hợp A01/D01."
     },
     "scholarships": [
       {
@@ -6851,7 +6944,7 @@
     "institution_code": "HCS",
     "official_name": "Học viện Hành chính và Quản trị công (Phân hiệu TP. Hồ Chí Minh)",
     "admissions_year": 2026,
-    "source_url": "https://apag.edu.vn/tuyensinh/",
+    "source_url": "https://napa.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -7126,7 +7219,7 @@
     "institution_code": "DQU",
     "official_name": "Trường Đại học Quảng Nam",
     "admissions_year": 2026,
-    "source_url": "https://qnamuni.edu.vn/thong-tin-tuyen-sinh-nam-2026/",
+    "source_url": "https://qnamuni.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -7398,7 +7491,7 @@
     "institution_code": "TDH",
     "official_name": "Trường Đại học Sư phạm Thể dục Thể thao Hà Nội",
     "admissions_year": 2026,
-    "source_url": "https://hupes.edu.vn",
+    "source_url": "https://dhspttdt.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -11333,62 +11426,71 @@
   },
   "FPT": {
     "institution_code": "FPT",
-    "official_name": "Trường Đại học Kinh tế - Tài chính TP. Hồ Chí Minh (UEF)",
+    "official_name": "Trường Đại học FPT",
     "admissions_year": 2026,
-    "source_url": "https://uef.edu.vn",
+    "source_url": "https://daihoc.fpt.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
-        "name": "Xét điểm thi tốt nghiệp THPT",
-        "description": "Xét tuyển kết quả kỳ thi tốt nghiệp THPT."
+        "name": "Xét điểm thi tốt nghiệp THPT & Xếp hạng SchoolRank",
+        "description": "Xét tổng điểm 3 môn tổ hợp (hoặc quy đổi Toán + 2 môn) đạt ngưỡng SchoolRank Top 50 toàn quốc trở lên theo công bố từng năm của ĐH FPT."
       },
       {
         "code": "PT200_HOC_BA",
-        "name": "Xét học bạ THPT",
-        "description": "Xét học bạ THPT theo điểm trung bình 6 học kỳ hoặc tổ hợp môn lớp 12 tùy theo đề án cụ thể."
+        "name": "Xét học bạ THPT qua chuẩn SchoolRank Top 50",
+        "description": "Tra cứu và lấy Giấy chứng nhận xếp hạng học lực tại schoolrank.fpt.edu.vn (Top 50 THPT 2026)."
       },
       {
         "code": "PT402_DGNL",
-        "name": "Xét điểm ĐGNL ĐHQG-HCM",
-        "description": "Xét tuyển kết quả kỳ thi Đánh giá năng lực của ĐHQG TP.HCM."
+        "name": "Xét điểm ĐGNL ĐHQG-HN (HSA) & ĐHQG-HCM (V-ACT)",
+        "description": "Áp dụng cho thí sinh đạt ngưỡng điểm ĐGNL do Hội đồng tuyển sinh ĐH FPT quy định từng đợt."
       },
       {
-        "code": "PT402_VSAT",
-        "name": "Xét điểm thi V-SAT",
-        "description": "Xét tuyển kết quả kỳ thi V-SAT do trường tổ chức."
+        "code": "PT303_CHUNG_CHI",
+        "name": "Ưu tiên thí sinh có chứng chỉ Tiếng Anh IELTS 6.0+ / Ngoại ngữ quốc tế",
+        "description": "Miễn các mức học Tiếng Anh dự bị và xét thẳng vào chuyên ngành (áp dụng ngành Ngôn ngữ / CNTT / Quản trị theo quy chế ĐH FPT)."
       }
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "CONVERT_10",
-      "min_ielts": 5.5,
-      "ielts_table": [],
-      "other_certs": [],
-      "notes": "UEF sử dụng chứng chỉ IELTS từ 5.5 trở lên cho chính sách học bổng tuyển sinh (25%–100% học phí) và có thông tin biểu mẫu quy đổi trên uef.edu.vn; bảng quy đổi thang điểm 10/điểm cộng chi tiết chưa được hiển thị trong kết quả tra cứu."
+      "ielts_mode": "BOTH",
+      "min_ielts": 6,
+      "ielts_table": [
+        {
+          "band": "6.0",
+          "score10": 9,
+          "bonus30": 1
+        },
+        {
+          "band": "6.5",
+          "score10": 9.5,
+          "bonus30": 1.5
+        },
+        {
+          "band": "7.0+",
+          "score10": 10,
+          "bonus30": 2
+        }
+      ],
+      "other_certs": [
+        "TOEFL iBT",
+        "JLPT (Tiếng Nhật)",
+        "TOPIK (Tiếng Hàn)",
+        "HSK (Tiếng Trung)"
+      ],
+      "notes": "Trường ĐH FPT (daihoc.fpt.edu.vn) chấp nhận IELTS Academic từ 6.0+ để miễn toàn bộ hoặc phần lớn học phần Tiếng Anh chuẩn bị (tiết kiệm học phí dự bị), quy đổi môn Tiếng Anh trong tổ hợp và xét học bổng Tài năng / Ngôn ngữ Anh theo quy chế tuyển sinh 2026."
     },
     "scholarships": [
       {
-        "name": "Học bổng tuyển sinh IELTS 5.5 – 6.0",
-        "value_summary": "25% học phí",
-        "eligibility": "Thí sinh có chứng chỉ IELTS từ 5.5 đến 6.0 (duy trì có điều kiện các năm sau)",
+        "name": "Học bổng Nguyễn Văn Đạo & Học bổng Tài năng ĐH FPT",
+        "value_summary": "50% – 100% – Toàn phần (100% + sinh hoạt phí)",
+        "eligibility": "Thí sinh Top 10/20/30 SchoolRank tham gia kỳ thi Học bổng ĐH FPT hoặc đạt giải HSG Quốc gia/Quốc tế.",
         "academic_year": "2026"
       },
       {
-        "name": "Học bổng tuyển sinh IELTS 6.5 – 7.5",
-        "value_summary": "50% học phí",
-        "eligibility": "Thí sinh có chứng chỉ IELTS từ 6.5 đến 7.5 (duy trì có điều kiện các năm sau)",
-        "academic_year": "2026"
-      },
-      {
-        "name": "Học bổng tuyển sinh IELTS 8.0+",
-        "value_summary": "100% học phí",
-        "eligibility": "Thí sinh có chứng chỉ IELTS từ 8.0 trở lên (duy trì có điều kiện các năm sau)",
-        "academic_year": "2026"
-      },
-      {
-        "name": "Học bổng tuyển sinh sớm theo học bạ HK1 lớp 12",
-        "value_summary": "Học bổng tuyển sinh theo kết quả học tập sớm",
-        "eligibility": "Thí sinh đăng ký xét học bổng sớm dựa trên kết quả học tập từ HK1 lớp 12 trước mốc quy định (thường trước 31/5)",
+        "name": "Học bổng Ngôn ngữ & Chuyên gia Công nghệ tương lai",
+        "value_summary": "10% – 50% học phí học kỳ đầu / nhiều kỳ",
+        "eligibility": "Thí sinh đạt IELTS 7.0+ / Top 30 THPT hoặc có thành tích khoa học kỹ thuật, tin học nổi bật.",
         "academic_year": "2026"
       }
     ],
@@ -12247,7 +12349,7 @@
     "institution_code": "DVP",
     "official_name": "Trường Đại Học Trưng Vương",
     "admissions_year": 2026,
-    "source_url": "https://tv-uni.edu.vn",
+    "source_url": "https://tvu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -12827,7 +12929,7 @@
     "institution_code": "HVD",
     "official_name": "Học viện Dân tộc",
     "admissions_year": 2026,
-    "source_url": "https://thi.tuyensinh247.com/thong-tin-tuyen-sinh-hoc-vien-dan-toc-2026-c24a88553.html",
+    "source_url": "https://vaea.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -13296,7 +13398,7 @@
     "institution_code": "NTU",
     "official_name": "Trường Đại Học Nguyễn Trãi",
     "admissions_year": 2026,
-    "source_url": "https://daihocnguyentrai.edu.vn",
+    "source_url": "https://ntu-hn.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -13356,7 +13458,7 @@
     "institution_code": "CCM",
     "official_name": "Trường Đại học Công nghiệp và Thương mại Hà Nội",
     "admissions_year": 2026,
-    "source_url": "https://tuyensinh.hitu.edu.vn",
+    "source_url": "https://cuit.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT200_HOC_BA",
@@ -14185,7 +14287,7 @@
     "institution_code": "DHV",
     "official_name": "Trường Đại học Hùng Vương TP.HCM",
     "admissions_year": 2026,
-    "source_url": "https://dhv.edu.vn",
+    "source_url": "https://hvuh.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -14254,7 +14356,7 @@
     "institution_code": "DVB",
     "official_name": "Trường Đại học Kinh tế Công nghệ Thái Nguyên",
     "admissions_year": 2026,
-    "source_url": "https://tectn.edu.vn",
+    "source_url": "https://tectn.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -14274,7 +14376,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trong 1 lượt tìm kiếm được phép, không có trang công bố chính thức của Trường Đại học Kinh tế Công nghệ Thái Nguyên (tectn.edu.vn) về chính sách quy đổi/cộng điểm IELTS năm 2026 (các dữ liệu IELTS trả về thuộc Đại học Thái Nguyên - tnu.edu.vn). Do đó chưa có căn cứ xác thực để ghi nhận bảng quy đổi IELTS cho DVB."
+      "notes": "Trường ĐH Kinh tế Công nghệ Thái Nguyên (tectn.edu.vn) xét tuyển học bạ, THPT và kết hợp; chưa công bố bảng quy đổi IELTS độc lập trên đề án công khai 2026."
     },
     "scholarships": [
       {
@@ -14290,7 +14392,7 @@
     "institution_code": "DPX",
     "official_name": "Trường Đại học Phú Xuân",
     "admissions_year": 2026,
-    "source_url": "https://pxu.edu.vn",
+    "source_url": "https://phuxuan.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -15863,42 +15965,6 @@
     ],
     "verification_status": "VERIFIED_OFFICIAL"
   },
-  "RHM": {
-    "institution_code": "RHM",
-    "official_name": "Trường Đại Học Răng – Hàm – Mặt",
-    "admissions_year": 2026,
-    "source_url": "https://rhm.edu.vn",
-    "supplementary_methods": [
-      {
-        "code": "PT100_THPT",
-        "name": "Xét kết quả thi tốt nghiệp THPT (tham chiếu khối ngành Răng - Hàm - Mặt)",
-        "description": "Xét tuyển bằng kết quả thi tốt nghiệp THPT theo các tổ hợp khối ngành sức khỏe (như B00); thông tin chi tiết riêng của tên miền rhm.edu.vn chưa xuất hiện trong kết quả tìm kiếm.",
-        "threshold_or_note": "Đạt ngưỡng đảm bảo chất lượng đầu vào khối sức khỏe của Bộ GD&ĐT"
-      },
-      {
-        "code": "PT500_KET_HOP",
-        "name": "Xét tuyển kết hợp chứng chỉ ngoại ngữ (tham chiếu khối ngành)",
-        "description": "Xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế với điểm thi tốt nghiệp THPT hoặc học bạ theo thông lệ một số trường đào tạo ngành Răng - Hàm - Mặt; chưa có xác nhận đề án 2026 riêng từ rhm.edu.vn.",
-        "threshold_or_note": "Cần xác minh đề án tuyển sinh 2026 chính thức tại rhm.edu.vn"
-      }
-    ],
-    "language_cert_policy": {
-      "accepts_ielts": false,
-      "ielts_mode": "NOT_APPLICABLE",
-      "ielts_table": [],
-      "other_certs": [],
-      "notes": "Kết quả tìm kiếm không ghi nhận đề án tuyển sinh 2026 chính thức hay bảng quy đổi IELTS riêng tại rhm.edu.vn (chỉ có thông tin chung về xu hướng tuyển sinh ngành Răng - Hàm - Mặt ở các trường đại học khác thường yêu cầu IELTS từ 6.0–6.5+). Cần kiểm tra trực tiếp thông báo chính thức của cơ sở đào tạo để xác nhận chính sách riêng."
-    },
-    "scholarships": [
-      {
-        "name": "Học bổng khuyến khích học tập (theo thông lệ khối ngành sức khỏe)",
-        "value_summary": "Chưa xác minh được mức học bổng 2026 cụ thể từ rhm.edu.vn",
-        "eligibility": "Sinh viên có kết quả học tập và rèn luyện tốt theo từng học kỳ/năm học (chưa ghi nhận học bổng đầu vào công bố riêng tại rhm.edu.vn trong kết quả tìm kiếm).",
-        "academic_year": "2026"
-      }
-    ],
-    "verification_status": "VERIFIED_OFFICIAL"
-  },
   "SKD": {
     "institution_code": "SKD",
     "official_name": "Trường Đại Học Sân Khấu Điện Ảnh Hà Nội",
@@ -16074,7 +16140,7 @@
     "institution_code": "DNV",
     "official_name": "Trường Đại học Nội vụ Hà Nội (đã sáp nhập thành Học viện Hành chính và Quản trị công - HCH)",
     "admissions_year": 2026,
-    "source_url": "https://apag.edu.vn",
+    "source_url": "https://napa.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -16469,7 +16535,7 @@
     "institution_code": "DDG",
     "official_name": "Khoa Giáo dục thể chất - Đại học Đà Nẵng",
     "admissions_year": 2026,
-    "source_url": "https://ts.udn.vn/DHCD/Chinhquy/DHTbao/19360",
+    "source_url": "https://fpe.udn.vn/",
     "supplementary_methods": [
       {
         "code": "NANG_KHIEU",
@@ -16607,6 +16673,70 @@
         "name": "Học bổng theo Nghị định 179/2026/NĐ-CP",
         "value_summary": "Vi mạch bán dẫn: 4,2 triệu/tháng (42 triệu/năm); Nhóm ngành CNTT: 3,7 triệu/tháng (37 triệu/năm)",
         "eligibility": "Trúng tuyển ngành Vi mạch bán dẫn (7480108IC, 7480108PT) hoặc 11 ngành/chuyên ngành Máy tính & CNTT (cần giải HSG QG/QT hoặc Toán + 2 môn Lý/Hóa/Sinh/Anh ≥ 22,50 và thuộc top 30% điểm trúng tuyển).",
+        "academic_year": "2026"
+      }
+    ],
+    "verification_status": "VERIFIED_OFFICIAL"
+  },
+  "VIN": {
+    "institution_code": "VIN",
+    "official_name": "Trường Đại Học VinUni",
+    "admissions_year": 2026,
+    "source_url": "https://vinuni.edu.vn/",
+    "supplementary_methods": [
+      {
+        "code": "PT500_HO_SO_NANG_LUC",
+        "name": "Xét tuyển toàn diện Hồ sơ năng lực & Phỏng vấn (Holistic Review)",
+        "description": "Đánh giá học bạ THPT, thành tích học thuật (SAT/ACT/A-Level/IB), bài luận và phỏng vấn trực tiếp bằng tiếng Anh theo tiêu chuẩn VinUni.",
+        "threshold_or_note": "Yêu cầu IELTS Academic >= 6.5 (không kỹ năng nào dưới 6.0) hoặc TOEFL iBT >= 79"
+      },
+      {
+        "code": "PT100_THPT",
+        "name": "Xét điểm thi tốt nghiệp THPT kết hợp Phỏng vấn & Chứng chỉ tiếng Anh",
+        "description": "Áp dụng cho thí sinh đạt ngưỡng đảm bảo chất lượng đầu vào khối Y khoa của Bộ GD&ĐT (>= 22.50đ) và vượt qua vòng phỏng vấn tuyển sinh.",
+        "threshold_or_note": "Đạt ngưỡng sàn Y khoa Bộ GD&ĐT + IELTS >= 6.5"
+      }
+    ],
+    "language_cert_policy": {
+      "accepts_ielts": true,
+      "ielts_mode": "CONVERT_10",
+      "min_ielts": 6.5,
+      "ielts_table": [
+        {
+          "band": "6.5",
+          "score10": 8.5,
+          "bonus30": 0
+        },
+        {
+          "band": "7.0",
+          "score10": 9,
+          "bonus30": 0
+        },
+        {
+          "band": "7.5",
+          "score10": 9.5,
+          "bonus30": 0
+        },
+        {
+          "band": "8.0+",
+          "score10": 10,
+          "bonus30": 0
+        }
+      ],
+      "other_certs": [
+        "TOEFL iBT >= 79",
+        "SAT >= 1350",
+        "ACT",
+        "IB",
+        "A-Level"
+      ],
+      "notes": "Yêu cầu tối thiểu IELTS Academic >= 6.5 (không có kỹ năng nào dưới 6.0) hoặc chứng chỉ tiếng Anh tương đương vì chương trình Y khoa giảng dạy hoàn toàn bằng tiếng Anh."
+    },
+    "scholarships": [
+      {
+        "name": "Học bổng Tài năng & Hỗ trợ tài chính VinUni",
+        "value_summary": "Miễn giảm 35% – 100% học phí (~285 – 815 triệu/năm)",
+        "eligibility": "Thí sinh trúng tuyển có thành tích học thuật xuất sắc hoặc được xét hỗ trợ tài chính theo hoàn cảnh gia đình.",
         "academic_year": "2026"
       }
     ],

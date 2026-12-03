@@ -1,0 +1,529 @@
+/**
+ * Danh mục 13 mạng lưới trường Đại học đa cơ sở / phân hiệu độc lập.
+ * Tách biệt rõ tên cơ sở, địa chỉ thực tế, học phí theo phân hiệu (VD: ĐH FPT Hà Nội ~94,8 tr/năm
+ * vs ĐH FPT Cần Thơ ~46,4–66,4 tr/năm ưu đãi 30% ĐBSCL) và hỗ trợ lọc chính xác theo tỉnh/vùng.
+ */
+
+import { getRegionFromProvinceCity, normalizeProvinceKey } from '../services/unifiedSearchEngine';
+
+export interface CampusProfileEntry {
+  campusId: string;
+  institutionCode: string;
+  branchBadge: string;
+  displayName: string;
+  shortBranchLabel: string;
+  province: string;
+  address: string;
+  tuitionRangeAnnualMln: [number, number];
+  tuitionMidpointMln: number;
+  tuitionText: string;
+  tuitionNote: string;
+  isPrimary: boolean;
+}
+
+export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> = {
+  FPT: [
+    {
+      campusId: 'FPT_HA_NOI',
+      institutionCode: 'FPT',
+      branchBadge: 'FPT-HN',
+      displayName: 'Trường Đại Học FPT — Cơ sở Hòa Lạc (Hà Nội)',
+      shortBranchLabel: 'Cơ sở Hà Nội (Hòa Lạc)',
+      province: 'Hà Nội',
+      address: 'Khu Giáo dục & Đào tạo, Khu CNC Hòa Lạc, Km29 Đại lộ Thăng Long, Thạch Thất, Hà Nội',
+      tuitionRangeAnnualMln: [90, 95],
+      tuitionMidpointMln: 94.8,
+      tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+      tuitionNote: 'Biểu phí chuẩn 2026 cơ sở Hà Nội (K22): tối đa 31,6 tr/kỳ chuyên ngành.',
+      isPrimary: true
+    },
+    {
+      campusId: 'FPT_CAN_THO',
+      institutionCode: 'FPT',
+      branchBadge: 'FPT-CT',
+      displayName: 'Trường Đại Học FPT — Phân hiệu Cần Thơ',
+      shortBranchLabel: 'Phân hiệu Cần Thơ',
+      province: 'Cần Thơ',
+      address: 'Số 600 Nguyễn Văn Cừ nối dài, P. An Bình, Q. Ninh Kiều, TP. Cần Thơ',
+      tuitionRangeAnnualMln: [46.4, 66.4],
+      tuitionMidpointMln: 56.4,
+      tuitionText: '~46,4–66,4 tr/năm (15,48–22,12 tr/kỳ · Ưu đãi 30% ĐBSCL)',
+      tuitionNote: 'Áp dụng ưu đãi 30% học phí ĐBSCL tại Phân hiệu Cần Thơ (dự bị tiếng Anh 6,42 tr/mức).',
+      isPrimary: false
+    },
+    {
+      campusId: 'FPT_HCM',
+      institutionCode: 'FPT',
+      branchBadge: 'FPT-HCM',
+      displayName: 'Trường Đại Học FPT — Cơ sở TP. Hồ Chí Minh',
+      shortBranchLabel: 'Cơ sở TP.HCM (Thủ Đức)',
+      province: 'TP. Hồ Chí Minh',
+      address: 'Lô E2a-7, Đường D1, Khu Công nghệ cao, P. Long Thạnh Mỹ, TP. Thủ Đức, TP.HCM',
+      tuitionRangeAnnualMln: [90, 95],
+      tuitionMidpointMln: 94.8,
+      tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+      tuitionNote: 'Biểu phí chuẩn 2026 cơ sở TP.HCM tương đương cơ sở Hà Nội.',
+      isPrimary: false
+    },
+    {
+      campusId: 'FPT_DA_NANG',
+      institutionCode: 'FPT',
+      branchBadge: 'FPT-DN',
+      displayName: 'Trường Đại Học FPT — Phân hiệu Đà Nẵng',
+      shortBranchLabel: 'Phân hiệu Đà Nẵng',
+      province: 'Đà Nẵng',
+      address: 'Khu đô thị công nghệ FPT Đà Nẵng, P. Hòa Hải, Q. Ngũ Hành Sơn, TP. Đà Nẵng',
+      tuitionRangeAnnualMln: [62, 68],
+      tuitionMidpointMln: 66.4,
+      tuitionText: '~62–66,4 tr/năm (Ưu đãi 30% khu vực Miền Trung)',
+      tuitionNote: 'Phân hiệu Đà Nẵng áp dụng ưu đãi học phí 30% so với cơ sở Hà Nội/TP.HCM.',
+      isPrimary: false
+    },
+    {
+      campusId: 'FPT_QUY_NHON',
+      institutionCode: 'FPT',
+      branchBadge: 'FPT-QN',
+      displayName: 'Trường Đại Học FPT — Phân hiệu Quy Nhơn (Bình Định)',
+      shortBranchLabel: 'Phân hiệu Quy Nhơn',
+      province: 'Bình Định',
+      address: 'Khu đô thị mới An Phú Thịnh, P. Nhơn Bình & P. Đống Đa, TP. Quy Nhơn, Bình Định',
+      tuitionRangeAnnualMln: [46.4, 66.4],
+      tuitionMidpointMln: 52.0,
+      tuitionText: '~46,4–66,4 tr/năm (Ưu đãi 30%–50% phân hiệu AI Quy Nhơn)',
+      tuitionNote: 'Hỗ trợ học bổng AI/Miền Trung 30%–50% tùy chương trình tại Quy Nhơn.',
+      isPrimary: false
+    }
+  ],
+  RMU: [
+    {
+      campusId: 'RMU_HCM',
+      institutionCode: 'RMU',
+      branchBadge: 'RMU-HCM',
+      displayName: 'Đại học RMIT Việt Nam — Cơ sở Nam Sài Gòn',
+      shortBranchLabel: 'Cơ sở Nam Sài Gòn (Q.7)',
+      province: 'TP. Hồ Chí Minh',
+      address: '702 Đại lộ Nguyễn Văn Linh, P. Tân Hưng, Quận 7, TP. Hồ Chí Minh',
+      tuitionRangeAnnualMln: [330, 380],
+      tuitionMidpointMln: 350,
+      tuitionText: '~330–380 tr/năm (tính theo tín chỉ RMIT)',
+      tuitionNote: 'Học phí chuẩn đại học quốc tế RMIT Việt Nam theo chương trình 3 học kỳ/năm.',
+      isPrimary: true
+    },
+    {
+      campusId: 'RMU_HA_NOI',
+      institutionCode: 'RMU',
+      branchBadge: 'RMU-HN',
+      displayName: 'Đại học RMIT Việt Nam — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội (Ba Đình)',
+      province: 'Hà Nội',
+      address: 'Tòa nhà Handi Resco, 521 Kim Mã, Q. Ba Đình, Hà Nội',
+      tuitionRangeAnnualMln: [330, 380],
+      tuitionMidpointMln: 350,
+      tuitionText: '~330–380 tr/năm (cơ sở Hà Nội)',
+      tuitionNote: 'Học phí thống nhất theo tín chỉ RMIT Việt Nam.',
+      isPrimary: false
+    }
+  ],
+  KTS: [
+    {
+      campusId: 'KTS_HCM',
+      institutionCode: 'KTS',
+      branchBadge: 'KTS-HCM',
+      displayName: 'Trường ĐH Kiến trúc TP.HCM — Trụ sở chính',
+      shortBranchLabel: 'Trụ sở Quận 3 (TP.HCM)',
+      province: 'TP. Hồ Chí Minh',
+      address: '196 Pasteur, P. Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh',
+      tuitionRangeAnnualMln: [18, 28],
+      tuitionMidpointMln: 23,
+      tuitionText: '~18–28 tr/năm (Công lập theo NĐ 238/2025)',
+      tuitionNote: 'Đào tạo đủ các ngành Kiến trúc, Quy hoạch, Thiết kế & Xây dựng tại TP.HCM.',
+      isPrimary: true
+    },
+    {
+      campusId: 'KTS_CAN_THO',
+      institutionCode: 'KTS',
+      branchBadge: 'KTS-CT',
+      displayName: 'Trường ĐH Kiến trúc TP.HCM — Cơ sở Cần Thơ',
+      shortBranchLabel: 'Cơ sở Cần Thơ',
+      province: 'Cần Thơ',
+      address: 'Khu đô thị mới Hưng Phú, Q. Cái Răng, TP. Cần Thơ',
+      tuitionRangeAnnualMln: [16, 24],
+      tuitionMidpointMln: 20,
+      tuitionText: '~16–24 tr/năm (Cơ sở Cần Thơ · Công lập)',
+      tuitionNote: 'Điểm chuẩn thường thấp hơn cơ sở TP.HCM 1–2đ, phù hợp thí sinh ĐBSCL.',
+      isPrimary: false
+    },
+    {
+      campusId: 'KTS_DA_LAT',
+      institutionCode: 'KTS',
+      branchBadge: 'KTS-DL',
+      displayName: 'Trường ĐH Kiến trúc TP.HCM — Cơ sở Đà Lạt',
+      shortBranchLabel: 'Cơ sở Đà Lạt (Lâm Đồng)',
+      province: 'Lâm Đồng',
+      address: 'Số 20 Hùng Vương, P. 10, TP. Đà Lạt, tỉnh Lâm Đồng',
+      tuitionRangeAnnualMln: [16, 24],
+      tuitionMidpointMln: 20,
+      tuitionText: '~16–24 tr/năm (Cơ sở Đà Lạt · Công lập)',
+      tuitionNote: 'Đào tạo Kiến trúc, Kỹ thuật Xây dựng & Quy hoạch đô thị Tây Nguyên.',
+      isPrimary: false
+    }
+  ],
+  NTH: [
+    {
+      campusId: 'NTH_HA_NOI',
+      institutionCode: 'NTH',
+      branchBadge: 'NTH-HN',
+      displayName: 'Trường ĐH Ngoại thương — Trụ sở chính Hà Nội',
+      shortBranchLabel: 'Trụ sở Hà Nội',
+      province: 'Hà Nội',
+      address: '91 Phố Chùa Láng, Láng Thượng, Đống Đa, Hà Nội',
+      tuitionRangeAnnualMln: [25, 65],
+      tuitionMidpointMln: 32,
+      tuitionText: '~25,5 tr/năm (Chuẩn) · ~48–65 tr/năm (CLC / Tiên tiến)',
+      tuitionNote: 'Trụ sở chính Hà Nội công bố đủ hệ Chuẩn, CLC và Chương trình Tiên tiến.',
+      isPrimary: true
+    },
+    {
+      campusId: 'NTH_HCM',
+      institutionCode: 'NTH',
+      branchBadge: 'NTH-HCM',
+      displayName: 'Trường ĐH Ngoại thương — Cơ sở II (TP.HCM)',
+      shortBranchLabel: 'Cơ sở II (TP.HCM)',
+      province: 'TP. Hồ Chí Minh',
+      address: '15 Đường D5, P. 25, Q. Bình Thạnh, TP. Hồ Chí Minh',
+      tuitionRangeAnnualMln: [25, 65],
+      tuitionMidpointMln: 32,
+      tuitionText: '~25,5 tr/năm (Chuẩn) · ~48–65 tr/năm (CLC)',
+      tuitionNote: 'Mã xét tuyển phân hiệu riêng [NTS] tại TP.HCM dùng chung quy chế NTH.',
+      isPrimary: false
+    },
+    {
+      campusId: 'NTH_QUANG_NINH',
+      institutionCode: 'NTH',
+      branchBadge: 'NTH-QN',
+      displayName: 'Trường ĐH Ngoại thương — Cơ sở Quảng Ninh',
+      shortBranchLabel: 'Cơ sở Quảng Ninh',
+      province: 'Quảng Ninh',
+      address: '260 Bạch Đằng, P. Nam Khê, TP. Uông Bí, Quảng Ninh',
+      tuitionRangeAnnualMln: [22, 26],
+      tuitionMidpointMln: 24,
+      tuitionText: '~22–26 tr/năm (Cơ sở Quảng Ninh)',
+      tuitionNote: 'Điểm chuẩn cơ sở Quảng Ninh cạnh tranh nhẹ hơn trụ sở Hà Nội.',
+      isPrimary: false
+    }
+  ],
+  YHB: [
+    {
+      campusId: 'YHB_HA_NOI',
+      institutionCode: 'YHB',
+      branchBadge: 'YHB-HN',
+      displayName: 'Trường ĐH Y Hà Nội — Trụ sở chính',
+      shortBranchLabel: 'Trụ sở Hà Nội',
+      province: 'Hà Nội',
+      address: 'Số 1 Tôn Thất Tùng, Trung Tự, Đống Đa, Hà Nội',
+      tuitionRangeAnnualMln: [28, 55.2],
+      tuitionMidpointMln: 45,
+      tuitionText: '~28–55,2 tr/năm (Y khoa 55,2 tr; Điều dưỡng/KTYH 28–42 tr)',
+      tuitionNote: 'Trụ sở chính Hà Nội đào tạo Y khoa, RHM, Dược, Điều dưỡng và Y tế công cộng.',
+      isPrimary: true
+    },
+    {
+      campusId: 'YHB_THANH_HOA',
+      institutionCode: 'YHB',
+      branchBadge: 'YHB-TH',
+      displayName: 'Trường ĐH Y Hà Nội — Phân hiệu Thanh Hóa',
+      shortBranchLabel: 'Phân hiệu Thanh Hóa',
+      province: 'Thanh Hóa',
+      address: 'Đường Quang Trung 3, P. Đông Vệ, TP. Thanh Hóa, tỉnh Thanh Hóa',
+      tuitionRangeAnnualMln: [27, 55.2],
+      tuitionMidpointMln: 42,
+      tuitionText: '~27–55,2 tr/năm (Phân hiệu Thanh Hóa)',
+      tuitionNote: 'Điểm chuẩn Y khoa Thanh Hóa thường thấp hơn Hà Nội khoảng 1–1,5đ.',
+      isPrimary: false
+    }
+  ],
+  SPH: [
+    {
+      campusId: 'SPH_HA_NOI',
+      institutionCode: 'SPH',
+      branchBadge: 'SPH-HN',
+      displayName: 'Trường ĐH Sư phạm Hà Nội — Trụ sở chính',
+      shortBranchLabel: 'Trụ sở Hà Nội',
+      province: 'Hà Nội',
+      address: '136 Xuân Thủy, Dịch Vọng Hậu, Cầu Giấy, Hà Nội',
+      tuitionRangeAnnualMln: [0, 22],
+      tuitionMidpointMln: 0,
+      tuitionText: 'Miễn 100% HP (Sư phạm, +3,63 tr/tháng NĐ 116/60) · ~18–22 tr (ngoài SP)',
+      tuitionNote: 'Miễn học phí + hỗ trợ sinh hoạt phí ngành Sư phạm theo NĐ 116/2020 & NĐ 60/2025.',
+      isPrimary: true
+    },
+    {
+      campusId: 'SPH_HA_NAM',
+      institutionCode: 'SPH',
+      branchBadge: 'SPH-HNA',
+      displayName: 'Trường ĐH Sư phạm Hà Nội — Phân hiệu Hà Nam',
+      shortBranchLabel: 'Phân hiệu Hà Nam',
+      province: 'Hà Nam',
+      address: 'Khu Đại học Nam Cao, TP. Phủ Lý, Hà Nam',
+      tuitionRangeAnnualMln: [0, 18],
+      tuitionMidpointMln: 0,
+      tuitionText: 'Miễn 100% HP (Sư phạm NĐ 116/60) · ~16–18 tr (ngoài SP)',
+      tuitionNote: 'Hưởng nguyên chính sách NĐ 116/2020 & NĐ 60/2025 tại cơ sở Hà Nam.',
+      isPrimary: false
+    }
+  ],
+  LPH: [
+    {
+      campusId: 'LPH_HA_NOI',
+      institutionCode: 'LPH',
+      branchBadge: 'LPH-HN',
+      displayName: 'Trường ĐH Luật Hà Nội — Trụ sở chính',
+      shortBranchLabel: 'Trụ sở Hà Nội',
+      province: 'Hà Nội',
+      address: '87 Nguyễn Chí Thanh, Thành Công, Đống Đa, Hà Nội',
+      tuitionRangeAnnualMln: [24, 52],
+      tuitionMidpointMln: 28,
+      tuitionText: '~24–28 tr/năm (Chuẩn) · ~50–52 tr/năm (CLC)',
+      tuitionNote: 'Đào tạo Luật, Luật Kinh tế, Luật Thương mại Quốc tế tại Hà Nội.',
+      isPrimary: true
+    },
+    {
+      campusId: 'LPH_DAK_LAK',
+      institutionCode: 'LPH',
+      branchBadge: 'LPH-DL',
+      displayName: 'Trường ĐH Luật Hà Nội — Phân hiệu Đắk Lắk',
+      shortBranchLabel: 'Phân hiệu Đắk Lắk',
+      province: 'Đắk Lắk',
+      address: 'Tổ dân phố 8, P. Tân An, TP. Buôn Ma Thuột, Đắk Lắk',
+      tuitionRangeAnnualMln: [18, 25],
+      tuitionMidpointMln: 21,
+      tuitionText: '~18–25 tr/năm (Phân hiệu Đắk Lắk)',
+      tuitionNote: 'Điểm chuẩn phân hiệu Tây Nguyên mềm hơn trụ sở chính Hà Nội.',
+      isPrimary: false
+    }
+  ],
+  IUH: [
+    {
+      campusId: 'IUH_HCM',
+      institutionCode: 'IUH',
+      branchBadge: 'IUH-HCM',
+      displayName: 'Trường ĐH Công nghiệp TP.HCM — Trụ sở chính',
+      shortBranchLabel: 'Trụ sở Gò Vấp (TP.HCM)',
+      province: 'TP. Hồ Chí Minh',
+      address: '12 Nguyễn Văn Bảo, P. 4, Q. Gò Vấp, TP. Hồ Chí Minh',
+      tuitionRangeAnnualMln: [30, 36],
+      tuitionMidpointMln: 33,
+      tuitionText: '~30–36 tr/năm (Đại học Công lập tự chủ)',
+      tuitionNote: 'Cơ sở chính Gò Vấp đào tạo Kỹ thuật, CNTT, Kinh tế & Luật.',
+      isPrimary: true
+    },
+    {
+      campusId: 'IUH_QUANG_NGAI',
+      institutionCode: 'IUH',
+      branchBadge: 'IUH-QN',
+      displayName: 'Trường ĐH Công nghiệp TP.HCM — Phân hiệu Quảng Ngãi',
+      shortBranchLabel: 'Phân hiệu Quảng Ngãi',
+      province: 'Quảng Ngãi',
+      address: '938 Quang Trung, P. Chánh Lộ, TP. Quảng Ngãi, Quảng Ngãi',
+      tuitionRangeAnnualMln: [16, 22],
+      tuitionMidpointMln: 19,
+      tuitionText: '~16–22 tr/năm (Phân hiệu Quảng Ngãi)',
+      tuitionNote: 'Học phí và điểm chuẩn ưu tiên khu vực Miền Trung.',
+      isPrimary: false
+    }
+  ],
+  KMA: [
+    {
+      campusId: 'KMA_HA_NOI',
+      institutionCode: 'KMA',
+      branchBadge: 'KMA-HN',
+      displayName: 'Học viện Kỹ thuật Mật mã — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội (KMA)',
+      province: 'Hà Nội',
+      address: '141 Chiến Thắng, Tân Triều, Thanh Trì, Hà Nội',
+      tuitionRangeAnnualMln: [18, 24],
+      tuitionMidpointMln: 21,
+      tuitionText: '~18–24 tr/năm (Hệ dân sự · Công lập)',
+      tuitionNote: 'Đào tạo An toàn thông tin, CNTT và Kỹ thuật Điện tử Viễn thông.',
+      isPrimary: true
+    },
+    {
+      campusId: 'KMA_HCM',
+      institutionCode: 'KMA',
+      branchBadge: 'KMA-HCM',
+      displayName: 'Học viện Kỹ thuật Mật mã — Phân hiệu TP.HCM',
+      shortBranchLabel: 'Phân hiệu TP.HCM',
+      province: 'TP. Hồ Chí Minh',
+      address: '17A Cộng Hòa, P. 4, Q. Tân Bình, TP. Hồ Chí Minh',
+      tuitionRangeAnnualMln: [18, 24],
+      tuitionMidpointMln: 21,
+      tuitionText: '~18–24 tr/năm (Phân hiệu TP.HCM)',
+      tuitionNote: 'Tuyển sinh riêng chỉ tiêu & điểm chuẩn khu vực phía Nam.',
+      isPrimary: false
+    }
+  ],
+  DKK: [
+    {
+      campusId: 'DKK_HA_NOI',
+      institutionCode: 'DKK',
+      branchBadge: 'DKK-HN',
+      displayName: 'ĐH Kinh tế Kỹ thuật Công nghiệp — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội',
+      province: 'Hà Nội',
+      address: '456 Minh Khai, Vĩnh Tuy, Hai Bà Trưng, Hà Nội',
+      tuitionRangeAnnualMln: [22, 26],
+      tuitionMidpointMln: 24,
+      tuitionText: '~22–26 tr/năm (Công lập)',
+      tuitionNote: 'Học tại Minh Khai / Lĩnh Nam, Hà Nội.',
+      isPrimary: true
+    },
+    {
+      campusId: 'DKK_NAM_DINH',
+      institutionCode: 'DKK',
+      branchBadge: 'DKK-ND',
+      displayName: 'ĐH Kinh tế Kỹ thuật Công nghiệp — Cơ sở Nam Định',
+      shortBranchLabel: 'Cơ sở Nam Định',
+      province: 'Nam Định',
+      address: '353 Trần Hưng Đạo, TP. Nam Định, tỉnh Nam Định',
+      tuitionRangeAnnualMln: [20, 24],
+      tuitionMidpointMln: 22,
+      tuitionText: '~20–24 tr/năm (Cơ sở Nam Định)',
+      tuitionNote: 'Chi phí sinh hoạt thấp hơn Hà Nội.',
+      isPrimary: false
+    }
+  ],
+  LCH: [
+    {
+      campusId: 'LCH_HA_NOI',
+      institutionCode: 'LCH',
+      branchBadge: 'LCH-HN',
+      displayName: 'Học viện Chính sách & Phát triển — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội',
+      province: 'Hà Nội',
+      address: 'Khu đô thị Nam An Khánh, Hoài Đức, Hà Nội',
+      tuitionRangeAnnualMln: [18, 25],
+      tuitionMidpointMln: 21,
+      tuitionText: '~18–25 tr/năm (Công lập)',
+      tuitionNote: 'Trụ sở chính tại Hà Nội.',
+      isPrimary: true
+    },
+    {
+      campusId: 'LCH_BAC_NINH',
+      institutionCode: 'LCH',
+      branchBadge: 'LCH-BN',
+      displayName: 'Học viện Chính sách & Phát triển — Cơ sở Bắc Ninh',
+      shortBranchLabel: 'Cơ sở Bắc Ninh',
+      province: 'Bắc Ninh',
+      address: 'P. Kinh Bắc, TP. Bắc Ninh, Bắc Ninh',
+      tuitionRangeAnnualMln: [16, 22],
+      tuitionMidpointMln: 19,
+      tuitionText: '~16–22 tr/năm (Cơ sở Bắc Ninh)',
+      tuitionNote: 'Cơ sở đào tạo tại Bắc Ninh.',
+      isPrimary: false
+    }
+  ],
+  DCA: [
+    {
+      campusId: 'DCA_HUNG_YEN',
+      institutionCode: 'DCA',
+      branchBadge: 'DCA-HY',
+      displayName: 'ĐH Tài chính - Quản trị Kinh doanh — Trụ sở Hưng Yên',
+      shortBranchLabel: 'Trụ sở Hưng Yên',
+      province: 'Hưng Yên',
+      address: 'Trưng Trắc, Văn Lâm, Hưng Yên',
+      tuitionRangeAnnualMln: [16, 20],
+      tuitionMidpointMln: 18,
+      tuitionText: '~16–20 tr/năm (Công lập)',
+      tuitionNote: 'Trụ sở chính tại Văn Lâm, Hưng Yên.',
+      isPrimary: true
+    },
+    {
+      campusId: 'DCA_HA_NOI',
+      institutionCode: 'DCA',
+      branchBadge: 'DCA-HN',
+      displayName: 'ĐH Tài chính - Quản trị Kinh doanh — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội',
+      province: 'Hà Nội',
+      address: 'Khu vực Long Biên / Gia Lâm, Hà Nội',
+      tuitionRangeAnnualMln: [16, 22],
+      tuitionMidpointMln: 19,
+      tuitionText: '~16–22 tr/năm (Cơ sở Hà Nội)',
+      tuitionNote: 'Cơ sở đào tạo tại Hà Nội.',
+      isPrimary: false
+    }
+  ],
+  DDA: [
+    {
+      campusId: 'DDA_BAC_NINH',
+      institutionCode: 'DDA',
+      branchBadge: 'DDA-BN',
+      displayName: 'ĐH Công nghệ Đông Á — Trụ sở Bắc Ninh',
+      shortBranchLabel: 'Trụ sở Bắc Ninh',
+      province: 'Bắc Ninh',
+      address: 'Đường Lý Thái Tổ, P. Võ Cường, TP. Bắc Ninh',
+      tuitionRangeAnnualMln: [24, 30],
+      tuitionMidpointMln: 27,
+      tuitionText: '~24–30 tr/năm (Tư thục)',
+      tuitionNote: 'Trụ sở Bắc Ninh.',
+      isPrimary: true
+    },
+    {
+      campusId: 'DDA_HA_NOI',
+      institutionCode: 'DDA',
+      branchBadge: 'DDA-HN',
+      displayName: 'ĐH Công nghệ Đông Á — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Nam Từ Liêm (Hà Nội)',
+      province: 'Hà Nội',
+      address: 'Đường Trịnh Văn Bô, Nam Từ Liêm, Hà Nội',
+      tuitionRangeAnnualMln: [26, 32],
+      tuitionMidpointMln: 29,
+      tuitionText: '~26–32 tr/năm (Cơ sở Hà Nội)',
+      tuitionNote: 'Cơ sở đào tạo tại Trịnh Văn Bô, Hà Nội.',
+      isPrimary: false
+    }
+  ]
+};
+
+export function getCampusesForInstitution(institutionCode: string): CampusProfileEntry[] {
+  const upper = String(institutionCode || '').toUpperCase().trim();
+  const mappedCode = upper === 'NTS' ? 'NTH' : upper === 'YHT' ? 'YHB' : upper;
+  return MULTI_CAMPUS_NETWORK_CATALOG[mappedCode] || [];
+}
+
+export function findCampusProfileById(campusId?: string): CampusProfileEntry | undefined {
+  if (!campusId) return undefined;
+  for (const list of Object.values(MULTI_CAMPUS_NETWORK_CATALOG)) {
+    const hit = list.find((c) => c.campusId === campusId);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+export function doesCampusMatchLocationTokens(campusProvince: string, tokens: string[]): boolean {
+  if (!tokens || tokens.length === 0) return true;
+  if (tokens.includes('ALL') || tokens.includes('Cả nước') || tokens.includes('Toàn quốc')) return true;
+
+  const pKey = normalizeProvinceKey(campusProvince);
+  const pReg = getRegionFromProvinceCity(campusProvince);
+
+  return tokens.some((raw) => {
+    const t = raw.trim();
+    if (!t || t === 'ALL' || t === 'Cả nước' || t === 'Toàn quốc') return true;
+    if (t === 'BAC' || t === 'Miền Bắc') return pReg === 'BAC';
+    if (t === 'TRUNG' || t === 'Miền Trung') return pReg === 'TRUNG';
+    if (t === 'DBSCL' || t === 'ĐBSCL') return pReg === 'DBSCL';
+    if (t === 'NAM' || t === 'Miền Nam') return pReg === 'NAM' || pReg === 'DBSCL';
+    const tKey = normalizeProvinceKey(t);
+    return Boolean(tKey && pKey && (pKey === tKey || pKey.includes(tKey) || tKey.includes(pKey)));
+  });
+}
+
+export function resolveCampusesForLocationFilter(
+  institutionCode: string,
+  locationTokens: string[]
+): CampusProfileEntry[] {
+  const all = getCampusesForInstitution(institutionCode);
+  if (all.length === 0) return [];
+  const filtered = all.filter((c) => doesCampusMatchLocationTokens(c.province, locationTokens));
+  return filtered;
+}

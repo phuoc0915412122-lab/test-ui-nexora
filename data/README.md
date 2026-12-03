@@ -16,7 +16,7 @@ Thư mục này chứa toàn bộ các tệp cơ sở dữ liệu thực tế đ
 * **`official2026ProgramEvidence.json`**: Bằng chứng tuyển sinh các chương trình đào tạo chuẩn năm 2026.
 
 ## 3. Dữ Liệu Tổ Hợp Môn & Khung Pháp Lý Thông Tư 74/2026
-* **`verifiedAdmissionDatabase.ts`**: Danh mục 219 tổ hợp môn xét tuyển đã kiểm toán (A00, A01, B00, C00, D01, H00, V00, T00, M00, N00...) và các môn thành phần.
+* **`verifiedAdmissionDatabase.ts`**: Danh mục 350 tổ hợp môn xét tuyển đã kiểm toán (345 chuẩn Bộ GD&ĐT gồm trọn bộ 110 mã GDPT 2018 X01–X99 & Y01–Y11 + 5 mã bài thi riêng CA1–CA4 & Q00) và các môn thành phần.
 * **`legalMappingTT74.ts`**: Bảng ánh xạ danh mục ngành cấp IV mới theo Thông tư 74/2026/TT-BGDĐT.
 * **`institutionPolicyDirectory.js` & `.d.ts`**: Danh mục tra cứu chính sách tuyển sinh, ngưỡng điểm sàn và phương thức quy đổi của các trường đại học.
 

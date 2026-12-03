@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Sparkles,
   Printer,
@@ -30,6 +31,8 @@ import {
   RIASEC_HEXAGON_ORDER,
   formatCanonicalHollandCode
 } from './HollandHexagonRadar';
+import { CareerEPortfolioAndParentPanel } from './CareerEPortfolioAndParentPanel';
+import type { StudentGradeLevel } from '../data/scientificGuidanceEnhancements';
 
 interface FuturePanoramaReportViewProps {
   report: FuturePanoramaReport;
@@ -40,6 +43,11 @@ interface FuturePanoramaReportViewProps {
   selectedMajorName?: string;
   selectedComboCode?: string | null;
   selectedTargetJob?: string;
+  gradeLevel?: StudentGradeLevel;
+  selectedWorkValues?: string[];
+  maxTuitionMln?: number | null;
+  onOpenPathwaysHub?: () => void;
+  onOpenAIChat?: (query: string) => void;
   onRefreshWithDeepSeek?: () => void;
   onSelectMajorByName?: (majorName: string) => void;
   onSelectSchoolByCode?: (schoolCode: string) => void;
@@ -54,6 +62,11 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
   selectedMajorName,
   selectedComboCode,
   selectedTargetJob,
+  gradeLevel = 'GRADE_12',
+  selectedWorkValues = [],
+  maxTuitionMln,
+  onOpenPathwaysHub,
+  onOpenAIChat,
   onRefreshWithDeepSeek,
   onSelectMajorByName,
   onSelectSchoolByCode
@@ -372,86 +385,107 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           </table>
         </div>
 
-        {showGradebookDetails && (
-          <div className="rounded-xl bg-[#121723] border border-slate-800 overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs font-mono">
-              <thead>
-                <tr className="bg-[#182032] border-b border-slate-700 text-slate-300">
-                  <th className="py-2 px-3 font-sans">Môn học</th>
-                  <th className="py-2 px-3 text-center text-cyan-300">TB 6 kỳ</th>
-                  <th className="py-2 px-3 text-center text-emerald-300">TB Lớp 12</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/70">
-                {gradebookSummary.subjectRows
-                  .filter((r) => !r.notStudied && r.avg6Semesters !== null)
-                  .map((r) => (
-                    <tr key={r.key}>
-                      <td className="py-1.5 px-3 font-sans font-bold text-white">{r.label}</td>
-                      <td className="py-1.5 px-3 text-center text-cyan-300">{r.avg6Semesters?.toFixed(2)}</td>
-                      <td className="py-1.5 px-3 text-center text-emerald-300">{r.avgGrade12?.toFixed(2)}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {showAllPrograms && (
-          <div className="space-y-2">
-            <div className="flex flex-wrap gap-1.5 text-xs">
-              {(
-                [
-                  { id: 'all', label: 'Tất cả' },
-                  { id: 'safe', label: 'An toàn' },
-                  { id: 'target', label: 'Vừa sức' },
-                  { id: 'reach', label: 'Thử sức' }
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setTierFilter(tab.id)}
-                  className={`px-2.5 py-1 rounded-full font-mono font-bold border cursor-pointer ${
-                    tierFilter === tab.id
-                      ? 'bg-cyan-950 text-cyan-300 border-cyan-400/60'
-                      : 'bg-[#121723] text-slate-400 border-slate-700'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <div className="rounded-xl border border-slate-800 bg-[#121723] overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+        <AnimatePresence>
+          {showGradebookDetails && (
+            <motion.div
+              key="panorama-gradebook"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              className="rounded-xl bg-[#121723] border border-slate-800 overflow-x-auto"
+            >
+              <table className="w-full text-left border-collapse text-xs font-mono">
                 <thead>
-                  <tr className="bg-[#182032] border-b border-slate-700 text-slate-300 font-mono">
-                    <th className="py-2 px-3">Tầng</th>
-                    <th className="py-2 px-3">Trường</th>
-                    <th className="py-2 px-3">Ngành</th>
-                    <th className="py-2 px-3">Điểm chuẩn</th>
+                  <tr className="bg-[#182032] border-b border-slate-700 text-slate-300">
+                    <th className="py-2 px-3 font-sans">Môn học</th>
+                    <th className="py-2 px-3 text-center text-cyan-300">TB 6 kỳ</th>
+                    <th className="py-2 px-3 text-center text-emerald-300">TB Lớp 12</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/70">
-                  {mergedUniversityRows.map((item, idx) => (
-                    <tr
-                      key={`${item.tier}-${item.schoolCode}-${idx}`}
-                      onClick={() => onSelectSchoolByCode && onSelectSchoolByCode(item.schoolCode)}
-                      className="hover:bg-slate-800/40 cursor-pointer"
-                    >
-                      <td className="py-2 px-3 whitespace-nowrap">
-                        <span className={`px-2 py-0.5 rounded font-mono font-bold border ${item.badgeClass}`}>{item.tierBadge}</span>
-                      </td>
-                      <td className="py-2 px-3 font-bold text-white">{item.schoolName}</td>
-                      <td className="py-2 px-3 text-slate-300">{item.programName}</td>
-                      <td className="py-2 px-3 font-mono font-bold text-cyan-300">{item.benchmarkDisplay}</td>
-                    </tr>
-                  ))}
+                  {gradebookSummary.subjectRows
+                    .filter((r) => !r.notStudied && r.avg6Semesters !== null)
+                    .map((r) => (
+                      <tr key={r.key}>
+                        <td className="py-1.5 px-3 font-sans font-bold text-white">{r.label}</td>
+                        <td className="py-1.5 px-3 text-center text-cyan-300">{r.avg6Semesters?.toFixed(2)}</td>
+                        <td className="py-1.5 px-3 text-center text-emerald-300">{r.avgGrade12?.toFixed(2)}</td>
+                      </tr>
+                    ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {showAllPrograms && (
+            <motion.div
+              key="panorama-programs"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="space-y-2"
+            >
+              <div className="flex flex-wrap gap-1.5 text-xs">
+                {(
+                  [
+                    { id: 'all', label: 'Tất cả' },
+                    { id: 'safe', label: 'An toàn' },
+                    { id: 'target', label: 'Vừa sức' },
+                    { id: 'reach', label: 'Thử sức' }
+                  ] as const
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setTierFilter(tab.id)}
+                    className={`relative px-2.5 py-1 rounded-full font-mono font-bold border cursor-pointer transition-colors ${
+                      tierFilter === tab.id
+                        ? 'bg-cyan-950 text-cyan-300 border-cyan-400/60'
+                        : 'bg-[#121723] text-slate-400 border-slate-700 hover:text-slate-200'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <div className="rounded-xl border border-slate-800 bg-[#121723] overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-[#182032] border-b border-slate-700 text-slate-300 font-mono">
+                      <th className="py-2 px-3">Tầng</th>
+                      <th className="py-2 px-3">Trường</th>
+                      <th className="py-2 px-3">Ngành</th>
+                      <th className="py-2 px-3">Điểm chuẩn</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70">
+                    {mergedUniversityRows.map((item, idx) => (
+                      <motion.tr
+                        layout="position"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        key={`${item.tier}-${item.schoolCode}-${idx}`}
+                        onClick={() => onSelectSchoolByCode && onSelectSchoolByCode(item.schoolCode)}
+                        className="hover:bg-slate-800/40 cursor-pointer transition-colors"
+                      >
+                        <td className="py-2 px-3 whitespace-nowrap">
+                          <span className={`px-2 py-0.5 rounded font-mono font-bold border ${item.badgeClass}`}>{item.tierBadge}</span>
+                        </td>
+                        <td className="py-2 px-3 font-bold text-white">{item.schoolName}</td>
+                        <td className="py-2 px-3 text-slate-300">{item.programName}</td>
+                        <td className="py-2 px-3 font-mono font-bold text-cyan-300">{item.benchmarkDisplay}</td>
+                      </motion.tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {report.universityTiers.avoidWarnings.length > 0 && (
           <div className="rounded-xl border border-red-500/30 bg-red-950/20 px-3 py-2 flex flex-wrap items-center gap-2 text-xs">
@@ -631,6 +665,26 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           </div>
         </section>
       )}
+
+      <CareerEPortfolioAndParentPanel
+        studentName={report.studentName}
+        gradeLevel={gradeLevel}
+        selectedWorkValues={selectedWorkValues}
+        hollandCode={canonicalHollandCode}
+        mbtiType={report.identitySection.mbtiCode}
+        majorName={activeMajorLabel}
+        comboCode={activeComboLabel}
+        candidateScore30={report.academicSection.grade12ComboScore}
+        referenceCutoff30={(() => {
+          const parsed = parseFloat(String(mergedUniversityRows[0]?.benchmarkDisplay || ''));
+          return Number.isFinite(parsed) && parsed <= 30 ? parsed : undefined;
+        })()}
+        schoolCode={selectedSchoolCode || mergedUniversityRows[0]?.schoolCode}
+        schoolName={selectedSchoolName || mergedUniversityRows[0]?.schoolName}
+        maxTuitionMln={maxTuitionMln}
+        onOpenPathwaysHub={onOpenPathwaysHub}
+        onOpenAIChat={onOpenAIChat}
+      />
     </div>
   );
 };

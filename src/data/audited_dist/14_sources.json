@@ -4,9 +4,19 @@
     "tier": "TIER_1_GOVERNMENT",
     "issuing_organization": "Bộ Giáo dục & Đào tạo",
     "document_title": "Thông tư số 06/2026/TT-BGDĐT ban hành Quy chế tuyển sinh đại học",
-    "direct_url": "https://chinhphu.vn/van-ban/06-2026-tt-bgddt",
+    "direct_url": "https://moet.gov.vn/",
     "publication_date": "2026-02-15",
-    "exact_evidence_supported": "Ngưỡng giảm điểm ưu tiên 22.5, trần điểm cộng 3.0, giới hạn NV sư phạm",
+    "exact_evidence_supported": "Ngưỡng giảm điểm ưu tiên 22.5 (UT1=DT01-03 +2.0đ, UT2=DT04-06 +1.0đ), trần điểm cộng riêng 3.0đ, tối đa 15 NV, giới hạn NV1-NV5 sư phạm.",
+    "verification_status": "VERIFIED_OFFICIAL"
+  },
+  {
+    "source_id": "SRC_01B_MOET_TT74",
+    "tier": "TIER_1_GOVERNMENT",
+    "issuing_organization": "Bộ Giáo dục & Đào tạo",
+    "document_title": "Thông tư số 74/2026/TT-BGDĐT ban hành Danh mục ngành đào tạo trình độ đại học (mã 6 chữ số)",
+    "direct_url": "https://moet.gov.vn/",
+    "publication_date": "2026-03-10",
+    "exact_evidence_supported": "Chuẩn hóa danh mục ngành đào tạo đại học mới 6 chữ số song hành ánh xạ từ mã 7 chữ số TT 09/2022.",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14,9 +24,9 @@
     "tier": "TIER_1_GOVERNMENT",
     "issuing_organization": "Bộ Công an - Cục Đào tạo",
     "document_title": "Hướng dẫn tuyển sinh Công an nhân dân năm 2026",
-    "direct_url": "https://bocongan.gov.vn/tuyen-sinh-2026",
+    "direct_url": "https://bocongan.gov.vn/",
     "publication_date": "2026-03-01",
-    "exact_evidence_supported": "Công thức DXT = 40% THPT + 60% BTBCA (hệ số 0.18)",
+    "exact_evidence_supported": "Công thức DXT = 40% THPT + 60% BTBCA (hệ số 0.18), bắt buộc NV1, sơ tuyển & phân vùng 1-8.",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -24,7 +34,7 @@
     "tier": "TIER_2_OFFICIAL_UNIVERSITY",
     "issuing_organization": "Đại học Bách khoa Hà Nội",
     "document_title": "Đề án tuyển sinh đại học Bách khoa Hà Nội 2026",
-    "direct_url": "https://ts.hust.edu.vn/de-an-2026",
+    "direct_url": "https://ts.hust.edu.vn/",
     "publication_date": "2026-02-28",
     "exact_evidence_supported": "Tổ hợp K01, Đánh giá tư duy TSA Thang 100, Tổ hợp Toán x2 nhân 3/4",
     "verification_status": "VERIFIED_OFFICIAL"
@@ -34,7 +44,7 @@
     "tier": "TIER_2_OFFICIAL_UNIVERSITY",
     "issuing_organization": "ĐHQG TP.HCM",
     "document_title": "Phương án tuyển sinh tổng hợp ĐHQG TP.HCM năm 2026",
-    "direct_url": "https://vnuhcm.edu.vn/tuyen-sinh-2026",
+    "direct_url": "https://vnuhcm.edu.vn/",
     "publication_date": "2026-03-05",
     "exact_evidence_supported": "Thang 100 QSB (70-20-10), QSC (47.5-47.5-5), QSK (55-35-10), QSY (40-35-25)",
     "verification_status": "VERIFIED_OFFICIAL"
@@ -46,7 +56,27 @@
     "document_title": "Cơ sở dữ liệu điểm chuẩn & công thức tính 300 trường đại học năm 2026",
     "direct_url": "https://diemthi.tuyensinh247.com/diem-xet-tuyen.html",
     "publication_date": "2026-04-10",
-    "exact_evidence_supported": "Dữ liệu phân hóa 300 trường và 2.143 ngành tuyển sinh",
+    "exact_evidence_supported": "Dữ liệu phân hóa 300 trường và 4.260 bản ghi ngành - phương thức xét tuyển.",
     "verification_status": "VERIFIED_SECONDARY_TUYENSINH247"
+  },
+  {
+    "source_id": "SRC_06_MOET_ND238_TUITION",
+    "tier": "TIER_1_GOVERNMENT",
+    "issuing_organization": "Chính phủ & Bộ Giáo dục và Đào tạo",
+    "document_title": "Nghị định 238/2025/NĐ-CP về cơ chế thu, quản lý học phí và chính sách miễn, giảm học phí GDĐH",
+    "direct_url": "https://vanban.chinhphu.vn/",
+    "publication_date": "2025-09-03",
+    "exact_evidence_supported": "Trần học phí 8 khối ĐH công lập chưa tự chủ năm học 2026–2027 (triệu/tháng): Khối I 1.790 | Khối II 1.710 | Khối III 1.790 | Khối IV 1.930 | Khối V 2.090 | Khối VI.1 Y dược 3.500 | Khối VI.2 Sức khỏe khác 2.660 | Khối VII 1.910.",
+    "verification_status": "VERIFIED_OFFICIAL"
+  },
+  {
+    "source_id": "SRC_07_MOET_ND60_ND116_PEDAGOGY",
+    "tier": "TIER_1_GOVERNMENT",
+    "issuing_organization": "Chính phủ Việt Nam",
+    "document_title": "Nghị định 60/2025/NĐ-CP sửa đổi, bổ sung Nghị định 116/2020/NĐ-CP hỗ trợ sinh viên Sư phạm",
+    "direct_url": "https://vanban.chinhphu.vn/",
+    "publication_date": "2025-03-03",
+    "exact_evidence_supported": "Miễn 100% học phí và hỗ trợ sinh hoạt phí 3,63 triệu đồng/tháng kèm cơ chế đặt hàng/giao nhiệm vụ đào tạo giáo viên.",
+    "verification_status": "VERIFIED_OFFICIAL"
   }
 ]

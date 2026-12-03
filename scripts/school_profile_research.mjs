@@ -420,7 +420,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
       };
     }
 
-    const model = ['deepseek-chat', 'deepseek-reasoner', 'deepseek-flash', 'deepseek-v4-pro'].includes(env.DEEPSEEK_MODEL) ? env.DEEPSEEK_MODEL : DEFAULT_MODEL;
+    const model = ['deepseek-chat', 'deepseek-reasoner'].includes(env.DEEPSEEK_MODEL) ? env.DEEPSEEK_MODEL : DEFAULT_MODEL;
     const currentTarget = JSON.stringify({
       institutionCode,
       institutionName: school.official_name,

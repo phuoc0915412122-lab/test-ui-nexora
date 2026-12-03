@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, 
   GraduationCap, 
@@ -59,17 +60,27 @@ export const MajorQuickDetailModal: React.FC<MajorQuickDetailModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen || !record) return null;
-
   const modalNode = (
-    <div
-      className="fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn"
-      onClick={onClose}
-    >
-      <div 
-        className="w-full max-w-2xl bg-[#0B0E14] border border-[#2563EB]/40 rounded-2xl shadow-2xl overflow-hidden font-sans text-xs flex flex-col max-h-[92vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isOpen && record && (
+        <motion.div
+          key="major-detail-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+          className="fixed inset-0 z-[130] flex items-center justify-center p-3 sm:p-4 bg-black/80"
+          onClick={onClose}
+        >
+          <motion.div
+            key="major-detail-dialog"
+            initial={{ opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 6 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            className="w-full max-w-2xl bg-[#0B0E14] border border-[#2563EB]/40 rounded-2xl shadow-2xl overflow-hidden font-sans text-xs flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Top Header */}
         <div className="p-4 sm:p-5 border-b border-[#1E293B] bg-[#0E131E] flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
@@ -138,7 +149,7 @@ export const MajorQuickDetailModal: React.FC<MajorQuickDetailModalProps> = ({
               {record.formula_expression && (
                 <div>
                   • <strong className="text-white">Biểu thức tính điểm:</strong>{' '}
-                  <code className="text-cyan-300 font-bold px-1.5 py-0.5 bg-black/60 rounded border border-cyan-500/20">
+                  <code className="text-cyan-300 font-bold px-1.5 py-0.5 bg-[#121722] rounded border border-cyan-500/20">
                     {formatFormulaDisplay(record.formula_expression)}
                   </code>
                 </div>
@@ -175,7 +186,7 @@ export const MajorQuickDetailModal: React.FC<MajorQuickDetailModalProps> = ({
 
                 {/* Salary benchmark preview */}
                 {prospect.salaryRange && (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-black/40 border border-emerald-500/20 text-[11px] font-mono">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2.5 rounded-lg bg-[#141A26] border border-emerald-500/20 text-[11px] font-mono">
                     <div>
                       <span className="text-slate-400 block text-[10px]">Mới ra trường (0–1 năm):</span>
                       <strong className="text-emerald-300 font-bold">{prospect.salaryRange.fresher}</strong>
@@ -284,8 +295,10 @@ export const MajorQuickDetailModal: React.FC<MajorQuickDetailModalProps> = ({
             </button>
           )}
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 
   return typeof document !== 'undefined' ? createPortal(modalNode, document.body) : modalNode;

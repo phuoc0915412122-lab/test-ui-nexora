@@ -13,6 +13,10 @@ export default async function handler(req: ApiReq, res: ApiRes) {
 
   if (req.method === 'POST') {
     try {
+      const rawSize = typeof req.body === 'string' ? req.body.length : JSON.stringify(req.body || '').length;
+      if (rawSize > 100_000) {
+        return res.status(413).json({ success: false, code: 'PAYLOAD_TOO_LARGE', error: 'Dữ liệu gửi lên vượt quá giới hạn 100KB.' });
+      }
       const result = await handleCounselorChatRequest({
         body: req.body,
         headers: req.headers,

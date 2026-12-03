@@ -9,7 +9,9 @@ import {
   ShieldCheck, 
   Sparkles,
   GitBranch,
-  Building
+  Building,
+  ExternalLink,
+  BookOpen
 } from 'lucide-react';
 import { ALTERNATIVE_PATHS_DATA, OCCUPATIONS_DATA } from '../data/mockData';
 
@@ -68,6 +70,22 @@ export const AlternativePathsPlanner: React.FC<AlternativePathsPlannerProps> = (
         </h2>
         <p className="mt-2 text-xs sm:text-sm text-[#8E9BAE] max-w-3xl leading-relaxed">
           Không đỗ đại học không đồng nghĩa với thất bại giáo dục. Một bản đồ hướng nghiệp hoàn chỉnh phải cho phép bạn chọn mục tiêu nghề nghiệp trước, rồi mở ra mọi con đường khả thi: Cao đẳng thực hành, học nghề tại doanh nghiệp, tích lũy mô-đun kỹ năng và liên thông đại học khi đã đi làm.
+        </p>
+      </div>
+
+      {/* Đề án 522/QĐ-TTg Official Summary Banner */}
+      <div className="mt-6 rounded-2xl border border-amber-500/35 bg-[#121927] p-4 sm:p-5 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold text-amber-300 uppercase">
+            <BookOpen className="w-4 h-4 shrink-0" />
+            <span>Tóm tắt Đề án 522/QĐ-TTg — Hướng nghiệp &amp; Phân luồng Giáo dục Phổ thông</span>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full bg-amber-950 border border-amber-500/40 text-[11px] font-mono text-amber-200 font-bold">
+            Chính sách Nhà nước
+          </span>
+        </div>
+        <p className="text-xs sm:text-sm text-[#D8DFEB] leading-relaxed">
+          Theo <strong className="text-white">Quyết định 522/QĐ-TTg</strong> của Thủ tướng Chính phủ về <em>“Giáo dục hướng nghiệp và định hướng phân luồng học sinh trong giáo dục phổ thông giai đoạn 2018–2025, tầm nhìn sau 2025”</em>, lộ trình nghề nghiệp không đóng khung ở duy nhất cổng Đại học: học sinh THPT (mục tiêu 45%+) được khuyến khích phân luồng vào <strong className="text-emerald-300">Giáo dục nghề nghiệp (Trung cấp, Cao đẳng thực hành 70%)</strong> với chính sách miễn/giảm học phí theo Nghị định 238/2025/NĐ-CP và quyền <strong className="text-cyan-300">liên thông liên cấp lên Đại học</strong> ngay khi có bằng nghề và tích lũy tín chỉ chuẩn.
         </p>
       </div>
 
@@ -177,6 +195,22 @@ export const AlternativePathsPlanner: React.FC<AlternativePathsPlannerProps> = (
                     </span>
                   ))}
                 </div>
+                {activePath.programLinks && activePath.programLinks.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1.5">
+                    {activePath.programLinks.map((lk) => (
+                      <a
+                        key={lk.url + lk.name}
+                        href={lk.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold transition-colors"
+                      >
+                        <span>{lk.name}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="pt-2">

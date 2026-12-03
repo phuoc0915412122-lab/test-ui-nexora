@@ -43,5 +43,23 @@
     "prerequisite_condition": "DNV sáp nhập vào HCH; LBS là mã trường Sĩ quan Lục quân 2 LBH; SPK đổi tên theo QĐ 2809/QĐ-TTg",
     "tie_breaker_rule": "Tự động hiển thị mã trường kế thừa hợp pháp trên hệ thống tuyển sinh",
     "source_url": "https://chinhphu.vn"
+  },
+  {
+    "rule_id": "RULE_CAND_PRELIMINARY_SCREENING",
+    "scope": "PROGRAM_GROUP",
+    "rule_title": "Sơ Tuyển, Giới Tính & Phân Vùng Tuyển Sinh CAND (Vùng 1–8)",
+    "target_programs": "ANH, ANS, CSH, CSS, HCA, HCB, HCN, PCH, PCS, AIS (B06)",
+    "prerequisite_condition": "Bắt buộc qua 5 vòng sơ tuyển tại Công an địa phương; phân vùng hộ khẩu Phía Bắc (từ TP. Huế trở ra: Vùng 1, 2, 3, 8 phía Bắc) / Phía Nam (từ Đà Nẵng trở vào: Vùng 4, 5, 6, 7, 8 phía Nam); tách chỉ tiêu và điểm chuẩn riêng Nam/Nữ (nữ thường 10% chỉ tiêu)",
+    "tie_breaker_rule": "Không qua sơ tuyển hoặc sai phân vùng tuyển sinh không đủ điều kiện dự thi Bài thi Bộ Công an",
+    "source_url": "https://bocongan.gov.vn/tuyen-sinh-2026"
+  },
+  {
+    "rule_id": "RULE_CAND_NV1_MANDATORY",
+    "scope": "PROGRAM_GROUP",
+    "rule_title": "Bắt Buộc Đặt Nguyện Vọng 1 (NV1) Khối Công An Nhân Dân",
+    "target_programs": "Tất cả trường/học viện Công an Nhân dân (hệ CAND)",
+    "prerequisite_condition": "Thí sinh đã qua sơ tuyển CAND bắt buộc phải đăng ký mã trường và ngành CAND tại Nguyện vọng 1 (NV1) trên Cổng xét tuyển Bộ GD&ĐT",
+    "tie_breaker_rule": "Nếu đặt ở NV2 trở xuống sẽ không được xét tuyển vào hệ CAND; khi tổng điểm gốc >= 22.50, áp dụng giảm dần [(30 - Tổng gốc)/7.5] × (ĐT + KV + Đth) cho cả điểm ưu tiên và điểm thưởng",
+    "source_url": "https://bocongan.gov.vn/tuyen-sinh-2026"
   }
 ]

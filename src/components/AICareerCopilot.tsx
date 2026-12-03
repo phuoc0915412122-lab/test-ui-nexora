@@ -40,6 +40,7 @@ import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringData
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { sfx } from '../services/soundEffects';
 import { useUserJourney } from '../context/UserJourneyContext';
+import { ACTIVE_SEASON_YEAR } from '../config/systemVersion';
 
 function normalizeViText(input: string): string {
   return input
@@ -57,23 +58,24 @@ function hydrateDossierSnapshot(base: SavedDossierProfile): SavedDossierProfile 
     const d = JSON.parse(raw);
     if (!d || typeof d !== 'object') return base;
     const next = { ...base };
-    if (next.major === 'Chưa xác định' && d.selectedMajorCode) {
+    if (d.selectedMajorName || d.selectedMajorCode) {
       const catalog = seedData.majorCatalogLevelIV || [];
-      const found = catalog.find((m) => m.codeTT09 === d.selectedMajorCode);
-      if (found) {
-        next.major = found.name;
-        next.majorCode = found.codeTT09;
-      }
+      const found = d.selectedMajorCode
+        ? catalog.find((m) => m.codeTT09 === d.selectedMajorCode)
+        : null;
+      next.major = found?.name || String(d.selectedMajorName || next.major);
+      next.majorCode = found?.codeTT09 || String(d.selectedMajorCode || '');
     }
-    if (next.combo === 'Chưa xác định' && d.selectedComboCode) {
+    if (d.selectedComboCode) {
       next.combo = String(d.selectedComboCode).toUpperCase();
       next.combos = [next.combo];
     }
-    if (!next.score && d.expectedScoreInput) {
+    if (d.expectedScoreInput) {
       next.score = String(d.expectedScoreInput);
     }
-    if (next.strengths === 'Chưa có dữ liệu' && d.careerInterests) {
-      next.strengths = String(d.careerInterests).slice(0, 100);
+    const syncedStrength = String(d.careerStrengths || d.careerInterests || '').trim();
+    if (syncedStrength && (next.strengths === 'Chưa có dữ liệu' || !next.strengths)) {
+      next.strengths = syncedStrength.slice(0, 100);
     }
     if (next.major !== 'Chưa xác định' && next.combo !== 'Chưa xác định') {
       next.currentStep = next.targetJob !== 'Chưa xác định' ? 4 : 3;
@@ -128,14 +130,10 @@ export const AICareerCopilot: React.FC<AICareerCopilotProps> = ({
     setTargetScore: syncJourneyScore
   } = useUserJourney();
 
-  // Saved dossier persistent state (Restores on F5 / tab reload + hydrates from Dossier Workspace)
+  // Start fresh on load/F5 (matching #77 blank-on-load policy); sync live within session via UserJourneyContext
   const [profile, setProfile] = useState<SavedDossierProfile>(() => {
     try {
-      const saved = localStorage.getItem('nexora_copilot_profile');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') return hydrateDossierSnapshot(parsed);
-      }
+      localStorage.removeItem('nexora_copilot_profile');
     } catch {}
     return hydrateDossierSnapshot(INITIAL_PROFILE);
   });
@@ -161,11 +159,7 @@ export const AICareerCopilot: React.FC<AICareerCopilotProps> = ({
   // Chat message thread (Restores on F5 / tab reload)
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
     try {
-      const saved = localStorage.getItem('nexora_copilot_chat_history');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
+      localStorage.removeItem('nexora_copilot_chat_history');
     } catch {}
     return [];
   });
@@ -219,21 +213,7 @@ export const AICareerCopilot: React.FC<AICareerCopilotProps> = ({
     return () => window.removeEventListener('keydown', handleEsc);
   }, [isOpen, onClose]);
 
-  // Persist messages to localStorage on every change
-  useEffect(() => {
-    if (messages.length > 0) {
-      try {
-        localStorage.setItem('nexora_copilot_chat_history', JSON.stringify(messages));
-      } catch {}
-    }
-  }, [messages]);
-
-  // Persist dossier profile to localStorage on every change
-  useEffect(() => {
-    try {
-      localStorage.setItem('nexora_copilot_profile', JSON.stringify(profile));
-    } catch {}
-  }, [profile]);
+  // Keep session clean on reload (do not re-persist cross-reload stale chat/profile keys)
 
   // Initialize dialog when opened & handle incoming initialQuery once per distinct prompt
   useEffect(() => {
@@ -263,7 +243,7 @@ export const AICareerCopilot: React.FC<AICareerCopilotProps> = ({
     const initialText = `💬 **[PHÂN TÍCH & ĐỀ XUẤT HIỆN TẠI]**
 Chào bạn! Trạng thái hồ sơ được ghim trực tiếp ở thanh trên. Mình đồng hành gọn qua **4 bước**:
 • **Bước 1:** Chọn Khối ngành (*Tự nhiên / Xã hội / Khai phóng & Nghệ thuật* hoặc *Công an*).
-• **Bước 2–4:** Chọn Tổ hợp + Điểm dự kiến → Việc làm mục tiêu → Đối chiếu danh sách trường 2026 phù hợp nhất.
+• **Bước 2–4:** Chọn Tổ hợp + Điểm dự kiến → Việc làm mục tiêu → Đối chiếu danh sách trường ${ACTIVE_SEASON_YEAR} phù hợp nhất.
 
 👉 **[CÂU HỎI TIẾP THEO]**
 Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ hợp nào chưa?`;
@@ -294,9 +274,9 @@ Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ 
     const norm = normalizeViText(userText);
     const validComboSet = new Set(VERIFIED_COMBINATIONS_219.map((c) => c.code.toUpperCase()));
 
-    // 1. ALWAYS PARSE VALIDATED COMBINATION(S): A00-A18, B00-B09, C00-C20, D01-D98, X01-X28, N00-N09, H, V, K01, CA1-CA4
+    // 1. ALWAYS PARSE VALIDATED COMBINATION(S): A-Y, DD0-DD2, DH1-DH5, K00-K02, CA1-CA4, Q00
     const comboMatches = Array.from(
-      userText.matchAll(/\b([ABCDHMNTRSVX][0-9]{2}|CA[1-4]|K01|DD2)\b/gi)
+      userText.matchAll(/\b([ABCDHKMNQRSTVXY][0-9]{2}|CA[1-4]|DD[0-2]|DH[1-5])\b/gi)
     )
       .map((m) => m[1].toUpperCase())
       .filter((code) => validComboSet.has(code));
@@ -401,7 +381,11 @@ Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ 
     }
 
     // 5. PARSE TARGET JOB (không ghi đè bằng câu lệnh điều hướng / hỏi AI):
-    const isCommandPrompt = /^(toi chon|hay xuat|tu van cho em|hoi ai|neu toi doi|de xuat)/i.test(norm);
+    const isCommandPrompt = /^(toi (chon|muon chon|dat)|hay xuat|tu van|hoi ai|neu toi doi|de xuat|minh chon)/i.test(norm);
+    const isQuestionPrompt =
+      userText.includes('?') ||
+      /\b(la gi|bao nhieu|khac nhau|the nao|nhu the nao|o dau|khi nao|bao lau|tu van|so sanh)\b/.test(norm);
+    const hasStrengthIntent = /\b(the manh|so truong|gioi ve|yeu thich|dam me|thich lam)\b/.test(norm);
     if (norm.includes('giao vien') || norm.includes('giang vien') || norm.includes('day hoc') || norm.includes('su pham')) {
       updated.targetJob = 'Giáo viên / Giảng viên Sư phạm';
     } else if (norm.includes('nghe si') || norm.includes('ca si') || norm.includes('nhac cong') || norm.includes('bieu dien')) {
@@ -412,12 +396,10 @@ Bạn đang nghiêng về khối nào, hoặc đã nhắm sẵn ngành và tổ 
       updated.targetJob = 'Luật sư / Chuyên viên pháp lý';
     } else if (norm.includes('nha thiet ke') || norm.includes('designer')) {
       updated.targetJob = 'Nhà thiết kế sáng tạo / UI-UX';
-    } else if (updated.currentStep >= 3 && !isCommandPrompt && userText.trim().length > 4 && !comboMatches.length && !matchScore) {
-      updated.targetJob = userText.trim().slice(0, 80);
     }
 
-    // 6. RECORD STRENGTHS (chỉ lưu nội dung thực chất về sở thích/thế mạnh, bỏ câu lệnh):
-    if (!isCommandPrompt && userText.length > 5 && !norm.includes('thien huong ve khoi')) {
+    // 6. RECORD STRENGTHS (chỉ lưu nội dung thực chất về sở thích/thế mạnh, tuyệt đối không nuốt câu hỏi tư vấn):
+    if (!isCommandPrompt && !isQuestionPrompt && hasStrengthIntent && userText.length > 8) {
       updated.strengths = userText.slice(0, 90);
     }
 
@@ -511,7 +493,7 @@ Bạn muốn chốt tìm hiểu ngành nào trong 2 hướng trên để chuyể
 
       return `💬 **[PHÂN TÍCH & ĐỀ XUẤT HIỆN TẠI]**
 • Đã lưu **${prof.combo}**${prof.score ? ` · **${prof.score}đ**` : ''} cho ngành **${prof.major}**.
-• Đối chiếu CSDL 2026: ${schoolHitsText}.
+• Đối chiếu CSDL ${ACTIVE_SEASON_YEAR}: ${schoolHitsText}.
 
 👉 **[CÂU HỎI TIẾP THEO]**
 Sau khi tốt nghiệp ngành ${prof.major}, bạn nhắm tới vị trí việc làm cụ thể nào?`;
@@ -528,7 +510,7 @@ Bạn muốn xuất phân tích 3 tầng trường (Thử sức – Vừa sức 
 
     return `💬 **[PHÂN TÍCH & ĐỀ XUẤT HIỆN TẠI]**
 • **Độ khớp Ngành ⟷ Tổ hợp ⟷ Việc làm:** ${prof.major} · ${prof.combo}${prof.score ? ` (${prof.score}đ)` : ''} → **${prof.targetJob}**.
-${matchedSchoolsByProfile.length > 0 ? `• **Trường đề xuất thực tế 2026:** ${matchedSchoolsByProfile.map((r) => `[${r.institution_code}] ${r.audited_major_name}: ${r.audited_official_cutoff}/${r.scale_max}`).join(' · ')}.` : '• Đã hoàn tất 4 bước đối chiếu hồ sơ; bạn có thể chuyển sang tab Hồ sơ 4 bước để xuất lộ trình chi tiết 1 trang.'}
+${matchedSchoolsByProfile.length > 0 ? `• **Trường đề xuất thực tế ${ACTIVE_SEASON_YEAR}:** ${matchedSchoolsByProfile.map((r) => `[${r.institution_code}] ${r.audited_major_name}: ${r.audited_official_cutoff}/${r.scale_max}`).join(' · ')}.` : '• Đã hoàn tất 4 bước đối chiếu hồ sơ; bạn có thể chuyển sang tab Hồ sơ 4 bước để xuất lộ trình chi tiết 1 trang.'}
 
 👉 **[CÂU HỎI TIẾP THEO]**
 Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, hay kiểm tra học phí và hồ sơ nộp của các trường này?`;
@@ -652,7 +634,8 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
 
   // Lightweight inline Markdown parser (**bold**, *italic*, `code`, bullet lists)
   const renderInlineMarkdown = (line: string): React.ReactNode[] => {
-    const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+    const cleanLine = (line.match(/\*\*/g)?.length || 0) % 2 === 1 ? line.replace(/\*\*/g, '') : line;
+    const tokens = cleanLine.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
     return tokens.map((tok, i) => {
       if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
         return (
@@ -675,7 +658,7 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
           </code>
         );
       }
-      return <React.Fragment key={i}>{tok}</React.Fragment>;
+      return <React.Fragment key={i}>{tok.replace(/\*\*/g, '')}</React.Fragment>;
     });
   };
 
@@ -736,7 +719,7 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-white text-base tracking-tight">
-                  Tham Vấn Tuyển Sinh &amp; Hướng Nghiệp 2026
+                  Tham Vấn Tuyển Sinh &amp; Hướng Nghiệp {ACTIVE_SEASON_YEAR}
                 </h3>
                 <span className="text-[10px] font-mono bg-blue-950 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30 font-semibold">
                   Quy Trình 4 Bước
@@ -759,15 +742,6 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
             </button>
 
             <button
-              onClick={() => setShowKeyConfig(!showKeyConfig)}
-              className="px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-colors cursor-pointer border bg-slate-800 text-slate-300 hover:text-white border-slate-700 hover:border-slate-600"
-              title="Tùy chọn cấu hình AI"
-            >
-              <Sliders className="w-3.5 h-3.5 text-blue-400" />
-              <span className="hidden sm:inline font-mono text-slate-300">Cấu hình AI</span>
-            </button>
-
-            <button
               onClick={onClose}
               className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Đóng (Esc)"
@@ -776,88 +750,6 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
             </button>
           </div>
         </div>
-
-        {/* Configuration Drawer */}
-        <AnimatePresence>
-          {showKeyConfig && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="px-5 py-4 bg-[#141923] border-b border-slate-700 text-xs overflow-hidden"
-            >
-              <div className="max-w-2xl mx-auto space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-700 pb-2">
-                  <span className="font-bold text-white flex items-center gap-1.5">
-                    <Sliders className="w-4 h-4 text-blue-400" />
-                    Cấu Hình API Key AI (Tùy Chọn)
-                  </span>
-                  <span className="text-[11px] text-slate-400">
-                    Lưu trữ cục bộ an toàn trong trình duyệt
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-mono text-slate-300">Nhà cung cấp:</label>
-                    <select
-                      value={aiProvider}
-                      onChange={(e) => setAiProvider(e.target.value as any)}
-                      className="w-full bg-[#0E1117] border border-slate-600 rounded-lg p-2 text-white text-xs focus:outline-none focus:border-blue-500"
-                    >
-                      <option value="deepseek">DeepSeek (V3 Chat)</option>
-                      <option value="gemini">Google Gemini (Khuyên dùng)</option>
-                      <option value="groq">Groq Llama 3.3</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-[11px] font-mono text-slate-300">
-                      {aiProvider === 'deepseek' ? 'DeepSeek API Key:' : aiProvider === 'gemini' ? 'Google Gemini API Key:' : 'Groq API Key:'}
-                    </label>
-                    <input
-                      type="password"
-                      value={aiProvider === 'deepseek' ? customDeepSeekKey : aiProvider === 'gemini' ? customKey : customGroqKey}
-                      onChange={(e) => {
-                        if (aiProvider === 'deepseek') setCustomDeepSeekKey(e.target.value);
-                        else if (aiProvider === 'gemini') setCustomKey(e.target.value);
-                        else setCustomGroqKey(e.target.value);
-                      }}
-                      placeholder={aiProvider === 'deepseek' ? 'sk-...' : aiProvider === 'gemini' ? 'AIzaSy...' : 'gsk_...'}
-                      className="w-full bg-[#0E1117] border border-slate-600 rounded-lg p-2 text-white text-xs font-mono focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                </div>
-
-                {testKeyStatus && (
-                  <div className={`p-2 rounded text-xs flex items-center gap-2 ${
-                    testKeyStatus.success ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-500/40' : 'bg-red-950/60 text-red-300 border border-red-500/40'
-                  }`}>
-                    <Info className="w-3.5 h-3.5 shrink-0" />
-                    <span>{testKeyStatus.message}</span>
-                  </div>
-                )}
-
-                <div className="flex justify-end gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={handleTestKey}
-                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer"
-                  >
-                    Kiểm tra kết nối
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSaveSettings}
-                    className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer"
-                  >
-                    Lưu cấu hình
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* 📌 [HỒ SƠ ĐÃ LƯU] — PINNED PERSISTENT DOSSIER CARD */}
         <div className="bg-[#121622] border-b border-slate-800 px-4 sm:px-5 py-2.5 shrink-0">
@@ -1004,7 +896,7 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
                   </div>
 
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 border-t border-slate-800/80 pt-2">
-                    <span>Hệ thống Tư vấn Tuyển sinh 2026</span>
+                    <span>Hệ thống Tư vấn Tuyển sinh {ACTIVE_SEASON_YEAR}</span>
                     <span>{msg.timestamp}</span>
                   </div>
                 </div>
@@ -1087,23 +979,23 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
                 <button
                   type="button"
                   onClick={() => handleSend('Tôi có thiên hướng về Khối Tự nhiên (STEM, Kỹ thuật, CNTT, Y Dược)')}
-                  className="px-2.5 py-1 rounded-lg bg-blue-950/70 hover:bg-blue-900 border border-blue-500/40 text-blue-200 text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#162033] hover:bg-blue-700 border border-blue-500/40 text-blue-200 hover:text-white text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
-                  💻 Khối Tự nhiên (STEM/CNTT/Y Dược)
+                  Khối Tự nhiên (STEM/CNTT/Y Dược)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSend('Tôi có thiên hướng về Khối Xã hội (Kinh tế, Luật, Báo chí, Truyền thông)')}
-                  className="px-2.5 py-1 rounded-lg bg-amber-950/70 hover:bg-amber-900 border border-amber-500/40 text-amber-200 text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#241B12] hover:bg-amber-700 border border-amber-500/45 text-amber-200 hover:text-white text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
-                  ⚖️ Khối Xã hội (Kinh tế/Luật)
+                  Khối Xã hội (Kinh tế/Luật)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSend('Tôi có thiên hướng về Khối Khai phóng (Nghệ thuật, Thiết kế, Âm nhạc N00-N05)')}
-                  className="px-2.5 py-1 rounded-lg bg-pink-950/70 hover:bg-pink-900 border border-pink-500/40 text-pink-200 text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#1D172B] hover:bg-indigo-700 border border-indigo-400/50 text-indigo-100 hover:text-white text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
-                  🎨 Khối Khai phóng (Nghệ thuật/Âm nhạc)
+                  Khối Khai phóng (Nghệ thuật/Âm nhạc)
                 </button>
                 <button
                   type="button"
@@ -1136,9 +1028,9 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
                 <button
                   type="button"
                   onClick={() => handleSend('Tôi chọn ngành Nghiệp vụ Cảnh sát (CAND) tổ hợp CA1')}
-                  className="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-500/40 text-rose-200 text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#27161B] hover:bg-rose-700 border border-rose-500/45 text-rose-200 hover:text-white text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
-                  🛡️ Công an nhân dân (CA1–CA4)
+                  Công an nhân dân (CA1–CA4)
                 </button>
                 <button
                   type="button"
@@ -1249,7 +1141,7 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
                   onClick={() => handleSend('Hãy xuất chi tiết danh sách trường khả thi theo điểm của tôi')}
                   className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 >
-                  Xuất danh sách trường 2026
+                  Xuất danh sách trường {ACTIVE_SEASON_YEAR}
                 </button>
                 <button
                   type="button"
@@ -1300,10 +1192,10 @@ Bạn muốn thử đổi sang tổ hợp khác để so sánh cơ hội đỗ, 
             <button
               type="submit"
               disabled={!inputPrompt.trim() || isSending}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition-colors cursor-pointer shrink-0 ${
                 inputPrompt.trim() && !isSending
-                  ? 'bg-blue-600 hover:bg-blue-500 text-white shadow-md'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  ? 'bg-blue-600 hover:bg-blue-500 border-blue-500 text-white shadow-sm'
+                  : 'bg-[#1D2330] border-slate-600 text-slate-200 opacity-75 cursor-not-allowed'
               }`}
             >
               <span>Gửi</span>

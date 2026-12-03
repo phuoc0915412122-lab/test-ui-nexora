@@ -1717,6 +1717,11 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = ${JSO
 }
 
 export function buildVerifiedCombinationsFile() {
+  if (!process.argv.includes('--force-legacy-rebuild')) {
+    throw new Error(
+      'DEPRECATED (#84): buildVerifiedCombinationsFile() uses legacy EXPANDED_COMBINATIONS and is blocked to protect the audited 350-combination MOET catalog in verifiedAdmissionDatabase.ts. Pass --force-legacy-rebuild only if intentionally regenerating legacy fixtures.'
+    );
+  }
   const targetPath = path.resolve(__dirname, '../src/data/verifiedAdmissionDatabase.ts');
   let currentCode = fs.readFileSync(targetPath, 'utf-8');
 

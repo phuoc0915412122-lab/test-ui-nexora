@@ -11,6 +11,8 @@
 export type InstitutionStatus = 
   | 'ACTIVE_INDEPENDENT' 
   | 'BRANCH_CAMPUS' 
+  | 'PRIVATE'
+  | 'VNU_MEMBER'
   | 'MERGED_HISTORICAL' 
   | 'MERGED_RESTRUCTURED'
   | 'DUPLICATE_CODE' 
@@ -49,10 +51,12 @@ export interface Institution {
   parent_code?: string; // FK
   institution_status: InstitutionStatus;
   verified_province_city: string;
+  extraProvinces?: string[]; // Các tỉnh/thành có phân hiệu hoặc cơ sở đào tạo khác
   detailed_address_and_history: string;
   primary_sector: SectorGroup;
   official_scheme_or_cutoff_url: string;
   url_type?: 'SCHEME_DIRECT' | 'OFFICIAL_PORTAL';
+  ownership_type?: 'Công lập' | 'Tư thục' | 'Quốc tế' | 'Công an / Quân đội';
   latest_admission_methods?: string[];
   cutoff_2026_summary?: string;
   cutoff_2025_summary?: string;
@@ -181,6 +185,10 @@ export interface MajorMethodScoringRecord {
   audited_official_scale: 'THANG_30' | 'THANG_40' | 'THANG_100' | 'THANG_1200' | 'THANG_10';
   scale_max: number;
   audited_official_cutoff: number;
+  cutoff_male?: number;
+  cutoff_female?: number;
+  cand_region_scope?: string;
+  gender_note?: string;
   analytical_normalized_100: number; // Điểm quy đổi 0-100 để so sánh tham chiếu
   moet_quality_floor_30: number | null; // Sàn Bộ GD&ĐT (22.5, 21.0, 19.0, 15.0)
   bonus_and_priority_rule: string;
@@ -282,6 +290,21 @@ export const AUDITED_FORMULAS_LIBRARY: FormulaDefinition[] = [
     final_official_scale: 'THANG_40',
     normalized_100_method: '(DXT / 40) * 100',
     worked_example: 'Toán 8.0, Văn 8.0, NN 9.0 -> Raw=33.5 -> P_eff=((40-33.5)/10)*P_40'
+  },
+  {
+    formula_id: 'F06_HANU_NN_40',
+    formula_family: 'HANU_SCALE_40',
+    formula_name: 'ĐH Hà Nội (NHF) - Ngoại Ngữ Nhân Hệ Số 2 (Thang 40)',
+    method_id: 'PT100_THPT',
+    formula_math: 'ĐXT (Thang 40) = (Toán + Ngữ văn + Ngoại ngữ * 2) + Bonus_40_Eff + Priority_40_Eff',
+    excel_expression_template: '=(Toan + Van + NN*2) + Bonus_40_Eff + Priority_40_Eff',
+    input_variables: ['Toan', 'Van', 'NN', 'Bonus', 'Priority'],
+    input_scales: ['10', '10', '10', '4', '2.75'],
+    subject_coefficients: { Toan: 1, Van: 1, NN: 2 },
+    priority_rules: 'Giảm dần từ 30.0/40 theo tỷ lệ ((40 - S)/10) * (P_30 * 4/3); điểm cộng trần 4.0/40',
+    final_official_scale: 'THANG_40',
+    normalized_100_method: '(DXT / 40) * 100',
+    worked_example: 'Toán 8.0, Văn 8.5, Ngoại ngữ 9.2 -> Raw = 8.0 + 8.5 + 18.4 = 34.90/40'
   },
   {
     formula_id: 'F07_QSB_TH_100',
@@ -732,6 +755,66 @@ export const AUDITED_FORMULAS_LIBRARY: FormulaDefinition[] = [
     final_official_scale: 'THANG_30',
     normalized_100_method: '(DXT / 30) * 100',
     worked_example: 'Toán 9.2, Hóa 8.8, Sinh 9.0 (Tổng 27.0), IELTS 6.5 -> Hợp lệ xét kết hợp -> DXT = 27.0 + P_eff'
+  },
+  {
+    formula_id: 'F07_MATH_DOUBLE_30',
+    formula_family: 'THPT_MATH_DOUBLE_30',
+    formula_name: 'Toán Nhân Đôi Quy Về Thang 30 (BKA IT1/IT2/EE2, KHA Toán × 2)',
+    method_id: 'PT100_THPT',
+    formula_math: 'ĐXT = [(Toán * 2 + M2 + M3) * 3/4] + Bonus_30_Eff + Priority_30_Eff',
+    excel_expression_template: '=(Toan*2 + M2 + M3)*3/4 + Bonus_Eff + Priority_Eff',
+    input_variables: ['Toan', 'M2', 'M3', 'Bonus', 'Priority'],
+    input_scales: ['10', '10', '10', '3', '2.75'],
+    subject_coefficients: { Toan: 2, M2: 1, M3: 1 },
+    priority_rules: 'Giảm tuyến tính điểm ưu tiên theo điểm gốc từ 22.5/30; điểm cộng tối đa 3.0đ riêng',
+    final_official_scale: 'THANG_30',
+    normalized_100_method: '(DXT / 30) * 100',
+    worked_example: 'Toán 9.0, Vật lý 8.0, Tiếng Anh 8.5 -> Raw = (9*2 + 8 + 8.5)*0.75 = 25.88/30'
+  },
+  {
+    formula_id: 'F02_THANG_40',
+    formula_family: 'THPT_SCALE_40',
+    formula_name: 'Thang 40 - Môn Chính Nhân Đôi (Ngoại ngữ / Toán × 2)',
+    method_id: 'PT100_THPT',
+    formula_math: 'ĐXT (Thang 40) = (M_Chính * 2 + M2 + M3) + Bonus_40_Eff + Priority_40_Eff',
+    excel_expression_template: '=(MC*2 + M2 + M3) + Bonus_40_Eff + Priority_40_Eff',
+    input_variables: ['MC', 'M2', 'M3', 'Bonus', 'Priority'],
+    input_scales: ['10', '10', '10', '4', '2.75'],
+    subject_coefficients: { MC: 2, M2: 1, M3: 1 },
+    priority_rules: 'Giảm tuyến tính ưu tiên từ ngưỡng 30.0/40',
+    final_official_scale: 'THANG_40',
+    normalized_100_method: '(DXT / 40) * 100',
+    worked_example: 'Tiếng Anh 9.0 (×2), Toán 8.5, Ngữ văn 8.0 -> Raw = 34.50/40'
+  },
+  {
+    formula_id: 'F11_TSA_100',
+    formula_family: 'HUST_TSA_100',
+    formula_name: 'Đánh Giá Tư Duy (TSA) ĐH Bách Khoa Hà Nội - Thang 100',
+    method_id: 'PT402_DGNL',
+    formula_math: 'ĐXT = TSA_100 + Bonus_100_Eff + Priority_100_Eff',
+    excel_expression_template: '=TSA_100 + Bonus_100_Eff + Priority_100_Eff',
+    input_variables: ['TSA_100', 'Bonus', 'Priority'],
+    input_scales: ['100', '10', '2.75'],
+    subject_coefficients: { TSA: 1 },
+    priority_rules: 'Giảm tuyến tính ưu tiên từ ngưỡng 75.0/100',
+    final_official_scale: 'THANG_100',
+    normalized_100_method: 'DXT (Đã là thang 100)',
+    worked_example: 'TSA = 78.50/100 -> DXT = 78.50 + Priority_100_Eff'
+  },
+  {
+    formula_id: 'F05_IELTS_COMBO_30',
+    formula_family: 'CCNN_COMBO_30',
+    formula_name: 'Xét Kết Hợp Chứng Chỉ IELTS Quy Đổi Thay Tiếng Anh (Thang 30)',
+    method_id: 'PT301_XTTN',
+    formula_math: 'ĐXT = M1 + M2 + IELTS_QuyDoi_10 + Priority_30_Eff (Khóa cộng trùng CCNN)',
+    excel_expression_template: '=M1 + M2 + IELTS_QD10 + Priority_Eff',
+    input_variables: ['M1', 'M2', 'IELTS', 'Priority'],
+    input_scales: ['10', '10', '9.0', '2.75'],
+    subject_coefficients: { M1: 1, M2: 1, IELTS_QD10: 1 },
+    priority_rules: 'Khóa điểm cộng CCNN theo TT 06/2026 để chống nhân đôi chứng chỉ',
+    final_official_scale: 'THANG_30',
+    normalized_100_method: '(DXT / 30) * 100',
+    worked_example: 'Toán 9.0, Ngữ văn 8.0, IELTS 6.5 (quy đổi 9.0/10) -> Raw = 26.00/30'
   }
 ];
 
@@ -892,8 +975,41 @@ export const AUDITED_ELIGIBILITY_RULES: EligibilityRule[] = [
     prerequisite_condition: 'DNV sáp nhập vào HCH; LBS là mã trường Sĩ quan Lục quân 2 LBH; SPK đổi tên theo QĐ 2809/QĐ-TTg',
     tie_breaker_rule: 'Tự động hiển thị mã trường kế thừa hợp pháp trên hệ thống tuyển sinh',
     source_url: 'https://chinhphu.vn'
+  },
+  {
+    rule_id: 'RULE_CAND_PRELIMINARY_SCREENING',
+    scope: 'PROGRAM_GROUP',
+    rule_title: 'Sơ Tuyển, Giới Tính & Phân Vùng Tuyển Sinh CAND (Vùng 1–8)',
+    target_programs: 'ANH, ANS, CSH, CSS, HCA, HCB, HCN, PCH, PCS, AIS (B06)',
+    prerequisite_condition: 'Bắt buộc qua 5 vòng sơ tuyển tại Công an địa phương; phân vùng hộ khẩu Phía Bắc (từ TP. Huế trở ra: Vùng 1, 2, 3, 8 phía Bắc) / Phía Nam (từ Đà Nẵng trở vào: Vùng 4, 5, 6, 7, 8 phía Nam); tách chỉ tiêu và điểm chuẩn riêng Nam/Nữ (nữ thường 10% chỉ tiêu)',
+    tie_breaker_rule: 'Không qua sơ tuyển hoặc sai phân vùng tuyển sinh không đủ điều kiện dự thi Bài thi Bộ Công an',
+    source_url: 'https://bocongan.gov.vn/'
+  },
+  {
+    rule_id: 'RULE_CAND_NV1_MANDATORY',
+    scope: 'PROGRAM_GROUP',
+    rule_title: 'Bắt Buộc Đặt Nguyện Vọng 1 (NV1) Khối Công An Nhân Dân',
+    target_programs: 'Tất cả trường/học viện Công an Nhân dân (hệ CAND)',
+    prerequisite_condition: 'Thí sinh đã qua sơ tuyển CAND bắt buộc phải đăng ký mã trường và ngành CAND tại Nguyện vọng 1 (NV1) trên Cổng xét tuyển Bộ GD&ĐT',
+    tie_breaker_rule: 'Nếu đặt ở NV2 trở xuống sẽ không được xét tuyển vào hệ CAND; khi tổng điểm gốc >= 22.50, áp dụng giảm dần [(30 - Tổng gốc)/7.5] × (ĐT + KV + Đth) cho cả điểm ưu tiên và điểm thưởng',
+    source_url: 'https://bocongan.gov.vn/'
   }
 ];
+
+// =============================================================================
+// BẢNG TRẦN HỌC PHÍ ĐH CÔNG LẬP CHƯA TỰ CHỦ NĂM HỌC 2026–2027 (NĐ 238/2025/NĐ-CP)
+// Đơn vị: triệu đồng/tháng theo 8 khối ngành đào tạo chính quy
+// =============================================================================
+export const ND238_2025_TUITION_CEILINGS_2026_2027 = [
+  { block: 'Khối I', sectorName: 'Khoa học giáo dục và đào tạo giáo viên (ngoài diện NĐ 116)', ceilingMlnMonth: 1.790 },
+  { block: 'Khối II', sectorName: 'Nghệ thuật', ceilingMlnMonth: 1.710 },
+  { block: 'Khối III', sectorName: 'Kinh doanh và quản lý, Pháp luật', ceilingMlnMonth: 1.790 },
+  { block: 'Khối IV', sectorName: 'Khoa học sự sống, Khoa học tự nhiên', ceilingMlnMonth: 1.930 },
+  { block: 'Khối V', sectorName: 'Toán và thống kê, Máy tính & CNTT, Công nghệ kỹ thuật, Kỹ thuật, Sản xuất & chế biến, Kiến trúc & xây dựng, Nông lâm & thủy sản, Thú y', ceilingMlnMonth: 2.090 },
+  { block: 'Khối VI.1', sectorName: 'Y dược (Y khoa, Răng - Hàm - Mặt, Dược học, Y học cổ truyền)', ceilingMlnMonth: 3.500 },
+  { block: 'Khối VI.2', sectorName: 'Sức khỏe khác (Điều dưỡng, Kỹ thuật y học, Y tế công cộng...)', ceilingMlnMonth: 2.660 },
+  { block: 'Khối VII', sectorName: 'Nhân văn, Khoa học xã hội & hành vi, Báo chí & thông tin, Dịch vụ xã hội, Du lịch, Khách sạn, Thể dục thể thao, Dịch vụ vận tải, Môi trường', ceilingMlnMonth: 1.910 }
+] as const;
 
 // =============================================================================
 // SEED DATA: 14_Source_Register
@@ -904,9 +1020,19 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Bộ Giáo dục & Đào tạo',
     document_title: 'Thông tư số 06/2026/TT-BGDĐT ban hành Quy chế tuyển sinh đại học',
-    direct_url: 'https://chinhphu.vn/van-ban/06-2026-tt-bgddt',
+    direct_url: 'https://moet.gov.vn/',
     publication_date: '2026-02-15',
-    exact_evidence_supported: 'Ngưỡng giảm điểm ưu tiên 22.5, trần điểm cộng 3.0, giới hạn NV sư phạm',
+    exact_evidence_supported: 'Ngưỡng giảm điểm ưu tiên 22.5 (UT1=DT01-03 +2.0đ, UT2=DT04-06 +1.0đ), trần điểm cộng riêng 3.0đ, tối đa 15 NV, giới hạn NV1-NV5 sư phạm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_01B_MOET_TT74',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Bộ Giáo dục & Đào tạo',
+    document_title: 'Thông tư số 74/2026/TT-BGDĐT ban hành Danh mục ngành đào tạo trình độ đại học (mã 6 chữ số)',
+    direct_url: 'https://moet.gov.vn/',
+    publication_date: '2026-03-10',
+    exact_evidence_supported: 'Chuẩn hóa danh mục ngành đào tạo đại học mới 6 chữ số song hành ánh xạ từ mã 7 chữ số Thông tư 09/2022/TT-BGDĐT.',
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
@@ -914,9 +1040,9 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Bộ Công an - Cục Đào tạo',
     document_title: 'Hướng dẫn tuyển sinh Công an nhân dân năm 2026',
-    direct_url: 'https://bocongan.gov.vn/tuyen-sinh-2026',
+    direct_url: 'https://bocongan.gov.vn/',
     publication_date: '2026-03-01',
-    exact_evidence_supported: 'Công thức DXT = 40% THPT + 60% BTBCA (hệ số 0.18)',
+    exact_evidence_supported: 'Công thức DXT = 40% THPT + 60% BTBCA (hệ số 0.18), bắt buộc NV1, sơ tuyển & phân vùng 1-8.',
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
@@ -924,7 +1050,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Đại học Bách khoa Hà Nội',
     document_title: 'Đề án tuyển sinh đại học Bách khoa Hà Nội 2026',
-    direct_url: 'https://ts.hust.edu.vn/de-an-2026',
+    direct_url: 'https://ts.hust.edu.vn/',
     publication_date: '2026-02-28',
     exact_evidence_supported: 'Tổ hợp K01, Đánh giá tư duy TSA Thang 100, Tổ hợp Toán x2 nhân 3/4',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -934,7 +1060,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'ĐHQG TP.HCM',
     document_title: 'Phương án tuyển sinh tổng hợp ĐHQG TP.HCM năm 2026',
-    direct_url: 'https://vnuhcm.edu.vn/tuyen-sinh-2026',
+    direct_url: 'https://vnuhcm.edu.vn/',
     publication_date: '2026-03-05',
     exact_evidence_supported: 'Thang 100 QSB (70-20-10), QSC (47.5-47.5-5), QSK (55-35-10), QSY (40-35-25)',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -946,27 +1072,27 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     document_title: 'Cơ sở dữ liệu điểm chuẩn & công thức tính 300 trường đại học năm 2026',
     direct_url: 'https://diemthi.tuyensinh247.com/diem-xet-tuyen.html',
     publication_date: '2026-04-10',
-    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 2.561 bản ghi điểm chuẩn - ngành xét tuyển quy chuẩn.',
+    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 4.260 bản ghi điểm chuẩn - ngành xét tuyển quy chuẩn.',
     verification_status: 'VERIFIED_SECONDARY_TUYENSINH247'
   },
   {
-    source_id: 'SRC_06_MOET_ND81_ND97_TUITION',
+    source_id: 'SRC_06_MOET_ND238_TUITION',
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Chính phủ & Bộ Giáo dục và Đào tạo',
-    document_title: 'Nghị định 81/2021/NĐ-CP & Nghị định 97/2023/NĐ-CP về khung trần học phí GDĐH',
-    direct_url: 'https://vanban.chinhphu.vn/?pageid=27160&docid=209261',
-    publication_date: '2023-12-31',
-    exact_evidence_supported: 'Khung trần học phí đại học công lập chưa tự chủ và tự chủ năm học 2025-2026, 2026-2027 theo nhóm ngành.',
+    document_title: 'Nghị định 238/2025/NĐ-CP về cơ chế thu, quản lý học phí và chính sách miễn, giảm học phí GDĐH',
+    direct_url: 'https://vanban.chinhphu.vn/',
+    publication_date: '2025-09-03',
+    exact_evidence_supported: 'Trần học phí 8 khối ĐH công lập chưa tự chủ năm học 2026–2027 (triệu/tháng): Khối I 1.790 | Khối II 1.710 | Khối III 1.790 | Khối IV 1.930 | Khối V 2.090 | Khối VI.1 Y dược 3.500 | Khối VI.2 Sức khỏe khác 2.660 | Khối VII 1.910.',
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
     source_id: 'SRC_07_MOET_ND116_PEDAGOGY',
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Chính phủ Việt Nam',
-    document_title: 'Nghị định 116/2020/NĐ-CP hỗ trợ tiền đóng học phí và chi phí sinh hoạt sinh viên Sư phạm',
-    direct_url: 'https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=201151',
-    publication_date: '2020-09-25',
-    exact_evidence_supported: 'Miễn 100% học phí và cấp bù sinh hoạt phí 3,63 triệu đồng/tháng cho sinh viên nhóm ngành đào tạo giáo viên.',
+    document_title: 'Nghị định 116/2020/NĐ-CP & Nghị định 60/2025/NĐ-CP sửa đổi chính sách hỗ trợ sinh viên Sư phạm',
+    direct_url: 'https://vanban.chinhphu.vn/',
+    publication_date: '2025-03-03',
+    exact_evidence_supported: 'NĐ 60/2025/NĐ-CP sửa đổi NĐ 116/2020/NĐ-CP: miễn 100% học phí + cấp bù sinh hoạt phí 3,63 triệu đồng/tháng và cơ chế đặt hàng/giao nhiệm vụ đào tạo giáo viên.',
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {

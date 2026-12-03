@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, useSpring, useReducedMotion } from 'motion/react';
 import { 
   Calculator, 
   ShieldCheck, 
@@ -18,7 +18,11 @@ import {
   ChevronRight, 
   FileText,
   Save,
-  RotateCcw
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+  Target,
+  Clock
 } from 'lucide-react';
 import { 
   AUDITED_INSTITUTIONS_300 
@@ -38,10 +42,17 @@ import {
 import { 
   ComprehensiveCandidateInput,
   executeAdmissionsCalculation,
-  EngineScoringBreakdown
+  EngineScoringBreakdown,
+  CAND_INSTITUTION_CODES
 } from '../services/admissionsCalculationEngine';
 import { formatFormulaDisplay } from '../utils/formulaFormatter';
 import { sfx } from '../services/soundEffects';
+import { useTheme } from '../context/ThemeContext';
+import {
+  validateScoreInput,
+  roundScore2,
+  deepMergeScoreMap
+} from '../utils/scoreUtils';
 
 export type AuditedSuiteModule = 'profile' | 'calculator' | 'optimizer' | 'provenance';
 
@@ -62,91 +73,294 @@ interface UserAspirationItem {
   order: number;
   record: MajorMethodScoringRecord;
   institution: Institution;
-  calculatedScore: number;
+  calculatedScore: number | null;
   scaleMax: number;
-  cutoff: number;
-  safetyTier: 'SAFE' | 'COMPETITIVE' | 'RISKY';
-  scoreDiff: number;
+  cutoff: number | null;
+  safetyTier: 'SAFE' | 'COMPETITIVE' | 'RISKY' | 'UNVERIFIED';
+  scoreDiff: number | null;
+  isCalculated: boolean;
   warnings: string[];
+}
+
+const SUITE_PROFILE_STORAGE_KEY = 'AUDITED_CANDIDATE_PROFILE_2026';
+const SUITE_ASPIRATIONS_STORAGE_KEY = 'AUDITED_ASPIRATIONS_2027';
+const MAX_ASPIRATIONS_TT06 = 15;
+const PEDAGOGY_TITLE_REGEX = /sư phạm|giáo dục mầm non|giáo dục tiểu học|giáo dục thể chất|giáo dục đặc biệt|giáo dục công dân|giáo dục quốc phòng/i;
+
+const AnimatedScoreOdometer: React.FC<{ value: number; isCalculated: boolean; decimals?: number }> = ({
+  value,
+  isCalculated,
+  decimals = 2
+}) => {
+  const prefersReduced = useReducedMotion();
+  const spring = useSpring(isCalculated ? value : 0, { stiffness: 180, damping: 24, mass: 0.6 });
+  const [display, setDisplay] = useState<string>(isCalculated ? value.toFixed(decimals) : '--');
+
+  useEffect(() => {
+    if (!isCalculated) {
+      setDisplay('--');
+      return;
+    }
+    if (prefersReduced) {
+      setDisplay(value.toFixed(decimals));
+      return;
+    }
+    spring.set(value);
+  }, [value, isCalculated, decimals, prefersReduced, spring]);
+
+  useEffect(() => {
+    if (!isCalculated || prefersReduced) return;
+    return spring.on('change', (latest) => {
+      setDisplay(Number(latest).toFixed(decimals));
+    });
+  }, [spring, isCalculated, decimals, prefersReduced]);
+
+  return <span className="tabular-nums">{display}</span>;
+};
+
+const PriorityDecayCurveSvg: React.FC<{
+  rawScore: number;
+  basePriority: number;
+  effectivePriority: number;
+  scaleMax: number;
+  isCalculated: boolean;
+}> = ({ rawScore, basePriority, effectivePriority, scaleMax, isCalculated }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const threshold = scaleMax * 0.75;
+  const maxP = Math.max(basePriority, 0.75);
+  const w = 320;
+  const h = 110;
+  const padL = 34;
+  const padR = 14;
+  const padT = 14;
+  const padB = 22;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  const xMin = scaleMax * 0.5;
+  const toX = (s: number) => {
+    const clamped = Math.max(xMin, Math.min(scaleMax, s));
+    return padL + ((clamped - xMin) / (scaleMax - xMin)) * plotW;
+  };
+  const toY = (p: number) => {
+    const ratio = maxP > 0 ? Math.max(0, Math.min(1, p / maxP)) : 0;
+    return padT + (1 - ratio) * plotH;
+  };
+
+  const basePOnScale = scaleMax === 30 ? basePriority : scaleMax === 40 ? basePriority * (4 / 3) : scaleMax === 100 ? (basePriority / 3) * 10 : scaleMax === 1200 ? basePriority * 40 : basePriority / 3;
+  const effectiveNorm = basePOnScale > 0 ? Math.min(maxP, (effectivePriority / basePOnScale) * basePriority) : 0;
+
+  const xStart = toX(xMin);
+  const xKnee = toX(threshold);
+  const xEnd = toX(scaleMax);
+  const yTop = toY(basePriority);
+  const yBot = toY(0);
+  const dotX = toX(rawScore);
+  const dotY = toY(effectiveNorm);
+
+  const axisStroke = isLight ? '#8C7A64' : '#52525b';
+  const labelFill = isLight ? '#5C4F42' : '#94a3b8';
+  const kneeColor = isLight ? '#B45309' : '#f59e0b';
+  const curveStroke = isLight ? '#1E3A5F' : '#3b82f6';
+  const curveAreaFill = isLight ? 'rgba(30, 58, 95, 0.12)' : 'rgba(59, 130, 246, 0.14)';
+  const dotFill = isLight ? '#15803D' : '#10b981';
+
+  return (
+    <div className="bg-[#121217] p-3.5 rounded-xl border border-[#262630] space-y-1.5">
+      <div className="flex items-center justify-between text-[11px] font-mono">
+        <span className="text-zinc-300 font-bold">Biểu đồ suy giảm ưu tiên TT 06 ({threshold.toFixed(1)} → {scaleMax})</span>
+        <span className="text-amber-400">
+          {isCalculated ? `S = ${rawScore.toFixed(2)} → +${effectivePriority.toFixed(2)}đ` : 'Chờ nhập điểm'}
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label="Biểu đồ đường cong giảm điểm ưu tiên tuyến tính từ 75% đến 100% thang điểm">
+        {/* Axes */}
+        <line x1={padL} y1={padT} x2={padL} y2={yBot} stroke={axisStroke} strokeWidth="1" />
+        <line x1={padL} y1={yBot} x2={xEnd} y2={yBot} stroke={axisStroke} strokeWidth="1" />
+        {/* 75% Threshold guide */}
+        <line x1={xKnee} y1={padT} x2={xKnee} y2={yBot} stroke={kneeColor} strokeDasharray="3 3" strokeWidth="1" opacity="0.85" />
+        {/* Area under decay curve */}
+        <path
+          d={`M ${xStart} ${yBot} L ${xStart} ${yTop} L ${xKnee} ${yTop} L ${xEnd} ${yBot} Z`}
+          fill={curveAreaFill}
+        />
+        {/* Plateau + linear decay curve */}
+        <path
+          d={`M ${xStart} ${yTop} L ${xKnee} ${yTop} L ${xEnd} ${yBot}`}
+          fill="none"
+          stroke={curveStroke}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Axis labels */}
+        <text x={padL - 4} y={yTop + 3} textAnchor="end" fontSize="9" fill={labelFill} className="font-mono">
+          {basePriority.toFixed(2)}
+        </text>
+        <text x={padL - 4} y={yBot + 3} textAnchor="end" fontSize="9" fill={labelFill} className="font-mono">0</text>
+        <text x={xStart} y={h - 5} textAnchor="middle" fontSize="9" fill={labelFill} className="font-mono">{xMin.toFixed(0)}</text>
+        <text x={xKnee} y={h - 5} textAnchor="middle" fontSize="9" fill={kneeColor} className="font-mono font-bold">{threshold.toFixed(1)}</text>
+        <text x={xEnd} y={h - 5} textAnchor="end" fontSize="9" fill={labelFill} className="font-mono">{scaleMax}</text>
+        {/* Active point */}
+        {isCalculated && (
+          <g>
+            <line x1={dotX} y1={dotY} x2={dotX} y2={yBot} stroke={dotFill} strokeDasharray="2 2" strokeWidth="1" />
+            <motion.circle
+              cx={dotX}
+              cy={dotY}
+              r={5}
+              fill={dotFill}
+              stroke="#ffffff"
+              strokeWidth="2"
+              initial={false}
+              animate={{ cx: dotX, cy: dotY }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            />
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+};
+
+function createEmptyCandidateProfile(): ComprehensiveCandidateInput {
+  return {
+    thptScores: {
+      math: null,
+      physics: null,
+      chemistry: null,
+      biology: null,
+      literature: null,
+      english: null,
+      russian: null,
+      french: null,
+      chinese: null,
+      german: null,
+      japanese: null,
+      korean: null,
+      history: null,
+      geography: null,
+      civics: null,
+      informatics: null,
+      technology: null
+    },
+    transcriptAvg6HK: {
+      math: null,
+      physics: null,
+      chemistry: null,
+      biology: null,
+      literature: null,
+      english: null,
+      russian: null,
+      french: null,
+      chinese: null,
+      german: null,
+      japanese: null,
+      korean: null,
+      history: null,
+      geography: null,
+      civics: null,
+      informatics: null,
+      technology: null,
+      overall10: null,
+      overall11: null,
+      overall12: null
+    },
+    dgnlHsa150: null,
+    dgnlVact1200: null,
+    tsaBka100: null,
+    sptScores: {
+      math: null,
+      literature: null,
+      english: null,
+      physics: null,
+      chemistry: null
+    },
+    btbca100: null,
+    testAs130: {
+      coreTest: null,
+      subjectModule: null
+    },
+    satScore1600: null,
+    ieltsScore: null,
+    toeflIbtScore: null,
+    hskLevel: null,
+    priorityRegionCode: 'KV3',
+    priorityObjectCode: 'DT_0',
+    rawIncentiveBonus: 0,
+    aspirationOrder: 1,
+    graduationYear: 2027,
+    admissionYear: 2027,
+    gender: 'NAM',
+    candRegion: 'BAC',
+    passedCandPreliminary: true
+  };
 }
 
 export const AuditedAdmissionsSuite: React.FC = () => {
   const [activeModule, setActiveModule] = useState<AuditedSuiteModule>('calculator');
+  const [showOtherLangsThpt, setShowOtherLangsThpt] = useState(false);
+  const [showOtherLangsHb, setShowOtherLangsHb] = useState(false);
 
   // ===========================================================================
   // MODULE 1: COMPREHENSIVE CANDIDATE PROFILE STATE
   // ===========================================================================
   const [selectedSector, setSelectedSector] = useState<SectorGroup>('CNTT_BAN_DAN_AI');
-  const [profile, setProfile] = useState<ComprehensiveCandidateInput>({
-    thptScores: {
-      math: 9.0,
-      physics: 8.5,
-      chemistry: 8.0,
-      biology: 7.5,
-      literature: 7.5,
-      english: 8.5,
-      history: 7.0,
-      geography: 7.0,
-      civics: 8.0,
-      informatics: 9.0,
-      technology: 8.5
-    },
-    transcriptAvg6HK: {
-      math: 8.8,
-      physics: 8.5,
-      chemistry: 8.2,
-      biology: 8.0,
-      literature: 7.8,
-      english: 8.7,
-      overall10: 8.4,
-      overall11: 8.6,
-      overall12: 8.8
-    },
-    dgnlHsa150: 105,
-    dgnlVact1200: 880,
-    tsaBka100: 78.5,
-    sptScores: {
-      math: 8.5,
-      literature: 7.5,
-      english: 8.5,
-      physics: 8.0,
-      chemistry: 7.5
-    },
-    btbca100: 76.0,
-    testAs130: {
-      coreTest: 110,
-      subjectModule: 115
-    },
-    satScore1600: 1350,
-    ieltsScore: 7.0,
-    toeflIbtScore: 85,
-    hskLevel: 0,
-    priorityRegionCode: 'KV2', // +0.25
-    priorityObjectCode: 'DT_0', // 0.0
-    rawIncentiveBonus: 0.5,
-    aspirationOrder: 1,
-    graduationYear: 2026,
-    admissionYear: 2026
+  const [profile, setProfile] = useState<ComprehensiveCandidateInput>(() => {
+    const empty = createEmptyCandidateProfile();
+    if (typeof window === 'undefined') return empty;
+    try {
+      const saved = window.localStorage.getItem(SUITE_PROFILE_STORAGE_KEY);
+      if (!saved) return empty;
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== 'object') return empty;
+      return {
+        ...empty,
+        ...parsed,
+        thptScores: deepMergeScoreMap(empty.thptScores, parsed.thptScores),
+        transcriptAvg6HK: deepMergeScoreMap(empty.transcriptAvg6HK, parsed.transcriptAvg6HK),
+        sptScores: deepMergeScoreMap(empty.sptScores ?? {}, parsed.sptScores),
+        testAs130: deepMergeScoreMap(empty.testAs130 ?? {}, parsed.testAs130),
+      };
+    } catch {
+      return empty;
+    }
   });
 
-  // Load candidate profile from localStorage if exists
+  const [draftInputs, setDraftInputs] = useState<Record<string, string>>({});
+  const [inputErrors, setInputErrors] = useState<Record<string, string>>({});
+  const hasValidationErrors = Object.keys(inputErrors).length > 0;
+
+  // Auto-save profile to localStorage (300ms debounce, deep-merge nested thptScores & transcriptAvg6HK)
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('AUDITED_CANDIDATE_PROFILE_2026');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        setProfile(prev => ({ ...prev, ...parsed }));
+    if (typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => {
+      try {
+        const raw = window.localStorage.getItem(SUITE_PROFILE_STORAGE_KEY);
+        const existing = raw ? JSON.parse(raw) : {};
+        const safeExisting = existing && typeof existing === 'object' ? existing : {};
+        const merged = {
+          ...safeExisting,
+          ...profile,
+          thptScores: deepMergeScoreMap(safeExisting.thptScores || {}, profile.thptScores),
+          transcriptAvg6HK: deepMergeScoreMap(safeExisting.transcriptAvg6HK || {}, profile.transcriptAvg6HK),
+          sptScores: deepMergeScoreMap(safeExisting.sptScores || {}, profile.sptScores),
+          testAs130: deepMergeScoreMap(safeExisting.testAs130 || {}, profile.testAs130),
+        };
+        window.localStorage.setItem(SUITE_PROFILE_STORAGE_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore JSON errors
-    }
-  }, []);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [profile]);
 
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
 
   const handleSaveProfile = () => {
     try {
-      localStorage.setItem('AUDITED_CANDIDATE_PROFILE_2026', JSON.stringify(profile));
+      window.localStorage.setItem(SUITE_PROFILE_STORAGE_KEY, JSON.stringify(profile));
       setSaveStatus('Đã lưu hồ sơ thành công vào bộ nhớ trình duyệt!');
       sfx.play('success');
       setTimeout(() => setSaveStatus(null), 3000);
@@ -155,63 +369,21 @@ export const AuditedAdmissionsSuite: React.FC = () => {
     }
   };
 
+  const handleClearScores = () => {
+    try {
+      window.localStorage.removeItem(SUITE_PROFILE_STORAGE_KEY);
+    } catch {}
+    setProfile(createEmptyCandidateProfile());
+    setDraftInputs({});
+    setInputErrors({});
+    sfx.play('click');
+    setSaveStatus('Đã xóa toàn bộ điểm số!');
+    setTimeout(() => setSaveStatus(null), 3000);
+  };
+
   const handleResetProfile = () => {
-    if (window.confirm('Bạn có chắc muốn đặt lại hồ sơ mẫu mặc định không?')) {
-      localStorage.removeItem('AUDITED_CANDIDATE_PROFILE_2026');
-      setProfile({
-        thptScores: {
-          math: 9.0,
-          physics: 8.5,
-          chemistry: 8.0,
-          biology: 7.0,
-          literature: 7.5,
-          english: 8.5,
-          history: 7.0,
-          geography: 7.0,
-          economicLegal: 7.0,
-          informatics: 9.0,
-          technology: 8.0
-        },
-        transcriptAvg6HK: {
-          math: 8.8,
-          physics: 8.5,
-          chemistry: 8.2,
-          biology: 8.0,
-          literature: 7.8,
-          english: 8.7,
-          overall10: 8.4,
-          overall11: 8.6,
-          overall12: 8.8
-        },
-        dgnlHsa150: 105,
-        dgnlVact1200: 880,
-        tsaBka100: 78.5,
-        sptScores: {
-          math: 8.5,
-          literature: 7.5,
-          english: 8.5,
-          physics: 8.0,
-          chemistry: 7.5
-        },
-        btbca100: 76.0,
-        testAs130: {
-          coreTest: 110,
-          subjectModule: 115
-        },
-        satScore1600: 1350,
-        ieltsScore: 7.0,
-        toeflIbtScore: 85,
-        hskLevel: 0,
-        priorityRegionCode: 'KV2',
-        priorityObjectCode: 'DT_0',
-        rawIncentiveBonus: 0.5,
-        aspirationOrder: 1,
-        graduationYear: 2026,
-        admissionYear: 2026
-      });
-      sfx.play('click');
-      setSaveStatus('Đã đặt lại hồ sơ mẫu!');
-      setTimeout(() => setSaveStatus(null), 3000);
+    if (window.confirm('Bạn có chắc muốn xóa toàn bộ điểm số đã nhập để bắt đầu lại không?')) {
+      handleClearScores();
     }
   };
 
@@ -220,23 +392,56 @@ export const AuditedAdmissionsSuite: React.FC = () => {
   // ===========================================================================
   const [selectedUniCode, setSelectedUniCode] = useState<string>('BKA');
   const [selectedRecordId, setSelectedRecordId] = useState<string>('BKA_IT1_PT100');
+  const [selectedComboCode, setSelectedComboCode] = useState<string>('A00');
   const [uniSearchQuery, setUniSearchQuery] = useState<string>('');
+  const [manualCandEnabled, setManualCandEnabled] = useState<boolean>(false);
+  const [showSeparateExamsPanel, setShowSeparateExamsPanel] = useState<boolean>(false);
+  const [aspirationNotice, setAspirationNotice] = useState<string | null>(null);
 
   // ===========================================================================
-  // MODULE 3: ASPIRATION OPTIMIZER LIST STATE
+  // MODULE 3: ASPIRATION OPTIMIZER LIST STATE (persisted in localStorage, capped at 15 NV)
   // ===========================================================================
-  const [aspirations, setAspirations] = useState<string[]>([
-    'BKA_IT1_PT100',
-    'KHA_KT_PT100',
-    'QSC_KHMT_PT402',
-    'SPS_TOAN_PT100'
-  ]);
+  const [aspirations, setAspirations] = useState<string[]>(() => {
+    const defaultList = [
+      'BKA_IT1_PT100',
+      'KHA_7340120_PT100',
+      'QSC_7480101_PT100',
+      'SPS_7140101_PT100'
+    ];
+    if (typeof window === 'undefined') return defaultList;
+    try {
+      const saved = window.localStorage.getItem(SUITE_ASPIRATIONS_STORAGE_KEY);
+      if (!saved) return defaultList;
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.every((x) => typeof x === 'string')) {
+        return parsed.slice(0, MAX_ASPIRATIONS_TT06);
+      }
+      return defaultList;
+    } catch {
+      return defaultList;
+    }
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(SUITE_ASPIRATIONS_STORAGE_KEY, JSON.stringify(aspirations.slice(0, MAX_ASPIRATIONS_TT06)));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [aspirations]);
 
   // ===========================================================================
   // MODULE 4: AUDIT REGISTRY ACTIVE TAB
   // ===========================================================================
   const [registryTab, setRegistryTab] = useState<'institutions' | 'formulas' | 'conversions' | 'sources' | 'eligibility'>('institutions');
   const [registrySearch, setRegistrySearch] = useState<string>('');
+
+  const isCandTargetActive = useMemo(() => {
+    if (manualCandEnabled) return true;
+    if (CAND_INSTITUTION_CODES.has(selectedUniCode)) return true;
+    return aspirations.some((recId) => CAND_INSTITUTION_CODES.has(String(recId || '').split('_')[0]));
+  }, [manualCandEnabled, selectedUniCode, aspirations]);
 
   // ---------------------------------------------------------------------------
   // FILTERED INSTITUTIONS
@@ -258,119 +463,131 @@ export const AuditedAdmissionsSuite: React.FC = () => {
     return AUDITED_INSTITUTIONS_300.find(i => i.institution_code === selectedUniCode) || AUDITED_INSTITUTIONS_300[0];
   }, [selectedUniCode]);
 
-  // Majors available for the selected institution
+  // Majors available for the selected institution (no synthetic cutoff fallback)
   const availableMajorRecords = useMemo(() => {
-    const list = AUDITED_MAJOR_METHOD_SCORING_DB.filter(r => r.institution_code === selectedUniCode);
-    if (list.length > 0) return list;
-    return [{
-      record_id: `${selectedUniCode}_GEN_PT100`,
-      institution_code: selectedUniCode,
-      program_id: `${selectedUniCode}_GEN`,
-      method_id: 'PT100_THPT',
-      formula_id: 'F01_THPT_111_30',
-      campus_location: currentInstitution.verified_province_city,
-      audited_major_name: `Xét tuyển chính quy ${currentInstitution.official_name}`,
-      admissions_year: 2026,
-      subject_combinations: ['A00', 'A01', 'D01'],
-      formula_expression: 'M1 + M2 + M3 + Bonus + Priority_Eff',
-      audited_official_scale: 'THANG_30' as const,
-      scale_max: 30,
-      audited_official_cutoff: 24.50,
-      analytical_normalized_100: 81.67,
-      moet_quality_floor_30: 15.0,
-      bonus_and_priority_rule: 'Trần bonus 3.0đ; giảm tuyến tính từ 22.5',
-      eligibility_and_tie_breaker: 'Tốt nghiệp THPT, không có môn <= 1.0',
-      source_url: currentInstitution.official_scheme_or_cutoff_url,
-      verification_status: currentInstitution.verification_status
-    }];
-  }, [selectedUniCode, currentInstitution]);
+    return AUDITED_MAJOR_METHOD_SCORING_DB.filter(r => r.institution_code === selectedUniCode);
+  }, [selectedUniCode]);
 
   const activeRecord = useMemo(() => {
+    if (availableMajorRecords.length === 0) return null;
     return availableMajorRecords.find(r => r.record_id === selectedRecordId) || availableMajorRecords[0];
   }, [availableMajorRecords, selectedRecordId]);
 
+  // Keep selectedComboCode synced with available subject_combinations on activeRecord
+  useEffect(() => {
+    const combos = activeRecord?.subject_combinations || [];
+    if (combos.length > 0 && !combos.includes(selectedComboCode)) {
+      setSelectedComboCode(combos[0]);
+    }
+  }, [activeRecord, selectedComboCode]);
+
   const activeFormula = useMemo(() => {
-    return AUDITED_FORMULAS_LIBRARY.find(f => f.formula_id === activeRecord.formula_id) || AUDITED_FORMULAS_LIBRARY[0];
+    if (!activeRecord) return null;
+    const direct = AUDITED_FORMULAS_LIBRARY.find(f => f.formula_id === activeRecord.formula_id);
+    if (direct) return direct;
+    const fallbackAliasMap: Record<string, string> = {
+      F07_MATH_DOUBLE_30: 'F02_THPT_W2_30',
+      F02_THANG_40: 'F05_THPT_W2_40',
+      F11_TSA_100: 'F25_BKA_TSA_100',
+      F05_IELTS_COMBO_30: 'F19_NEU_CCNN_THPT_30'
+    };
+    const mappedId = fallbackAliasMap[activeRecord.formula_id];
+    if (mappedId) {
+      return AUDITED_FORMULAS_LIBRARY.find(f => f.formula_id === mappedId) || AUDITED_FORMULAS_LIBRARY[0];
+    }
+    return AUDITED_FORMULAS_LIBRARY[0];
   }, [activeRecord]);
 
   // ---------------------------------------------------------------------------
   // REAL-TIME CALCULATION BREAKDOWN
   // ---------------------------------------------------------------------------
-  const calculationResult: EngineScoringBreakdown = useMemo(() => {
+  const calculationResult: EngineScoringBreakdown | null = useMemo(() => {
+    if (!activeRecord || hasValidationErrors) return null;
+    const activeCombo = (activeRecord.subject_combinations || []).includes(selectedComboCode)
+      ? selectedComboCode
+      : (activeRecord.subject_combinations?.[0] || 'A00');
     return executeAdmissionsCalculation(
       activeRecord.formula_id,
       selectedUniCode,
-      profile,
+      { ...profile, majorNameHint: activeRecord.audited_major_name },
       activeRecord.audited_official_scale,
       activeRecord.scale_max,
-      activeRecord.subject_combinations?.[0] || 'A00'
+      activeCombo
     );
-  }, [activeRecord, selectedUniCode, profile]);
+  }, [activeRecord, selectedUniCode, selectedComboCode, profile, hasValidationErrors]);
 
   // ---------------------------------------------------------------------------
   // ASPIRATION OPTIMIZER LIST CALCULATION
   // ---------------------------------------------------------------------------
   const aspirationEvaluations: UserAspirationItem[] = useMemo(() => {
-    return aspirations.map((recId, idx) => {
+    if (hasValidationErrors) return [];
+    const mapped: UserAspirationItem[] = [];
+    aspirations.slice(0, MAX_ASPIRATIONS_TT06).forEach((recId, idx) => {
       const order = idx + 1;
-      let rec = AUDITED_MAJOR_METHOD_SCORING_DB.find(r => r.record_id === recId);
-      let inst = AUDITED_INSTITUTIONS_300.find(i => i.institution_code === rec?.institution_code);
-
-      if (!rec || !inst) {
-        rec = availableMajorRecords[0];
-        inst = currentInstitution;
-      }
+      const rec = AUDITED_MAJOR_METHOD_SCORING_DB.find(r => r.record_id === recId);
+      const inst = rec ? AUDITED_INSTITUTIONS_300.find(i => i.institution_code === rec.institution_code) : undefined;
+      if (!rec || !inst) return;
 
       const res = executeAdmissionsCalculation(
         rec.formula_id,
         rec.institution_code,
-        { ...profile, aspirationOrder: order },
+        { ...profile, aspirationOrder: order, majorNameHint: rec.audited_major_name },
         rec.audited_official_scale,
         rec.scale_max,
         rec.subject_combinations?.[0] || 'A00'
       );
 
-      const scoreDiff = Number((res.officialAdmissionsScore - rec.audited_official_cutoff).toFixed(2));
-      let safetyTier: 'SAFE' | 'COMPETITIVE' | 'RISKY' = 'COMPETITIVE';
-      if (scoreDiff >= 1.0) {
-        safetyTier = 'SAFE';
-      } else if (scoreDiff < -0.5) {
-        safetyTier = 'RISKY';
+      const hasVerifiedCutoff = typeof rec.audited_official_cutoff === 'number' && rec.audited_official_cutoff > 0;
+      const isCalculated = Boolean(res.isCalculated && res.hasRequiredInputs);
+      const scoreDiff = hasVerifiedCutoff && isCalculated
+        ? Number((res.officialAdmissionsScore - rec.audited_official_cutoff).toFixed(2))
+        : null;
+      // Scale-proportional safety tiers (equivalent to +1.0 / -0.5 on scale 30)
+      const safeThreshold = Number((res.scaleMax * (1.0 / 30)).toFixed(2));
+      const riskyThreshold = Number((-res.scaleMax * (0.5 / 30)).toFixed(2));
+      let safetyTier: 'SAFE' | 'COMPETITIVE' | 'RISKY' | 'UNVERIFIED' = 'UNVERIFIED';
+      if (scoreDiff !== null) {
+        if (scoreDiff >= safeThreshold) safetyTier = 'SAFE';
+        else if (scoreDiff < riskyThreshold) safetyTier = 'RISKY';
+        else safetyTier = 'COMPETITIVE';
       }
 
       const warnings: string[] = [];
-      if (rec.formula_id === 'F33_TEACHER_111_30' || rec.audited_major_name.toLowerCase().includes('sư phạm')) {
+      const pushUniqueWarning = (msg: string) => {
+        if (!warnings.includes(msg)) warnings.push(msg);
+      };
+      if (!isCalculated && res.missingInputs.length > 0) {
+        pushUniqueWarning(`Chưa nhập đủ điểm cho phương thức này: ${res.missingInputs.join(', ')}`);
+      }
+      if (rec.formula_id === 'F33_TEACHER_111_30' || PEDAGOGY_TITLE_REGEX.test(rec.audited_major_name)) {
         if (order > 5) {
-          warnings.push(`⚠️ VI PHẠM TT 06/2026: Ngành Sư phạm phải đặt từ NV1 đến NV5 (hiện tại là NV${order}).`);
+          pushUniqueWarning(`VI PHẠM TT 06/2026: Nhóm ngành Sư phạm / Giáo dục bắt buộc đặt từ NV1 đến NV5 (hiện tại là NV${order}).`);
         }
       }
-
       if (inst.institution_status === 'MERGED_HISTORICAL' || inst.institution_code === 'DNV' || inst.institution_code === 'LBS') {
-        warnings.push(`ℹ️ MÃ TRƯỜNG LỊCH SỬ: ${inst.official_name} (${inst.institution_code}) đã chuyển giao/sáp nhập. Thí sinh cần đăng ký theo mã mới: ${inst.redirect_target_code || 'HCH'}.`);
+        pushUniqueWarning(`MÃ TRƯỜNG LỊCH SỬ: ${inst.official_name} (${inst.institution_code}) đã chuyển giao/sáp nhập. Thí sinh cần đăng ký theo mã mới: ${inst.redirect_target_code || 'HCH'}.`);
+      }
+      // Surface ALL engine failureReasons (CAND NV1, CAND region, preliminary screening, paralysis, general floor, MOET floor)
+      for (const reason of res.eligibilityStatus.failureReasons) {
+        pushUniqueWarning(reason);
       }
 
-      if (!res.eligibilityStatus.passedParalysisCheck) {
-        warnings.push('❌ Có môn thi bị điểm liệt (<= 1.00 điểm).');
-      }
-
-      if (!res.eligibilityStatus.passedMoetSpecialFloor) {
-        warnings.push(`⚠️ Không đạt ngưỡng sàn Bộ GD&ĐT: ${res.eligibilityStatus.moetSpecialFloorValue} điểm.`);
-      }
-
-      return {
+      mapped.push({
         id: `${rec.record_id}_${order}`,
         order,
         record: rec,
         institution: inst,
-        calculatedScore: res.officialAdmissionsScore,
+        calculatedScore: isCalculated ? res.officialAdmissionsScore : null,
         scaleMax: res.scaleMax,
-        cutoff: rec.audited_official_cutoff,
+        cutoff: hasVerifiedCutoff ? rec.audited_official_cutoff : null,
         safetyTier,
         scoreDiff,
+        isCalculated,
         warnings
-      };
+      });
     });
-  }, [aspirations, profile, availableMajorRecords, currentInstitution]);
+    return mapped;
+  }, [aspirations, profile, hasValidationErrors]);
 
   const moveAspiration = (index: number, direction: 'UP' | 'DOWN') => {
     sfx.play('click');
@@ -385,14 +602,83 @@ export const AuditedAdmissionsSuite: React.FC = () => {
 
   const removeAspiration = (index: number) => {
     sfx.play('click');
+    setAspirationNotice(null);
     setAspirations(aspirations.filter((_, i) => i !== index));
   };
 
   const addCurrentToAspirations = () => {
-    sfx.play('success');
-    if (!aspirations.includes(activeRecord.record_id)) {
-      setAspirations([...aspirations, activeRecord.record_id]);
+    if (!activeRecord) return;
+    if (aspirations.includes(activeRecord.record_id)) {
+      setAspirationNotice('Ngành này đã có trong danh sách nguyện vọng của bạn.');
+      setTimeout(() => setAspirationNotice(null), 3000);
+      return;
     }
+    if (aspirations.length >= MAX_ASPIRATIONS_TT06) {
+      setAspirationNotice('Đạt trần tối đa 15 nguyện vọng theo Thông tư 06/2026/TT-BGDĐT — hãy xóa bớt trước khi thêm mới.');
+      return;
+    }
+    sfx.play('success');
+    setAspirationNotice(null);
+    setAspirations([...aspirations, activeRecord.record_id]);
+  };
+
+  const renderValidatedInput = (
+    fieldKey: string,
+    numericVal: number | null | undefined,
+    min: number,
+    max: number,
+    label: string,
+    placeholder: string,
+    onCommit: (val: number | null) => void,
+    inputClassName: string
+  ) => {
+    const displayVal =
+      draftInputs[fieldKey] !== undefined
+        ? draftInputs[fieldKey]
+        : (numericVal === null || numericVal === undefined ? '' : String(numericVal));
+    const errMsg = inputErrors[fieldKey];
+
+    return (
+      <div>
+        <input
+          type="text"
+          inputMode="decimal"
+          value={displayVal}
+          placeholder={placeholder}
+          onChange={(e) => {
+            const raw = e.target.value;
+            setDraftInputs(prev => ({ ...prev, [fieldKey]: raw }));
+            const check = validateScoreInput(raw, min, max, label);
+            setInputErrors(prev => {
+              const next = { ...prev };
+              if (check.error) next[fieldKey] = check.error;
+              else delete next[fieldKey];
+              return next;
+            });
+            if (check.isEmpty) {
+              onCommit(null);
+            } else if (check.isValid && check.value !== null) {
+              onCommit(roundScore2(check.value));
+            } else {
+              onCommit(null);
+            }
+          }}
+          onBlur={() => {
+            if (!errMsg) {
+              setDraftInputs(prev => {
+                const next = { ...prev };
+                delete next[fieldKey];
+                return next;
+              });
+            }
+          }}
+          className={`${inputClassName} ${errMsg ? '!border-rose-500 ring-1 ring-rose-500/60' : ''}`}
+        />
+        {errMsg && (
+          <div className="text-[10px] text-rose-400 mt-1 font-medium leading-tight">{errMsg}</div>
+        )}
+      </div>
+    );
   };
 
   return (
@@ -426,25 +712,25 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-stretch md:self-auto">
+          <div className="flex items-center gap-3 self-stretch md:self-auto shrink-0">
             <button
               onClick={() => {
                 sfx.play('click');
                 setActiveModule('calculator');
               }}
-              className="flex-1 md:flex-initial px-5 py-3 text-xs font-bold tracking-wider uppercase bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="flex-1 md:flex-initial min-h-[44px] px-5 py-3 text-xs font-bold tracking-wider uppercase whitespace-nowrap shrink-0 bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <Calculator className="w-4 h-4" />
-              Tính Điểm Ngay
+              <Calculator className="w-4 h-4 shrink-0" />
+              <span>Tính Điểm Ngay</span>
             </button>
           </div>
         </div>
 
-        {/* 4 Connected Modules Segmented Navigation */}
+        {/* 4 Connected Modules Segmented Navigation with Shared-Element layoutId underline */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-8 pt-6 border-t border-[#262630]">
           {[
             { id: 'profile', label: '1. Hồ Sơ Năng Lực', desc: '11 môn, 6HK, ĐGNL, CCNN', icon: Sliders },
-            { id: 'calculator', label: '2. Máy Tính Thời Gian Thực', desc: '36 công thức, giải trình bước', icon: Calculator },
+            { id: 'calculator', label: '2. Máy Tính Thời Gian Thực', desc: '40 công thức, giải trình bước', icon: Calculator },
             { id: 'optimizer', label: '3. Tối Ưu Nguyện Vọng', desc: 'NV1-NV15, 3 vùng, cảnh báo TT06', icon: Layers },
             { id: 'provenance', label: '4. Minh Bạch Nguồn Gốc', desc: 'Đề án gốc, 9 bảng kiểm toán', icon: BookOpen }
           ].map(m => {
@@ -457,17 +743,24 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   sfx.play('click');
                   setActiveModule(m.id as AuditedSuiteModule);
                 }}
-                className={`p-3.5 rounded-xl text-left transition-all cursor-pointer border ${
+                className={`relative p-3.5 rounded-xl text-left transition-all cursor-pointer border ${
                   isActive 
                     ? 'bg-blue-600/15 border-blue-500 text-white shadow-md shadow-blue-600/10' 
                     : 'bg-[#121217] border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#1c1c24]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-blue-400' : 'text-zinc-500'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-blue-400' : 'text-zinc-500'}`} />
                   <span className="font-bold text-xs">{m.label}</span>
                 </div>
                 <div className="text-[11px] text-zinc-500 mt-1 truncate">{m.desc}</div>
+                {isActive && (
+                  <motion.div
+                    layoutId="audited-suite-active-tab-bar"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-blue-500"
+                  />
+                )}
               </button>
             );
           })}
@@ -488,7 +781,8 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <span>🎯</span> Định Hướng Nhóm Ngành Trọng Điểm (Sector Group)
+                  <Target className="w-4 h-4 text-blue-400" />
+                  <span>Định Hướng Nhóm Ngành Trọng Điểm (Sector Group)</span>
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Kết nối trực tiếp cột Sector_Group trong 03_Major_Program_Registry & 02_Institution_Registry
@@ -552,23 +846,61 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 ].map(item => (
                   <div key={item.key} className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
                     <div className="text-zinc-400 text-[11px] mb-1">{item.label}</div>
-                    <input
-                      type="number"
-                      step="0.1"
-                      min="0"
-                      max="10"
-                      value={profile.thptScores[item.key as keyof typeof profile.thptScores] ?? ''}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value) || 0;
-                        setProfile({
-                          ...profile,
-                          thptScores: { ...profile.thptScores, [item.key]: val }
-                        });
-                      }}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
+                    {renderValidatedInput(
+                      `thpt:${item.key}`,
+                      profile.thptScores[item.key as keyof typeof profile.thptScores],
+                      0,
+                      10,
+                      item.label,
+                      '0 - 10',
+                      (val) => setProfile(prev => ({
+                        ...prev,
+                        thptScores: { ...prev.thptScores, [item.key]: val }
+                      })),
+                      'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                    )}
                   </div>
                 ))}
+              </div>
+
+              <div className="rounded-xl border border-[#262630] bg-[#121217] p-2.5 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setShowOtherLangsThpt((prev) => !prev)}
+                  className="w-full flex items-center justify-between text-[11px] font-bold text-cyan-300 cursor-pointer"
+                >
+                  <span>Ngoại ngữ khác (Trung, Nhật, Hàn, Pháp, Nga, Đức)</span>
+                  <span>{showOtherLangsThpt ? 'Thu gọn ▲' : 'Mở rộng 6 môn ▼'}</span>
+                </button>
+                {showOtherLangsThpt && (
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+                    {[
+                      { key: 'chinese', label: 'Tiếng Trung (N4)' },
+                      { key: 'japanese', label: 'Tiếng Nhật (N6)' },
+                      { key: 'korean', label: 'Tiếng Hàn (N7)' },
+                      { key: 'french', label: 'Tiếng Pháp (N3)' },
+                      { key: 'russian', label: 'Tiếng Nga (N2)' },
+                      { key: 'german', label: 'Tiếng Đức (N5)' },
+                    ].map((item) => (
+                      <div key={item.key} className="bg-[#16161D] p-2 rounded-lg border border-[#262630]">
+                        <div className="text-zinc-400 text-[10px] mb-1">{item.label}</div>
+                        {renderValidatedInput(
+                          `thpt:${item.key}`,
+                          profile.thptScores[item.key as keyof typeof profile.thptScores],
+                          0,
+                          10,
+                          item.label,
+                          '0 - 10',
+                          (val) => setProfile(prev => ({
+                            ...prev,
+                            thptScores: { ...prev.thptScores, [item.key]: val }
+                          })),
+                          'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -577,7 +909,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <div className="border-b border-[#262630] pb-3">
                 <h4 className="text-sm font-bold text-white flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  Học Bạ 6 Kỳ & Kỳ Thi ĐGNL / ĐGTD 2026
+                  Học Bạ 6 Kỳ &amp; Kỳ Thi ĐGNL / ĐGTD 2027
                 </h4>
                 <span className="text-[11px] text-zinc-400">Dùng cho UEH Thang 100, VGU HB10, QSB, HUST TSA</span>
               </div>
@@ -585,105 +917,304 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <div className="space-y-3 text-xs">
                 <div className="bg-[#121217] p-3 rounded-xl border border-[#262630] space-y-2">
                   <div className="font-bold text-zinc-300">Điểm TBC Học Bạ Theo Lớp</div>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-2 items-end">
                     <div>
-                      <div className="text-[10px] text-zinc-400 mb-1">Lớp 10 (TB)</div>
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="10"
-                        value={profile.transcriptAvg6HK.overall10 || ''}
-                        onChange={(e) => setProfile({
-                          ...profile,
-                          transcriptAvg6HK: { ...profile.transcriptAvg6HK, overall10: parseFloat(e.target.value) || 0 }
-                        })}
-                        className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                      />
+                      <div className="text-[11px] text-zinc-400 mb-1">Lớp 10 (TB)</div>
+                      {renderValidatedInput(
+                        'hb:overall10',
+                        profile.transcriptAvg6HK.overall10,
+                        0,
+                        10,
+                        'TB Lớp 10',
+                        '0 - 10',
+                        (val) => setProfile(prev => ({
+                          ...prev,
+                          transcriptAvg6HK: { ...prev.transcriptAvg6HK, overall10: val }
+                        })),
+                        'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                      )}
                     </div>
                     <div>
-                      <div className="text-[10px] text-zinc-400 mb-1">Lớp 11 (TB)</div>
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="10"
-                        value={profile.transcriptAvg6HK.overall11 || ''}
-                        onChange={(e) => setProfile({
-                          ...profile,
-                          transcriptAvg6HK: { ...profile.transcriptAvg6HK, overall11: parseFloat(e.target.value) || 0 }
-                        })}
-                        className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                      />
+                      <div className="text-[11px] text-zinc-400 mb-1">Lớp 11 (TB)</div>
+                      {renderValidatedInput(
+                        'hb:overall11',
+                        profile.transcriptAvg6HK.overall11,
+                        0,
+                        10,
+                        'TB Lớp 11',
+                        '0 - 10',
+                        (val) => setProfile(prev => ({
+                          ...prev,
+                          transcriptAvg6HK: { ...prev.transcriptAvg6HK, overall11: val }
+                        })),
+                        'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                      )}
                     </div>
                     <div>
-                      <div className="text-[10px] text-zinc-400 mb-1">Lớp 12 (TB)</div>
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="10"
-                        value={profile.transcriptAvg6HK.overall12 || ''}
-                        onChange={(e) => setProfile({
-                          ...profile,
-                          transcriptAvg6HK: { ...profile.transcriptAvg6HK, overall12: parseFloat(e.target.value) || 0 }
-                        })}
-                        className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                      />
+                      <div className="text-[11px] text-zinc-400 mb-1">Lớp 12 (TB)</div>
+                      {renderValidatedInput(
+                        'hb:overall12',
+                        profile.transcriptAvg6HK.overall12,
+                        0,
+                        10,
+                        'TB Lớp 12',
+                        '0 - 10',
+                        (val) => setProfile(prev => ({
+                          ...prev,
+                          transcriptAvg6HK: { ...prev.transcriptAvg6HK, overall12: val }
+                        })),
+                        'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                      )}
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
-                    <div className="text-zinc-400 text-[11px] mb-1">HSA ĐHQGHN (max 150)</div>
-                    <input
-                      type="number"
-                      step="1"
-                      min="0"
-                      max="150"
-                      value={profile.dgnlHsa150 || ''}
-                      onChange={(e) => setProfile({ ...profile, dgnlHsa150: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
-                    <div className="text-zinc-400 text-[11px] mb-1">V-ACT ĐHQG-HCM (max 1200)</div>
-                    <input
-                      type="number"
-                      step="5"
-                      min="0"
-                      max="1200"
-                      value={profile.dgnlVact1200 || ''}
-                      onChange={(e) => setProfile({ ...profile, dgnlVact1200: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
-                    <div className="text-zinc-400 text-[11px] mb-1">TSA Bách Khoa (max 100)</div>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max="100"
-                      value={profile.tsaBka100 || ''}
-                      onChange={(e) => setProfile({ ...profile, tsaBka100: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
-                  </div>
-                  <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
-                    <div className="text-zinc-400 text-[11px] mb-1">Bài thi Bộ Công an (max 100)</div>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0"
-                      max="100"
-                      value={profile.btbca100 || ''}
-                      onChange={(e) => setProfile({ ...profile, btbca100: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
+                <div className="bg-[#121217] rounded-xl border border-[#262630] p-2.5 space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowSeparateExamsPanel((prev) => !prev)}
+                    aria-expanded={showSeparateExamsPanel}
+                    className="w-full flex items-center justify-between gap-2 text-left text-xs font-bold text-zinc-200 hover:text-white cursor-pointer"
+                  >
+                    <span>Kỳ thi riêng, Học bạ môn &amp; Năng khiếu (HSA / V-ACT / TSA / XTTN / SPT / V-SAT)</span>
+                    {showSeparateExamsPanel ? <ChevronUp className="w-4 h-4 text-zinc-400" /> : <ChevronDown className="w-4 h-4 text-zinc-400" />}
+                  </button>
+
+                  <div className="nx-accordion-grid" data-open={showSeparateExamsPanel ? 'true' : 'false'}>
+                    <div className="nx-accordion-inner">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end pt-1">
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">HSA ĐHQGHN (max 150)</div>
+                          {renderValidatedInput(
+                            'exam:hsa',
+                            profile.dgnlHsa150,
+                            0,
+                            150,
+                            'HSA ĐHQGHN',
+                            '0 - 150',
+                            (val) => setProfile(prev => ({ ...prev, dgnlHsa150: val })),
+                            'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                          )}
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">V-ACT ĐHQG-HCM (max 1200)</div>
+                          {renderValidatedInput(
+                            'exam:vact',
+                            profile.dgnlVact1200,
+                            0,
+                            1200,
+                            'V-ACT ĐHQG-HCM',
+                            '0 - 1200',
+                            (val) => setProfile(prev => ({ ...prev, dgnlVact1200: val })),
+                            'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                          )}
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">TSA Bách Khoa (max 100)</div>
+                          {renderValidatedInput(
+                            'exam:tsa',
+                            profile.tsaBka100,
+                            0,
+                            100,
+                            'TSA Bách Khoa',
+                            '0 - 100',
+                            (val) => setProfile(prev => ({ ...prev, tsaBka100: val })),
+                            'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                          )}
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">XTTN Bách Khoa (max 100)</div>
+                          {renderValidatedInput(
+                            'exam:xttn',
+                            profile.xttnScore100,
+                            0,
+                            100,
+                            'XTTN Bách Khoa',
+                            '0 - 100',
+                            (val) => setProfile(prev => ({ ...prev, xttnScore100: val })),
+                            'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                          )}
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">V-SAT (thang 30)</div>
+                          {renderValidatedInput(
+                            'exam:vsat',
+                            profile.vsatScore30,
+                            0,
+                            30,
+                            'V-SAT',
+                            '0 - 30',
+                            (val) => setProfile(prev => ({ ...prev, vsatScore30: val })),
+                            'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                          )}
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">SPT Toán / Văn / Anh (0–10)</div>
+                          <div className="grid grid-cols-3 gap-1">
+                            {(['math', 'literature', 'english'] as const).map((k) => (
+                              <div key={k}>
+                                {renderValidatedInput(
+                                  `spt:${k}`,
+                                  profile.sptScores?.[k],
+                                  0,
+                                  10,
+                                  `SPT ${k}`,
+                                  k === 'math' ? 'Toán' : k === 'literature' ? 'Văn' : 'Anh',
+                                  (val) => setProfile(prev => ({
+                                    ...prev,
+                                    sptScores: { ...(prev.sptScores || {}), [k]: val }
+                                  })),
+                                  'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">TestAS VGU (Core / Module, 0–130)</div>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {renderValidatedInput(
+                              'testas:core',
+                              profile.testAs130?.coreTest,
+                              0,
+                              130,
+                              'TestAS Core',
+                              'Core',
+                              (val) => setProfile(prev => ({ ...prev, testAs130: { ...(prev.testAs130 || {}), coreTest: val } })),
+                              'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                            )}
+                            {renderValidatedInput(
+                              'testas:subject',
+                              profile.testAs130?.subjectModule,
+                              0,
+                              130,
+                              'TestAS Module',
+                              'Module',
+                              (val) => setProfile(prev => ({ ...prev, testAs130: { ...(prev.testAs130 || {}), subjectModule: val } })),
+                              'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                            )}
+                          </div>
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630]">
+                          <div className="text-zinc-400 text-[11px] mb-1">Năng khiếu Vẽ / NT / TDTT (0–10)</div>
+                          <div className="grid grid-cols-3 gap-1">
+                            {renderValidatedInput(
+                              'apt:art',
+                              profile.artDrawing10,
+                              0,
+                              10,
+                              'NK Vẽ',
+                              'Vẽ',
+                              (val) => setProfile(prev => ({ ...prev, artDrawing10: val })),
+                              'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                            )}
+                            {renderValidatedInput(
+                              'apt:perf',
+                              profile.performanceArt10,
+                              0,
+                              10,
+                              'NK Nghệ thuật',
+                              'NT',
+                              (val) => setProfile(prev => ({ ...prev, performanceArt10: val })),
+                              'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                            )}
+                            {renderValidatedInput(
+                              'apt:sports',
+                              profile.sports10,
+                              0,
+                              10,
+                              'NK TDTT',
+                              'TDTT',
+                              (val) => setProfile(prev => ({ ...prev, sports10: val })),
+                              'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                            )}
+                          </div>
+                        </div>
+                        <div className="bg-[#16161D] p-2.5 rounded-lg border border-[#262630] sm:col-span-2 space-y-2">
+                          <div className="text-zinc-400 text-[11px]">Học bạ 6HK theo môn (cho PT200 / F28 / F29 / F30)</div>
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {([
+                              { key: 'math', label: 'Toán' },
+                              { key: 'physics', label: 'Lý' },
+                              { key: 'chemistry', label: 'Hóa' },
+                              { key: 'biology', label: 'Sinh' },
+                              { key: 'literature', label: 'Văn' },
+                              { key: 'english', label: 'Anh' },
+                            ] as const).map((sub) => (
+                              <div key={sub.key}>
+                                {renderValidatedInput(
+                                  `hb:${sub.key}`,
+                                  profile.transcriptAvg6HK[sub.key],
+                                  0,
+                                  10,
+                                  `HB ${sub.label}`,
+                                  sub.label,
+                                  (val) => setProfile(prev => ({
+                                    ...prev,
+                                    transcriptAvg6HK: { ...prev.transcriptAvg6HK, [sub.key]: val }
+                                  })),
+                                  'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setShowOtherLangsHb((prev) => !prev)}
+                            className="w-full flex items-center justify-between text-[11px] font-bold text-cyan-300 pt-1 cursor-pointer"
+                          >
+                            <span>Ngoại ngữ khác (Trung, Nhật, Hàn, Pháp, Nga, Đức)</span>
+                            <span>{showOtherLangsHb ? 'Thu gọn ▲' : 'Mở rộng 6 môn ▼'}</span>
+                          </button>
+                          {showOtherLangsHb && (
+                            <div className="grid grid-cols-3 gap-1.5">
+                              {([
+                                { key: 'chinese', label: 'Trung' },
+                                { key: 'japanese', label: 'Nhật' },
+                                { key: 'korean', label: 'Hàn' },
+                                { key: 'french', label: 'Pháp' },
+                                { key: 'russian', label: 'Nga' },
+                                { key: 'german', label: 'Đức' },
+                              ] as const).map((sub) => (
+                                <div key={sub.key}>
+                                  {renderValidatedInput(
+                                    `hb:${sub.key}`,
+                                    profile.transcriptAvg6HK[sub.key],
+                                    0,
+                                    10,
+                                    `HB Tiếng ${sub.label}`,
+                                    `HB ${sub.label}`,
+                                    (val) => setProfile(prev => ({
+                                      ...prev,
+                                      transcriptAvg6HK: { ...prev.transcriptAvg6HK, [sub.key]: val }
+                                    })),
+                                    'w-full bg-[#1c1c24] border border-[#333344] rounded px-1.5 py-1 text-xs font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
+
+                {isCandTargetActive && (
+                  <div className="bg-[#121217] p-2.5 rounded-lg border border-blue-500/30">
+                    <div className="text-blue-300 text-[11px] font-semibold mb-1">Bài thi Bộ Công an (max 100)</div>
+                    {renderValidatedInput(
+                      'exam:btbca',
+                      profile.btbca100,
+                      0,
+                      100,
+                      'Bài thi Bộ Công an',
+                      '0 - 100',
+                      (val) => setProfile(prev => ({ ...prev, btbca100: val })),
+                      'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -702,11 +1233,17 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
                     <div className="text-zinc-400 text-[11px] mb-1">Điểm IELTS (e.g. 7.0)</div>
                     <select
-                      value={profile.ieltsScore || 0}
-                      onChange={(e) => setProfile({ ...profile, ieltsScore: parseFloat(e.target.value) || 0 })}
+                      value={profile.ieltsScore ?? 0}
+                      onChange={(e) => {
+                        const val = parseFloat(e.target.value);
+                        setProfile({ ...profile, ieltsScore: !val ? null : val });
+                      }}
                       className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="0">Không có</option>
+                      <option value="4.0">IELTS 4.0 (CAND PT3)</option>
+                      <option value="4.5">IELTS 4.5</option>
+                      <option value="5.0">IELTS 5.0</option>
                       <option value="5.5">IELTS 5.5</option>
                       <option value="6.0">IELTS 6.0</option>
                       <option value="6.5">IELTS 6.5</option>
@@ -718,15 +1255,16 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   </div>
                   <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
                     <div className="text-zinc-400 text-[11px] mb-1">SAT (max 1600)</div>
-                    <input
-                      type="number"
-                      step="10"
-                      min="0"
-                      max="1600"
-                      value={profile.satScore1600 || ''}
-                      onChange={(e) => setProfile({ ...profile, satScore1600: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
+                    {renderValidatedInput(
+                      'exam:sat',
+                      profile.satScore1600,
+                      0,
+                      1600,
+                      'SAT',
+                      '0 - 1600',
+                      (val) => setProfile(prev => ({ ...prev, satScore1600: val })),
+                      'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                    )}
                   </div>
                 </div>
 
@@ -739,7 +1277,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="KV1">KV1 (+0.75đ)</option>
-                      <option value="KV2_NT">KV2-NT (+0.50đ)</option>
+                      <option value="KV2-NT">KV2-NT (+0.50đ)</option>
                       <option value="KV2">KV2 (+0.25đ)</option>
                       <option value="KV3">KV3 (0.00đ)</option>
                     </select>
@@ -752,8 +1290,8 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
                     >
                       <option value="DT_0">Không (+0.0đ)</option>
-                      <option value="DT_NHOM_1">Nhóm 1 (+2.0đ)</option>
-                      <option value="DT_NHOM_2">Nhóm 2 (+1.0đ)</option>
+                      <option value="DT_NHOM_1">UT1 — ĐT 01–03 (+2.0đ)</option>
+                      <option value="DT_NHOM_2">UT2 — ĐT 04–06 (+1.0đ)</option>
                     </select>
                   </div>
                 </div>
@@ -761,41 +1299,104 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
                     <div className="text-zinc-400 text-[11px] mb-1">Điểm Khuyến Khích Thô</div>
-                    <input
-                      type="number"
-                      step="0.25"
-                      min="0"
-                      max="5"
-                      value={profile.rawIncentiveBonus}
-                      onChange={(e) => setProfile({ ...profile, rawIncentiveBonus: parseFloat(e.target.value) || 0 })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500"
-                    />
-                    <div className="text-[10px] text-zinc-500 mt-1">Trần tối đa 3.0đ/30</div>
+                    {renderValidatedInput(
+                      'bonus:rawIncentiveBonus',
+                      profile.rawIncentiveBonus,
+                      0,
+                      5,
+                      'Điểm khuyến khích thô',
+                      '0 - 5',
+                      (val) => setProfile(prev => ({ ...prev, rawIncentiveBonus: val ?? 0 })),
+                      'w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-sm font-mono font-bold text-white focus:outline-none focus:border-blue-500'
+                    )}
+                    <div className="text-[11px] text-zinc-500 mt-1">Trần tối đa 3.0đ/30</div>
                   </div>
                   <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630]">
                     <div className="text-zinc-400 text-[11px] mb-1">Năm Tốt Nghiệp THPT</div>
                     <select
                       value={profile.graduationYear}
                       onChange={(e) => setProfile({ ...profile, graduationYear: parseInt(e.target.value, 10) })}
-                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
                     >
-                      <option value={2026}>2026 (Năm hiện tại)</option>
-                      <option value={2025}>2025 (Hưởng ưu tiên)</option>
+                      <option value={2027}>2027 (Năm tuyển sinh · Hưởng KV)</option>
+                      <option value={2026}>2026 (Hưởng ưu tiên KV)</option>
+                      <option value={2025}>2025 (Mất ưu tiên KV năm 2027)</option>
                       <option value={2024}>2024 (Mất ưu tiên KV)</option>
                     </select>
-                    <div className="text-[10px] text-amber-500/80 mt-1">&gt; 1 năm mất KV theo TT06</div>
+                    <div className="text-[11px] text-amber-500/80 mt-1">&gt; 1 năm mất KV theo TT06</div>
                   </div>
+                </div>
+
+                {/* CAND Gender / Region / Preliminary Screening */}
+                <div className="bg-[#121217] p-2.5 rounded-lg border border-[#262630] space-y-2">
+                  <label className="flex items-center justify-between gap-2 text-[11px] text-zinc-300 font-semibold cursor-pointer">
+                    <span>Đăng ký xét tuyển khối Công an (CAND)</span>
+                    <input
+                      type="checkbox"
+                      checked={isCandTargetActive}
+                      onChange={(e) => setManualCandEnabled(e.target.checked)}
+                      className="w-3.5 h-3.5 accent-blue-500"
+                    />
+                  </label>
+                  {isCandTargetActive ? (
+                    <div className="space-y-2 pt-1.5 border-t border-[#262630]">
+                      <div className="text-blue-300 text-[11px] font-bold">Thông tin Sơ tuyển &amp; Phân vùng CAND</div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
+                        <select
+                          value={profile.gender || 'NAM'}
+                          onChange={(e) => setProfile({ ...profile, gender: e.target.value as 'NAM' | 'NU' })}
+                          className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+                        >
+                          <option value="NAM">Giới tính: Nam</option>
+                          <option value="NU">Giới tính: Nữ</option>
+                        </select>
+                        <select
+                          value={profile.candRegion || 'BAC'}
+                          onChange={(e) => setProfile({ ...profile, candRegion: e.target.value as 'BAC' | 'NAM' })}
+                          className="w-full bg-[#1c1c24] border border-[#333344] rounded px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-blue-500"
+                        >
+                          <option value="BAC">Phía Bắc (Huế trở ra)</option>
+                          <option value="NAM">Phía Nam (Đà Nẵng trở vào)</option>
+                        </select>
+                      </div>
+                      <label className="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={profile.passedCandPreliminary !== false}
+                          onChange={(e) => setProfile({ ...profile, passedCandPreliminary: e.target.checked })}
+                          className="w-3.5 h-3.5 accent-emerald-500"
+                        />
+                        <span>Đạt Sơ tuyển Bộ Công an &amp; đặt NV1 CAND</span>
+                      </label>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-zinc-500">
+                      Bật tùy chọn này hoặc chọn trường khối CAND để nhập phân vùng &amp; Bài thi Bộ Công an.
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
+          {hasValidationErrors && (
+            <div className="p-3.5 rounded-xl bg-rose-950/60 border border-rose-500/50 text-xs text-rose-200 space-y-1">
+              <div className="font-bold">⚠️ Phát hiện giá trị điểm không hợp lệ — hệ thống đã chặn tính điểm cho đến khi sửa:</div>
+              <ul className="list-disc pl-5 space-y-0.5">
+                {Object.entries(inputErrors).slice(0, 5).map(([k, msg]) => (
+                  <li key={k}>{msg}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#262630]">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleSaveProfile}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md transition-all"
+                disabled={hasValidationErrors}
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md transition-all"
               >
                 <Save className="w-4 h-4" />
                 Lưu Hồ Sơ
@@ -803,10 +1404,10 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetProfile}
-                className="px-3.5 py-2 bg-[#22222d] hover:bg-[#2c2c3a] text-zinc-300 hover:text-white rounded-xl text-xs font-medium flex items-center gap-1.5 cursor-pointer border border-[#333344] transition-all"
+                className="px-3.5 py-2 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-rose-500/40 transition-all"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Đặt Lại Hồ Sơ Gốc
+                Xóa điểm
               </button>
               {saveStatus && (
                 <span className="text-xs text-emerald-400 font-mono flex items-center gap-1 animate-pulse">
@@ -817,11 +1418,14 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             </div>
 
             <button
+              type="button"
+              disabled={hasValidationErrors}
               onClick={() => {
+                if (hasValidationErrors) return;
                 sfx.play('success');
                 setActiveModule('calculator');
               }}
-              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/20"
+              className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-45 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/20"
             >
               Chuyển Sang Máy Tính Điểm
               <ChevronRight className="w-4 h-4" />
@@ -845,7 +1449,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
                   <Building2 className="w-4 h-4 text-blue-400" />
-                  Chọn Trường & Ngành Xét Tuyển Năm 2026
+                  Chọn Trường &amp; Ngành Xét Tuyển Năm {profile.admissionYear || 2027}
                 </h3>
                 <p className="text-xs text-zinc-400 mt-0.5">
                   Tự động ánh xạ 1 trong 36 họ công thức chuẩn và bảng quy đổi riêng của từng trường
@@ -898,7 +1502,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             </div>
 
             {/* University & Major Selectors */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-end">
               <div>
                 <label className="block text-xs font-bold text-zinc-300 mb-1.5">
                   1. Cơ sở giáo dục đại học (02_Institution_Registry):
@@ -909,9 +1513,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     sfx.play('click');
                     setSelectedUniCode(e.target.value);
                   }}
-                  className="w-full bg-[#121217] border border-[#262630] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                  className="w-full min-h-[42px] bg-[#121217] border border-[#262630] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
                 >
-                  {filteredInstitutions.slice(0, 100).map(u => (
+                  {filteredInstitutions.map(u => (
                     <option key={u.institution_code} value={u.institution_code}>
                       [{u.institution_code}] {u.official_name} — {u.verified_province_city}
                     </option>
@@ -929,18 +1533,44 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     sfx.play('click');
                     setSelectedRecordId(e.target.value);
                   }}
-                  className="w-full bg-[#121217] border border-[#262630] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
+                  className="w-full min-h-[42px] bg-[#121217] border border-[#262630] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer"
                 >
-                  {availableMajorRecords.map(r => (
-                    <option key={r.record_id} value={r.record_id}>
-                      {r.audited_major_name} ({r.method_id}) — Điểm chuẩn: {r.audited_official_cutoff} / Thang {r.scale_max}
-                    </option>
-                  ))}
+                  {availableMajorRecords.length === 0 ? (
+                    <option value="">Chưa có dữ liệu ngành / điểm chuẩn xác thực cho cơ sở này</option>
+                  ) : (
+                    availableMajorRecords.map(r => (
+                      <option key={r.record_id} value={r.record_id}>
+                        {r.audited_major_name} ({r.method_id}) — Điểm chuẩn: {typeof r.audited_official_cutoff === 'number' && r.audited_official_cutoff > 0 ? `${r.audited_official_cutoff} / Thang ${r.scale_max}` : 'Chưa có điểm chuẩn xác thực'}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
             </div>
           </div>
 
+          {hasValidationErrors && (
+            <div className="p-4 rounded-2xl bg-rose-950/60 border border-rose-500/50 text-xs text-rose-200 flex items-center justify-between gap-3">
+              <span>⚠️ Có lỗi nhập điểm vượt biên trong Hồ Sơ Năng Lực — vui lòng quay lại sửa trước khi tính điểm.</span>
+              <button
+                type="button"
+                onClick={() => setActiveModule('profile')}
+                className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer shrink-0"
+              >
+                Mở Hồ Sơ Năng Lực
+              </button>
+            </div>
+          )}
+
+          {!activeRecord || !activeFormula ? (
+            <div className="bg-[#16161D] border border-amber-500/30 rounded-2xl p-6 text-center space-y-2">
+              <div className="text-sm font-bold text-amber-300">Chưa có điểm chuẩn xác thực cho cơ sở này</div>
+              <p className="text-xs text-zinc-400">
+                Cơ sở {currentInstitution.official_name} ({currentInstitution.institution_code}) hiện chưa có bản ghi ngành/phương thức riêng trong dữ liệu kiểm toán (không dùng điểm chuẩn giả định).
+              </p>
+            </div>
+          ) : (
+          <>
           {/* ACTIVE RECORD & FORMULA METADATA BANNER */}
           <div className="bg-[#16161D] border border-blue-500/30 rounded-2xl p-6 relative overflow-hidden">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
@@ -962,15 +1592,41 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 <div className="text-xs text-blue-300 font-mono bg-blue-950/40 border border-blue-800/40 px-3 py-1.5 rounded-lg inline-block">
                   Công thức toán: <strong className="text-white">{formatFormulaDisplay(activeFormula.formula_math)}</strong>
                 </div>
+                {Array.isArray(activeRecord.subject_combinations) && activeRecord.subject_combinations.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2">
+                    <span className="text-[11px] font-mono text-zinc-400 mr-1">Chọn tổ hợp môn xét tuyển:</span>
+                    {activeRecord.subject_combinations.map((combo) => {
+                      const isPicked = selectedComboCode === combo;
+                      return (
+                        <button
+                          key={combo}
+                          type="button"
+                          onClick={() => {
+                            sfx.play('click');
+                            setSelectedComboCode(combo);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold border transition-colors cursor-pointer ${
+                            isPicked
+                              ? 'bg-blue-600 text-white border-blue-400 shadow-sm'
+                              : 'bg-[#121217] text-zinc-300 border-[#262630] hover:border-blue-500/50 hover:text-white'
+                          }`}
+                        >
+                          {combo}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 shrink-0">
                 <button
                   onClick={addCurrentToAspirations}
-                  className="px-4 py-2 bg-[#2563EB] hover:bg-blue-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md shadow-blue-600/30"
+                  disabled={aspirations.length >= MAX_ASPIRATIONS_TT06 && !aspirations.includes(activeRecord.record_id)}
+                  className="min-h-[42px] px-4 py-2 bg-[#2563EB] hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold uppercase tracking-wider whitespace-nowrap flex items-center gap-2 cursor-pointer shadow-md shadow-blue-600/30"
                 >
                   <Plus className="w-4 h-4" />
-                  Thêm Vào Nguyện Vọng
+                  Thêm Vào Nguyện Vọng ({aspirations.length}/{MAX_ASPIRATIONS_TT06})
                 </button>
                 <a
                   href={currentInstitution.official_scheme_or_cutoff_url}
@@ -986,6 +1642,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
           </div>
 
           {/* REAL-TIME CALCULATION AUDIT BREAKDOWN */}
+          {calculationResult && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Step-by-Step Mathematical Computation */}
             <div className="lg:col-span-2 bg-[#16161D] border border-[#262630] rounded-2xl p-6 space-y-6">
@@ -995,38 +1652,54 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   Bảng Giải Trình Từng Bước Tính Điểm (Admissions Scoring Engine)
                 </h4>
                 <span className="text-xs font-mono text-zinc-400">
-                  Năm tuyển sinh: 2026
+                  Năm tuyển sinh: {profile.admissionYear || 2027}
                 </span>
               </div>
+
+              {!calculationResult.isCalculated && (
+                <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-bold">Chưa nhập điểm cho phương thức này ({activeRecord.method_id})</div>
+                    <div className="text-amber-300/80 mt-0.5">Còn thiếu: {calculationResult.missingInputs.join(', ') || 'điểm đầu vào tương ứng'}.</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveModule('profile')}
+                    className="px-3 py-1.5 rounded-lg bg-amber-500 text-black font-bold cursor-pointer shrink-0"
+                  >
+                    Nhập điểm ngay
+                  </button>
+                </div>
+              )}
 
               {/* 4 Key Calculation Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-[#121217] p-3.5 rounded-xl border border-[#262630]">
                   <div className="text-[11px] text-zinc-400">1. Điểm thô (Raw)</div>
                   <div className="text-xl font-mono font-bold text-white mt-1">
-                    {calculationResult.rawScore.toFixed(2)}
+                    {calculationResult.isCalculated ? calculationResult.rawScore.toFixed(2) : '--'}
                   </div>
-                  <div className="text-[10px] text-zinc-500 mt-1">Chưa ưu tiên/thưởng</div>
+                  <div className="text-[11px] text-zinc-500 mt-1">Chưa ưu tiên/thưởng</div>
                 </div>
 
                 <div className="bg-[#121217] p-3.5 rounded-xl border border-[#262630]">
                   <div className="text-[11px] text-zinc-400">2. Điểm cộng hiệu lực</div>
                   <div className="text-xl font-mono font-bold text-emerald-400 mt-1">
-                    +{calculationResult.bonusEffective.toFixed(2)}
+                    {calculationResult.isCalculated ? `+${calculationResult.bonusEffective.toFixed(2)}` : '--'}
                   </div>
-                  <div className="text-[10px] text-zinc-500 mt-1">
+                  <div className="text-[11px] text-zinc-500 mt-1">
                     {calculationResult.isCcnnBonusLocked 
                       ? 'Khóa (Đã quy đổi CCNN)' 
-                      : `Trần: max ${(calculationResult.scaleMax === 30 ? 3 : calculationResult.scaleMax === 100 ? 10 : 4).toFixed(1)}đ`}
+                      : `Trần: max ${(calculationResult.scaleMax * 0.1).toFixed(1)}đ`}
                   </div>
                 </div>
 
                 <div className="bg-[#121217] p-3.5 rounded-xl border border-[#262630]">
                   <div className="text-[11px] text-zinc-400">3. Điểm ưu tiên hiệu lực</div>
                   <div className="text-xl font-mono font-bold text-amber-400 mt-1">
-                    +{calculationResult.effectivePriority.toFixed(3)}
+                    {calculationResult.isCalculated ? `+${calculationResult.effectivePriority.toFixed(3)}` : '--'}
                   </div>
-                  <div className="text-[10px] text-zinc-500 mt-1">
+                  <div className="text-[11px] text-zinc-500 mt-1">
                     {calculationResult.isPriorityReduced 
                       ? 'Đã giảm tuyến tính từ 75%' 
                       : `Gốc: ${calculationResult.basePriority.toFixed(2)}đ`}
@@ -1036,13 +1709,25 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 <div className="bg-[#121217] p-3.5 rounded-xl border border-blue-500/40 bg-blue-950/20">
                   <div className="text-[11px] text-blue-300 font-bold">4. ĐIỂM XÉT TUYỂN</div>
                   <div className="text-2xl font-mono font-black text-white mt-1">
-                    {calculationResult.officialAdmissionsScore.toFixed(2)}
+                    <AnimatedScoreOdometer
+                      value={calculationResult.officialAdmissionsScore}
+                      isCalculated={calculationResult.isCalculated}
+                    />
                   </div>
-                  <div className="text-[10px] text-blue-400/80 mt-1 font-mono">
+                  <div className="text-[11px] text-blue-400/80 mt-1 font-mono">
                     / Thang {calculationResult.scaleMax}
                   </div>
                 </div>
               </div>
+
+              {/* Live SVG 22.5 -> 30 (75% -> 100%) Priority Decay Curve */}
+              <PriorityDecayCurveSvg
+                rawScore={calculationResult.rawScore}
+                basePriority={calculationResult.basePriority}
+                effectivePriority={calculationResult.effectivePriority}
+                scaleMax={calculationResult.scaleMax}
+                isCalculated={calculationResult.isCalculated}
+              />
 
               {/* Mathematical Formula Walkthrough */}
               <div className="bg-[#121217] p-4 rounded-xl border border-[#262630] space-y-3">
@@ -1057,23 +1742,23 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-blue-400">•</span>
-                    <span>Quy tắc trần điểm cộng: <span className="text-zinc-300">Điểm thưởng hiệu lực = min({calculationResult.scaleMax === 30 ? '3.0' : '10.0'}, điểm thưởng thô) = +{calculationResult.bonusEffective.toFixed(2)} điểm</span></span>
+                    <span>Quy tắc trần điểm cộng (riêng biệt): <span className="text-zinc-300">Điểm thưởng hiệu lực = min({(calculationResult.scaleMax * 0.1).toFixed(1)}, điểm thưởng thô) = {calculationResult.isCalculated ? `+${calculationResult.bonusEffective.toFixed(2)}` : '--'} điểm</span></span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-blue-400">•</span>
-                    <span>Hàm giảm ưu tiên Thông tư 06: {calculationResult.isPriorityReduced ? (
+                    <span>Hàm giảm ưu tiên Thông tư 06 (tính theo điểm gốc S): {calculationResult.isCalculated ? (calculationResult.isPriorityReduced ? (
                       <span className="text-amber-400">
-                        Tổng điểm S = {(calculationResult.rawScore + calculationResult.bonusEffective).toFixed(2)} (≥ {(calculationResult.scaleMax * 0.75).toFixed(1)}đ) → Giảm ưu tiên: [({calculationResult.scaleMax} − S) / {(calculationResult.scaleMax * 0.25).toFixed(1)}] × {calculationResult.basePriority.toFixed(2)} = +{calculationResult.effectivePriority.toFixed(3)} điểm
+                        Điểm gốc S = {calculationResult.rawScore.toFixed(2)} (≥ {(calculationResult.scaleMax * 0.75).toFixed(1)}đ) → Giảm ưu tiên: [({calculationResult.scaleMax} − S) / {(calculationResult.scaleMax * 0.25).toFixed(1)}] × {(calculationResult.basePriority * (calculationResult.scaleMax / 30)).toFixed(2)} = +{calculationResult.effectivePriority.toFixed(3)} điểm
                       </span>
                     ) : (
                       <span className="text-emerald-400">
-                        Tổng điểm S = {(calculationResult.rawScore + calculationResult.bonusEffective).toFixed(2)} (&lt; {(calculationResult.scaleMax * 0.75).toFixed(1)}đ) → Hưởng trọn 100% ưu tiên gốc = +{calculationResult.effectivePriority.toFixed(2)} điểm
+                        Điểm gốc S = {calculationResult.rawScore.toFixed(2)} (&lt; {(calculationResult.scaleMax * 0.75).toFixed(1)}đ) → Hưởng trọn 100% ưu tiên gốc = +{calculationResult.effectivePriority.toFixed(2)} điểm
                       </span>
-                    )}</span>
+                    )) : <span className="text-zinc-500">Chưa đủ dữ liệu điểm đầu vào</span>}</span>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="text-blue-400">•</span>
-                    <span>Chỉ số phân tích chuẩn hóa 100 (Analytical Normalized 100): <strong className="text-blue-400">{calculationResult.analyticalNormalized100.toFixed(2)} / 100</strong> (dùng đối chiếu tương quan giữa các phương thức xét tuyển khác nhau).</span>
+                    <span>Chỉ số phân tích chuẩn hóa 100 (Analytical Normalized 100): <strong className="text-blue-400">{calculationResult.isCalculated ? `${calculationResult.analyticalNormalized100.toFixed(2)} / 100` : '--'}</strong> (dùng đối chiếu tương quan giữa các phương thức xét tuyển khác nhau).</span>
                   </div>
                 </div>
 
@@ -1100,13 +1785,17 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               </div>
 
               <div className="space-y-3 text-xs">
-                {/* Paralysis check */}
+                {/* Paralysis check — never show green ĐẠT before required scores are entered */}
                 <div className={`p-3 rounded-xl border flex items-start gap-2.5 ${
-                  calculationResult.eligibilityStatus.passedParalysisCheck
-                    ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-                    : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
+                  !calculationResult.isCalculated
+                    ? 'bg-[#121217] border-[#262630] text-zinc-300'
+                    : calculationResult.eligibilityStatus.passedParalysisCheck
+                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
+                      : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
                 }`}>
-                  {calculationResult.eligibilityStatus.passedParalysisCheck ? (
+                  {!calculationResult.isCalculated ? (
+                    <Clock className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />
+                  ) : calculationResult.eligibilityStatus.passedParalysisCheck ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
                     <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
@@ -1114,20 +1803,26 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   <div>
                     <div className="font-bold">Kiểm tra điểm liệt (&gt; 1.00đ)</div>
                     <div className="text-[11px] opacity-80">
-                      {calculationResult.eligibilityStatus.passedParalysisCheck 
-                        ? 'ĐẠT: Không có môn nào trong tổ hợp xét tuyển <= 1.00 điểm.'
-                        : 'VI PHẠM: Thí sinh có môn thi <= 1.00 điểm bị loại trực tiếp.'}
+                      {!calculationResult.isCalculated
+                        ? 'Chờ nhập đủ điểm các môn tổ hợp để kiểm tra điểm liệt.'
+                        : calculationResult.eligibilityStatus.passedParalysisCheck 
+                          ? 'ĐẠT: Không có môn nào trong tổ hợp xét tuyển <= 1.00 điểm.'
+                          : 'VI PHẠM: Thí sinh có môn thi <= 1.00 điểm bị loại trực tiếp.'}
                     </div>
                   </div>
                 </div>
 
                 {/* General MOET Floor check */}
                 <div className={`p-3 rounded-xl border flex items-start gap-2.5 ${
-                  calculationResult.eligibilityStatus.passedGeneralFloorCheck
-                    ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-                    : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
+                  !calculationResult.isCalculated
+                    ? 'bg-[#121217] border-[#262630] text-zinc-300'
+                    : calculationResult.eligibilityStatus.passedGeneralFloorCheck
+                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
+                      : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
                 }`}>
-                  {calculationResult.eligibilityStatus.passedGeneralFloorCheck ? (
+                  {!calculationResult.isCalculated ? (
+                    <Clock className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />
+                  ) : calculationResult.eligibilityStatus.passedGeneralFloorCheck ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
                     <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
@@ -1135,58 +1830,126 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   <div>
                     <div className="font-bold">Ngưỡng nguồn tuyển chung (&gt;= 15.00/30)</div>
                     <div className="text-[11px] opacity-80">
-                      {calculationResult.eligibilityStatus.passedGeneralFloorCheck 
-                        ? 'ĐẠT: Tổng 3 môn thi tốt nghiệp THPT đạt từ 15.00 điểm trở lên.'
-                        : 'VI PHẠM: Tổng 3 môn dưới 15.00 điểm, không đủ điều kiện xét tuyển đại học.'}
+                      {!calculationResult.isCalculated
+                        ? 'Chờ nhập đủ điểm để đối chiếu ngưỡng nguồn tuyển chung.'
+                        : calculationResult.eligibilityStatus.passedGeneralFloorCheck 
+                          ? 'ĐẠT: Thỏa mãn ngưỡng nguồn tuyển chung Bộ GD&ĐT (TT 06/2026).'
+                          : 'VI PHẠM: Tổng 3 môn dưới 15.00 điểm, không đủ điều kiện xét tuyển đại học.'}
                     </div>
                   </div>
                 </div>
 
                 {/* MOET Health / Education floor */}
                 <div className={`p-3 rounded-xl border flex items-start gap-2.5 ${
-                  calculationResult.eligibilityStatus.passedMoetSpecialFloor
-                    ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-                    : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
+                  !calculationResult.isCalculated
+                    ? 'bg-[#121217] border-[#262630] text-zinc-300'
+                    : calculationResult.eligibilityStatus.passedMoetSpecialFloor
+                      ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
+                      : 'bg-rose-950/20 border-rose-500/30 text-rose-300'
                 }`}>
-                  {calculationResult.eligibilityStatus.passedMoetSpecialFloor ? (
+                  {!calculationResult.isCalculated ? (
+                    <Clock className="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" />
+                  ) : calculationResult.eligibilityStatus.passedMoetSpecialFloor ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   ) : (
                     <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                   )}
                   <div>
-                    <div className="font-bold">Sàn Y Dược & Sư Phạm Bộ GD&ĐT</div>
+                    <div className="font-bold">Sàn Y Dược & Sư Phạm Bộ GD&ĐT (2026)</div>
                     <div className="text-[11px] opacity-80">
-                      {calculationResult.eligibilityStatus.moetSpecialFloorValue 
-                        ? `Yêu cầu sàn: >= ${calculationResult.eligibilityStatus.moetSpecialFloorValue} điểm. Thí sinh: ${calculationResult.eligibilityStatus.passedMoetSpecialFloor ? 'ĐẠT' : 'CHƯA ĐẠT'}`
-                        : 'Ngành này áp dụng ngưỡng đảm bảo chất lượng thông thường của Nhà trường.'}
+                      {!calculationResult.isCalculated
+                        ? (calculationResult.eligibilityStatus.moetSpecialFloorValue
+                            ? `Sàn 2026 yêu cầu điểm thô KV3 >= ${calculationResult.eligibilityStatus.moetSpecialFloorValue} — chờ nhập điểm.`
+                            : 'Chờ nhập điểm để đối chiếu ngưỡng đầu vào.')
+                        : calculationResult.eligibilityStatus.moetSpecialFloorValue 
+                          ? `Yêu cầu sàn (điểm thô KV3): >= ${calculationResult.eligibilityStatus.moetSpecialFloorValue} điểm. Thí sinh: ${calculationResult.eligibilityStatus.passedMoetSpecialFloor ? 'ĐẠT' : 'CHƯA ĐẠT'}`
+                          : 'Ngành này áp dụng ngưỡng đảm bảo chất lượng thông thường của Nhà trường.'}
                     </div>
                   </div>
                 </div>
 
-                {/* Score vs Cutoff Safety Card */}
-                <div className="bg-[#121217] p-4 rounded-xl border border-[#262630] space-y-2">
+                {/* Score vs Cutoff Safety Card + Animated Cutoff Benchmark Gauge */}
+                <div className="bg-[#121217] p-4 rounded-xl border border-[#262630] space-y-2.5">
                   <div className="text-zinc-400 text-xs flex justify-between">
                     <span>Điểm chuẩn đề án 2026:</span>
-                    <strong className="text-white font-mono">{activeRecord.audited_official_cutoff}</strong>
+                    <strong className="text-white font-mono">
+                      {typeof activeRecord.audited_official_cutoff === 'number' && activeRecord.audited_official_cutoff > 0
+                        ? `${activeRecord.audited_official_cutoff} / ${activeRecord.scale_max}`
+                        : 'Chưa có điểm chuẩn xác thực'}
+                    </strong>
                   </div>
                   <div className="text-zinc-400 text-xs flex justify-between">
                     <span>Điểm xét tuyển của bạn:</span>
-                    <strong className="text-blue-400 font-mono">{calculationResult.officialAdmissionsScore.toFixed(2)}</strong>
+                    <strong className="text-blue-400 font-mono">
+                      {calculationResult.isCalculated ? `${calculationResult.officialAdmissionsScore.toFixed(2)} / ${calculationResult.scaleMax}` : '--'}
+                    </strong>
                   </div>
+                  {typeof activeRecord.audited_official_cutoff === 'number' && activeRecord.audited_official_cutoff > 0 && (
+                    <div className="space-y-1 pt-1">
+                      <div className="relative h-2.5 rounded-full bg-zinc-800 overflow-hidden">
+                        <motion.div
+                          initial={false}
+                          animate={{
+                            width: calculationResult.isCalculated
+                              ? `${Math.min(100, Math.max(0, (calculationResult.officialAdmissionsScore / calculationResult.scaleMax) * 100))}%`
+                              : '0%'
+                          }}
+                          transition={{ type: 'spring', stiffness: 200, damping: 26 }}
+                          className={`h-full rounded-full ${
+                            !calculationResult.isCalculated
+                              ? 'bg-zinc-600'
+                              : calculationResult.officialAdmissionsScore >= activeRecord.audited_official_cutoff + calculationResult.scaleMax * (1 / 30)
+                                ? 'bg-emerald-500'
+                                : calculationResult.officialAdmissionsScore >= activeRecord.audited_official_cutoff - calculationResult.scaleMax * (0.5 / 30)
+                                  ? 'bg-amber-400'
+                                  : 'bg-rose-500'
+                          }`}
+                        />
+                        <div
+                          title={`Mốc điểm chuẩn ${activeRecord.audited_official_cutoff}`}
+                          style={{
+                            left: `${Math.min(99, Math.max(1, (activeRecord.audited_official_cutoff / calculationResult.scaleMax) * 100))}%`
+                          }}
+                          className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]"
+                        />
+                      </div>
+                      <div className="flex justify-between text-[10px] font-mono text-zinc-500">
+                        <span>0</span>
+                        <span>Vạch trắng = Điểm chuẩn ({activeRecord.audited_official_cutoff})</span>
+                        <span>{calculationResult.scaleMax}</span>
+                      </div>
+                    </div>
+                  )}
                   <div className="pt-2 border-t border-[#262630] flex items-center justify-between">
                     <span className="text-xs font-bold text-zinc-300">Chênh lệch:</span>
                     {(() => {
-                      const scoreDiff = (calculationResult?.officialAdmissionsScore ?? 0) - (activeRecord?.audited_official_cutoff ?? 0);
-                      if (scoreDiff >= 1.0) {
+                      if (typeof activeRecord.audited_official_cutoff !== 'number' || activeRecord.audited_official_cutoff <= 0) {
+                        return (
+                          <span className="px-2.5 py-1 text-xs font-bold bg-zinc-800 text-zinc-300 border border-zinc-700 rounded-lg">
+                            Chưa có điểm chuẩn xác thực
+                          </span>
+                        );
+                      }
+                      if (!calculationResult.isCalculated) {
+                        return (
+                          <span className="px-2.5 py-1 text-xs font-bold bg-zinc-800 text-zinc-300 border border-zinc-700 rounded-lg">
+                            Chưa nhập đủ điểm
+                          </span>
+                        );
+                      }
+                      const scoreDiff = calculationResult.officialAdmissionsScore - activeRecord.audited_official_cutoff;
+                      const safeMargin = calculationResult.scaleMax * (1.0 / 30);
+                      const riskyMargin = -calculationResult.scaleMax * (0.5 / 30);
+                      if (scoreDiff >= safeMargin) {
                         return (
                           <span className="px-2.5 py-1 text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-lg">
                             +{scoreDiff.toFixed(2)}đ • VÙNG AN TOÀN
                           </span>
                         );
-                      } else if (scoreDiff >= -0.5) {
+                      } else if (scoreDiff >= riskyMargin) {
                         return (
                           <span className="px-2.5 py-1 text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-lg">
-                            {scoreDiff.toFixed(2)}đ • VÙNG CẠNH TRANH
+                            {scoreDiff >= 0 ? `+${scoreDiff.toFixed(2)}` : scoreDiff.toFixed(2)}đ • VÙNG CẠNH TRANH
                           </span>
                         );
                       } else {
@@ -1202,6 +1965,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               </div>
             </div>
           </div>
+          )}
+          </>
+          )}
         </motion.div>
       )}
 
@@ -1228,17 +1994,24 @@ export const AuditedAdmissionsSuite: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono text-zinc-400">
-                  Tổng số nguyện vọng: <strong className="text-white">{aspirationEvaluations.length}</strong>
+                  Tổng số nguyện vọng: <strong className="text-white">{aspirationEvaluations.length}/{MAX_ASPIRATIONS_TT06}</strong>
                 </span>
                 <button
                   onClick={addCurrentToAspirations}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  disabled={aspirations.length >= MAX_ASPIRATIONS_TT06}
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Thêm ngành đang chọn
                 </button>
               </div>
             </div>
+            {aspirationNotice && (
+              <div role="status" className="mt-3 p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>{aspirationNotice}</span>
+              </div>
+            )}
 
             {/* 3 Safety Tiers Legend */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-[#262630]">
@@ -1271,7 +2044,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     ? 'border-emerald-500/40 bg-emerald-950/10'
                     : item.safetyTier === 'COMPETITIVE'
                     ? 'border-blue-500/40 bg-blue-950/10'
-                    : 'border-rose-500/40 bg-rose-950/10'
+                    : item.safetyTier === 'RISKY'
+                    ? 'border-rose-500/40 bg-rose-950/10'
+                    : 'border-[#262630]'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1295,11 +2070,11 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-zinc-400 font-mono">
-                        <span>Điểm của bạn: <strong className="text-white">{(item.calculatedScore ?? 0).toFixed(2)}</strong></span>
+                        <span>Điểm của bạn: <strong className="text-white">{item.calculatedScore !== null ? item.calculatedScore.toFixed(2) : '--'}</strong></span>
                         <span>•</span>
-                        <span>Điểm chuẩn: <strong className="text-zinc-300">{item.cutoff}</strong></span>
+                        <span>Điểm chuẩn: <strong className="text-zinc-300">{item.cutoff !== null ? item.cutoff : 'Chưa có điểm chuẩn xác thực'}</strong></span>
                         <span>•</span>
-                        <span>Chênh lệch: <strong className={(item.scoreDiff ?? 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}>{(item.scoreDiff ?? 0) > 0 ? `+${item.scoreDiff}` : (item.scoreDiff ?? 0)}đ</strong></span>
+                        <span>Chênh lệch: <strong className={item.scoreDiff === null ? 'text-zinc-400' : item.scoreDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}>{item.scoreDiff === null ? '--' : (item.scoreDiff > 0 ? `+${item.scoreDiff}đ` : `${item.scoreDiff}đ`)}</strong></span>
                       </div>
                     </div>
                   </div>
@@ -1319,6 +2094,11 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     {item.safetyTier === 'RISKY' && (
                       <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">
                         THÁCH THỨC
+                      </span>
+                    )}
+                    {item.safetyTier === 'UNVERIFIED' && (
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300 border border-zinc-700">
+                        {item.isCalculated ? 'Chưa có điểm chuẩn xác thực' : 'Chưa nhập đủ điểm'}
                       </span>
                     )}
 
@@ -1391,7 +2171,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <div className="flex items-center gap-1.5 bg-[#121217] p-1 rounded-xl border border-[#262630] overflow-x-auto">
                 {[
                   { id: 'institutions', label: '300 Trường' },
-                  { id: 'formulas', label: '36 Công Thức' },
+                  { id: 'formulas', label: `${AUDITED_FORMULAS_LIBRARY.length} Công Thức` },
                   { id: 'conversions', label: '39 Quy Đổi' },
                   { id: 'sources', label: 'Văn Bản Pháp Lý' },
                   { id: 'eligibility', label: 'Điểm Sàn & Liệt' }
@@ -1402,7 +2182,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       sfx.play('click');
                       setRegistryTab(t.id as any);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    className={`relative px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                       registryTab === t.id
                         ? 'bg-blue-600 text-white shadow-sm'
                         : 'text-zinc-400 hover:text-white'

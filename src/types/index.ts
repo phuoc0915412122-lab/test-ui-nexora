@@ -111,6 +111,7 @@ export interface AlternativePath {
   startingAdvantage: string;
   transferabilityIndex: string; // Khả năng công nhận tín chỉ / học tiếp
   keyProgramsInVN: string[];
+  programLinks?: { name: string; url: string }[];
 }
 
 export interface AIAnalysisRecommendation {

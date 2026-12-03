@@ -178,10 +178,10 @@ export const RealtimeBrowserTestRunner: React.FC<RealtimeBrowserTestRunnerProps>
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/90 animate-in fade-in duration-200">
           <div 
             className={`w-full bg-[#090A0F] border border-[#2B2F3A] shadow-2xl flex flex-col overflow-hidden rounded-2xl transition-all duration-300 ${
-              isFullScreen ? 'h-full max-h-[100vh]' : 'h-[92vh] max-w-6xl'
+              isFullScreen ? 'h-full max-h-[100dvh]' : 'h-[92dvh] max-w-6xl'
             }`}
           >
             {/* TOP HEADER BAR */}

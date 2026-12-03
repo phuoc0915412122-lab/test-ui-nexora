@@ -1,97 +1,97 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;1,700&family=Roboto+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-heading: 'Roboto Condensed', sans-serif;
-  --font-condensed: 'Roboto Condensed', sans-serif;
-  --font-menu: 'Roboto Condensed', sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
+  --font-editorial: 'Newsreader', 'Bodoni Moda', Georgia, serif;
+  --font-condensed: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
+  --font-menu: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
 }
 
-html {
-  zoom: var(--nx-ui-zoom, 1.0);
-}
+/* Root font-size scaling is applied directly by ThemeContext.tsx (replacing CSS zoom) */
 
 @layer base {
   :root,
   html.dark {
-    zoom: var(--nx-ui-zoom, 1.0);
     /* =========================================================================
-       BẢNG MÀU TỐI: OBSIDIAN BLUE & HIGH TECH
+       HUMAN EDITORIAL DARK PALETTE: WARM CHARCOAL & ACADEMIC COBALT + OCHRE
        ========================================================================= */
-    --bg-primary: #07080B;                     /* Đen Obsidian sâu */
-    --bg-secondary: #0F1017;                   /* Xám đen sâu / Kính mờ */
-    --bg-elevated: #161722;                    /* Xám đen phân cấp */
-    --text-primary: #F3F4F6;                   /* Trắng tinh gọn chống nhòe sáng */
-    --text-secondary: #8E929F;                 /* Xám bạc thanh lịch */
-    --accent-primary: #2563EB;                 /* Xanh dương chuẩn / Royal Blue */
-    --accent-primary-text: #FFFFFF;            /* Chữ trắng tinh khiết trên nền Xanh */
-    --accent-secondary: #3B82F6;               /* Xanh dương tươi */
-    --accent-cyan: #60A5FA;                    /* Xanh chuẩn */
+    --bg-primary: #101216;
+    --bg-secondary: #161920;
+    --bg-elevated: #1D212B;
+    --text-primary: #F2EFE9;
+    --text-secondary: #9BA3B4;
+    --accent-primary: #2563EB;
+    --accent-primary-text: #FFFFFF;
+    --accent-secondary: #3B82F6;
+    --accent-cyan: #60A5FA;
     --accent-tag-bg: rgba(37, 99, 235, 0.16);
-    --accent-tag-text: #60A5FA;
-    --border-color: #262630;                   /* Viền tối mảnh 1px */
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --glass-bg: rgba(22, 22, 29, 0.85);
-    --glass-elevated: rgba(31, 31, 40, 0.92);
-    --dot-grid-bg: #0B0B0E;
-    --dot-grid-dots: rgba(255, 255, 255, 0.08);
-    --glow-primary: rgba(37, 99, 235, 0.22);
-    --glow-secondary: rgba(59, 130, 246, 0.16);
-    --header-bg: rgba(11, 11, 14, 0.90);
-    --dock-bg: rgba(11, 11, 14, 0.92);
-    --card-surface: #16161D;
-    --card-border: #262630;
-    --card-inner-box: #0E0E14;
-    --accent: #C6F135;                         /* Neon lime Pier Gorelli */
-    --accent-glow: rgba(198, 241, 53, 0.25);
-    --selection-bg: var(--accent);
-    --selection-text: #0C0D0E;
+    --accent-tag-text: #93C5FD;
+    --border-color: #2A303E;
+    --border-subtle: rgba(242, 239, 233, 0.08);
+    --glass-bg: rgba(22, 25, 32, 0.90);
+    --glass-elevated: rgba(29, 33, 43, 0.94);
+    --dot-grid-bg: #101216;
+    --dot-grid-dots: transparent;
+    --glow-primary: rgba(37, 99, 235, 0.14);
+    --glow-secondary: rgba(217, 138, 43, 0.10);
+    --header-bg: rgba(16, 18, 22, 0.94);
+    --dock-bg: rgba(16, 18, 22, 0.95);
+    --card-surface: #161920;
+    --card-border: #2A303E;
+    --card-inner-box: #12151C;
+    --accent: #D98A2B;
+    --accent-glow: rgba(217, 138, 43, 0.18);
+    --selection-bg: #2563EB;
+    --selection-text: #FFFFFF;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  /* Universal Full-Page Inverted / Contrast Light Mode */
+  /* Warm Ivory Paper & Academic Navy + Warm Ochre Light Theme */
   html.light {
-    zoom: var(--nx-ui-zoom, 1.0);
-    filter: invert(1) hue-rotate(180deg) contrast(1.04);
-    background-color: #07080B !important;
+    --bg-primary: #F7F2E8;
+    --bg-secondary: #FFFEFB;
+    --bg-elevated: #EFE7D8;
+    --text-primary: #1F1A15;
+    --text-secondary: #5C4F42;
+    --accent-primary: #1E3A5F;
+    --accent-primary-text: #FFFFFF;
+    --accent-secondary: #9A551C;
+    --accent-cyan: #1E3A5F;
+    --accent-tag-bg: rgba(30, 58, 95, 0.10);
+    --accent-tag-text: #1E3A5F;
+    --border-color: #9E8B73;
+    --border-subtle: rgba(92, 79, 66, 0.18);
+    --glass-bg: rgba(255, 254, 251, 0.95);
+    --glass-elevated: rgba(247, 242, 232, 0.96);
+    --dot-grid-bg: #F7F2E8;
+    --dot-grid-dots: transparent;
+    --glow-primary: rgba(30, 58, 95, 0.08);
+    --glow-secondary: rgba(154, 85, 28, 0.08);
+    --header-bg: rgba(255, 254, 251, 0.96);
+    --dock-bg: rgba(255, 254, 251, 0.96);
+    --card-surface: #FFFEFB;
+    --card-border: #DDD0BC;
+    --card-inner-box: #F4EDE0;
+    --accent: #9A551C;
+    --accent-glow: rgba(154, 85, 28, 0.14);
+    --selection-bg: #1E3A5F;
+    --selection-text: #FFFFFF;
+    background-color: #F7F2E8 !important;
+    color: #1F1A15 !important;
   }
 
-  html.light img,
-  html.light video,
-  html.light picture,
-  html.light iframe,
-  html.light [data-no-invert] {
-    filter: invert(1) hue-rotate(180deg);
+  html.light .blueprint-fixed-backdrop {
+    background-color: #F7F2E8;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 88% 8%, rgba(154, 85, 28, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 12% 85%, rgba(30, 58, 95, 0.05) 0%, transparent 55%);
   }
 
-  /* Enforce pure #FFFFFF white backgrounds in Light Mode for inputs, textareas, and card surfaces */
-  html.light textarea,
-  html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-  html.light select,
-  html.light details,
-  html.light [class*="bg-[#141923]"],
-  html.light [class*="bg-[#0A0D14]"],
-  html.light [class*="bg-[#0E1117]"] {
-    background-color: #000000 !important; /* Invert filter turns #000000 into pure #FFFFFF */
-  }
-
-  /* Momentum Scrolling with Lenis */
-  html.lenis, html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-  .lenis.lenis-scrolling iframe {
-    pointer-events: none;
-  }
-
+  /* Native browser smooth scroll without overflow lock */
   html,
   body {
     max-width: 100%;
@@ -111,26 +111,52 @@ html {
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    background-color: #07080B;
+    background-color: #101216;
     background-image:
-      radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.09) 0%, transparent 45%),
-      radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.05) 0%, transparent 35%),
-      radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+      radial-gradient(ellipse 80% 50% at 88% 8%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 12% 85%, rgba(217, 138, 43, 0.05) 0%, transparent 55%);
     will-change: transform;
     transform: translateZ(0);
   }
 
-  /* Lenis smooth scroll standard styling */
-  html.lenis, html.lenis body {
-    height: auto;
+  /* Tactile button feedback (Emil Kowalski: press scale 0.975) & strict tabular numerals */
+  button:not(:disabled),
+  [role="button"] {
+    transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
+  button:not(:disabled):active,
+  [role="button"]:active {
+    transform: scale(0.975);
   }
-  .lenis.lenis-stopped {
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):active,
+    [role="button"]:active {
+      transform: none;
+    }
+  }
+
+  .editorial-serif {
+    font-family: 'Newsreader', 'Bodoni Moda', 'Be Vietnam Pro', Georgia, serif !important;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums-strict {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hardware-friendly GPU Accordion wrapper (0fr -> 1fr) */
+  .nx-accordion-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity 180ms ease;
+  }
+  .nx-accordion-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .nx-accordion-inner {
     overflow: hidden;
   }
 
@@ -173,48 +199,41 @@ html {
 
 
 /* =========================================================================
-   STRICT ANTI-AI RULES
+   DESIGN DIRECTION & TYPOGRAPHY (BE VIETNAM PRO + ROBOTO)
    ========================================================================= */
 
-/* 1. CẤM dùng chữ chuyển sắc (gradient text) trên tiêu đề */
+/* 1. Không dùng chữ chuyển sắc trên tiêu đề */
 h1, h2, h3, h4, h5, h6, .hero-title, .vibrant-blend-text {
   -webkit-text-fill-color: initial !important;
-  color: var(--text-primary) !important;
+  color: var(--text-primary);
   background: none !important;
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* =========================================================================
-   TYPOGRAPHY RULES THEO YÊU CẦU:
-   - Tiêu đề: Roboto Condensed, trọng lượng 700–800.
-   - Nội dung: Roboto, trọng lượng 400–500.
-   - Nút bấm / menu: Roboto Condensed, trọng lượng 600–700.
-   ========================================================================= */
-
-/* 1. TIÊU ĐỀ: Roboto Condensed, trọng lượng 700–800 */
+/* 1. TIÊU ĐỀ: Be Vietnam Pro 700–800 */
 h1 {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.015em;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 h2, h3, h4, h5, h6, .hero-title {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
-/* 2. NỘI DUNG: Roboto, trọng lượng 400–500 */
+/* 2. NỘI DUNG: Be Vietnam Pro / Roboto 400–500 */
 p, li, label, input, textarea, select, blockquote, .font-content {
-  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-weight: 400;
 }
 
 p.font-medium, span.font-medium, div.font-medium, .font-medium {
-  font-weight: 500 !important;
+  font-weight: 500;
 }
 
-/* 3. NÚT BẤM / MENU: Roboto Condensed, trọng lượng 600–700 */
+/* 3. NÚT BẤM / MENU: Be Vietnam Pro 600–700 */
 button,
 [role="button"],
 .btn,
@@ -228,9 +247,9 @@ header button,
 .font-menu,
 .font-btn,
 header a {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
 }
 
 button.font-bold,
@@ -240,31 +259,45 @@ button[class*="font-semibold"],
 [role="button"][class*="font-bold"],
 nav button[class*="font-bold"],
 nav a[class*="font-bold"] {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 700 !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
 }
 
-/* 2. CẤM dùng đổ bóng mờ (box-shadow, shadow-md, shadow-lg, shadow-xl) */
-*, ::before, ::after {
-  --tw-shadow: 0 0 #0000 !important;
-  --tw-shadow-colored: 0 0 #0000 !important;
-  box-shadow: none !important;
+/* Focus-visible ring for keyboard navigation (WCAG AA >= 3:1 in both themes) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
 }
 
-/* 3. CẤM bo góc nửa vời (rounded-lg, rounded-xl, rounded-2xl, rounded-3xl).
-      Chỉ 2 thái cực: Vuông sắc cạnh 0px cho layout blocks, tròn 9999px cho nút bấm */
-[class*="rounded-xl"]:not([class*="rounded-full"]):not([class*="rounded-none"]),
-[class*="rounded-2xl"]:not([class*="rounded-full"]):not([class*="rounded-none"]),
-[class*="rounded-3xl"]:not([class*="rounded-full"]):not([class*="rounded-none"]),
-[class*="rounded-lg"]:not([class*="rounded-full"]):not([class*="rounded-none"]) {
-  border-radius: 0px !important;
+html.light button:focus-visible,
+html.light a:focus-visible,
+html.light input:focus-visible,
+html.light select:focus-visible,
+html.light textarea:focus-visible,
+html.light [role="button"]:focus-visible {
+  outline: 2px solid #1E3A5F;
+  outline-offset: 2px;
+}
+
+/* Readability floor for micro labels (>= 11px) */
+[class*="text-[8px]"],
+[class*="text-[9px]"],
+[class*="text-[9.5px]"],
+[class*="text-[10px]"] {
+  font-size: 11px !important;
+  line-height: 1.4;
 }
 
 /* =========================================================================
    TYPOGRAPHY (EDITORIAL STYLE)
    ========================================================================= */
 .font-syne, .font-heading {
-  font-family: 'Roboto Condensed', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
 }
 
@@ -282,7 +315,7 @@ nav a[class*="font-bold"] {
 .font-tabular {
   font-family: 'Space Mono', monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.03em;
 }
 
 /* Dot Matrix Background */
@@ -291,33 +324,41 @@ nav a[class*="font-bold"] {
   background-image: radial-gradient(var(--dot-grid-dots) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: center center;
-  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* =========================================================================
-   CHUYỂN ĐỘNG & HOVER INVERSION (0.6s cubic-bezier(0.16, 1, 0.3, 1))
+   CHUYỂN ĐỘNG & HOVER INTERACTIONS (0.2s — không làm chậm tương tác)
    ========================================================================= */
 .editorial-transition {
-  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 
 /* Unified Theme: Border light-up on hover */
 .interactive-theme-card {
-  background-color: #16161D;
-  border: 1px solid #262630;
-  color: #F3F4F6;
-  border-radius: 0px !important;
-  transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--card-surface, #16161D);
+  border: 1px solid var(--card-border, #262630);
+  color: var(--text-primary, #F3F4F6);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .interactive-theme-card:hover {
   border-color: #2563EB !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* =========================================================================
@@ -353,8 +394,9 @@ html.dark [class*="text-[#D8DFEB]"] {
 
 html.dark [class*="text-[#8E9BAE]"],
 html.dark [class*="text-[#64748B]"],
-html.dark [class*="text-[#94A3B8]"] {
-  color: #CBD5E1 !important;
+html.dark [class*="text-[#94A3B8]"],
+html.dark .text-slate-500 {
+  color: #94A3B8 !important;
 }
 
 html.dark [class*="border-white/"] {
@@ -508,15 +550,105 @@ html.dark [class*="border-white/"] {
   position: fixed;
   inset: 0;
   z-index: 9999999;
-  background: #0C0D0E;
-  color: #EAEAE3;
+  background: #101216;
+  color: #F2EFE9;
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: 1.5rem 2rem;
   pointer-events: none;
-  transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+  transition: clip-path 0.2s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
   will-change: clip-path;
   transform: translateZ(0);
+}
+
+html.light .pt-shutter {
+  background: #F4ECDF;
+  color: #2B2118;
+}
+
+html.light .pt-shutter .pt__cols span {
+  border-right-color: rgba(93, 76, 62, 0.12);
+}
+
+html.light .pt-shutter .pt__guide {
+  background: rgba(93, 76, 62, 0.14);
+}
+
+html.light .pt-shutter .pt__box {
+  background: rgba(250, 245, 236, 0.92);
+  border-color: #CBB69A;
+}
+
+html.light .pt-shutter .pt__to {
+  color: #2B2118;
+}
+
+html.light .pt-shutter .pt__count {
+  color: #8C5220;
+}
+
+html.light .pt-shutter .monogram__n,
+html.light .pt-shutter .monogram__x,
+html.light .pt-shutter .monogram__r {
+  stroke: #2B2118;
+}
+
+/* Pixel-Matrix Dissolve Reveal Animation for Major Recommendation Cards */
+@keyframes nxPixelDissolve {
+  0% {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+  38% {
+    opacity: 0.92;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+.nx-pixel-cell {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  animation: nxPixelDissolve 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity, transform;
+}
+
+.nx-pixel-cell--base {
+  background: rgba(37, 99, 235, 0.85);
+}
+
+.nx-pixel-cell--mid {
+  background: rgba(56, 189, 248, 0.82);
+}
+
+.nx-pixel-cell--accent {
+  background: rgba(96, 165, 250, 0.95);
+}
+
+html.light .nx-pixel-cell--base {
+  background: rgba(37, 99, 235, 0.72);
+}
+
+html.light .nx-pixel-cell--mid {
+  background: rgba(140, 82, 32, 0.68);
+}
+
+html.light .nx-pixel-cell--accent {
+  background: rgba(59, 130, 246, 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-shutter {
+    transition: none !important;
+  }
+  .nx-pixel-cell {
+    animation: none !important;
+    opacity: 0 !important;
+  }
 }
 
 .pt-shutter.is-closed {
@@ -599,29 +731,279 @@ html.dark [class*="border-white/"] {
 
 
 /* =========================================================================
-   LIGHT MODE PURE #FFFFFF ENFORCEMENT (TOP SPECIFICITY)
-   Ensures textareas, input fields, selects, and card containers in Light Mode
-   render with pure #FFFFFF background and crisp contrast.
+   WARM CREAM – LIGHT BROWN LIGHT MODE SEMANTIC SURFACE & TEXT OVERRIDES
+   High-contrast warm linen (#F6EFE2 / #FDFBF7 / #EFE5D4) & espresso ink (#2B2118)
    ========================================================================= */
-html.light textarea,
-html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-html.light select,
+html.light [class*="bg-[#0"],
+html.light [class*="bg-slate-950"] {
+  background-color: #F6EFE2 !important;
+  color: #2B2118;
+  border-color: #D8C8B0;
+}
+
+html.light header,
+html.light [class*="bg-[#1"],
+html.light [class*="bg-[#20"],
+html.light [class*="bg-[#23"],
+html.light [class*="bg-slate-900"],
+html.light [class*="bg-slate-800"],
 html.light details,
 html.light details[open],
-html.light .bg-\[\#141923\],
-html.light .bg-\[\#0A0D14\],
-html.light .bg-\[\#0E1117\],
-html.light [class*="bg-[#141923]"],
-html.light [class*="bg-[#0A0D14]"],
-html.light [class*="bg-[#0E1117]"] {
-  background-color: #000000 !important; /* Invert filter maps #000000 to pure #FFFFFF */
-  color: #FFFFFF !important;             /* Invert filter maps #FFFFFF to pure #000000 text */
-  border-color: rgba(255, 255, 255, 0.22) !important; /* Invert filter maps to clean subtle border */
+html.light textarea,
+html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.light select {
+  background-color: #FDFBF7 !important;
+  color: #2B2118 !important;
+  border-color: #8C7A64 !important;
+}
+
+html.light [class*="bg-gradient-to-"][class*="from-[#0"],
+html.light [class*="bg-gradient-to-"][class*="from-[#1"],
+html.light [class*="bg-gradient-to-"][class*="from-slate-9"],
+html.light [class*="bg-gradient-to-"][class*="from-slate-8"],
+html.light [class*="bg-gradient-to-"][class*="from-blue-950"],
+html.light [class*="bg-gradient-to-"][class*="from-indigo-950"],
+html.light [class*="bg-gradient-to-"][class*="from-emerald-950"],
+html.light [class*="bg-gradient-to-"][class*="from-cyan-950"],
+html.light [class*="bg-gradient-to-"][class*="from-purple-950"] {
+  background-image: none !important;
+  background-color: #F2E9DA !important;
+  color: #2B2118 !important;
+  border-color: #CBB69A !important;
+}
+
+html.light [class*="bg-blue-950"],
+html.light [class*="bg-blue-900"] {
+  background-color: #EFE5D4 !important;
+  color: #5E3A18 !important;
+  border-color: #CBB69A !important;
+}
+
+html.light [class*="bg-cyan-950"],
+html.light [class*="bg-cyan-900"],
+html.light [class*="bg-teal-950"] {
+  background-color: #ECF6F5 !important;
+  color: #0F5E62 !important;
+  border-color: #9ED0D3 !important;
+}
+
+html.light [class*="bg-emerald-950"],
+html.light [class*="bg-emerald-900"] {
+  background-color: #EDF6EF !important;
+  color: #165B33 !important;
+  border-color: #A6D4B6 !important;
+}
+
+html.light [class*="bg-amber-950"],
+html.light [class*="bg-amber-900"] {
+  background-color: #FBF1DF !important;
+  color: #7A4310 !important;
+  border-color: #DFC08E !important;
+}
+
+html.light [class*="bg-rose-950"],
+html.light [class*="bg-red-950"],
+html.light [class*="bg-red-900"] {
+  background-color: #FBECEF !important;
+  color: #8E1B32 !important;
+  border-color: #E3AFB9 !important;
+}
+
+html.light [class*="bg-indigo-950"],
+html.light [class*="bg-purple-950"],
+html.light [class*="bg-violet-950"] {
+  background-color: #F3EFFA !important;
+  color: #4D2C87 !important;
+  border-color: #CBC0E6 !important;
+}
+
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+  animation: none !important;
+}
+
+html.light [class*="bg-sky-950"],
+html.light [class*="bg-sky-900"] {
+  background-color: #EBF4FA !important;
+  color: #0C4A6E !important;
+  border-color: #9BC4DF !important;
+}
+
+html.light [class*="bg-[#C6F135]"]:not([class*="hover:bg-[#C6F135]"]) {
+  background-color: #8C5220 !important;
+  color: #FFFFFF !important;
+  border-color: #6F3F16 !important;
+}
+
+html.light [class*="text-[#C6F135]"] {
+  color: #6F3F16 !important;
+}
+
+html.light .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-red-6"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]),
+html.light [class*="text-slate-100"],
+html.light [class*="text-[#EAEAE3]"],
+html.light [class*="text-[#ECEEF2]"],
+html.light [class*="text-[#F1F3F7]"],
+html.light [class*="text-[#F3F4F6]"] {
+  color: #2B2118 !important;
+}
+
+/* Preserve pure white text on children nested inside solid dark/accent buttons in Light Mode */
+html.light [class*="bg-blue-6"] .text-white,
+html.light [class*="bg-blue-7"] .text-white,
+html.light [class*="bg-[#2563EB]"] .text-white,
+html.light [class*="bg-emerald-6"] .text-white,
+html.light [class*="bg-emerald-7"] .text-white,
+html.light [class*="bg-cyan-6"] .text-white,
+html.light [class*="bg-rose-6"] .text-white,
+html.light [class*="bg-red-6"] .text-white,
+html.light [class*="bg-indigo-6"] .text-white,
+html.light [class*="bg-purple-6"] .text-white,
+html.light [class*="bg-[#1E3A5F]"] .text-white {
+  color: #FFFFFF !important;
+}
+
+/* Override translucent accent tints (bg-*-600/15, /20, /25, /30) so Light Mode never puts #FFFFFF text on pale tints */
+html.light [class*="bg-blue-600/"].text-white,
+html.light [class*="bg-blue-600/"] .text-white,
+html.light [class*="bg-blue-700/"].text-white,
+html.light [class*="bg-blue-700/"] .text-white,
+html.light [class*="bg-emerald-600/"].text-white,
+html.light [class*="bg-emerald-600/"] .text-white,
+html.light [class*="bg-cyan-600/"].text-white,
+html.light [class*="bg-cyan-600/"] .text-white,
+html.light [class*="bg-rose-600/"].text-white,
+html.light [class*="bg-rose-600/"] .text-white,
+html.light [class*="bg-red-600/"].text-white,
+html.light [class*="bg-red-600/"] .text-white,
+html.light [class*="bg-amber-600/"].text-white,
+html.light [class*="bg-amber-600/"] .text-white,
+html.light [class*="bg-indigo-600/"].text-white,
+html.light [class*="bg-indigo-600/"] .text-white,
+html.light [class*="bg-purple-600/"].text-white,
+html.light [class*="bg-purple-600/"] .text-white {
+  color: #1E3A5F !important;
+}
+
+html.light [class*="text-slate-200"],
+html.light [class*="text-slate-300"],
+html.light [class*="text-[#D8DFEB]"],
+html.light [class*="text-[#D1D5DB]"],
+html.light [class*="text-zinc-200"],
+html.light [class*="text-zinc-300"] {
+  color: #3E2F23 !important;
+}
+
+html.light [class*="text-slate-400"],
+html.light [class*="text-slate-500"],
+html.light [class*="text-zinc-400"],
+html.light [class*="text-zinc-500"],
+html.light [class*="text-[#8E9BAE]"],
+html.light [class*="text-[#94A3B8]"],
+html.light [class*="text-[#888888]"],
+html.light [class*="text-[#777777]"],
+html.light [class*="text-[#8892A4]"] {
+  color: #5C4F42 !important;
+}
+
+html.light [class*="text-blue-100"],
+html.light [class*="text-blue-200"],
+html.light [class*="text-blue-300"],
+html.light [class*="text-blue-400"],
+html.light [class*="text-[#60A5FA]"] {
+  color: #1E3A5F !important;
+}
+
+html.light [class*="text-cyan-100"],
+html.light [class*="text-cyan-200"],
+html.light [class*="text-cyan-300"],
+html.light [class*="text-cyan-400"],
+html.light [class*="text-sky-100"],
+html.light [class*="text-sky-200"],
+html.light [class*="text-sky-300"],
+html.light [class*="text-sky-400"] {
+  color: #0E666B !important;
+}
+
+html.light [class*="text-emerald-100"],
+html.light [class*="text-emerald-200"],
+html.light [class*="text-emerald-300"],
+html.light [class*="text-emerald-400"] {
+  color: #166534 !important;
+}
+
+html.light [class*="text-amber-100"],
+html.light [class*="text-amber-200"],
+html.light [class*="text-amber-300"],
+html.light [class*="text-amber-400"] {
+  color: #78350F !important;
+}
+
+html.light [class*="text-rose-100"],
+html.light [class*="text-rose-200"],
+html.light [class*="text-rose-300"],
+html.light [class*="text-rose-400"],
+html.light [class*="text-red-100"],
+html.light [class*="text-red-200"],
+html.light [class*="text-red-300"],
+html.light [class*="text-red-400"] {
+  color: #9F1239 !important;
+}
+
+html.light [class*="text-indigo-100"],
+html.light [class*="text-indigo-200"],
+html.light [class*="text-indigo-300"],
+html.light [class*="text-indigo-400"],
+html.light [class*="text-purple-100"],
+html.light [class*="text-purple-200"],
+html.light [class*="text-purple-300"],
+html.light [class*="text-purple-400"],
+html.light [class*="text-violet-200"],
+html.light [class*="text-violet-300"] {
+  color: #5B21B6 !important;
+}
+
+html.light [class*="border-slate-800"],
+html.light [class*="border-slate-700"],
+html.light [class*="border-[#262630]"],
+html.light [class*="border-[#1F2433]"],
+html.light [class*="border-[#1D2230]"] {
+  border-color: #8C7A64 !important;
 }
 
 html.light textarea::placeholder,
 html.light input::placeholder {
-  color: rgba(255, 255, 255, 0.55) !important; /* Inverts to crisp medium-gray placeholder */
+  color: #5C4F42 !important;
+}
+
+html.light .nexora-gmail-sidebar {
+  background-color: #EFE5D4 !important;
+  border-color: #D8C8B0 !important;
+}
+
+html.light .nexora-gmail-sidebar nav button {
+  color: #3E2F23 !important;
+}
+
+html.light .nexora-gmail-sidebar nav button:hover {
+  background-color: #E6D8C2 !important;
+  color: #2B2118 !important;
+}
+
+html.light .nexora-gmail-sidebar nav button[aria-current="page"] {
+  background-color: #E2D0B6 !important;
+  color: #6F3F16 !important;
+  border-color: #C7AD8B !important;
+}
+
+html.light :not(.fixed)[class*="bg-black/30"],
+html.light :not(.fixed)[class*="bg-black/40"],
+html.light :not(.fixed)[class*="bg-black/50"],
+html.light :not(.fixed)[class*="bg-black/60"] {
+  background-color: #EFE5D4 !important;
+  color: #2B2118 !important;
+  border-color: #D8C8B0 !important;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -632,82 +1014,185 @@ html.light input::placeholder {
   scrollbar-width: none;
 }
 
-/* Advisor option cards sit on a subtle drafting-board surface. */
-.career-flow .advisor-card-board {
-  position: relative;
-  isolation: isolate;
-  perspective: 900px;
-  padding: 1rem;
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 1.5rem;
-  background-color: rgba(7, 11, 19, 0.72);
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 22px 22px;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035), 0 16px 40px rgba(0, 0, 0, 0.18);
+/* =========================================================================
+   CAMPUS MAP (LEAFLET) — LIGHT & DARK THEME PARITY
+   ========================================================================= */
+.nx-leaflet-container {
+  background-color: #0d1119 !important;
+  font-family: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
 }
 
-.career-flow .advisor-choice-card {
-  position: relative;
-  z-index: 0;
-  transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
-  transform-origin: center bottom;
-  transition:
-    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 220ms ease,
-    border-color 180ms ease,
-    background-color 180ms ease;
-  backface-visibility: hidden;
+.nx-leaflet-dark-tiles .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(188deg) brightness(0.88) contrast(0.92) saturate(0.75);
 }
 
-.career-flow .advisor-choice-card:nth-child(odd) {
-  transform: rotateZ(-0.35deg);
-}
-
-.career-flow .advisor-choice-card:nth-child(even) {
-  transform: rotateZ(0.35deg);
-}
-
-.career-flow .advisor-choice-card:hover,
-.career-flow .advisor-choice-card:focus-visible {
-  z-index: 2;
-  transform: translate3d(0, -7px, 18px) rotateX(2deg) rotateZ(-0.6deg) scale(1.015);
-  box-shadow: 0 20px 34px rgba(0, 0, 0, 0.42), 0 5px 12px rgba(0, 0, 0, 0.24);
-}
-
-.career-flow .advisor-choice-card:nth-child(even):hover,
-.career-flow .advisor-choice-card:nth-child(even):focus-visible {
-  transform: translate3d(0, -7px, 18px) rotateX(2deg) rotateZ(0.6deg) scale(1.015);
-}
-
-.career-flow .advisor-choice-card:active {
-  transform: translate3d(0, 2px, 0) rotateX(-1deg) scale(0.99);
-  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.28), 0 2px 5px rgba(0, 0, 0, 0.2);
-  transition-duration: 90ms;
-}
-
-@media (max-width: 640px) {
-  .career-flow .advisor-card-board {
-    padding: 0.75rem;
+@keyframes nx-arrival-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.85;
   }
-
-  .career-flow .advisor-choice-card:hover,
-  .career-flow .advisor-choice-card:focus-visible,
-  .career-flow .advisor-choice-card:nth-child(even):hover,
-  .career-flow .advisor-choice-card:nth-child(even):focus-visible {
-    transform: translate3d(0, -4px, 0) scale(1.01);
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
   }
+}
+
+.nx-map-arrival-ring {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+}
+
+.nx-map-arrival-ring::before,
+.nx-map-arrival-ring::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 2px solid #2563eb;
+  animation: nx-arrival-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nx-map-arrival-ring::after {
+  animation-delay: 110ms;
+  border-color: #9a551c;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .career-flow .advisor-choice-card,
-  .career-flow .advisor-choice-card:nth-child(odd),
-  .career-flow .advisor-choice-card:nth-child(even),
-  .career-flow .advisor-choice-card:hover,
-  .career-flow .advisor-choice-card:focus-visible,
-  .career-flow .advisor-choice-card:active {
-    transform: none;
-    transition: none;
+  .nx-map-arrival-ring::before,
+  .nx-map-arrival-ring::after {
+    animation: none;
+    opacity: 0;
   }
+}
+
+html.light .nx-leaflet-container {
+  background-color: #efe7d8 !important;
+}
+
+.nx-map-popup .leaflet-popup-content-wrapper {
+  background-color: #141822;
+  color: #f3f4f6;
+  border: 1px solid #2b3448;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  padding: 2px;
+}
+
+.nx-map-popup .leaflet-popup-tip {
+  background-color: #141822;
+  border: 1px solid #2b3448;
+}
+
+.nx-map-popup .leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  top: 8px !important;
+  right: 8px !important;
+}
+
+html.light .nx-map-popup .leaflet-popup-content-wrapper {
+  background-color: #fffefb;
+  color: #1f1a15;
+  border: 1px solid #d8c8b0;
+  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.14);
+}
+
+html.light .nx-map-popup .leaflet-popup-tip {
+  background-color: #fffefb;
+  border: 1px solid #d8c8b0;
+}
+
+html.light .nx-map-popup .leaflet-popup-close-button {
+  color: #5c4f42 !important;
+}
+
+.nx-leaflet-container .leaflet-control-zoom a {
+  background-color: #141822 !important;
+  color: #e2e8f0 !important;
+  border-color: #2b3448 !important;
+}
+
+.nx-leaflet-container .leaflet-control-zoom a:hover {
+  background-color: #1e293b !important;
+}
+
+html.light .nx-leaflet-container .leaflet-control-zoom a {
+  background-color: #fffefb !important;
+  color: #1f1a15 !important;
+  border-color: #d8c8b0 !important;
+}
+
+html.light .nx-leaflet-container .leaflet-control-zoom a:hover {
+  background-color: #f4ede0 !important;
+}
+
+.nx-leaflet-container .leaflet-control-attribution {
+  background: rgba(16, 18, 22, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+
+html.light .nx-leaflet-container .leaflet-control-attribution {
+  background: rgba(255, 254, 251, 0.85) !important;
+  color: #5c4f42 !important;
+}
+
+.nx-cluster-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  color: #ffffff;
+  background: rgba(37, 99, 235, 0.92);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.4);
+  transition: transform 0.16s var(--ease-out);
+}
+
+.nx-cluster-badge:hover {
+  transform: scale(1.08);
+}
+
+.nx-sovereignty-label {
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+html.light .nx-sovereignty-label {
+  background: rgba(255, 254, 251, 0.92);
+  color: #1e3a5f;
+  border-color: rgba(30, 58, 95, 0.35);
+}
+
+.nx-island-label {
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 9999px;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html.light .nx-island-label {
+  background: rgba(255, 254, 251, 0.88);
+  color: #1e3a5f;
+  border-color: rgba(30, 58, 95, 0.25);
 }

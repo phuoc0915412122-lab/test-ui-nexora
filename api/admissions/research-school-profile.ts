@@ -25,8 +25,7 @@ function getInstitutionsList(): unknown[] {
     return auditedInstitutionsJson;
   }
   const candidates = [
-    path.join(process.cwd(), 'src/data/audited_dist/02_institutions.json'),
-    path.resolve(process.cwd(), 'NX/src/data/audited_dist/02_institutions.json')
+    path.join(process.cwd(), 'src/data/audited_dist/02_institutions.json')
   ];
   for (const filePath of candidates) {
     if (fs.existsSync(filePath)) {
@@ -42,6 +41,10 @@ export default async function handler(req: ApiReq, res: ApiRes) {
   }
 
   try {
+    const rawSize = typeof req.body === 'string' ? req.body.length : JSON.stringify(req.body || '').length;
+    if (rawSize > 100_000) {
+      return res.status(413).json({ success: false, error: 'Payload quá lớn (tối đa 100KB).' });
+    }
     const body = typeof req.body === 'string'
       ? (() => { try { return JSON.parse(req.body); } catch { return {}; } })()
       : (req.body || {});

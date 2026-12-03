@@ -1,6 +1,6 @@
 {
-  "name": "Remix Remix Remix Remix NEXORA — Career \u0026 Education Navigator",
-  "description": "",
+  "name": "NX NEXORA — Hệ Thống Cố Vấn Hướng Nghiệp & Tuyển Sinh Đại Học",
+  "description": "Nền tảng cố vấn hướng nghiệp khoa học và đối chiếu dữ liệu tuyển sinh 300 trường đại học Việt Nam.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

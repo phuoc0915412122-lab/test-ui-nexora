@@ -107,9 +107,9 @@ export function retrieveRelevantWebData(
     if (matchedSchools.length >= 4) break;
   }
 
-  // 2. Xác định tổ hợp mục tiêu hợp lệ (hỗ trợ cả CA1-CA4, K01, X01-X99)
+  // 2. Xác định tổ hợp mục tiêu hợp lệ (hỗ trợ đầy đủ 350 mã: A-Y, DD0-DD2, DH1-DH5, K00-K02, CA1-CA4, Q00)
   const rawComboTokens = Array.from(
-    combinedRaw.matchAll(/\b([ABCDHMNTRSVX][0-9]{2}|CA[1-4]|K01|DD2)\b/gi)
+    combinedRaw.matchAll(/\b([ABCDHKMNQRSTVXY][0-9]{2}|CA[1-4]|DD[0-2]|DH[1-5])\b/gi)
   ).map((m) => m[1].toUpperCase());
   const targetCombos = Array.from(new Set(rawComboTokens.filter((c) => VALID_COMBO_SET.has(c))));
   const primaryCombo = targetCombos[0] || null;
@@ -216,7 +216,9 @@ export function retrieveRelevantWebData(
   }
 
   if (matchedSchools.length === 0 && matchedMajors.length === 0 && !primaryCombo) {
-    lines.push('• CSDL đối soát gồm 300 trường ĐH/Học viện, 204 tổ hợp và 4.266 bản ghi điểm chuẩn 2026 theo Thông tư 06/2026/TT-BGDĐT (tối đa 15 nguyện vọng).');
+    lines.push(
+      `• CSDL đối soát gồm ${AUDITED_INSTITUTIONS_300.length} trường ĐH/Học viện, ${VERIFIED_COMBINATIONS_219.length} tổ hợp (${VERIFIED_COMBINATIONS_219.length - 5} chuẩn Bộ GD&ĐT + 5 mã bài thi riêng CA1–CA4 & Q00) và ${AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} bản ghi điểm chuẩn theo Thông tư 06/2026/TT-BGDĐT (tối đa 15 nguyện vọng).`
+    );
   }
 
   lines.push('=== HẾT DỮ LIỆU ĐỐI SOÁT ===');

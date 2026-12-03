@@ -258,10 +258,19 @@ class SoundEffectsEngine {
 // Resilient Proxy: ensures any missing sound method fails gracefully without throwing
 const rawEngine = new SoundEffectsEngine();
 export const sfx: SoundEffectsEngine & Record<string, any> = new Proxy(rawEngine, {
-  get(target: any, prop: string | symbol, receiver: any) {
+  get(target: any, prop: string | symbol) {
     if (prop in target) {
       const val = target[prop];
-      return typeof val === 'function' ? val.bind(target) : val;
+      if (typeof val === 'function') {
+        return (...args: any[]) => {
+          try {
+            return val.apply(target, args);
+          } catch {
+            return undefined;
+          }
+        };
+      }
+      return val;
     }
     return () => {};
   }

@@ -1,154 +1,271 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 
 interface CompileIntroPreloaderProps {
   onComplete?: () => void;
   forceShow?: boolean;
 }
 
+function isMainHomeRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  const rawPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const isRootPath = rawPath === '' || rawPath === '/index.html';
+  return isRootPath && (rawHash === '' || rawHash === 'home');
+}
+
+function isReducedMotionPreferred(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+const INTRO_SESSION_STORAGE_KEY = 'nexora_intro_seen_v1';
+
+function hasSeenIntroThisSession(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_SESSION_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeenThisSession(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(INTRO_SESSION_STORAGE_KEY, '1');
+  } catch {
+    // ignore private mode storage errors
+  }
+}
+
 /**
- * Pier Gorelli Authentic Compile Intro Preloader
- * 3-Phase Animation:
- * Nhịp 1 (0s -> 1.2s): Vẽ nét chữ P và G bằng pathLength="1" & stroke-dashoffset từ 1 về 0 + đếm số 0% -> 100%
- * Nhịp 2 (1.2s -> 2.1s): Kéo màn trập mở trang với clip-path: inset(0 0 100% 0) cubic-bezier(0.77, 0, 0.175, 1)
- * Nhịp 3 (1.8s -> 2.8s): Wireframe Hero reveal
+ * Session-Gated Showreel Video Intro Preloader
+ * - Plays /nexora-showreel.mp4 once per browser session on the main/home route
+ *   (or whenever explicitly replayed via forceShow=true).
+ * - Deep routes (e.g. #/to-hop, #/truong, #/truong/BKA) and prefers-reduced-motion skip automatically.
  */
-export const CompileIntroPreloader: React.FC<CompileIntroPreloaderProps> = ({ 
+export const CompileIntroPreloader: React.FC<CompileIntroPreloaderProps> = ({
   onComplete,
-  forceShow = false 
+  forceShow = false
 }) => {
-  const [percent, setPercent] = useState(0);
-  const [isLifting, setIsLifting] = useState(false);
-  const [isHidden, setIsHidden] = useState(!forceShow);
+  const [isHidden, setIsHidden] = useState<boolean>(
+    () => !(forceShow || (isMainHomeRoute() && !isReducedMotionPreferred() && !hasSeenIntroThisSession()))
+  );
+  const [isLifting, setIsLifting] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const [progress, setProgress] = useState<number>(0);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const liftedRef = useRef<boolean>(false);
+  const liftTimerRef = useRef<number | null>(null);
+  const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
-    // Non-blocking fast entry by default unless user explicitly replays intro (forceShow=true)
-    if (!forceShow) {
-      setIsHidden(true);
-      if (onComplete) onComplete();
-      return;
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+
+  const applyPlaybackSpeed = useCallback((vid: HTMLVideoElement | null) => {
+    if (!vid) return;
+    try {
+      vid.defaultPlaybackRate = 2.0;
+      vid.playbackRate = 2.0;
+    } catch {}
+  }, []);
+
+  const triggerLift = useCallback(() => {
+    if (liftedRef.current) return;
+    liftedRef.current = true;
+    markIntroSeenThisSession();
+    const vid = videoRef.current;
+    if (vid) {
+      try {
+        vid.pause();
+      } catch {}
     }
+    setIsLifting(true);
+    if (liftTimerRef.current) window.clearTimeout(liftTimerRef.current);
+    liftTimerRef.current = window.setTimeout(() => {
+      setIsHidden(true);
+      onCompleteRef.current?.();
+    }, 340);
+  }, []);
 
-    setIsHidden(false);
-    setIsLifting(false);
-    setPercent(0);
+  // Re-open if forceShow toggles to true
+  useEffect(() => {
+    if (forceShow) {
+      liftedRef.current = false;
+      setIsLifting(false);
+      setProgress(0);
+      setIsHidden(false);
+    }
+  }, [forceShow]);
 
-    // Count up 0% -> 100% within 1100ms
-    const startTimestamp = performance.now();
-    const duration = 1100;
+  // If mounted on a deep route without forceShow, notify completion immediately
+  useEffect(() => {
+    if (isHidden) {
+      onCompleteRef.current?.();
+    }
+  }, []);
 
-    const frameId = requestAnimationFrame(function updateCounter(now) {
-      const elapsed = now - startTimestamp;
-      const progress = Math.min(1, elapsed / duration);
-      // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const currentVal = Math.round(eased * 100);
-      setPercent(currentVal);
+  // Drive playback, keyboard skip, and safety fallback while visible
+  useEffect(() => {
+    if (isHidden) return;
 
-      if (progress < 1) {
-        requestAnimationFrame(updateCounter);
-      } else {
-        // At 1.2s trigger lift
-        setTimeout(() => {
-          setIsLifting(true);
-          sessionStorage.setItem('pier_gorelli_intro_seen', 'true');
-          // Complete after lift transition (0.9s)
-          setTimeout(() => {
-            setIsHidden(true);
-            if (onComplete) onComplete();
-          }, 950);
-        }, 150);
+    liftedRef.current = false;
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      vid.muted = isMuted;
+      applyPlaybackSpeed(vid);
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Ensure muted retry if unmuted playback was blocked
+          vid.muted = true;
+          setIsMuted(true);
+          applyPlaybackSpeed(vid);
+          vid.play().catch(() => {});
+        });
       }
-    });
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ') {
-        setIsLifting(true);
-        setTimeout(() => {
-          setIsHidden(true);
-          sessionStorage.setItem('pier_gorelli_intro_seen', 'true');
-          if (onComplete) onComplete();
-        }, 300);
+        e.preventDefault();
+        triggerLift();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
 
+    // Safety fallback at 2x speed: if video stalls after 1.8s or exceeds 9s, lift cleanly
+    const stallTimer = window.setTimeout(() => {
+      const current = videoRef.current;
+      if (current && current.currentTime < 0.05 && current.readyState < 2) {
+        triggerLift();
+      }
+    }, 1800);
+
+    const maxDurationTimer = window.setTimeout(() => {
+      triggerLift();
+    }, 9000);
+
     return () => {
-      cancelAnimationFrame(frameId);
       window.removeEventListener('keydown', handleKeyDown);
+      window.clearTimeout(stallTimer);
+      window.clearTimeout(maxDurationTimer);
     };
-  }, [forceShow, onComplete]);
+  }, [isHidden, triggerLift, applyPlaybackSpeed]);
+
+  useEffect(() => {
+    return () => {
+      if (liftTimerRef.current) window.clearTimeout(liftTimerRef.current);
+    };
+  }, []);
+
+  const toggleMute = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
 
   if (isHidden) return null;
 
   return (
-    <div 
-      className={`preloader ${isLifting ? 'is-lifting' : ''}`}
-      data-preloader
-      aria-hidden="true"
-      onClick={() => {
-        setIsLifting(true);
-        setTimeout(() => {
-          setIsHidden(true);
-          if (onComplete) onComplete();
-        }, 400);
+    <div
+      data-showreel-intro="true"
+      className={`fixed inset-0 z-[99999999] bg-[#07080B] overflow-hidden flex items-center justify-center transition-[clip-path] duration-300 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+        isLifting ? 'pointer-events-none' : 'pointer-events-auto'
+      }`}
+      style={{
+        clipPath: isLifting ? 'inset(0 0 100% 0)' : 'inset(0 0 0% 0)',
+        willChange: 'clip-path'
       }}
+      role="dialog"
+      aria-label="NEXORA Showreel Intro"
     >
-      {/* Top Meta Header Note */}
-      <div className="preloader__meta note">
-        <span>Plotting nexora.vn / admission-navigator</span>
-        <span>rev. 2026.NXR</span>
-      </div>
+      <video
+        ref={videoRef}
+        src="/nexora-showreel.mp4"
+        autoPlay
+        muted={isMuted}
+        playsInline
+        preload="auto"
+        onLoadedMetadata={(e) => applyPlaybackSpeed(e.currentTarget)}
+        onCanPlay={(e) => applyPlaybackSpeed(e.currentTarget)}
+        onPlay={(e) => applyPlaybackSpeed(e.currentTarget)}
+        onTimeUpdate={(e) => {
+          const v = e.currentTarget;
+          if (v.duration && Number.isFinite(v.duration)) {
+            setProgress(Math.min(100, Math.max(0, (v.currentTime / v.duration) * 100)));
+          }
+        }}
+        onEnded={triggerLift}
+        onError={triggerLift}
+        className="w-full h-full object-cover sm:object-contain bg-[#101216]"
+      />
 
-      {/* Center Authentic Monogram SVG Logo: N X R */}
-      <div className="flex flex-col items-center justify-center my-auto">
-        <svg 
-          className="monogram preloader__mark is-plotting w-32 sm:w-44 h-auto" 
-          viewBox="0 0 102 40" 
-          role="img" 
-          aria-label="NEXORA NXR Monogram"
-        >
-          {/* Stroke N */}
-          <path 
-            className="monogram__n" 
-            d="M6 35V5 L26 35 V5" 
-            pathLength="1"
-          />
-          {/* Stroke X */}
-          <path 
-            className="monogram__x" 
-            d="M36 5 L56 35 M56 5 L36 35" 
-            pathLength="1"
-          />
-          {/* Stroke R */}
-          <path 
-            className="monogram__r" 
-            d="M66 35V5 H78 a 7.5 7.5 0 0 1 0 15 H66 M73 20 L85 35" 
-            pathLength="1"
-          />
-          {/* Dot in Neon Accent */}
-          <circle 
-            className="monogram__dot" 
-            cx="93" 
-            cy="34" 
-            r="2.8"
-          />
-        </svg>
-
-        {/* Technical subtitle */}
-        <div className="text-xs font-mono font-bold tracking-widest text-[#C6F135] uppercase mt-4">
-          NEXORA &middot; NXR ENGINE
+      {/* Crisp Editorial Overlay for Mobile & Desktop Legibility */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-20 p-5 sm:p-7 flex items-center justify-between bg-gradient-to-b from-[#101216]/90 via-[#101216]/45 to-transparent">
+        <div className="space-y-0.5">
+          <div className="text-xs font-mono font-bold tracking-widest text-blue-300 uppercase">
+            NEXORA · 2027
+          </div>
+          <div className="text-sm sm:text-base font-semibold text-white">
+            Hướng Nghiệp &amp; Đối Chiếu 300 Đại Học
+          </div>
         </div>
-        <div className="text-[10px] font-mono tracking-widest text-[#777777] uppercase mt-1">
-          ADMISSIONS AUDIT &middot; 300 UNIVERSITIES &middot; TT 06/2026
-        </div>
-      </div>
-
-      {/* Bottom Meta Footer Note & Counter */}
-      <div className="preloader__meta note flex items-center justify-between">
-        <span className="text-[#555555]">Human + machine</span>
-        <span className="preloader__count text-base font-bold text-[#0C0D0E]">
-          {percent}%
+        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15 tabular-nums">
+          {Math.round(progress)}%
         </span>
+      </div>
+
+      {/* Minimal Bottom-Right Controls (Safe-area aware on iOS Safari) */}
+      <div className="fixed bottom-0 inset-x-0 px-5 sm:px-7 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex items-center justify-between gap-2 font-mono text-xs bg-gradient-to-t from-[#101216]/95 via-[#101216]/60 to-transparent">
+        <span className="text-[11px] text-slate-300 font-sans">
+          Hệ thống cố vấn chọn ngành chuẩn TT06/2026
+        </span>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleMute}
+            className="min-h-[40px] px-3.5 py-2 rounded-full bg-[#161920]/95 hover:bg-[#1E232E] border border-white/25 text-[#F3F4F6] flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            {isMuted ? (
+              <>
+                <VolumeX className="w-4 h-4 text-[#60A5FA]" />
+                <span>Bật âm thanh</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="w-4 h-4 text-[#60A5FA]" />
+                <span>Tắt âm thanh</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={triggerLift}
+            className="min-h-[40px] px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-bold tracking-wide transition-colors cursor-pointer"
+          >
+            Bỏ qua →
+          </button>
+        </div>
+      </div>
+
+      {/* Subtle 2px Accent Progress Bar */}
+      <div className="fixed bottom-0 left-0 right-0 h-[2px] bg-white/10 z-20 pointer-events-none">
+        <div
+          className="h-full bg-[#3B82F6] transition-[width] duration-100 ease-linear"
+          style={{ width: `${progress}%` }}
+        />
       </div>
     </div>
   );

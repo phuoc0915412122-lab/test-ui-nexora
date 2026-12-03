@@ -35,7 +35,7 @@ You are an autonomous AI engineering and project assistant operating with a pers
 
 ## 2. Core Domain Modules
 1. **Assessment Engine (`/app/(assessment)/` or `/src/services/assessment/`)**: Multi-step psychometric tests (Holland RIASEC, MBTI, Big Five, Ikigai) with client-side progress persistence and server-side scoring.
-2. **Career & Major Explorer (`/app/careers/`, `/app/universities/` or `/src/components/`)**: Filterable, SEO-optimized pages detailing job market trends, salary ranges, required competencies, and university admission pathways in Vietnam (300 audited universities, 219 combinations).
+2. **Career & Major Explorer (`/app/careers/`, `/app/universities/` or `/src/components/`)**: Filterable, SEO-optimized pages detailing job market trends, salary ranges, required competencies, and university admission pathways in Vietnam (300 audited universities, 350 verified combinations: 345 MOET + 5 special exams CA1–CA4 & Q00).
 3. **AI Career Counselor & Roadmap Generator (`/app/advisor/`, `/app/api/advisor/` or `/src/services/`)**: Interactive chat and structured roadmap generator grounded in the user's test scores and profile.
 
 ## 3. Mandatory Coding & Vibe-Coding Rules

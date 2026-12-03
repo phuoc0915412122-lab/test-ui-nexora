@@ -1,6 +1,6 @@
 import seedData from '../data/seed_data.json';
 import { LearnerProfile, AIAnalysisRecommendation } from '../types';
-import { VERIFIED_PROGRAMS_DATABASE } from '../data/verifiedAdmissionDatabase';
+import { VERIFIED_PROGRAMS_DATABASE, VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { retrieveRelevantWebData } from './knowledgeRetriever';
 import {
   CAREER_CATALOG,
@@ -13,7 +13,13 @@ import { correlateRiasecProfiles, correlationToSimilarityIndex } from './assessm
 import { COMBINATION_SUBJECTS_MAP } from './counselorBackend';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
-import { getRegionFromProvinceCity } from './unifiedSearchEngine';
+import { getRegionFromProvinceCity, normalizeProvinceKey, type VietnamRegion } from './unifiedSearchEngine';
+import {
+  getCampusesForInstitution,
+  resolveCampusesForLocationFilter,
+  findCampusProfileById,
+  type CampusProfileEntry
+} from '../data/campusNetworkCatalog';
 import {
   MBTI_PROFILES_CATALOG,
   CURATED_UNIVERSITY_PROGRAMS_2026,
@@ -331,7 +337,8 @@ export const checkServerAIStatus = async (): Promise<{
 }> => {
   try {
     const res = await fetch('/api/ai/counselor/status');
-    if (res.ok) {
+    const ctype = res.headers.get('content-type') || '';
+    if (res.ok && ctype.includes('application/json')) {
       const data = await res.json();
       return {
         hasServerKey: Boolean(data.hasServerKey),
@@ -353,37 +360,11 @@ export const checkServerAIStatus = async (): Promise<{
   };
 };
 
-export const fetchPacingStatus = async () => {
-  try {
-    const res = await fetch('/api/ai/pacing-status');
-    if (res.ok) return await res.json();
-  } catch {}
-  return null;
-};
+export const fetchPacingStatus = async () => null;
 
-export const updateServerPacingConfig = async (config: { requestDelayMs?: number; maxRetries?: number; defaultGroqModel?: string }) => {
-  try {
-    const res = await fetch('/api/ai/pacing-config', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(config)
-    });
-    if (res.ok) return await res.json();
-  } catch {}
-  return null;
-};
+export const updateServerPacingConfig = async (_config: { requestDelayMs?: number; maxRetries?: number; defaultGroqModel?: string }) => null;
 
-export const cancelPacingTask = async (taskId: string) => {
-  try {
-    const res = await fetch('/api/ai/pacing-cancel', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ taskId })
-    });
-    if (res.ok) return await res.json();
-  } catch {}
-  return null;
-};
+export const cancelPacingTask = async (_taskId: string) => null;
 
 /**
  * 1. BỘ PHÂN NHÁNH 6 TẦNG THÔNG MINH (SMART OMNI DECOMPOSITION ENGINE)
@@ -408,7 +389,7 @@ export function buildSmartOmniDecomposition(query: string) {
     'robotics': {
       strengths: ['Tư duy Toán – Vật lý – Cơ điện tử', 'Lập trình điều khiển nhúng & PLC', 'Giải quyết bài toán thực nghiệm'],
       combos: [
-        'Tổ hợp mũi nhọn: A00, A01, X06 (Toán-Lý-Tin), T07 (Toán-Lý-Công nghệ), K01',
+        'Tổ hợp mũi nhọn: A00, A01, X06 (Toán-Lý-Tin), X07 (Toán-Lý-Công nghệ), K01',
         'Công thức BKA: A00/A01 chuẩn Thang 30 | K01 = (Toán*3 + Văn*1 + Lý/Tin*2)/2 + ĐƯT',
         'Công thức QSB (Thang 100): 70% ĐGNL + 20% THPT + 10% Học bạ (Toán nhân 2 cả 3 thành phần)'
       ],
@@ -904,7 +885,7 @@ Bạn đang quan tâm đến ngành học nào hoặc đang băn khoăn về v�
     return `Chào bạn, mình xin chia sẻ rất thành thật và thẳng thắn với bạn thế này nhé:
 
 1. **Về câu trả lời và kết quả có phải "AI generate" không?**
-   - Khi bạn gửi câu hỏi, hệ thống gửi trực tiếp câu hỏi đến mô hình AI (Google Gemini hoặc Groq Llama) để **tạo sinh (generate) trực tiếp theo thời gian thực**, kết hợp với dữ liệu đối soát thực tế từ cơ sở dữ liệu (điểm chuẩn 300 trường đại học, 219 tổ hợp và thống kê việc làm từ 1.500 CV).
+   - Khi bạn gửi câu hỏi, hệ thống gửi trực tiếp câu hỏi đến mô hình AI (Google Gemini hoặc Groq Llama) để **tạo sinh (generate) trực tiếp theo thời gian thực**, kết hợp với dữ liệu đối soát thực tế từ cơ sở dữ liệu (điểm chuẩn 300 trường đại học, ${VERIFIED_COMBINATIONS_219.length} tổ hợp xét tuyển và thống kê việc làm từ 1.500 CV).
    - Trước đó, các câu trả lời bị dập theo khuôn mẫu cứng nhắc ("MODE SUPREME", "Ma trận đối soát", các gạch ngang dài...), khiến bạn cảm thấy nó giống như văn bản mẫu soạn sẵn và quá sặc mùi robot. Mình đã loại bỏ hoàn toàn các từ ngữ máy móc này để trò chuyện tự nhiên, gần gũi như một người cố vấn ngoài đời thật.
 
 2. **Hoạt động như một chatbot thông thường**:
@@ -963,7 +944,7 @@ Bạn dự kiến xét nhóm ngành Công an nào (An ninh, Cảnh sát, An ninh
 
   // Trích xuất điểm số (nếu người dùng hỏi kiểu "25.5 điểm", "26 điểm", "24 điểm")
   const scoreMatch = q.match(/(\d{2}(?:[.,]\d{1,2})?)\s*(?:điểm|đ\b|khối)/i) || q.match(/điểm\s*(?:khoảng|tầm|dự kiến)?\s*(\d{2}(?:[.,]\d{1,2})?)/i);
-  const comboMatch = q.match(/\b([abcdxvhmtrs][0-9]{2}|ca[1-4]|k01|dd2)\b/i);
+  const comboMatch = q.match(/\b([abcdhkmnqrstvxy][0-9]{2}|ca[1-4]|dd[0-2]|dh[1-5])\b/i);
 
   if (scoreMatch) {
     const score = parseFloat(scoreMatch[1].replace(',', '.'));
@@ -1179,45 +1160,10 @@ export interface AIChatResponse {
 
 export const runOmniAnalysis = async (query: string): Promise<any> => {
   const cleanQuery = (query || 'Em thích Toán & Vật lý, muốn chế tạo robot và xe điện').trim();
-  const customApiKey = getStoredApiKey();
-
-  try {
-    const res = await fetch('/api/ai/analyze-omni', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: cleanQuery, customApiKey: customApiKey || undefined })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.data?.branches?.length) {
-        return data.data;
-      }
-    }
-  } catch (err) {
-    console.warn('Network /api/ai/analyze-omni error, using smart local decomposition:', err);
-  }
-
   return buildSmartOmniDecomposition(cleanQuery);
 };
 
 export const runAIAnalysis = async (profile: LearnerProfile): Promise<AIAnalysisRecommendation> => {
-  const customApiKey = getStoredApiKey();
-  try {
-    const res = await fetch('/api/ai/analyze', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ profile, customApiKey: customApiKey || undefined })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data?.data?.summary) {
-        return data.data;
-      }
-    }
-  } catch (err) {
-    console.warn('Network /api/ai/analyze error, using smart local profile analysis:', err);
-  }
-
   return buildSmartProfileAnalysis(profile);
 };
 
@@ -1460,33 +1406,10 @@ export const sendAIChatMessage = async (
 - Loại hình đào tạo: ${profile.targetEducationType || 'Đại học'}`;
   }
 
-  // 0. Query Grounded Empirical Career Data & Vector KB (/api/ai/career-query)
-  let groundedData: any = null;
-  try {
-    const careerQueryRes = await fetch('/api/ai/career-query', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: lastMsg })
-    });
-    if (careerQueryRes.ok) {
-      groundedData = await careerQueryRes.json();
-    }
-  } catch (err) {
-    // Backend offline or running in standalone client mode
-  }
-
-  // If grounded data exists, enrich system prompt for Gemini / Groq with verified facts
-  if (groundedData?.reply && groundedData?.success) {
-    systemPrompt += `\n\n=== DỮ LIỆU THỰC CHỨNG TỪ HYBRID SQL & VECTOR DATABASE (DUCKDB + CHROMADB) ===
-${groundedData.reply}
-=== HẾT DỮ LIỆU THỰC CHỨNG ===
-BẮT BUỘC: Khi trả lời, hãy tham chiếu và trích dẫn trực tiếp các số liệu thống kê thực tế, tỷ lệ làm trái ngành, mức lương và điều kiện tuyển sinh trong phần dữ liệu thực chứng trên.`;
-  } else {
-    // Tự động truy xuất chính xác từ CSDL 300 trường & 4.266 bản ghi (khớp kèm hồ sơ ghim)
-    const webContext = retrieveRelevantWebData(lastMsg, options?.dossierContext);
-    if (webContext) {
-      systemPrompt += `\n\n${webContext}\nBẮT BUỘC: Chỉ trích dẫn đúng trường, ngành, tổ hợp và điểm chuẩn trong khay dữ liệu ở trên; trả lời súc tích, không lặp lại khối Hồ sơ đã lưu.`;
-    }
+  // 0. Retrieve grounded empirical context directly from verified local DB (avoids dead /api/ai/career-query 404/HTML calls)
+  const webContext = retrieveRelevantWebData(lastMsg, options?.dossierContext);
+  if (webContext) {
+    systemPrompt += `\n\n${webContext}\nBẮT BUỘC: Chỉ trích dẫn đúng trường, ngành, tổ hợp và điểm chuẩn trong khay dữ liệu ở trên; trả lời súc tích, không lặp lại khối Hồ sơ đã lưu.`;
   }
 
   // 1. Direct DeepSeek API (Client-side, runs whenever DeepSeek is chosen or has configured key without Gemini/Groq)
@@ -1537,34 +1460,9 @@ BẮT BUỘC: Khi trả lời, hãy tham chiếu và trích dẫn trực tiếp 
     }
   }
 
-  // 3. Try Backend Multi-Provider AI Gateway (/api/ai/gateway/chat)
-  try {
-    const gatewayRes = await fetch('/api/ai/gateway/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        messages,
-        provider,
-        model: selectedModel,
-        isSupremeMode: isSupreme,
-        customApiKey: geminiApiKey || groqApiKey || undefined
-      })
-    });
-    if (gatewayRes.ok) {
-      const data = await gatewayRes.json();
-      if (data?.data?.reply) {
-        return {
-          reply: data.data.reply,
-          sources: [],
-          modelUsed: `${data.data.modelUsed} (Gateway: ${data.data.poolUsed})`
-        };
-      }
-    }
-  } catch (gatewayErr) {
-    // Gateway not running or 404 on static Vercel hosting, proceed to counselor server proxy
-  }
-
-  // 3b. Try Vercel Serverless Counselor Chat (/api/ai/counselor/chat -> uses DEEPSEEK_API_KEY / DAMINFINITE / GEMINI_API_KEY on server)
+  // 3. Try Vercel Serverless Counselor Chat (/api/ai/counselor/chat -> uses DEEPSEEK_API_KEY / DAMINFINITE / GEMINI_API_KEY on server)
+  const chatController = new AbortController();
+  const chatTimer = setTimeout(() => chatController.abort(), 14000);
   try {
     const serverRes = await fetch('/api/ai/counselor/chat', {
       method: 'POST',
@@ -1577,9 +1475,12 @@ BẮT BUỘC: Khi trả lời, hãy tham chiếu và trích dẫn trực tiếp 
           combos: options.dossierContext.combo && options.dossierContext.combo !== 'Chưa xác định' ? [options.dossierContext.combo] : [],
           score: options.dossierContext.score || ''
         } : {}
-      })
+      }),
+      signal: chatController.signal
     });
-    if (serverRes.ok) {
+    clearTimeout(chatTimer);
+    const ctype = serverRes.headers.get('content-type') || '';
+    if (serverRes.ok && ctype.includes('application/json')) {
       const data = await serverRes.json();
       const replyText = data?.replyText || data?.contract?.reply;
       if (data?.success && replyText) {
@@ -1591,25 +1492,14 @@ BẮT BUỘC: Khi trả lời, hãy tham chiếu và trích dẫn trực tiếp 
       }
     }
   } catch {
+    clearTimeout(chatTimer);
     // Offline or serverless not configured, proceed to grounded/local fallback
   }
 
-  // 4. Return Direct Grounded Response from Hybrid Database (DuckDB + ChromaDB)
-  if (groundedData?.reply && groundedData?.success) {
-    return {
-      reply: groundedData.reply,
-      sources: [
-        { title: 'DuckDB Career Mismatch & Job Market Engine (1.500 CV & 1.500 Việc làm)', url: '/docs/dataset_schemas.json' },
-        { title: 'ChromaDB Admission & Labor Law Knowledge Base', url: '/data/chroma_db' }
-      ],
-      modelUsed: 'HYBRID ENGINE (DuckDB + ChromaDB RAG)'
-    };
-  }
-
-  // 5. Fallback to Local Smart Advisor Engine
+  // 4. Fallback to Local Smart Advisor Engine
   const localReply = buildSmartAdvisorReply(lastMsg, options?.dossierContext);
   const supremeNotice = !geminiApiKey && !groqApiKey && !deepseekApiKey
-    ? `\n\n*(Cần nhập API Key DeepSeek / Gemini / Groq ở nút "Cấu hình AI" nếu muốn hội thoại AI tự do; hiện đang dùng dữ liệu đối soát nội bộ.)*`
+    ? `\n\n*(Cần nhập API Key ở mục "Kết nối AI" nếu muốn hội thoại AI tự do; hiện đang dùng dữ liệu đối soát nội bộ.)*`
     : '';
 
   return {
@@ -1619,41 +1509,14 @@ BẮT BUỘC: Khi trả lời, hãy tham chiếu và trích dẫn trực tiếp 
   };
 };
 
-export const fetchGatewayMetrics = async () => {
-  try {
-    const res = await fetch('/api/ai/gateway/metrics');
-    if (res.ok) {
-      const data = await res.json();
-      return data.data;
-    }
-  } catch {}
-  return null;
-};
+export const fetchGatewayMetrics = async () => null;
 
 export const sendGroqVisionMessage = async (
   prompt: string,
-  imageInput: { imageUrl?: string; base64Data?: string }
+  _imageInput: { imageUrl?: string; base64Data?: string }
 ): Promise<string> => {
-  const apiKey = getStoredGroqKey();
-  try {
-    const res = await fetch('/api/ai/groq/vision', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        prompt,
-        ...imageInput,
-        customApiKey: apiKey || undefined
-      })
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return data.reply || '';
-    }
-    const err = await res.json();
-    throw new Error(err.error || 'Lỗi xử lý Groq Vision');
-  } catch (err: any) {
-    throw err;
-  }
+  void prompt;
+  throw new Error('Tính năng phân tích ảnh trực tiếp cần chạy với backend thị giác hoặc dùng nhập điểm/tổ hợp trực tiếp.');
 };
 
 export interface KeyFindingItem {
@@ -1744,6 +1607,13 @@ export async function requestGeminiDossierDiagnosis(params: {
   error?: string;
   modelUsed?: string;
 }> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return {
+      success: false,
+      error: 'Thiết bị đang ngoại tuyến (Offline). Đã chuyển tức thì sang bộ phân tích dự phòng cục bộ.'
+    };
+  }
+
   const apiKey = (params.customApiKey && params.customApiKey.trim()) || getStoredApiKey();
 
   // Combine scores
@@ -1754,6 +1624,12 @@ export async function requestGeminiDossierDiagnosis(params: {
     math: 'Toán học',
     literature: 'Ngữ văn',
     english: 'Tiếng Anh',
+    russian: 'Tiếng Nga (N2)',
+    french: 'Tiếng Pháp (N3)',
+    chinese: 'Tiếng Trung (N4)',
+    german: 'Tiếng Đức (N5)',
+    japanese: 'Tiếng Nhật (N6)',
+    korean: 'Tiếng Hàn (N7)',
     physics: 'Vật lý',
     chemistry: 'Hóa học',
     biology: 'Sinh học',
@@ -1761,6 +1637,7 @@ export async function requestGeminiDossierDiagnosis(params: {
     geography: 'Địa lý',
     informatics: 'Tin học',
     economicLegal: 'GDKT&PL',
+    technology: 'Công nghệ',
     apt_veMyThuat: 'Vẽ mỹ thuật (Kiến trúc)',
     apt_hinhHoa: 'Hình họa (Mỹ thuật/Thời trang)',
     apt_trangTri: 'Trang trí/Bố cục màu',
@@ -1776,6 +1653,7 @@ export async function requestGeminiDossierDiagnosis(params: {
     apt_nangKhieuDienXuat: 'Năng khiếu Diễn xuất'
   };
 
+  const optionalForeignLangKeys = new Set(['russian', 'french', 'chinese', 'german', 'japanese', 'korean']);
   const enteredList: string[] = [];
   const missingList: string[] = [];
   const seenLabels = new Set<string>();
@@ -1786,7 +1664,7 @@ export async function requestGeminiDossierDiagnosis(params: {
         enteredList.push(`${label}: ${val.toFixed(1)}đ`);
         seenLabels.add(label);
       }
-    } else if (!key.startsWith('apt_') && !seenLabels.has(label)) {
+    } else if (!key.startsWith('apt_') && !optionalForeignLangKeys.has(key) && !seenLabels.has(label)) {
       missingList.push(label);
     }
   }
@@ -2041,7 +1919,7 @@ Sử dụng cấu trúc sau:
   const gradebookContextLine = params.gradebookSummary
     ? `Tổ hợp mũi nhọn từ 2 môn tự chọn: ${params.gradebookSummary.primaryComboCode} (${params.gradebookSummary.primaryComboName}) | TB Lớp 12 tổ hợp: ${params.gradebookSummary.grade12ComboScore}/30 | Điểm thi THPT thực tế ước tính: ${params.gradebookSummary.estimatedExamRange[0]} – ${params.gradebookSummary.estimatedExamRange[1]}/30 | Môn mạnh nhất: ${params.gradebookSummary.strongestSubjects.join(', ')} | Đà tiến bộ: ${params.gradebookSummary.seniorGrowthNote}`
     : 'Nhập điểm đơn lẻ';
-  const budgetLocationLine = `Ngân sách: ${params.maxTuition ? params.maxTuition + ' triệu VNĐ/năm' : 'Chưa giới hạn'} | Địa điểm dự kiến: ${(params.selectedRegions && params.selectedRegions.length > 0) ? params.selectedRegions.join(', ') : 'Toàn quốc'}`;
+  const budgetLocationLine = `Ngân sách: ${typeof params.maxTuition === 'number' ? (params.maxTuition === 0 ? '0 triệu VNĐ/năm (Miễn học phí)' : params.maxTuition + ' triệu VNĐ/năm') : 'Chưa giới hạn'} | Địa điểm dự kiến: ${(params.selectedRegions && params.selectedRegions.length > 0) ? params.selectedRegions.join(', ') : 'Toàn quốc'}`;
 
   const userPrompt = `USER_PROFILE (BẢNG THÔNG TIN HỒ SƠ HỌC SINH TOÀN DIỆN):
 - Họ và tên học sinh: ${params.studentName || 'Học sinh'}
@@ -2094,27 +1972,52 @@ USER_REQUEST:
     const keyFindings = Array.isArray(parsed.key_findings) ? parsed.key_findings : [];
     const rawRecommendations = Array.isArray(parsed.recommendations) ? parsed.recommendations : [];
     const catalogList = ((seedData as any).majorCatalogLevelIV || []) as any[];
+    const stripOutOfCatalog = (val: string) => String(val || '').replace(/\s*\([^)]*ngoài danh mục[^)]*\)/gi, '').trim();
+    const fixCaps = (val: string) => String(val || '').replace(/(^|[\s,(/:–-])tiếng Anh\b/g, '$1Tiếng Anh');
     const recommendations = rawRecommendations.map((r: any, idx: number) => {
-      const matchingSeed = catalogList.find((c: any) =>
-        (r.id && (c.codeTT09 === r.id || c.codeTT09 === String(r.id).replace('major_', ''))) ||
-        c.name.toLowerCase() === String(r.name).toLowerCase() ||
-        String(r.name).toLowerCase().includes(c.name.toLowerCase()) ||
-        c.name.toLowerCase().includes(String(r.name).toLowerCase())
+      const cleanName = stripOutOfCatalog(r.name || '');
+      const cleanLower = cleanName.toLowerCase();
+      const rawCode = String(r.codeTT09 || '').trim();
+      const cleanId = String(r.id || '').replace('major_', '').trim();
+      const matchingSeed =
+        catalogList.find((c: any) =>
+          (rawCode && c.codeTT09 === rawCode) ||
+          (cleanId && c.codeTT09 === cleanId) ||
+          c.name.toLowerCase() === cleanLower
+        ) ||
+        catalogList.find((c: any) =>
+          cleanLower.length >= 4 &&
+          (cleanLower.includes(c.name.toLowerCase()) || c.name.toLowerCase().includes(cleanLower)) &&
+          !(cleanLower === 'toán học' && c.name.toLowerCase().includes('sư phạm'))
+        );
+      const resolvedRaw = /^\d{7}$/.test(rawCode) ? rawCode : (matchingSeed ? matchingSeed.codeTT09 : cleanId);
+      const codeTT09 = /^\d{7}$/.test(resolvedRaw) ? resolvedRaw : '7480101';
+      const rawCombos = Array.isArray(r.suitableCombos) && r.suitableCombos.length > 0
+        ? r.suitableCombos
+        : (matchingSeed?.admissionsCombos || ['A00', 'A01', 'D01']);
+      const suitableCombos: string[] = Array.from(
+        new Set<string>(rawCombos.map((c: any) => String(c || '').trim().toUpperCase()).filter(Boolean))
       );
-      const codeTT09 = r.codeTT09 || (matchingSeed ? matchingSeed.codeTT09 : String(r.id || '').replace('major_', '') || '7480101');
-      const suitableCombos = r.suitableCombos || matchingSeed?.admissionsCombos || ['A00', 'A01', 'D01'];
+      const isOfficial = /^\d{7}$/.test(codeTT09);
+      const sanitizeList = (arr: any[], fallback: string[]) => {
+        const cleaned = (Array.isArray(arr) ? arr : [])
+          .map((item: any) => fixCaps(String(item || '').trim()))
+          .filter(Boolean)
+          .filter((item: string) => !isOfficial || !/ngoài danh mục|không gán mã ngành|không gắn mã ngành/i.test(item));
+        return cleaned.length > 0 ? cleaned : fallback;
+      };
       const matchScore = typeof r.matchScore === 'number' ? r.matchScore : Math.max(80, 98 - idx * 2);
       const matchTier = r.matchTier || (idx < 3 ? 'Khuyến nghị hàng đầu' : (idx < 6 ? 'Tiềm năng cao' : 'Phù hợp tốt'));
       const riasecMatch = typeof r.riasecMatch === 'number' ? r.riasecMatch : (idx < 3 ? 92 : 86);
       const academicMatch = typeof r.academicMatch === 'number' ? r.academicMatch : (idx < 3 ? 98 : 92);
       return {
-        id: r.id || `major_${codeTT09}`,
+        id: matchingSeed?.codeTT09 ? `major_${matchingSeed.codeTT09}` : (r.id || `major_${codeTT09}`),
         type: 'major',
-        name: r.name || matchingSeed?.name || 'Ngành đào tạo',
+        name: cleanName || matchingSeed?.name || 'Ngành đào tạo',
         codeTT09,
-        reason: r.reason || 'Ngành học có độ tương thích cao với thế mạnh năng lực và định hướng của bạn.',
-        advantages: Array.isArray(r.advantages) && r.advantages.length > 0 ? r.advantages : ['Phù hợp với thế mạnh điểm số các môn đã thi'],
-        considerations: Array.isArray(r.considerations) && r.considerations.length > 0 ? r.considerations : ['Cần duy trì phong độ học tập'],
+        reason: fixCaps(r.reason || 'Ngành học có độ tương thích cao với thế mạnh năng lực và định hướng của bạn.'),
+        advantages: sanitizeList(r.advantages, ['Phù hợp với thế mạnh điểm số các môn đã thi']),
+        considerations: sanitizeList(r.considerations, ['Cần duy trì phong độ học tập']),
         evidence_status: r.evidence_status || 'verified',
         missing_information: r.missing_information || [],
         suitableCombos,
@@ -2238,7 +2141,7 @@ USER_REQUEST:
   // 2. Try the serverless admissions endpoint (uses APIKDS / DEEPSEEK_API_KEY on Vercel)
   try {
     const proxyController = new AbortController();
-    const proxyTimeout = setTimeout(() => proxyController.abort(), 38000);
+    const proxyTimeout = setTimeout(() => proxyController.abort(), 14000);
     const mergedInterests = [params.careerInterests, params.personalInterests].filter(Boolean).join('. ');
     const res = await fetch('/api/ai/counselor/analyze', {
       method: 'POST',
@@ -2258,31 +2161,67 @@ USER_REQUEST:
       signal: proxyController.signal
     });
     clearTimeout(proxyTimeout);
-    if (res.ok) {
+    const ctype = res.headers.get('content-type') || '';
+    if (res.ok && ctype.includes('application/json')) {
       const data = await res.json();
       if (data.analysis) {
         const analysis = data.analysis;
         const rawList = Array.isArray(analysis.recommendations) && analysis.recommendations.length > 0
           ? analysis.recommendations
           : (Array.isArray(analysis.recommendedMajors) ? analysis.recommendedMajors : []);
-        const normalizedProxyRecs = rawList.map((r: any, idx: number) => ({
-          id: r.id || (r.codeTT09 ? `major_${r.codeTT09}` : `major_proxy_${idx + 1}`),
-          type: 'major',
-          name: r.name || 'Ngành đào tạo',
-          codeTT09: r.codeTT09 || '',
-          reason: r.reason || r.whyFit || 'Phù hợp với định hướng và hồ sơ năng lực đã cung cấp.',
-          advantages: Array.isArray(r.advantages) && r.advantages.length > 0
-            ? r.advantages
-            : (r.evidence ? [String(r.evidence)] : ['Phù hợp với năng lực học tập thực tế']),
-          considerations: Array.isArray(r.considerations) && r.considerations.length > 0
-            ? r.considerations
-            : (r.nextStep ? [String(r.nextStep)] : ['Đối chiếu thêm đề án tuyển sinh chính thức 2026']),
-          suitableCombos: Array.isArray(r.suitableCombos) && r.suitableCombos.length > 0
+        const seedCatalog = ((seedData as any).majorCatalogLevelIV || []) as any[];
+        const cleanCatalogTag = (v: string) => String(v || '').replace(/\s*\([^)]*ngoài danh mục[^)]*\)/gi, '').trim();
+        const fixEngCaps = (v: string) => String(v || '').replace(/(^|[\s,(/:–-])tiếng Anh\b/g, '$1Tiếng Anh');
+        const normalizedProxyRecs = rawList.map((r: any, idx: number) => {
+          const cleanName = cleanCatalogTag(r.name || 'Ngành đào tạo');
+          const cleanLower = cleanName.toLowerCase();
+          const rawCode = String(r.codeTT09 || '').trim();
+          const matchedSeed =
+            seedCatalog.find((c: any) =>
+              (rawCode && c.codeTT09 === rawCode) ||
+              c.name.toLowerCase() === cleanLower
+            ) ||
+            seedCatalog.find((c: any) =>
+              cleanLower.length >= 4 &&
+              (cleanLower.includes(c.name.toLowerCase()) || c.name.toLowerCase().includes(cleanLower)) &&
+              !(cleanLower === 'toán học' && c.name.toLowerCase().includes('sư phạm'))
+            );
+          const resolvedCode = /^\d{7}$/.test(rawCode) ? rawCode : (matchedSeed?.codeTT09 || '');
+          const isOfficialCode = /^\d{7}$/.test(resolvedCode);
+          const rawCombos = Array.isArray(r.suitableCombos) && r.suitableCombos.length > 0
             ? r.suitableCombos
-            : (Array.isArray(r.admissionsCombos) ? r.admissionsCombos : undefined),
-          evidence_status: r.evidence_status || 'verified',
-          missing_information: r.missing_information || []
-        }));
+            : (Array.isArray(r.admissionsCombos) && r.admissionsCombos.length > 0
+                ? r.admissionsCombos
+                : matchedSeed?.admissionsCombos);
+          const suitableCombos: string[] | undefined = rawCombos
+            ? Array.from(new Set<string>(rawCombos.map((c: any) => String(c || '').trim().toUpperCase()).filter(Boolean)))
+            : undefined;
+          const sanitizeArr = (arr: any[], fallback: string[]) => {
+            const cleaned = (Array.isArray(arr) ? arr : [])
+              .map((item: any) => fixEngCaps(String(item || '').trim()))
+              .filter(Boolean)
+              .filter((item: string) => !isOfficialCode || !/ngoài danh mục|không gán mã ngành|không gắn mã ngành/i.test(item));
+            return cleaned.length > 0 ? cleaned : fallback;
+          };
+          const advRaw = Array.isArray(r.advantages) && r.advantages.length > 0
+            ? r.advantages
+            : (r.evidence ? [String(r.evidence)] : ['Phù hợp với năng lực học tập thực tế']);
+          const conRaw = Array.isArray(r.considerations) && r.considerations.length > 0
+            ? r.considerations
+            : (r.nextStep ? [String(r.nextStep)] : ['Đối chiếu thêm đề án tuyển sinh chính thức']);
+          return {
+            id: r.id || (resolvedCode ? `major_${resolvedCode}` : `major_proxy_${idx + 1}`),
+            type: 'major',
+            name: cleanName || matchedSeed?.name || 'Ngành đào tạo',
+            codeTT09: resolvedCode,
+            reason: fixEngCaps(r.reason || r.whyFit || 'Phù hợp với định hướng và hồ sơ năng lực đã cung cấp.'),
+            advantages: sanitizeArr(advRaw, ['Phù hợp với năng lực học tập thực tế']),
+            considerations: sanitizeArr(conRaw, ['Đối chiếu thêm đề án tuyển sinh chính thức']),
+            suitableCombos,
+            evidence_status: r.evidence_status || 'verified',
+            missing_information: r.missing_information || []
+          };
+        });
         if (normalizedProxyRecs.length > 0) {
           return {
             success: true,
@@ -2635,13 +2574,22 @@ USER_REQUEST:
 
 export interface GeneratedUniversityRecommendation {
   code: string;
+  campusId?: string;
+  branchBadge?: string;
   name: string;
   city: string;
-  region: 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
+  address?: string;
+  region: VietnamRegion;
+  ownershipLabel?: string;
   tier: 'Mơ ước' | 'Vừa sức' | 'An toàn';
   benchmark: number;
+  cutoffYear?: number;
+  cutoffScaleLabel?: string;
   margin: number | null;
   estimatedTuitionMln: number;
+  tuitionText?: string;
+  tuitionSourceLabel?: 'Chính thức' | 'Ước tính tham chiếu';
+  officialUrl?: string;
   isBudgetFeasible: boolean;
   matchScore: number;
   fitReason: string;
@@ -2659,6 +2607,7 @@ export async function requestGeminiUniversityRecommendations(params: {
   candidateScore?: number;
   region?: string;
   selectedRegions?: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
+  selectedProvince?: string;
   maxTuition?: number;
   careerInterests?: string;
   careerStrengths?: string;
@@ -2670,6 +2619,7 @@ export async function requestGeminiUniversityRecommendations(params: {
 }): Promise<{
   success: boolean;
   schools: GeneratedUniversityRecommendation[];
+  nationwideCount?: number;
   headline?: string;
   summary?: string;
   error?: string;
@@ -2692,15 +2642,50 @@ export async function requestGeminiUniversityRecommendations(params: {
   const multiRegions = params.selectedRegions && params.selectedRegions.length > 0
     ? params.selectedRegions
     : (params.region && params.region !== 'ALL' ? [params.region as any] : []);
-  const regionLabel = multiRegions.length > 0
-    ? multiRegions.map(r => regionMap[r] || r).join(' hoặc ')
-    : (regionMap[params.region || 'ALL'] || 'Toàn quốc');
+  const selectedProvinceRaw = String(params.selectedProvince || '').trim();
+  const selectedProvinceNorm =
+    selectedProvinceRaw &&
+    selectedProvinceRaw.toUpperCase() !== 'ALL' &&
+    !selectedProvinceRaw.startsWith('REGION:')
+      ? normalizeProvinceKey(selectedProvinceRaw)
+      : '';
+  const regionLabel = selectedProvinceNorm
+    ? selectedProvinceRaw
+    : multiRegions.length > 0 && multiRegions.length < 4
+      ? multiRegions.map(r => regionMap[r] || r).join(' hoặc ')
+      : (regionMap[params.region || 'ALL'] || 'Toàn quốc');
 
   const comboUpper = (params.comboCode || '').trim().toUpperCase();
   const majorLower = (params.majorName || '').toLowerCase();
   const reg = (params.region || 'ALL').toUpperCase();
-  const candScore = typeof params.candidateScore === 'number' ? params.candidateScore : 25.4;
-  const maxT = params.maxTuition || 80;
+  const hasCandidateScore =
+    typeof params.candidateScore === 'number' &&
+    Number.isFinite(params.candidateScore) &&
+    params.candidateScore > 0;
+  const candScore: number | null = hasCandidateScore ? params.candidateScore! : null;
+  const maxT = typeof params.maxTuition === 'number' ? params.maxTuition : 80;
+  const activeLocationTokens: string[] = selectedProvinceNorm
+    ? [selectedProvinceRaw]
+    : multiRegions.length > 0 && multiRegions.length < 4
+      ? [...multiRegions]
+      : reg !== 'ALL'
+        ? [reg]
+        : [];
+
+  const resolveOwnershipLabel = (inst?: any): string => {
+    if (!inst) return 'Đại học chính quy';
+    if (inst.primary_sector === 'CONG_AN_QUAN_DOI' || inst.ownership_type === 'Công an / Quân đội') {
+      return 'Công an / Quân đội';
+    }
+    if (inst.ownership_type === 'Quốc tế' || ['RMU', 'BUV', 'VGU', 'VJU', 'UST', 'FUV'].includes(inst.institution_code)) {
+      return 'Quốc tế';
+    }
+    if (inst.institution_status === 'PRIVATE' || inst.ownership_type === 'PRIVATE' || inst.ownership_type === 'Tư thục') {
+      return 'Tư thục';
+    }
+    if (inst.institution_status === 'VNU_MEMBER') return 'Công lập (ĐHQG)';
+    return inst.ownership_type || 'Công lập';
+  };
 
   const institutionMap = new Map(
     AUDITED_INSTITUTIONS_300.map(inst => [inst.institution_code, inst])
@@ -2809,11 +2794,20 @@ export async function requestGeminiUniversityRecommendations(params: {
 
   interface CandidateSchoolSeed {
     code: string;
+    campusId?: string;
+    branchBadge?: string;
     name: string;
     city: string;
-    region: 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
+    address?: string;
+    region: VietnamRegion;
+    ownershipLabel?: string;
     benchmark: number;
+    cutoffYear?: number;
+    cutoffScaleLabel?: string;
     estimatedTuitionMln: number;
+    tuitionText?: string;
+    tuitionSourceLabel?: 'Chính thức' | 'Ước tính tham chiếu';
+    officialUrl?: string;
     fitReason: string;
     programHighlights: string;
     matchScore: number;
@@ -2823,6 +2817,11 @@ export async function requestGeminiUniversityRecommendations(params: {
   const TOP_FLAGSHIP_CODES = new Set([
     'BKA', 'QSB', 'QHI', 'QSC', 'NTH', 'KHA', 'KSA', 'QSK', 'BVH', 'YHB', 'YDS',
     'RHM', 'TCT', 'NTS', 'TMU', 'NHH', 'FPT', 'QST', 'QSY', 'SPS', 'SPH', 'DDK'
+  ]);
+  const OFFICIAL_TUITION_CODES = new Set([
+    'FPT', 'RMU', 'BUV', 'BKA', 'QSB', 'QHI', 'QSC', 'QST', 'NTH', 'NTS', 'KHA',
+    'KSA', 'QSK', 'BVH', 'YHB', 'YDS', 'TCT', 'SPH', 'SPS', 'LPH', 'KTS', 'SPK',
+    'DCN', 'GHA', 'TMU', 'NHH', 'HTC', 'NHF', 'QHF'
   ]);
   const buildSeedsFromDbRecords = (recordsList: any[], isExactCombo: boolean): CandidateSchoolSeed[] => {
     const groups = new Map<string, { inst: any; recs: any[]; cutoffs30: number[]; scale30Cutoffs: number[]; scaleNotes: string[] }>();
@@ -2845,14 +2844,17 @@ export async function requestGeminiUniversityRecommendations(params: {
     }
 
     const PRIORITY_ARTS = new Set(['SKD', 'DSD', 'ZNH', 'GNT', 'VHH', 'VHS', 'NVH', 'NVS', 'HVA', 'DHN', 'QHK', 'MTC', 'MTH', 'MTS']);
-    return [...groups.values()].map(({ inst, recs, cutoffs30, scale30Cutoffs, scaleNotes }) => {
+    const expandedSeeds: CandidateSchoolSeed[] = [];
+
+    for (const { inst, recs, cutoffs30, scale30Cutoffs, scaleNotes } of groups.values()) {
       // Prefer native THANG_30 records over converted scales when both exist for this institution
       const sourceCutoffs = scale30Cutoffs.length > 0 ? scale30Cutoffs : cutoffs30;
       const sorted = [...sourceCutoffs].sort((a, b) => a - b);
       const mid = Math.floor(sorted.length / 2);
       const medianCutoff = Number((sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2).toFixed(2));
       const anchor = anchorMap.get(inst.institution_code);
-      const primaryRecName = recs[0]?.audited_major_name || params.majorName;
+      const primaryRec = recs[0];
+      const primaryRecName = primaryRec?.audited_major_name || params.majorName;
       const estimatedTuition = estimateSchoolProgramTuitionMln(
         inst,
         params.majorCode,
@@ -2860,29 +2862,82 @@ export async function requestGeminiUniversityRecommendations(params: {
         typeof anchor?.avgTuitionMln === 'number' ? anchor.avgTuitionMln : undefined
       );
       const isFreeMajor = estimatedTuition === 0;
-      const schoolRegion = getRegionFromProvinceCity(inst.verified_province_city);
-      const programNames = [...new Set(recs.map(r => r.audited_major_name))].slice(0, 2).join(' / ');
+      const programNames = [...new Set(recs.map(r => String(r.audited_major_name || '').replace(/^ngành\s+/i, '').trim()))].slice(0, 2).join(' / ');
       const availCombos = [...new Set(recs.flatMap(r => r.subject_combinations || []))].slice(0, 5).join(', ');
       const isArtsSpecialized = (isStageDanceFilm || isMusicArts) && (PRIORITY_ARTS.has(inst.institution_code) || inst.primary_sector === 'KIEN_TRUC_NGHE_THUAT_TDTT');
       const freeNote = isFreeMajor ? ' · Miễn 100% học phí theo NĐ 116 / quy định ngành' : '';
       const scaleTag = scale30Cutoffs.length === 0 && scaleNotes[0] ? ` (${scaleNotes[0]})` : '';
       const isFlagship = TOP_FLAGSHIP_CODES.has(inst.institution_code);
       const baseScore = isExactCombo ? (isArtsSpecialized ? 99 : isFlagship ? 97 : 95) : (isFlagship ? 92 : 90);
+      const ownershipLabel = resolveOwnershipLabel(inst);
+      const cutoffYear = Number(primaryRec?.admissions_year) || 2026;
+      const cutoffScaleLabel = scale30Cutoffs.length > 0 ? 'Thang 30 (chính thức)' : (scaleNotes[0] || 'Quy đổi thang 30');
+      const officialUrl = inst.official_scheme_or_cutoff_url || primaryRec?.source_url || undefined;
+      const isOfficialTuition = isFreeMajor || OFFICIAL_TUITION_CODES.has(inst.institution_code);
 
-      return {
+      // Expand multi-campus networks into distinct first-class campuses
+      const allCampuses = getCampusesForInstitution(inst.institution_code);
+      if (allCampuses.length > 0) {
+        const matchedCampuses: CampusProfileEntry[] = activeLocationTokens.length > 0
+          ? resolveCampusesForLocationFilter(inst.institution_code, activeLocationTokens)
+          : allCampuses;
+        for (const campus of matchedCampuses) {
+          const campusRegion = getRegionFromProvinceCity(campus.province);
+          const campusTuition = isFreeMajor ? 0 : campus.tuitionMidpointMln;
+          const campusTuitionText = isFreeMajor
+            ? 'Miễn 100% học phí (NĐ 116/2020 & NĐ 60/2025 · hỗ trợ 3,63 tr/tháng)'
+            : campus.tuitionText;
+          expandedSeeds.push({
+            code: inst.institution_code,
+            campusId: campus.campusId,
+            branchBadge: campus.branchBadge,
+            name: campus.displayName,
+            city: campus.province,
+            address: campus.address,
+            region: campusRegion,
+            ownershipLabel,
+            benchmark: medianCutoff,
+            cutoffYear,
+            cutoffScaleLabel,
+            estimatedTuitionMln: campusTuition,
+            tuitionText: campusTuitionText,
+            tuitionSourceLabel: 'Chính thức',
+            officialUrl,
+            fitReason: isExactCombo
+              ? `${campus.shortBranchLabel} (${campus.province}) đào tạo ngành ${programNames}${comboUpper ? ` · tổ hợp ${comboUpper}` : ''} (điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}). ${campus.tuitionNote}`
+              : `${campus.shortBranchLabel} (${campus.province}) đào tạo ngành ${programNames} (tổ hợp trường xét: ${availCombos || 'theo đề án'} · điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}). ${campus.tuitionNote}`,
+            programHighlights: `${campus.shortBranchLabel} · ${campus.address} · Tổ hợp: ${availCombos || comboUpper || 'Theo đề án trường'}`,
+            matchScore: campus.isPrimary ? baseScore : Math.max(88, baseScore - 1)
+          });
+        }
+        continue;
+      }
+
+      const schoolRegion = getRegionFromProvinceCity(inst.verified_province_city);
+      expandedSeeds.push({
         code: inst.institution_code,
         name: inst.official_name,
         city: inst.verified_province_city,
         region: schoolRegion,
+        ownershipLabel,
         benchmark: medianCutoff,
+        cutoffYear,
+        cutoffScaleLabel,
         estimatedTuitionMln: estimatedTuition,
+        tuitionText: isFreeMajor
+          ? 'Miễn 100% học phí (NĐ 116/2020 · Quân đội / Công an)'
+          : `~${estimatedTuition} tr/năm`,
+        tuitionSourceLabel: isOfficialTuition ? 'Chính thức' : 'Ước tính tham chiếu',
+        officialUrl,
         fitReason: isExactCombo
-          ? `Đào tạo chính quy ngành ${programNames}${comboUpper ? ` · tổ hợp ${comboUpper}` : ''} (điểm chuẩn tham chiếu ${medianCutoff}đ/30${scaleTag}${freeNote}).`
-          : `Đào tạo chính quy ngành ${programNames} (tổ hợp trường xét: ${availCombos || 'theo đề án'} · điểm chuẩn ${medianCutoff}đ/30${scaleTag}${freeNote}).`,
+          ? `Đào tạo chính quy ngành ${programNames}${comboUpper ? ` · tổ hợp ${comboUpper}` : ''} (điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}${freeNote}).`
+          : `Đào tạo chính quy ngành ${programNames} (tổ hợp trường xét: ${availCombos || 'theo đề án'} · điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}${freeNote}).`,
         programHighlights: `${inst.verified_province_city} · Tổ hợp: ${availCombos || comboUpper || 'Theo đề án trường'}`,
         matchScore: baseScore
-      };
-    });
+      });
+    }
+
+    return expandedSeeds;
   };
 
   const allMajorDbRecords = getMajorAdmissionRecords(params.majorCode || params.majorName)
@@ -2898,50 +2953,112 @@ export async function requestGeminiUniversityRecommendations(params: {
       const aBudgetOk = a.estimatedTuitionMln <= maxT ? 1 : 0;
       const bBudgetOk = b.estimatedTuitionMln <= maxT ? 1 : 0;
       if (bBudgetOk !== aBudgetOk) return bBudgetOk - aBudgetOk;
+      if (candScore !== null && candScore >= a.benchmark && candScore >= b.benchmark) {
+        if (b.benchmark !== a.benchmark) return b.benchmark - a.benchmark;
+      }
       if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
-      const distA = Math.abs(candScore - a.benchmark);
-      const distB = Math.abs(candScore - b.benchmark);
-      if (Math.abs(distA - distB) > 0.25) return distA - distB;
+      if (candScore !== null) {
+        const distA = Math.abs(candScore - a.benchmark);
+        const distB = Math.abs(candScore - b.benchmark);
+        if (Math.abs(distA - distB) > 0.25) return distA - distB;
+      }
       return b.benchmark - a.benchmark;
     });
 
   const exactSeeds = sortSeedsByRelevance(buildSeedsFromDbRecords(exactComboDbRecords, true));
   const anyComboSeeds = sortSeedsByRelevance(buildSeedsFromDbRecords(allMajorDbRecords, false));
-  const matchesSelectedRegions = (r: string) =>
-    multiRegions.length > 0 ? multiRegions.includes(r as any) : (reg === 'ALL' || r === reg);
 
-  const regionExactSeeds = exactSeeds.filter((s) => matchesSelectedRegions(s.region));
-  const regionAnySeeds = anyComboSeeds.filter((s) => matchesSelectedRegions(s.region));
+  const isLocationRestricted =
+    Boolean(selectedProvinceNorm) ||
+    (multiRegions.length > 0 && multiRegions.length < 4) ||
+    reg !== 'ALL';
+
+  const matchesSelectedLocation = (instCode: string, city: string, region: string, campusId?: string): boolean => {
+    const inst = institutionMap.get(String(instCode || '').toUpperCase().trim());
+    // When this entry represents a specific campus, strictly match against that campus's own city/region
+    const allProvs = campusId
+      ? [city].filter(Boolean)
+      : [
+          city,
+          inst?.verified_province_city,
+          ...(Array.isArray(inst?.extraProvinces) ? inst.extraProvinces : [])
+        ].filter(Boolean) as string[];
+
+    if (selectedProvinceNorm) {
+      const provKeys = allProvs.map((p) => normalizeProvinceKey(p)).filter(Boolean);
+      return provKeys.some(
+        (pk) => pk === selectedProvinceNorm || pk.includes(selectedProvinceNorm) || selectedProvinceNorm.includes(pk)
+      );
+    }
+
+    if (multiRegions.length > 0 && multiRegions.length < 4) {
+      const instRegs = allProvs
+        .map((p) => getRegionFromProvinceCity(p))
+        .filter((r) => r !== 'UNKNOWN');
+      if (instRegs.length > 0) {
+        return instRegs.some((r) => multiRegions.includes(r as any));
+      }
+      return multiRegions.includes(region as any);
+    }
+
+    if (reg !== 'ALL') {
+      return region === reg;
+    }
+
+    return true;
+  };
+
+  const locationExactSeeds = exactSeeds.filter((s) => matchesSelectedLocation(s.code, s.city, s.region, s.campusId));
+  const locationAnySeeds = anyComboSeeds.filter((s) => matchesSelectedLocation(s.code, s.city, s.region, s.campusId));
 
   const verifiedList: CandidateSchoolSeed[] = [];
-  const addedCodes = new Set<string>();
+  const addedKeys = new Set<string>();
   const pushSeeds = (list: CandidateSchoolSeed[]) => {
     for (const s of list) {
-      if (!addedCodes.has(s.code)) {
-        addedCodes.add(s.code);
+      const dedupeKey = s.campusId || s.code;
+      if (!addedKeys.has(dedupeKey)) {
+        addedKeys.add(dedupeKey);
         verifiedList.push(s);
       }
     }
   };
 
-  if (regionExactSeeds.length > 0) {
-    pushSeeds(regionExactSeeds);
-    if (verifiedList.length < 3) pushSeeds(regionAnySeeds);
-  } else if (regionAnySeeds.length > 0) {
-    pushSeeds(regionAnySeeds);
-  } else if (exactSeeds.length > 0) {
-    pushSeeds(exactSeeds);
-  } else {
-    pushSeeds(anyComboSeeds);
+  if (locationExactSeeds.length > 0) {
+    pushSeeds(locationExactSeeds);
+    if (verifiedList.length < 3) pushSeeds(locationAnySeeds);
+  } else if (locationAnySeeds.length > 0) {
+    pushSeeds(locationAnySeeds);
+  } else if (!isLocationRestricted) {
+    if (exactSeeds.length > 0) {
+      pushSeeds(exactSeeds);
+    } else {
+      pushSeeds(anyComboSeeds);
+    }
   }
 
-  const verifiedMajorSchoolMap = new Map<string, CandidateSchoolSeed>(
-    verifiedList.map((s) => [s.code, s])
-  );
+  // Strictly respect chosen province/region: if 0 verified schools in that location offer this major,
+  // return an honest empty list immediately (saving AI tokens & avoiding silent off-location results).
+  if (isLocationRestricted && verifiedList.length === 0 && (exactSeeds.length > 0 || anyComboSeeds.length > 0)) {
+    const nationwideCount = exactSeeds.length || anyComboSeeds.length;
+    return {
+      success: true,
+      schools: [],
+      nationwideCount,
+      modelUsed: 'Hệ thống Đối chiếu CSDL 300 Trường (Kiểm chứng Bộ GD&ĐT)',
+      headline: `Chưa có trường đào tạo ngành ${params.majorName} tại ${regionLabel}`,
+      summary: `Trong CSDL 300 trường đại học, hiện chưa có cơ sở nào tại ${regionLabel} đào tạo ngành ${params.majorName}${comboUpper ? ` (tổ hợp ${comboUpper})` : ''}. Cả nước hiện có ${nationwideCount} trường đào tạo ngành này — bạn có thể chuyển địa điểm sang Cả nước để xem đầy đủ.`
+    };
+  }
+
+  const verifiedMajorSchoolMap = new Map<string, CandidateSchoolSeed>();
+  for (const s of verifiedList) {
+    if (s.campusId) verifiedMajorSchoolMap.set(s.campusId, s);
+    if (!verifiedMajorSchoolMap.has(s.code)) verifiedMajorSchoolMap.set(s.code, s);
+  }
 
   const verifiedPromptRefLines = verifiedList
     .slice(0, 18)
-    .map(p => `- [${p.code}] ${p.name} (${p.city}): Điểm chuẩn ${p.benchmark}đ | Học phí ~${p.estimatedTuitionMln} tr/năm | ${p.programHighlights}`)
+    .map(p => `- [${p.branchBadge || p.code}] ${p.name} (${p.city}): Điểm chuẩn ${p.benchmark}đ | Học phí ${p.tuitionText || `~${p.estimatedTuitionMln} tr/năm`} | ${p.programHighlights}`)
     .join('\n');
 
   const curatedRefLines = verifiedPromptRefLines || CURATED_UNIVERSITY_PROGRAMS_2026
@@ -2951,14 +3068,14 @@ export async function requestGeminiUniversityRecommendations(params: {
 
   const examRangeNote = params.estimatedExamRange
     ? `Điểm TB học bạ lớp 12 tổ hợp: ${params.grade12ComboScore ?? params.candidateScore}/30 -> Điểm thi THPT thực tế ước tính: ${params.estimatedExamRange[0]} – ${params.estimatedExamRange[1]}/30`
-    : `${typeof params.candidateScore === 'number' ? params.candidateScore.toFixed(2) + ' điểm' : '26.5 điểm (tham chiếu)'}`;
+    : `${candScore !== null ? candScore.toFixed(2) + ' điểm' : 'Chưa nhập điểm (chỉ đối chiếu theo ngành, địa điểm & ngân sách)'}`;
 
   const userPrompt = `BẢNG THÔNG TIN HỒ SƠ THÍ SINH CẦN PHÂN LOẠI & ĐỀ XUẤT TRƯỜNG ĐẠI HỌC:
 - Ngành đào tạo mục tiêu: ${params.majorName} (Mã ngành: ${params.majorCode || 'Chuẩn Bộ GD&ĐT'})
 - Tổ hợp môn xét tuyển: ${params.comboCode || 'Theo đề án'}
 - Năng lực điểm số: ${examRangeNote}
 - Địa điểm học dự kiến: ${regionLabel}
-- Ngân sách học phí 1 năm của gia đình: ${params.maxTuition ? params.maxTuition + ' triệu VNĐ/năm' : 'Linh hoạt'}
+- Ngân sách học phí 1 năm của gia đình: ${typeof params.maxTuition === 'number' ? (params.maxTuition === 0 ? '0 triệu VNĐ/năm (Miễn học phí)' : params.maxTuition + ' triệu VNĐ/năm') : 'Linh hoạt'}
 - Tính cách MBTI & Sở thích / Thế mạnh: ${params.mbtiType || 'Chưa rõ'} · ${params.careerInterests || params.majorName} · ${params.careerStrengths || 'Phù hợp ngành'}
 
 KHO DỮ LIỆU TRƯỜNG CÓ ĐÀO TẠO ĐÚNG NGÀNH "${params.majorName}" ĐÃ XÁC MINH ĐỂ ĐỐI CHIẾU:
@@ -2990,19 +3107,35 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
 }`;
 
   const toRecommendationFromSeed = (s: CandidateSchoolSeed): GeneratedUniversityRecommendation => {
-    const margin = Number((candScore - s.benchmark).toFixed(2));
+    const inst = institutionMap.get(s.code);
+    const margin = candScore !== null ? Number((candScore - s.benchmark).toFixed(2)) : null;
     const tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' =
-      margin >= 1.5 ? 'An toàn' : margin >= -0.7 ? 'Vừa sức' : 'Mơ ước';
+      margin === null
+        ? 'Vừa sức'
+        : margin >= 1.5
+          ? 'An toàn'
+          : margin >= -0.7
+            ? 'Vừa sức'
+            : 'Mơ ước';
     const isBudgetFeasible = s.estimatedTuitionMln <= maxT;
     return {
       code: s.code,
+      campusId: s.campusId,
+      branchBadge: s.branchBadge,
       name: s.name,
       city: s.city,
+      address: s.address,
       region: s.region,
+      ownershipLabel: s.ownershipLabel || resolveOwnershipLabel(inst),
       tier,
       benchmark: s.benchmark,
+      cutoffYear: s.cutoffYear || 2026,
+      cutoffScaleLabel: s.cutoffScaleLabel || 'Thang 30 (chính thức)',
       margin,
       estimatedTuitionMln: s.estimatedTuitionMln,
+      tuitionText: s.tuitionText || (s.estimatedTuitionMln === 0 ? 'Miễn 100% học phí' : `~${s.estimatedTuitionMln} tr/năm`),
+      tuitionSourceLabel: s.tuitionSourceLabel || (s.estimatedTuitionMln === 0 || OFFICIAL_TUITION_CODES.has(s.code) ? 'Chính thức' : 'Ước tính tham chiếu'),
+      officialUrl: s.officialUrl || inst?.official_scheme_or_cutoff_url || undefined,
       isBudgetFeasible,
       matchScore: isBudgetFeasible ? s.matchScore : Math.max(72, s.matchScore - 8),
       fitReason: s.fitReason,
@@ -3026,8 +3159,9 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
         const code = String(s.code || s.institutionCode || '').toUpperCase().trim();
         const inst = institutionMap.get(code);
         const anchor = anchorMap.get(code);
-        const verifiedSeed = verifiedMajorSchoolMap.get(code);
-        const city = verifiedSeed?.city || String(s.city || inst?.verified_province_city || anchor?.city || '');
+        const campusFromId = s.campusId ? findCampusProfileById(String(s.campusId)) : undefined;
+        const verifiedSeed = (campusFromId && verifiedMajorSchoolMap.get(campusFromId.campusId)) || verifiedMajorSchoolMap.get(code);
+        const city = verifiedSeed?.city || campusFromId?.province || String(s.city || inst?.verified_province_city || anchor?.city || '');
         const inferredRegion = verifiedSeed?.region || (city ? getRegionFromProvinceCity(city) : ((s.region || anchor?.region || (params.region && params.region !== 'ALL' ? params.region : 'BAC')) as any));
         const parsedBenchmark = Number(s.benchmark ?? s.cutoffBenchmark);
         const benchmark = verifiedSeed
@@ -3041,13 +3175,13 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
           : (Number.isFinite(parsedTuition) && parsedTuition >= 0
               ? parsedTuition
               : (typeof anchor?.avgTuitionMln === 'number' ? anchor.avgTuitionMln : 22));
-        const margin = typeof params.candidateScore === 'number'
-          ? Number((params.candidateScore - benchmark).toFixed(2))
-          : (typeof s.margin === 'number' ? s.margin : null);
+        const margin = candScore !== null
+          ? Number((candScore - benchmark).toFixed(2))
+          : null;
         const tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' =
           margin !== null
             ? (margin < -0.7 ? 'Mơ ước' : margin >= 1.5 ? 'An toàn' : 'Vừa sức')
-            : ((s.tier === 'Mơ ước' || s.tier === 'Vừa sức' || s.tier === 'An toàn') ? s.tier : 'Vừa sức');
+            : 'Vừa sức';
 
         const rawReason = String(s.fitReason || s.whyFit || '').trim();
         const isGenericUnverifiedReason = /chưa (có thông tin )?xác nhận|chỉ là gợi ý|tìm hiểu thêm/i.test(rawReason);
@@ -3057,13 +3191,22 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
 
         return {
           code,
+          campusId: verifiedSeed?.campusId || campusFromId?.campusId,
+          branchBadge: verifiedSeed?.branchBadge || campusFromId?.branchBadge,
           name: verifiedSeed?.name || String(s.name || inst?.official_name || anchor?.name || code),
           city,
+          address: verifiedSeed?.address || campusFromId?.address,
           region: inferredRegion,
+          ownershipLabel: verifiedSeed?.ownershipLabel || resolveOwnershipLabel(inst),
           tier,
           benchmark,
+          cutoffYear: verifiedSeed?.cutoffYear || 2026,
+          cutoffScaleLabel: verifiedSeed?.cutoffScaleLabel || 'Thang 30 (chính thức)',
           margin,
           estimatedTuitionMln,
+          tuitionText: verifiedSeed?.tuitionText || campusFromId?.tuitionText || (estimatedTuitionMln === 0 ? 'Miễn 100% học phí' : `~${estimatedTuitionMln} tr/năm`),
+          tuitionSourceLabel: verifiedSeed?.tuitionSourceLabel || (estimatedTuitionMln === 0 || OFFICIAL_TUITION_CODES.has(code) ? 'Chính thức' : 'Ước tính tham chiếu'),
+          officialUrl: verifiedSeed?.officialUrl || inst?.official_scheme_or_cutoff_url || undefined,
           isBudgetFeasible: estimatedTuitionMln <= maxT,
           matchScore: verifiedSeed ? Math.max(verifiedSeed.matchScore, Number(s.matchScore) || defaultScore) : (Number(s.matchScore) || defaultScore),
           fitReason,
@@ -3072,28 +3215,25 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
             : (Array.isArray(s.questionsToVerify) && s.questionsToVerify[0] ? String(s.questionsToVerify[0]) : undefined))
         };
       })
-      .filter((item) => {
-        if (multiRegions.length > 0) {
-          return multiRegions.includes(item.region);
-        }
-        if (reg !== 'ALL') {
-          return item.region === reg;
-        }
-        return true;
-      });
+      .filter((item) => matchesSelectedLocation(item.code, item.city, item.region, item.campusId));
 
     if (verifiedMajorSchoolMap.size > 0) {
-      const seen = new Set(mapped.map((x) => x.code));
+      const seen = new Set(mapped.map((x) => x.campusId || x.code));
       const extras = verifiedList
-        .filter((s) => !seen.has(s.code))
+        .filter((s) => !seen.has(s.campusId || s.code))
         .map(toRecommendationFromSeed);
       const combined = [...mapped, ...extras];
       combined.sort((a, b) => {
         if (a.isBudgetFeasible !== b.isBudgetFeasible) return a.isBudgetFeasible ? -1 : 1;
+        if (candScore !== null && candScore >= a.benchmark && candScore >= b.benchmark) {
+          if (b.benchmark !== a.benchmark) return b.benchmark - a.benchmark;
+        }
         if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
-        const distA = Math.abs(a.margin ?? 0);
-        const distB = Math.abs(b.margin ?? 0);
-        if (Math.abs(distA - distB) > 0.25) return distA - distB;
+        if (candScore !== null) {
+          const distA = Math.abs(a.margin ?? 0);
+          const distB = Math.abs(b.margin ?? 0);
+          if (Math.abs(distA - distB) > 0.25) return distA - distB;
+        }
         return b.benchmark - a.benchmark;
       });
       return combined;
@@ -3232,7 +3372,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
   // 1d. Try Serverless DeepSeek /api/ai/counselor/analyze (analysisType: 'schools')
   try {
     const proxyController = new AbortController();
-    const proxyTimer = setTimeout(() => proxyController.abort(), 38000);
+    const proxyTimer = setTimeout(() => proxyController.abort(), 14000);
     const proxyRes = await fetch('/api/ai/counselor/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -3255,7 +3395,8 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
       signal: proxyController.signal
     });
     clearTimeout(proxyTimer);
-    if (proxyRes.ok) {
+    const ctype = proxyRes.headers.get('content-type') || '';
+    if (proxyRes.ok && ctype.includes('application/json')) {
       const proxyData = await proxyRes.json();
       const recSchools = proxyData?.analysis?.recommendedSchools;
       const normalizedProxy = normalizeAISchools(recSchools, 93);
@@ -3280,17 +3421,22 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
       if (a.isBudgetFeasible !== b.isBudgetFeasible) {
         return a.isBudgetFeasible ? -1 : 1;
       }
+      if (candScore !== null && candScore >= a.benchmark && candScore >= b.benchmark) {
+        if (b.benchmark !== a.benchmark) return b.benchmark - a.benchmark;
+      }
       if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
-      const distA = Math.abs(a.margin ?? 0);
-      const distB = Math.abs(b.margin ?? 0);
-      if (Math.abs(distA - distB) > 0.25) return distA - distB;
+      if (candScore !== null) {
+        const distA = Math.abs(a.margin ?? 0);
+        const distB = Math.abs(b.margin ?? 0);
+        if (Math.abs(distA - distB) > 0.25) return distA - distB;
+      }
       return b.benchmark - a.benchmark;
     });
     return {
       success: true,
       modelUsed: 'Hệ thống Đối chiếu CSDL 300 Trường (Kiểm chứng Bộ GD&ĐT)',
       headline: `Đề xuất trường đào tạo đúng ngành ${params.majorName} (${regionLabel})`,
-      summary: `Đã tìm thấy ${dbOnlyPool.length} trường đào tạo ngành ${params.majorName}${comboUpper ? ` (ưu tiên tổ hợp ${comboUpper})` : ''}.`,
+      summary: `Đã tìm thấy ${dbOnlyPool.length} cơ sở đào tạo ngành ${params.majorName}${comboUpper ? ` (ưu tiên tổ hợp ${comboUpper})` : ''}.`,
       schools: dbOnlyPool
     };
   }
@@ -4107,13 +4253,59 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
       },
       {
         code: 'FPT',
-        name: 'ĐH FPT (Cơ sở TP.HCM & Cần Thơ)',
-        city: 'TP. Hồ Chí Minh / Cần Thơ',
-        region: 'NAM',
+        campusId: 'FPT_HA_NOI',
+        branchBadge: 'FPT-HN',
+        name: 'Trường Đại Học FPT — Cơ sở Hòa Lạc (Hà Nội)',
+        city: 'Hà Nội',
+        address: 'Khu Giáo dục & Đào tạo, Khu CNC Hòa Lạc, Km29 Đại lộ Thăng Long, Thạch Thất, Hà Nội',
+        region: 'BAC',
+        ownershipLabel: 'Tư thục',
         benchmark: 21.0,
-        estimatedTuitionMln: 57.4,
-        fitReason: 'Phù hợp ngân sách rộng (học phí ~57,4 triệu/năm chỉ chiếm <15% ngân sách 400 triệu), môi trường giàu CLB, thuyết trình và thực tập doanh nghiệp OJT giúp cải thiện giao tiếp rất nhanh.',
-        programHighlights: 'Học phí ~57,4 triệu/năm · Thực tập OJT tại FPT Software',
+        cutoffYear: 2026,
+        cutoffScaleLabel: 'Thang 30 (chính thức)',
+        estimatedTuitionMln: 94.8,
+        tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+        tuitionSourceLabel: 'Chính thức',
+        fitReason: 'Cơ sở Hòa Lạc (Hà Nội): biểu phí K22 chuẩn ~94,8 tr/năm (31,6 tr/kỳ), đào tạo CNTT/AI mạnh kèm học kỳ doanh nghiệp OJT tại FPT Software.',
+        programHighlights: 'Cơ sở Hà Nội (Hòa Lạc) · Thực tập OJT tại FPT Software',
+        matchScore: 92
+      },
+      {
+        code: 'FPT',
+        campusId: 'FPT_CAN_THO',
+        branchBadge: 'FPT-CT',
+        name: 'Trường Đại Học FPT — Phân hiệu Cần Thơ',
+        city: 'Cần Thơ',
+        address: 'Số 600 Nguyễn Văn Cừ nối dài, P. An Bình, Q. Ninh Kiều, TP. Cần Thơ',
+        region: 'DBSCL',
+        ownershipLabel: 'Tư thục',
+        benchmark: 21.0,
+        cutoffYear: 2026,
+        cutoffScaleLabel: 'Thang 30 (chính thức)',
+        estimatedTuitionMln: 56.4,
+        tuitionText: '~46,4–66,4 tr/năm (15,48–22,12 tr/kỳ · Ưu đãi 30% ĐBSCL)',
+        tuitionSourceLabel: 'Chính thức',
+        fitReason: 'Phân hiệu Cần Thơ (600 Nguyễn Văn Cừ): hưởng ưu đãi 30% học phí ĐBSCL (~46,4–66,4 tr/năm), học kỳ thực tập OJT tại doanh nghiệp công nghệ.',
+        programHighlights: 'Phân hiệu Cần Thơ · Ưu đãi 30% học phí ĐBSCL · OJT',
+        matchScore: 92
+      },
+      {
+        code: 'FPT',
+        campusId: 'FPT_HCM',
+        branchBadge: 'FPT-HCM',
+        name: 'Trường Đại Học FPT — Cơ sở TP. Hồ Chí Minh',
+        city: 'TP. Hồ Chí Minh',
+        address: 'Lô E2a-7, Đường D1, Khu Công nghệ cao, P. Long Thạnh Mỹ, TP. Thủ Đức, TP.HCM',
+        region: 'NAM',
+        ownershipLabel: 'Tư thục',
+        benchmark: 21.0,
+        cutoffYear: 2026,
+        cutoffScaleLabel: 'Thang 30 (chính thức)',
+        estimatedTuitionMln: 94.8,
+        tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+        tuitionSourceLabel: 'Chính thức',
+        fitReason: 'Cơ sở TP.HCM (Khu CNC Thủ Đức): biểu phí chuẩn ~94,8 tr/năm, kết nối trực tiếp hệ sinh thái doanh nghiệp công nghệ khu Đông TP.HCM.',
+        programHighlights: 'Cơ sở TP.HCM (Thủ Đức) · Thực tập OJT tại Khu CNC',
         matchScore: 92
       },
       {
@@ -4130,24 +4322,21 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     ];
   }
 
-  // Merge audited DB matches with domain seeds (when DB had zero direct hits)
+  // Merge audited DB matches with domain seeds (when DB had zero direct hits), deduplicating by campusId || code
   const mergedCandidatesMap = new Map<string, CandidateSchoolSeed>();
   for (const seed of domainSeeds) {
-    if (!mergedCandidatesMap.has(seed.code)) {
-      mergedCandidatesMap.set(seed.code, seed);
+    const key = seed.campusId || seed.code;
+    if (!mergedCandidatesMap.has(key)) {
+      mergedCandidatesMap.set(key, seed);
     }
   }
   const combinedSeeds = [...mergedCandidatesMap.values()];
 
-  // Filter seeds based on user criteria (supports single or multi-region selection like TP.HCM + Cần Thơ):
-  // Strictly respect the chosen region(s); never inject schools from outside the selected region(s)!
-  let filtered = multiRegions.length > 0
-    ? combinedSeeds.filter(s => multiRegions.includes(s.region))
-    : (reg === 'ALL' ? combinedSeeds : combinedSeeds.filter(s => s.region === reg));
+  // Filter seeds based on user criteria: strictly respect chosen province or region(s).
+  let filtered = combinedSeeds.filter(s => matchesSelectedLocation(s.code, s.city, s.region, s.campusId));
 
-  // If strict region filter has fewer than 3 schools in domainSeeds, supplement ONLY from compatible AUDITED_INSTITUTIONS_300 within the SAME selected region(s)
+  // If strict location filter has fewer than 3 schools in domainSeeds, supplement ONLY from compatible AUDITED_INSTITUTIONS_300 within the SAME selected location
   if (filtered.length < 3) {
-    const activeRegs = multiRegions.length > 0 ? multiRegions : (reg !== 'ALL' ? [reg as any] : []);
     const expectedSectors = isHealth
       ? ['Y_DUOC_SUC_KHOE']
       : isLaw
@@ -4169,8 +4358,11 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
         if (!isCompatibleSchoolForRequest(inst.institution_code, inst.official_name)) return false;
         if (!expectedSectors.includes(inst.primary_sector)) return false;
         if (filtered.some((f) => f.code === inst.institution_code)) return false;
-        const r = getRegionFromProvinceCity(inst.verified_province_city);
-        return activeRegs.length === 0 || activeRegs.includes(r);
+        return matchesSelectedLocation(
+          inst.institution_code,
+          inst.verified_province_city,
+          getRegionFromProvinceCity(inst.verified_province_city)
+        );
       })
       .slice(0, 4)
       .map((inst): CandidateSchoolSeed => {
@@ -4201,34 +4393,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
   }
 
   // 2. Budget filter check and consistent margin-based tier assignment
-  let localPool: GeneratedUniversityRecommendation[] = filtered.map(s => {
-    const margin = Number((candScore - s.benchmark).toFixed(2));
-    let tier: 'Mơ ước' | 'Vừa sức' | 'An toàn' = 'Vừa sức';
-    if (margin >= 1.5) {
-      tier = 'An toàn';
-    } else if (margin >= -0.7) {
-      tier = 'Vừa sức';
-    } else {
-      tier = 'Mơ ước';
-    }
-
-    const isBudgetFeasible = s.estimatedTuitionMln <= maxT;
-
-    return {
-      code: s.code,
-      name: s.name,
-      city: s.city,
-      region: s.region,
-      tier,
-      benchmark: s.benchmark,
-      margin,
-      estimatedTuitionMln: s.estimatedTuitionMln,
-      isBudgetFeasible,
-      matchScore: isBudgetFeasible ? s.matchScore : Math.max(70, s.matchScore - 10),
-      fitReason: s.fitReason,
-      programHighlights: s.programHighlights
-    };
-  });
+  let localPool: GeneratedUniversityRecommendation[] = filtered.map(toRecommendationFromSeed);
 
   // Sort: First feasible budget, then balanced tiers
   localPool.sort((a, b) => {
@@ -4245,7 +4410,9 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     success: true,
     modelUsed: 'Hệ thống Đối chiếu Trọng điểm (Quy chuẩn Tuyển sinh 2026)',
     headline: `Đề xuất trường đại học đào tạo ngành ${params.majorName} (${regionLabel})`,
-    summary: `Phân tầng 3 cấp độ: Mơ ước · Vừa sức · An toàn dựa trên tổ hợp ${params.comboCode || 'chính'}, mức điểm dự kiến ${candScore.toFixed(2)} và ngân sách ${maxT} triệu/năm.`,
+    summary: candScore !== null
+      ? `Phân tầng 3 cấp độ: Mơ ước · Vừa sức · An toàn dựa trên tổ hợp ${params.comboCode || 'chính'}, mức điểm dự kiến ${candScore.toFixed(2)} và ngân sách ${maxT === 0 ? '0 (Miễn học phí)' : maxT + ' triệu/năm'}.`
+      : `Danh sách cơ sở đào tạo ngành ${params.majorName} theo tổ hợp ${params.comboCode || 'chính'} và ngân sách ${maxT === 0 ? '0 (Miễn học phí)' : maxT + ' triệu/năm'} (chưa nhập điểm để phân tầng Mơ ước/Vừa sức/An toàn).`,
     schools: localPool
   };
 }
@@ -4276,6 +4443,14 @@ export async function requestDeepSeekFullPanoramaReport(params: {
   // 1. Khởi tạo khung báo cáo chuẩn xác từ kho dữ liệu đã tổ chức
   const baseReport = buildStructuredFuturePanorama(params);
 
+  // Short-circuit immediately when offline to avoid 14s timeout stalls
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return {
+      ...baseReport,
+      generatedBy: 'Bộ phân tích Ngoại tuyến (Offline Fallback · Dữ liệu Kiểm toán Cục bộ)'
+    };
+  }
+
   // 2. Nếu có DeepSeek API Key trên trình duyệt -> gọi thẳng; nếu không -> thử gọi proxy server (/api/ai/counselor/chat dùng APIKDS)
   const deepseekKey = getStoredDeepSeekKey();
   const { systemInstruction, userDossierPrompt } = buildDeepSeekClassificationPrompt(params);
@@ -4290,12 +4465,12 @@ export async function requestDeepSeekFullPanoramaReport(params: {
         [{ role: 'user', content: userDossierPrompt }],
         systemInstruction,
         'deepseek-chat',
-        { responseJson: true, timeoutMs: 38000 }
+        { responseJson: true, timeoutMs: 14000 }
       );
       rawText = res.text || '';
     } else {
       const srvController = new AbortController();
-      const srvTimer = setTimeout(() => srvController.abort(), 38000);
+      const srvTimer = setTimeout(() => srvController.abort(), 14000);
       try {
         const srvRes = await fetch('/api/ai/counselor/chat', {
           method: 'POST',

@@ -15,14 +15,46 @@ function ok(msg) {
   console.log(`PASS: ${msg}`);
 }
 
-// 1. Validate verifiedAdmissionDatabase.ts
+// 1. Validate verifiedAdmissionDatabase.ts (src/ & data/ synced)
 const combosFile = fs.readFileSync(path.join(nxRoot, 'src/data/verifiedAdmissionDatabase.ts'), 'utf8');
+const dataCombosFile = fs.readFileSync(path.join(nxRoot, 'data/verifiedAdmissionDatabase.ts'), 'utf8');
 const combosMatch = combosFile.match(/export const VERIFIED_COMBINATIONS_219[^=]*=\s*(\[[\s\S]*?\n\]);/);
+const dataCombosMatch = dataCombosFile.match(/export const VERIFIED_COMBINATIONS_219[^=]*=\s*(\[[\s\S]*?\n\]);/);
+let validComboCodeSet = new Set();
 if (!combosMatch) {
   fail('Could not parse VERIFIED_COMBINATIONS_219');
 } else {
   const combos = eval('(' + combosMatch[1] + ')');
   ok(`Loaded ${combos.length} combinations`);
+
+  if (!dataCombosMatch || dataCombosMatch[1] !== combosMatch[1]) {
+    fail('data/verifiedAdmissionDatabase.ts is out of sync with src/data/verifiedAdmissionDatabase.ts');
+  } else if (dataCombosFile.includes("from '../services/scoringEngine'")) {
+    fail("data/verifiedAdmissionDatabase.ts still has broken relative import '../services/scoringEngine'");
+  } else {
+    ok('data/verifiedAdmissionDatabase.ts 100% synced with src/ & relative import fixed');
+  }
+
+  // Strict unique code check (blocks duplicate CA3/CA4 forever)
+  const seenCodes = new Set();
+  const dupCodes = [];
+  for (const c of combos) {
+    if (seenCodes.has(c.code)) dupCodes.push(c.code);
+    else seenCodes.add(c.code);
+  }
+  validComboCodeSet = seenCodes;
+  if (dupCodes.length > 0) {
+    fail(`Duplicate combination codes detected: ${dupCodes.join(', ')}`);
+  } else if (combos.length !== 350) {
+    fail(`Expected 350 unique combinations (345 MOET + 5 special CA1-CA4 & Q00), got ${combos.length}`);
+  } else {
+    ok(`350 unique combination codes verified (345 MOET + 5 special CA1-CA4 & Q00, zero duplicates)`);
+  }
+
+  // Ensure deprecated/fabricated codes are absent
+  const forbiddenCodes = ['A19', 'A20', 'B06', 'B09', 'S02'].filter(code => seenCodes.has(code));
+  if (forbiddenCodes.length > 0) fail(`Forbidden/non-MOET codes still present: ${forbiddenCodes.join(', ')}`);
+  else ok('Zero fabricated/non-MOET codes (A19, A20, B06, B09, S02) in catalog');
 
   const ALLOWED_CATS = new Set(['KHTN_KY_THUAT', 'GDPT_MOI', 'XA_HOI_NGOAI_NGU', 'NANG_KHIEU_KHAC']);
   const missingCat = combos.filter(c => !ALLOWED_CATS.has(c.category));
@@ -35,26 +67,74 @@ if (!combosMatch) {
   if (badSpell.length > 0) fail(`Spelling drift (Vật lí/Địa lí) in: ${badSpell.map(c => c.code).join(',')}`);
   else ok('100% combinations use normalized spelling (Vật lý / Địa lý)');
 
-  const sigMap = new Map();
+  // Official MOET alias allowlist (24 academic pairs + 9 aptitude pairs)
+  const OFFICIAL_ALIAS_PAIRS = new Set([
+    // 24 academic alias pairs (B08/D08 + 23 GDCD<->GDKT&PL pairs)
+    'B08|D08',
+    'C14|X01', 'A10|X05', 'A11|X09', 'B04|X13', 'A08|X17', 'A09|X21',
+    'D84|X25', 'D86|X29', 'D87|X33', 'D89|X37', 'D85|X41', 'D88|X45',
+    'C16|X58', 'C17|X62', 'C18|X66', 'C19|X70', 'C20|X74',
+    'D66|X78', 'D68|X82', 'D70|X86', 'D71|X90', 'D67|X94', 'D69|X98',
+    // 9 official MOET aptitude alias pairs
+    'H06|V04',
+    'M14|R15', 'M17|R00', 'M18|R07', 'M19|R08', 'M22|R11', 'M23|R12',
+    'T03|T07', 'T04|T10',
+  ]);
+  const sigGroups = new Map();
   for (const c of combos) {
     const sig = (c.subjects || [])
-      .map(s => s.replace(/^NK Mầm non$/i, 'Năng khiếu Mầm non').toLowerCase().trim())
+      .map(s =>
+        s
+          .replace(/^GDKT&PL\s*\(GDCD\)$/i, 'GDKT&PL')
+          .replace(/^NK Mầm non$/i, 'Năng khiếu Mầm non')
+          .toLowerCase()
+          .trim()
+      )
       .sort()
       .join('|');
-    if (sigMap.has(sig)) {
-      fail(`Duplicate 3-subject set: ${c.code} duplicates ${sigMap.get(sig)} (${sig})`);
-    } else {
-      sigMap.set(sig, c.code);
+    if (!sigGroups.has(sig)) sigGroups.set(sig, []);
+    sigGroups.get(sig).push(c.code);
+  }
+  const unexpectedDups = [];
+  for (const [sig, codes] of sigGroups.entries()) {
+    if (codes.length <= 1) continue;
+    const pairKey = [...codes].sort().join('|');
+    if (!OFFICIAL_ALIAS_PAIRS.has(pairKey)) {
+      unexpectedDups.push(`${pairKey} (${sig})`);
     }
   }
-  ok(`Zero duplicate subject combinations (${sigMap.size} unique subject tuples)`);
+  if (unexpectedDups.length > 0) {
+    fail(`Unexpected duplicate 3-subject tuples outside official MOET alias allowlist: ${unexpectedDups.join('; ')}`);
+  } else {
+    ok(`Zero unexpected subject-tuple duplicates (${sigGroups.size} distinct tuples, all 33 shared pairs match official MOET alias allowlist)`);
+  }
+
+  // Verify all 23 bidirectional GDCD <-> GDKT&PL equivalentCode links
+  const comboByCode = new Map(combos.map(c => [c.code, c]));
+  const EQUIV_23 = [
+    ['C14', 'X01'], ['A10', 'X05'], ['A11', 'X09'], ['B04', 'X13'], ['A08', 'X17'], ['A09', 'X21'],
+    ['D84', 'X25'], ['D86', 'X29'], ['D87', 'X33'], ['D89', 'X37'], ['D85', 'X41'], ['D88', 'X45'],
+    ['C16', 'X58'], ['C17', 'X62'], ['C18', 'X66'], ['C19', 'X70'], ['C20', 'X74'],
+    ['D66', 'X78'], ['D68', 'X82'], ['D70', 'X86'], ['D71', 'X90'], ['D67', 'X94'], ['D69', 'X98'],
+  ];
+  const badEquiv = [];
+  for (const [oldC, newC] of EQUIV_23) {
+    const o = comboByCode.get(oldC);
+    const n = comboByCode.get(newC);
+    if (!o || !n || o.gdpt2018Transition?.equivalentCode !== newC || n.gdpt2018Transition?.equivalentCode !== oldC) {
+      badEquiv.push(`${oldC}<->${newC}`);
+    }
+  }
+  if (badEquiv.length > 0) fail(`Broken GDCD<->GDKT&PL equivalentCode links: ${badEquiv.join(', ')}`);
+  else ok('All 23 bidirectional GDCD <-> GDKT&PL equivalentCode links verified accurate');
 
   const legacyCount = combos.filter(c => c.isLegacy2006 === true).length;
   const unflaggedKhtnKhxh = combos.filter(
     c => !c.isLegacy2006 && (c.subjects || []).some(s => /^(KHTN|KHXH|Khoa học tự nhiên|Khoa học xã hội)$/i.test(s.trim()))
   );
   if (unflaggedKhtnKhxh.length > 0) fail(`Unflagged legacy 2006 KHTN/KHXH combos: ${unflaggedKhtnKhxh.map(c => c.code).join(',')}`);
-  else ok(`All ${legacyCount} KHTN/KHXH legacy 2006 combinations explicitly flagged isLegacy2006=true`);
+  else if (legacyCount !== 43) fail(`Expected 43 legacy 2006 KHTN/KHXH combos, got ${legacyCount}`);
+  else ok(`All ${legacyCount} KHTN/KHXH legacy 2006 combinations explicitly flagged isLegacy2006=true (${combos.length - legacyCount} active)`);
 
   const gdcdStillLegacy = combos.filter(
     c => c.isLegacy2006 === true && !(c.subjects || []).some(s => /^(KHTN|KHXH|Khoa học tự nhiên|Khoa học xã hội)$/i.test(s.trim()))
@@ -62,12 +142,12 @@ if (!combosMatch) {
   if (gdcdStillLegacy.length > 0) fail(`GDCD->GDKT&PL transition combos wrongly flagged isLegacy2006=true: ${gdcdStillLegacy.map(c => c.code).join(',')}`);
   else ok('All GDCD -> GDKT&PL transition combinations accurately classified under GDPT 2018');
 
-  const missingCa = ['CA1', 'CA2', 'CA3', 'CA4'].filter(code => {
-    const item = combos.find(c => c.code === code);
+  const missingSpecial = ['CA1', 'CA2', 'CA3', 'CA4', 'Q00'].filter(code => {
+    const item = comboByCode.get(code);
     return !item || item.isLegacy2006 === true;
   });
-  if (missingCa.length > 0) fail(`CA1-CA4 invalid or marked legacy 2006: ${missingCa.join(',')}`);
-  else ok('All 4 Bộ Công an exam combinations (CA1-CA4) active for 2026');
+  if (missingSpecial.length > 0) fail(`Special exam codes CA1-CA4/Q00 invalid or marked legacy 2006: ${missingSpecial.join(',')}`);
+  else ok('All 5 special assessment codes (CA1-CA4 Bộ Công an + Q00 HSA ĐHQGHN) active');
 }
 
 // 2. Validate auditedMajorScoringDatabase.ts
@@ -92,13 +172,26 @@ if (!scoringMatch) {
     ok(`Zero duplicate record_ids across all ${db.length} scoring records`);
   }
 
-  // Verify JSON export is synced with TS DB and BKA has no duplicate THPT program codes
+  // Verify JSON export is synced with TS DB, data/ JSON synced, and zero orphan combinations
   const jsonDb = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/05_major_method_scoring.json'), 'utf8'));
+  const dataJsonDb = JSON.parse(fs.readFileSync(path.join(nxRoot, 'data/audited_dist/05_major_method_scoring.json'), 'utf8'));
   const jsonIds = new Set(jsonDb.map(r => r.record_id));
-  if (jsonDb.length !== db.length || jsonIds.size !== jsonDb.length) {
-    fail(`05_major_method_scoring.json out of sync or has duplicates (${jsonDb.length} rows, ${jsonIds.size} unique vs TS ${db.length})`);
+  if (jsonDb.length !== db.length || jsonIds.size !== jsonDb.length || dataJsonDb.length !== jsonDb.length) {
+    fail(`05_major_method_scoring.json out of sync or has duplicates (${jsonDb.length} rows, ${jsonIds.size} unique, data=${dataJsonDb.length} vs TS ${db.length})`);
   } else {
-    ok(`05_major_method_scoring.json synced with TS DB (${jsonDb.length} unique records)`);
+    ok(`05_major_method_scoring.json synced with TS DB & data/ (${jsonDb.length} unique records)`);
+  }
+
+  const orphanCombos = new Set();
+  for (const r of jsonDb) {
+    for (const c of (r.subject_combinations || [])) {
+      if (validComboCodeSet.size > 0 && !validComboCodeSet.has(c)) orphanCombos.add(`${r.record_id}:${c}`);
+    }
+  }
+  if (orphanCombos.size > 0) {
+    fail(`Orphan combination codes in 05_major_method_scoring.json not found in VERIFIED_COMBINATIONS_219: ${[...orphanCombos].slice(0, 10).join(', ')}`);
+  } else {
+    ok(`Zero orphan combination codes across all ${jsonDb.length} scoring records (A19 migrated to X07)`);
   }
 
   const bkaThptCodes = db
@@ -691,6 +784,874 @@ try {
 
     if (passedMatrix === matrixCases.length) {
       ok(`Section 10 automated QA matrix: ALL ${passedMatrix}/${matrixCases.length} cases (TC-001..TC-201) PASSED 8 Assertion Gates`);
+    }
+
+    // 11. QA #74 Regression Guards (ERR-01..ERR-15)
+    const guideBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/admissionsApplicationGuides.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const guideMod = await import('data:text/javascript;base64,' + Buffer.from(guideBundle.outputFiles[0].text).toString('base64'));
+    for (const vnuCode of ['QST', 'QSB', 'QSC', 'QHI', 'QHT']) {
+      const g = guideMod.buildSchoolApplicationGuide(instMap.get(vnuCode));
+      if (/quân đội/i.test(g.specialSectorTag)) {
+        fail(`ERR-01 regression: civilian VNU school ${vnuCode} flagged as ${g.specialSectorTag}`);
+      }
+    }
+    const yqhGuide = guideMod.buildSchoolApplicationGuide(instMap.get('YQH'));
+    if (!/quân đội/i.test(yqhGuide.specialSectorTag)) {
+      fail(`ERR-01 regression: military academy YQH lost Military tag (${yqhGuide.specialSectorTag})`);
+    }
+    if (!yqhGuide.requiredDocuments.some((d) => d.includes(String(guideMod.ACTIVE_ADMISSIONS_YEAR))) || yqhGuide.requiredDocuments.some((d) => d.includes('THPT 2026'))) {
+      fail(`ERR-13 regression: guide documents still hardcode THPT 2026: ${JSON.stringify(yqhGuide.requiredDocuments)}`);
+    } else {
+      ok(`ERR-01 & ERR-13 checks pass: QST..QHT civilian, YQH Military, docs target ${guideMod.ACTIVE_ADMISSIONS_YEAR}`);
+    }
+
+    if (tctCnttTuition < 15 || tctCnttTuition > 36 || Math.abs(tctCnttTuition - 33.4) > 0.2) {
+      fail(`ERR-05 regression: TCT non-pedagogy official tuition expected 33.4tr (CTU 2026-2027 table), got ${tctCnttTuition}`);
+    }
+    const autoTuitions = ['BKA', 'SPK', 'DCN', 'GHA'].map((c) => mod.estimateSchoolProgramTuitionMln(instMap.get(c), '7520130', 'Công nghệ kỹ thuật ô tô'));
+    if (new Set(autoTuitions).size < 3) {
+      fail(`ERR-05 regression: Ô tô school tuitions collapsed to uniform values: ${JSON.stringify(autoTuitions)}`);
+    } else {
+      ok(`ERR-02 & ERR-05 checks pass: BUV=${buvTuition}tr, TCT CNTT=${tctCnttTuition}tr, Ô tô tuitions=${JSON.stringify(autoTuitions)}`);
+    }
+
+    const mathEntry = mod.CAREER_CATALOG.find((c) => c.codeTT09 === '7460101');
+    if (!mathEntry || !/toán học/i.test(mathEntry.name)) {
+      fail(`ERR-03 regression: 7460101 Toán học missing from CAREER_CATALOG`);
+    }
+    const dupComboEntry = mod.CAREER_CATALOG.find((c) => new Set(c.admissionsCombos || []).size !== (c.admissionsCombos || []).length);
+    if (dupComboEntry) {
+      fail(`ERR-08 regression: duplicate admissionsCombos in ${dupComboEntry.codeTT09}: ${JSON.stringify(dupComboEntry.admissionsCombos)}`);
+    } else {
+      ok(`ERR-03 & ERR-08 checks pass: 7460101 present & 100% CAREER_CATALOG entries have deduped combos`);
+    }
+
+    const prospectBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/careerProspectsService.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const prospectMod = await import('data:text/javascript;base64,' + Buffer.from(prospectBundle.outputFiles[0].text).toString('base64'));
+    const mathProspect = prospectMod.resolveAuditedCareerProspects('Toán học', 'QST');
+    const mathText = [mathProspect.sectorTitle, ...mathProspect.directlyRelatedJobs, mathProspect.prospectSummary].join(' ');
+    if (/vật liệu|R&D Materials|sư phạm/i.test(mathText)) {
+      fail(`ERR-03 regression: Toán học prospects leaked Materials/Pedagogy text: ${mathText}`);
+    }
+    const csJobs = prospectMod.resolveAuditedCareerProspects('Khoa học máy tính', 'BKA').directlyRelatedJobs.join('|');
+    const seJobs = prospectMod.resolveAuditedCareerProspects('Kỹ thuật phần mềm', 'QSC').directlyRelatedJobs.join('|');
+    const aiJobs = prospectMod.resolveAuditedCareerProspects('Trí tuệ nhân tạo', 'QHI').directlyRelatedJobs.join('|');
+    if (csJobs === seJobs || seJobs === aiJobs || csJobs === aiJobs) {
+      fail(`ERR-06 regression: CNTT branch job profiles are still identical`);
+    } else {
+      ok('ERR-03 & ERR-06 checks pass: Toán học uses Quant/Actuary jobs; CNTT sub-majors have distinct career profiles');
+    }
+
+    const cnttRecords = mod.getMajorAdmissionRecords('7480201');
+    if (!cnttRecords.some((r) => r.institution_code === 'BKA')) {
+      fail('ERR-09 regression: BKA missing from 7480201 CNTT records');
+    } else {
+      ok('ERR-09 check passes: BKA mapped into 7480201 CNTT recommendations');
+    }
+
+    if (instMap.get('SPK')?.official_scheme_or_cutoff_url !== 'https://hcmute.edu.vn/') {
+      fail(`ERR-11 regression: SPK URL is ${instMap.get('SPK')?.official_scheme_or_cutoff_url}`);
+    } else {
+      ok('ERR-11 check passes: SPK uses reliable https://hcmute.edu.vn/');
+    }
+
+    const emptyStrRep = buildPanorama({ studentName: 'T', mbtiType: 'INTJ', riasecScores: { R: 30, I: 85, A: 20, S: 40, E: 35, C: 55 }, careerInterests: 'Toán học', careerStrengths: '', careerWeaknesses: '', gradebookSummary: fakeGradebook, maxTuitionMln: 40, selectedRegions: ['NAM'], chosenMajorName: 'Toán học', chosenComboCode: 'A00', chosenScore: 27 });
+    if (/Chờ cập nhật thế mạnh học tập|Chưa ghi nhận rào cản cụ thể/.test(emptyStrRep.identitySection.synthesisInsight)) {
+      fail(`ERR-13 regression: synthesisInsight leaked placeholder text: ${emptyStrRep.identitySection.synthesisInsight}`);
+    } else {
+      ok('ERR-13 check passes: empty strengths/weaknesses never leak technical placeholder into synthesisInsight');
+    }
+
+    // #76 Regression Checks: Holland questions, no PII/LEGION path, VIN vs RHM, zero LBS/YHT/DNV, showreel asset, formula engine
+    const seedJson = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/seed_data.json'), 'utf8'));
+    const hq = seedJson.riasecQuestionnaire?.questions || [];
+    if (hq.length !== 60) {
+      fail(`#76 regression: expected 60 holland_questions, got ${hq.length}`);
+    } else {
+      const badH = hq.filter((q) => / và |dịch tễ|Kiểm toán, rà soát/i.test(q.text));
+      if (badH.length > 0) {
+        fail(`#76 regression: double-barreled or jargon Holland items remain: ${badH.map((q) => q.id).join(', ')}`);
+      } else {
+        ok('#76 check passes: all 60 Holland questions are clean single-action THPT items (zero " và " / jargon)');
+      }
+    }
+
+    const srcWalkFiles = (dir) => {
+      const out = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...srcWalkFiles(full));
+        else if (/\.(ts|tsx|json|mjs)$/.test(entry.name)) out.push(full);
+      }
+      return out;
+    };
+    const piiHits = srcWalkFiles(path.join(nxRoot, 'src')).filter((f) => fs.readFileSync(f, 'utf8').includes('Diệp Trọng Khang'));
+    const legionHits = ['vite.config.ts', 'server.ts', 'dev_server.mjs'].filter((f) => fs.readFileSync(path.join(nxRoot, f), 'utf8').includes('LEGION'));
+    if (piiHits.length > 0 || legionHits.length > 0) {
+      fail(`#76 regression: PII or LEGION path detected (pii=${piiHits.length}, legion=${legionHits.length})`);
+    } else {
+      ok('#76 check passes: zero "Diệp Trọng Khang" PII in src/ and zero LEGION paths');
+    }
+
+    if (!instMap.has('VIN') || instMap.has('RHM') || instMap.size !== 300) {
+      fail(`#76 regression: expected 300 institutions with VIN and without RHM (got size=${instMap.size}, VIN=${instMap.has('VIN')}, RHM=${instMap.has('RHM')})`);
+    } else {
+      ok('#76 check passes: 300 institutions include VIN and exclude phantom RHM');
+    }
+
+    const scoringDbJson = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/05_major_method_scoring.json'), 'utf8'));
+    const bannedCodes = scoringDbJson.filter((r) => ['LBS', 'YHT', 'DNV', 'RHM'].includes(r.institution_code));
+    if (bannedCodes.length > 0) {
+      fail(`#76 regression: banned/phantom institution scoring records remain: ${bannedCodes.map((r) => r.record_id).join(', ')}`);
+    } else {
+      ok(`#76 check passes: zero LBS/YHT/DNV/RHM scoring records (${scoringDbJson.length} valid records)`);
+    }
+
+    const showreelPath = path.join(nxRoot, 'public/nexora-showreel.mp4');
+    const preloaderPath = path.join(nxRoot, 'src/components/CompileIntroPreloader.tsx');
+    const showreelSize = fs.existsSync(showreelPath) ? fs.statSync(showreelPath).size : 0;
+    const preloaderSrc = fs.existsSync(preloaderPath) ? fs.readFileSync(preloaderPath, 'utf8') : '';
+    if (showreelSize <= 1_000_000 || !preloaderSrc.includes('/nexora-showreel.mp4')) {
+      fail(`#76 regression: showreel preloader asset invalid (size=${showreelSize}, ref=${preloaderSrc.includes('/nexora-showreel.mp4')})`);
+    } else {
+      ok(`#76 check passes: public/nexora-showreel.mp4 (${showreelSize} B) wired in CompileIntroPreloader.tsx`);
+    }
+
+    const calcBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/admissionsCalculationEngine.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const calcMod = await import('data:text/javascript;base64,' + Buffer.from(calcBundle.outputFiles[0].text).toString('base64'));
+    const baseInput = {
+      thptScores: { math: 9, physics: 8, chemistry: 8, literature: 8, english: 8.5, biology: 7.5 },
+      transcriptAvg6HK: { math: 9, physics: 8.5, chemistry: 8.5, overall12: 8.7 },
+      tsaBka100: 78.5,
+      ieltsScore: 6.5,
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2026,
+      admissionYear: 2026
+    };
+    const rF07 = calcMod.executeAdmissionsCalculation('F07_MATH_DOUBLE_30', 'KHA', baseInput, 'THANG_30', 30, 'A01');
+    const rF11 = calcMod.executeAdmissionsCalculation('F11_TSA_100', 'BKA', baseInput, 'THANG_100', 100, 'A00');
+    const rF05 = calcMod.executeAdmissionsCalculation('F05_IELTS_COMBO_30', 'FTU', baseInput, 'THANG_30', 30, 'D01');
+    const rF02 = calcMod.executeAdmissionsCalculation('F02_THANG_40', 'HAN', baseInput, 'THANG_40', 40, 'D01');
+    const expectedF07Raw = (9 * 2 + 8 + 8.5) * 0.75;
+    if (
+      Math.abs(rF07.rawScore - expectedF07Raw) > 0.01 ||
+      rF11.scaleMax !== 100 ||
+      Math.abs(rF11.rawScore - 78.5) > 0.01 ||
+      rF05.isCcnnBonusLocked !== true ||
+      rF02.scaleMax !== 40
+    ) {
+      fail(`#76 regression: formula engine dispatch mismatch (F07=${rF07.rawScore}, F11=${rF11.rawScore}/${rF11.scaleMax}, F05=${rF05.isCcnnBonusLocked}, F02=${rF02.scaleMax})`);
+    } else {
+      ok('#76 check passes: F07_MATH_DOUBLE_30, F11_TSA_100, F05_IELTS_COMBO_30, and F02_THANG_40 execute distinct formulas');
+    }
+
+    // #78 Regression Checks: Interactive Section 4 Schedule & Separate Exams deep details + official https links
+    const schedBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/admissionsSchedule2026.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const schedMod = await import('data:text/javascript;base64,' + Buffer.from(schedBundle.outputFiles[0].text).toString('base64'));
+    const allMilestones = [...schedMod.ADMISSIONS_TIMELINE_2027, ...schedMod.ADMISSIONS_TIMELINE_2026];
+    const isValidHttpsList = (arr) => Array.isArray(arr) && arr.length > 0 && arr.every((x) => x?.label && /^https:\/\//.test(x?.url || ''));
+    const badMilestones = allMilestones.filter((m) =>
+      !m.detail?.whatIsIt ||
+      !Array.isArray(m.detail?.howItWorks) || m.detail.howItWorks.length === 0 ||
+      !m.detail?.whereDetailed ||
+      !isValidHttpsList(m.detail?.registerLinks) ||
+      !isValidHttpsList(m.detail?.infoLinks)
+    );
+    const badExams = schedMod.SEPARATE_EXAMS_LIST.filter((ex) =>
+      !ex.whatIsIt ||
+      !Array.isArray(ex.howToTake) || ex.howToTake.length === 0 ||
+      !ex.feeInfo ||
+      !Array.isArray(ex.detailedVenues) || ex.detailedVenues.length === 0 ||
+      !isValidHttpsList(ex.registerLinks) ||
+      !isValidHttpsList(ex.infoLinks)
+    );
+    if (badMilestones.length > 0 || badExams.length > 0) {
+      fail(`#78 regression: missing schedule/exam details (milestones=${badMilestones.map(m => m.id).join(',')}, exams=${badExams.map(e => e.id).join(',')})`);
+    } else {
+      ok(`#78 check passes: all ${allMilestones.length} timeline milestones & ${schedMod.SEPARATE_EXAMS_LIST.length} separate exams contain verified details & https links`);
+    }
+
+    // #79 Regression Checks: Safe links, 14 exams/certs, FPT/YHB/SPH policies, zero-variance cutoffs, 9/12+Bio/Food prospects, partial MBTI, NĐ 238
+    const schedSrc = fs.readFileSync(path.join(nxRoot, 'src/data/admissionsSchedule2026.ts'), 'utf8');
+    if (schedSrc.includes('dgnl.hcmue.edu.vn') || schedMod.SEPARATE_EXAMS_LIST.length < 14) {
+      fail(`#79 regression: unsafe dgnl.hcmue.edu.vn found or <14 exams (${schedMod.SEPARATE_EXAMS_LIST.length})`);
+    } else {
+      ok(`#79 check passes: zero dgnl.hcmue.edu.vn & ${schedMod.SEPARATE_EXAMS_LIST.length} exams/certificates active`);
+    }
+
+    const policies300 = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/15_institution_policies_300.json'), 'utf8'));
+    const fptPolText = JSON.stringify(policies300['FPT'] || {});
+    if (/uef\.edu\.vn|\bUEF\b/.test(fptPolText) || !policies300['YHB']?.language_cert_policy?.ielts_table?.length || !policies300['SPH']?.language_cert_policy?.ielts_table?.length) {
+      fail('#79 regression: FPT policy still references UEF or YHB/SPH ielts_table empty');
+    } else {
+      ok('#79 check passes: FPT policy clean & YHB/SPH IELTS tables populated');
+    }
+
+    const campusSrc = fs.readFileSync(path.join(nxRoot, 'src/data/schoolCampusLifeProfiles.ts'), 'utf8');
+    if (uniPlatformFile.includes('Nghị định 81') || campusSrc.includes('**9 học kỳ')) {
+      fail('#79 regression: stale Nghị định 81 or raw **9 học kỳ markdown still present');
+    } else {
+      ok('#79 check passes: Nghị định 238/2025/NĐ-CP active & raw markdown stripped');
+    }
+
+    const db79 = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/05_major_method_scoring.json'), 'utf8'));
+    const yctRec = db79.find(r => r.record_id === 'YCT_7520212_PT100');
+    const zeroVarSchools = [];
+    const bySchool30 = new Map();
+    for (const r of db79) {
+      if (r.audited_official_scale !== 'THANG_30') continue;
+      if (!bySchool30.has(r.institution_code)) bySchool30.set(r.institution_code, []);
+      bySchool30.get(r.institution_code).push(r.audited_official_cutoff);
+    }
+    for (const [code, vals] of bySchool30.entries()) {
+      if (vals.length >= 5 && new Set(vals).size <= 1) zeroVarSchools.push(code);
+    }
+    if ((yctRec?.subject_combinations || []).includes('X06') || zeroVarSchools.length > 0) {
+      fail(`#79 regression: YCT_7520212 has X06 or zero-variance schools exist (${zeroVarSchools.join(',')})`);
+    } else {
+      ok('#79 check passes: YCT_7520212 cleaned & 0 schools with >=5 THANG_30 records have zero cutoff variance');
+    }
+
+    const cat79Bundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/structuredAdmissionsCatalog.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const cat79Mod = await import('data:text/javascript;base64,' + Buffer.from(cat79Bundle.outputFiles[0].text).toString('base64'));
+    const partialMbti = cat79Mod.evaluateMbtiAssessment({ 1: 'A' });
+    if (partialMbti.isComplete !== false || partialMbti.code === 'ESTJ') {
+      fail(`#79 regression: partial 1/12 MBTI defaulted to ${partialMbti.code}`);
+    } else {
+      ok('#79 check passes: partial 1/12 MBTI stays incomplete instead of defaulting to ESTJ');
+    }
+
+    const sectorMap = {};
+    for (const m of ['Logistics', 'Luật kinh tế', 'Marketing', 'Kế toán', 'Kỹ thuật ô tô', 'Kỹ thuật điện', 'Dược học', 'Y khoa', 'Sư phạm Toán học', 'Sinh học', 'Công nghệ thực phẩm']) {
+      sectorMap[m] = prospectMod.resolveAuditedCareerProspects(m, 'TEST');
+    }
+    const distinctTitles = new Set(Object.values(sectorMap).map(x => x.sectorTitle));
+    const bioJobs = sectorMap['Sinh học'].directlyRelatedJobs.join(' ');
+    const foodJobs = sectorMap['Công nghệ thực phẩm'].directlyRelatedJobs.join(' ');
+    if (distinctTitles.size < 11 || /R&D Materials|vật liệu mới/i.test(bioJobs) || /Bác sĩ Thú y/i.test(foodJobs)) {
+      fail(`#79 regression: prospect differentiation check failed (distinct=${distinctTitles.size}, bio=${bioJobs}, food=${foodJobs})`);
+    } else {
+      ok(`#79 check passes: all ${distinctTitles.size}/11 audited majors resolve to distinct accurate career prospects`);
+    }
+    // =========================================================================
+    // #80 REGRESSION GUARDS: Score Utils, Search & Region, CAND, Multi-Campus, UI
+    // =========================================================================
+    const scoreUtilsBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/utils/scoreUtils.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const scoreMod = await import('data:text/javascript;base64,' + Buffer.from(scoreUtilsBundle.outputFiles[0].text).toString('base64'));
+    const parsed875 = scoreMod.parseVietnameseScore('8,75');
+    const negCheck = scoreMod.validateScoreInput('-5', 0, 10, 'Toán');
+    const overCheck = scoreMod.validateScoreInput('35', 0, 30, 'Tổng');
+    if (parsed875 !== 8.75 || scoreMod.clampScore(-5, 0, 10) !== 0 || scoreMod.clampScore(12, 0, 10) !== 10 || negCheck.isValid !== false || overCheck.isValid !== false) {
+      fail(`#80 regression: scoreUtils failed Vietnamese decimal/clamping/validation checks (8,75=${parsed875})`);
+    } else {
+      ok('#80 check passes: scoreUtils parses "8,75" -> 8.75 & blocks negative/overflow inputs');
+    }
+
+    const searchBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/unifiedSearchEngine.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const searchMod = await import('data:text/javascript;base64,' + Buffer.from(searchBundle.outputFiles[0].text).toString('base64'));
+
+    const north10 = ['Lào Cai', 'Sơn La', 'Điện Biên', 'Lai Châu', 'Yên Bái', 'Hòa Bình', 'Hà Giang', 'Cao Bằng', 'Bắc Kạn', 'Bắc Giang'];
+    const failedNorth = north10.filter(p => searchMod.getRegionFromProvinceCity(p) !== 'BAC');
+    if (failedNorth.length > 0 || searchMod.getRegionFromProvinceCity('') !== 'UNKNOWN') {
+      fail(`#80 regression: Northern province region mapping failed (${failedNorth.join(', ')})`);
+    } else {
+      ok('#80 check passes: all 10 Northern mountainous/midland provinces map to BAC & empty maps to UNKNOWN');
+    }
+
+    if (searchMod.extractSubjectTokensFromQuery('Miền Trung tâm').includes('tieng_trung')) {
+      fail('#80 regression: "Miền Trung" falsely triggered tieng_trung token');
+    } else {
+      ok('#80 check passes: "Miền Trung" does not trigger tieng_trung subject token');
+    }
+
+    const bkhnHits = searchMod.searchInstitutions({ searchQuery: 'BKHN' }).map(s => s.code);
+    const csndHits = searchMod.searchInstitutions({ searchQuery: 'CSND' }).map(s => s.code);
+    const anndHits = searchMod.searchInstitutions({ searchQuery: 'ANND' }).map(s => s.code);
+    const congAnHits = searchMod.searchInstitutions({ searchQuery: 'công an' }).map(s => s.code);
+    const yKhoaHits = searchMod.searchInstitutions({ searchQuery: 'y khoa' }).map(s => s.code);
+    const canThoHits = searchMod.searchInstitutions({ location: 'Cần Thơ' }).map(s => s.code);
+    if (
+      !bkhnHits.includes('BKA') ||
+      !csndHits.includes('CSH') ||
+      !anndHits.includes('ANH') ||
+      !congAnHits.includes('CSH') ||
+      !['YHB', 'YDS', 'YCT', 'DHY'].every(c => yKhoaHits.includes(c)) ||
+      !canThoHits.includes('FPT') ||
+      !canThoHits.includes('KTS')
+    ) {
+      fail(`#80 regression: institution alias/sector/campus search failed (BKHN=${bkhnHits}, CSND=${csndHits}, CanTho=${canThoHits.includes('FPT')}/${canThoHits.includes('KTS')})`);
+    } else {
+      ok('#80 check passes: BKHN/CSND/ANND/công an/y khoa & Cần Thơ (FPT+KTS) search checks pass');
+    }
+
+    const engineBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/admissionsCalculationEngine.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const engineMod = await import('data:text/javascript;base64,' + Buffer.from(engineBundle.outputFiles[0].text).toString('base64'));
+    if (!engineMod.CAND_INSTITUTION_CODES.has('HCB') || !engineMod.CAND_INSTITUTION_CODES.has('AIS')) {
+      fail('#80 regression: HCB or AIS missing from CAND_INSTITUTION_CODES');
+    } else {
+      const emptyCalc = engineMod.executeAdmissionsCalculation('F01_THPT_111_30', 'BKA', {
+        thptScores: { math: null, physics: null, chemistry: null },
+        transcriptAvg6HK: {},
+        priorityRegionCode: 'KV3',
+        priorityObjectCode: 'NONE',
+        rawIncentiveBonus: 0,
+        aspirationOrder: 1,
+        graduationYear: 2026,
+        admissionYear: 2026,
+      }, 'THANG_30', 30, 'A00');
+      const candCalc = engineMod.executeAdmissionsCalculation('F13_BCA_PT3_30', 'CSH', {
+        thptScores: { math: 8.5, literature: 8.0, english: 8.5 },
+        transcriptAvg6HK: {},
+        btbca100: 75,
+        priorityRegionCode: 'KV1',
+        priorityObjectCode: 'NONE',
+        rawIncentiveBonus: 1.0,
+        aspirationOrder: 1,
+        graduationYear: 2026,
+        admissionYear: 2026,
+        gender: 'NAM',
+        candRegion: 'BAC',
+        passedCandPreliminary: true,
+      }, 'THANG_30', 30, 'CA2');
+      // Verify F13 raw = 25*0.4 + 22.5*0.6 = 10 + 13.5 = 23.5; coeff = (30 - 23.5)/7.5 = 0.8667; (0.75 + 1.0)*0.8667 = 1.5167 => 25.02
+      if (emptyCalc.isCalculated !== false || emptyCalc.hasRequiredInputs !== false || !candCalc.isCalculated || candCalc.rawScore !== 23.5 || Math.abs(candCalc.officialAdmissionsScore - 25.02) > 0.02) {
+        fail(`#80 regression: emptyCalc or CAND F13 calculation mismatch (emptyCalc=${emptyCalc.isCalculated}, candScore=${candCalc.officialAdmissionsScore})`);
+      } else {
+        ok(`#80 check passes: null inputs block fake calculation & CAND HCB/AIS + F13 dual priority/bonus reduction exact (${candCalc.officialAdmissionsScore})`);
+      }
+    }
+
+    const inst80 = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/02_institutions.json'), 'utf8'));
+    const inst80Data = JSON.parse(fs.readFileSync(path.join(nxRoot, 'data/audited_dist/02_institutions.json'), 'utf8'));
+    const yhtRec = inst80.find(i => i.institution_code === 'YHT');
+    const pcsRec = inst80.find(i => i.institution_code === 'PCS');
+    const suiteSrc = fs.readFileSync(path.join(nxRoot, 'src/components/AuditedAdmissionsSuite.tsx'), 'utf8');
+    const paletteExists = fs.existsSync(path.join(nxRoot, 'docs/NEXORA_COLOR_PALETTES.md'));
+    if (
+      inst80.length !== 300 ||
+      inst80Data.length !== 300 ||
+      /Trùng YHB/.test(JSON.stringify(inst80)) ||
+      yhtRec?.institution_status !== 'BRANCH_CAMPUS' ||
+      pcsRec?.verified_province_city !== 'Đồng Nai' ||
+      policies300['RHM'] ||
+      !policies300['VIN'] ||
+      policies300['ANH']?.language_cert_policy?.ielts_mode === 'NOT_APPLICABLE' ||
+      suiteSrc.includes('_GEN_PT100') ||
+      suiteSrc.includes('24.50') ||
+      !paletteExists
+    ) {
+      fail('#80 regression: YHT/PCS/VIN/RHM/ANH policy or 24.50/palette check failed');
+    } else {
+      ok('#80 check passes: 300 institutions synced, zero [Trùng YHB], PCS=Đồng Nai, VIN policy active, zero fake 24.50, NEXORA_COLOR_PALETTES.md ready');
+    }
+
+    // #81 runtime & UI regression checks
+    const catalogBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/services/careerCatalog.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const catalogMod = await import('data:text/javascript;base64,' + Buffer.from(catalogBundle.outputFiles[0].text).toString('base64'));
+    const spAmNhac = catalogMod.resolveCatalogMajorByKey('Sư phạm Âm nhạc');
+    const spAmNhacByCode = catalogMod.resolveCatalogMajorByKey('7140221');
+    const unmappedSample = catalogMod.CAREER_CATALOG.find(m => m.codeTT09 === 'Đang cập nhật' && m.name !== 'An toàn không gian mạng (Dân sự)');
+    const unmappedKey = unmappedSample ? catalogMod.getSelectableMajorKey(unmappedSample) : '';
+    const resolvedUnmapped = unmappedKey ? catalogMod.resolveCatalogMajorByKey(unmappedKey) : null;
+    const placeholderRejected = catalogMod.resolveCatalogMajorByKey('Đang cập nhật');
+
+    if (
+      !spAmNhac ||
+      spAmNhac.name !== 'Sư phạm Âm nhạc' ||
+      !spAmNhacByCode ||
+      spAmNhacByCode.name !== 'Sư phạm Âm nhạc' ||
+      (unmappedSample && resolvedUnmapped?.name !== unmappedSample.name) ||
+      placeholderRejected !== null
+    ) {
+      fail(`#81 regression: major lookup collision check failed (spAmNhac=${spAmNhac?.name}, unmapped=${resolvedUnmapped?.name}, placeholder=${placeholderRejected?.name})`);
+    } else {
+      ok(`#81 check passes: Sư phạm Âm nhạc (7140221) & unmapped majors (${unmappedSample?.name || 'OK'}) resolve deterministically without jumping to An toàn không gian mạng`);
+    }
+
+    const portal81Src = fs.readFileSync(path.join(nxRoot, 'src/components/Scientific4TabPortal.tsx'), 'utf8');
+    const uniroot81Src = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
+    const intro81Src = fs.readFileSync(path.join(nxRoot, 'src/components/CompileIntroPreloader.tsx'), 'utf8');
+    const smooth81Src = fs.readFileSync(path.join(nxRoot, 'src/components/SmoothScroll.tsx'), 'utf8');
+    const modal81Src = fs.readFileSync(path.join(nxRoot, 'src/components/MajorQuickDetailModal.tsx'), 'utf8');
+    const pixelRevealExists = fs.existsSync(path.join(nxRoot, 'src/components/MajorPixelReveal.tsx'));
+
+    if (
+      portal81Src.includes('{pole.desc}') ||
+      portal81Src.includes('lastAutoSchoolKeyRef') ||
+      uniroot81Src.includes('Tìm nhanh:') ||
+      uniroot81Src.includes('rounded-xl border border-[#242C3F] bg-[#0B0F17]/90') ||
+      !intro81Src.includes('playbackRate = 2.0') ||
+      smooth81Src.includes('new Lenis(') ||
+      modal81Src.includes('bg-black/60') ||
+      modal81Src.includes('bg-black/40') ||
+      !pixelRevealExists ||
+      !portal81Src.includes('MajorPixelReveal') ||
+      !uniroot81Src.includes('nexora_shutter_back')
+    ) {
+      fail('#81 regression: UI/animation/scroll/button gating check failed');
+    } else {
+      ok('#81 check passes: MBTI titles only, clean banner & combos bar, Light modal contrast, manual Gợi ý trường button, intro 2x, native scroll, PixelReveal & Shutter Back wired');
+    }
+
+    // #82 Editorial redesign, Motion, X02/CAND, Logistics, Private/VNU classification checks
+    const privateInsts = inst80.filter(i => i.institution_status === 'PRIVATE');
+    const vnuInsts = inst80.filter(i => i.institution_status === 'VNU_MEMBER');
+    const dtlInst = inst80.find(i => i.institution_code === 'DTL');
+    const gntInst = inst80.find(i => i.institution_code === 'GNT');
+    const tdhInst = inst80.find(i => i.institution_code === 'TDH');
+    const stsInst = inst80.find(i => i.institution_code === 'STS');
+    const dnvInst = inst80.find(i => i.institution_code === 'DNV');
+    const lbsInst = inst80.find(i => i.institution_code === 'LBS');
+    const vjuInst = inst80.find(i => i.institution_code === 'VJU');
+
+    if (
+      privateInsts.length < 50 ||
+      vnuInsts.length < 18 ||
+      dtlInst?.institution_status !== 'PRIVATE' ||
+      vjuInst?.institution_status !== 'VNU_MEMBER' ||
+      gntInst?.primary_sector !== 'SU_PHAM_GIAO_DUC' ||
+      tdhInst?.primary_sector !== 'SU_PHAM_GIAO_DUC' ||
+      stsInst?.primary_sector !== 'SU_PHAM_GIAO_DUC' ||
+      dnvInst?.institution_status !== 'MERGED_HISTORICAL' ||
+      lbsInst?.institution_status !== 'DUPLICATE_BRANCH_ROW' ||
+      yhtRec?.institution_status !== 'BRANCH_CAMPUS'
+    ) {
+      fail(`#82 regression: institution status/sector classification check failed (PRIVATE=${privateInsts.length}, VNU=${vnuInsts.length}, DTL=${dtlInst?.institution_status})`);
+    } else {
+      ok(`#82 check passes: ${privateInsts.length} PRIVATE (incl. DTL) & ${vnuInsts.length} VNU_MEMBER (incl. VJU), GNT/TDH/STS Sư phạm, DNV/LBS/YHT clean`);
+    }
+
+    const candX02Missing = ['HCA', 'HCB', 'HCN', 'PCH', 'PCS'].filter(c => {
+      const recs = db79.filter(r => r.institution_code === c);
+      const combos = new Set(recs.flatMap(r => r.subject_combinations || []));
+      return !combos.has('X02') || !combos.has('X03') || !combos.has('X04');
+    });
+    const logisticsProspect = prospectMod.resolveAuditedCareerProspects('Logistics và Quản lý chuỗi cung ứng', 'KHA');
+    const verifiedDbSrc = fs.readFileSync(path.join(nxRoot, 'src/data/verifiedAdmissionDatabase.ts'), 'utf8');
+    const rulerSrc = fs.readFileSync(path.join(nxRoot, 'src/components/BlueprintHeaderRuler.tsx'), 'utf8');
+    const appSrc = fs.readFileSync(path.join(nxRoot, 'src/App.tsx'), 'utf8');
+    const x02Idx = verifiedDbSrc.indexOf('"code": "X02"');
+    const x02EndIdx = x02Idx >= 0 ? verifiedDbSrc.indexOf('}', x02Idx) : -1;
+    const x02Block = x02Idx >= 0 && x02EndIdx > x02Idx ? verifiedDbSrc.slice(x02Idx, x02EndIdx) : '';
+
+    if (
+      candX02Missing.length > 0 ||
+      !/Logistics/i.test(logisticsProspect.sectorTitle) ||
+      /\b(CNTT|GIS)\b/i.test(logisticsProspect.sectorTitle) ||
+      !/CSH|ANS|CSS/i.test(x02Block) ||
+      rulerSrc.includes('NEXORA 2026') ||
+      !rulerSrc.includes('ACTIVE_SEASON_YEAR') ||
+      uniroot81Src.includes('CHỈ TIÊU ĐÃ KIỂM TOÁN') ||
+      !uniroot81Src.includes('BẢN GHI NGÀNH XÉT TUYỂN') ||
+      !appSrc.includes('<MotionConfig')
+    ) {
+      fail(`#82 regression: check failed (missingX02=${candX02Missing.join(',')}, logSector=${logisticsProspect.sectorTitle}, x02Len=${x02Block.length}, x02Match=${/CSH|ANS|CSS/i.test(x02Block)}, ruler26=${rulerSrc.includes('NEXORA 2026')}, motion=${appSrc.includes('<MotionConfig')})`);
+    } else {
+      ok('#82 check passes: CAND X02-X04 active on HCA/HCB/HCN/PCH/PCS, Logistics clean, X02 CAND copy aligned, NEXORA {ACTIVE_SEASON_YEAR}, BẢN GHI NGÀNH XÉT TUYỂN & MotionConfig wired');
+    }
+
+    // =========================================================================
+    // #83 REGRESSION GUARDS: TT 06/2026 Engine, Multi-Campus, Data Sync, Legal, UI/Motion
+    // =========================================================================
+    const ut1Dt03 = engineMod.calculateBasePriority30('KV3', 'DT03', 2027, 2027);
+    const ut2Dt04 = engineMod.calculateBasePriority30('KV3', 'DT04', 2027, 2027);
+    const civBonusCalc = engineMod.executeAdmissionsCalculation('F01_THPT_111_30', 'BKA', {
+      thptScores: { math: 9, physics: 8.5, chemistry: 8 },
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV1',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 4.0, // exceeds 3.0 cap -> must cap at 3.0 separately while priority decays on rawScore 25.5
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'A00');
+    // rawScore = 25.5, priority decay = (30 - 25.5)/7.5 * 0.75 = 0.45, bonus = min(4.0, 3.0) = 3.0 => 28.95
+    const bkaXttnEmpty = engineMod.executeAdmissionsCalculation('F27_BKA_XTTN_100', 'BKA', {
+      thptScores: {},
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_100', 100, 'A00');
+    const tsaLow = engineMod.interpolateHustTsaPercentile(26.21);
+    const tsaHigh = engineMod.interpolateHustTsaPercentile(26.23);
+    if (
+      ut1Dt03 !== 2.0 ||
+      ut2Dt04 !== 1.0 ||
+      Math.abs(civBonusCalc.effectivePriority - 0.45) > 0.02 ||
+      Math.abs(civBonusCalc.bonusEffective - 3.0) > 0.01 ||
+      Math.abs(civBonusCalc.officialAdmissionsScore - 28.95) > 0.02 ||
+      bkaXttnEmpty.isCalculated !== false ||
+      Math.abs(tsaHigh - tsaLow) > 1.0
+    ) {
+      fail(`#83 engine regression: DT03=${ut1Dt03}, DT04=${ut2Dt04}, civ=${civBonusCalc.effectivePriority}/${civBonusCalc.bonusEffective}/${civBonusCalc.officialAdmissionsScore}, xttn=${bkaXttnEmpty.isCalculated}, tsaDelta=${Math.abs(tsaHigh - tsaLow)}`);
+    } else {
+      ok('#83 engine check passes: TT 06/2026 DT01-03 (+2.0)/DT04-06 (+1.0), civilian rawScore decay + 3.0 bonus cap, F27 no-85 fallback, smooth TSA interpolation');
+    }
+
+    const formulas06 = JSON.parse(fs.readFileSync(path.join(nxRoot, 'src/data/audited_dist/06_formulas.json'), 'utf8'));
+    const formulaIds = new Set(formulas06.map(f => f.formula_id));
+    const orphanFormulas = db79.filter(r => !formulaIds.has(r.formula_id));
+    const missingOwnership = inst80.filter(i => !i.ownership_type);
+    const tphcmAbbr = db79.filter(r => r.campus_location === 'TP.HCM');
+    const badScaleKsvRmuBuv = db79.filter(r =>
+      (r.institution_code === 'KSV' && r.formula_id !== 'F11_UEH_TH_100') ||
+      ((r.institution_code === 'RMU' || r.institution_code === 'BUV') && r.formula_id !== 'F18_VGU_HB_10')
+    );
+    if (orphanFormulas.length > 0 || missingOwnership.length > 0 || tphcmAbbr.length > 0 || badScaleKsvRmuBuv.length > 0) {
+      fail(`#83 data sync regression: orphanFormulas=${orphanFormulas.length}, missingOwnership=${missingOwnership.length}, tphcmAbbr=${tphcmAbbr.length}, badScale=${badScaleKsvRmuBuv.length}`);
+    } else {
+      ok(`#83 data sync check passes: 0 orphan formulas across ${db79.length} rows, 300/300 ownership_type populated, 0 "TP.HCM" abbr, KSV/RMU/BUV scales aligned`);
+    }
+
+    const campusNetBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/campusNetworkCatalog.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const campusNetMod = await import('data:text/javascript;base64,' + Buffer.from(campusNetBundle.outputFiles[0].text).toString('base64'));
+    const fptHn = campusNetMod.findCampusProfileById('FPT_HA_NOI');
+    const fptCt = campusNetMod.findCampusProfileById('FPT_CAN_THO');
+    const geminiSrc = fs.readFileSync(path.join(nxRoot, 'src/services/geminiService.ts'), 'utf8');
+    const shutterSrc = fs.readFileSync(path.join(nxRoot, 'src/components/PageTransitionShutter.tsx'), 'utf8');
+    const scoringEngineSrc = fs.readFileSync(path.join(nxRoot, 'src/services/scoringEngine.ts'), 'utf8');
+    const auditedEngineBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/admissionsAuditedEngine.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const auditedEngineMod = await import('data:text/javascript;base64,' + Buffer.from(auditedEngineBundle.outputFiles[0].text).toString('base64'));
+    const srcRegistryText = JSON.stringify(auditedEngineMod.AUDITED_SOURCE_REGISTRY || {});
+    const nd238Ceilings = auditedEngineMod.ND238_2025_TUITION_CEILINGS_2026_2027 || [];
+    if (
+      !fptHn || !fptCt ||
+      !fptHn.tuitionText.includes('94,8') ||
+      !fptCt.address.includes('600 Nguyễn Văn Cừ') ||
+      !fptCt.tuitionText.includes('46,4') ||
+      geminiSrc.includes('ĐH FPT (Cơ sở TP.HCM & Cần Thơ)') ||
+      shutterSrc.includes('Plotting route') ||
+      scoringEngineSrc.includes('yds.edu.vn') ||
+      !srcRegistryText.includes('74/2026/TT-BGDĐT') ||
+      !srcRegistryText.includes('60/2025/NĐ-CP') ||
+      nd238Ceilings.length !== 8
+    ) {
+      fail('#83 multi-campus/legal/UI regression check failed');
+    } else {
+      ok('#83 multi-campus, legal & UI checks pass: FPT HN vs Cần Thơ separated, TT 74/2026 & NĐ 60/2025 & 8-block NĐ 238 ceilings wired, zero yds.edu.vn / "Plotting route"');
+    }
+
+    // #83 adversarial edge-case guards (F07 C01/comboTuple, X74 alias, F22 no-double-count, F01 Y khoa floor, F36 A00, backdrop-blur <= 2)
+    const f07C01 = engineMod.executeAdmissionsCalculation('F07_MATH_DOUBLE_30', 'BKA', {
+      thptScores: { math: 9, physics: 8, literature: 7.5 },
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'C01');
+    const f07Tuple = engineMod.executeAdmissionsCalculation('F07_MATH_DOUBLE_30', 'BKA', {
+      thptScores: {},
+      transcriptAvg6HK: {},
+      comboSubjectScores: [9, 8, 7],
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'A00');
+    const x74Res = engineMod.resolveCombinationSubjects('X74', {
+      thptScores: { literature: 7.5, geography: 7, civics: 8 },
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    });
+    const f22Single = engineMod.executeAdmissionsCalculation('F22_SPH_SPT_W2_30', 'SPH', {
+      thptScores: {},
+      transcriptAvg6HK: {},
+      sptScores: { english: 8.5 },
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'D01');
+    const f01MedFloor = engineMod.executeAdmissionsCalculation('F01_THPT_111_30', 'YHB', {
+      thptScores: { math: 7, chemistry: 6.5, biology: 6.5 },
+      transcriptAvg6HK: {},
+      majorNameHint: 'Y khoa',
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'B00');
+    const f36A00 = engineMod.executeAdmissionsCalculation('F36_YDS_CCNN_30', 'YDS', {
+      thptScores: { math: 9, physics: 8.5, chemistry: 8.5 },
+      transcriptAvg6HK: {},
+      majorNameHint: 'Dược học',
+      ieltsScore: 7.0,
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027
+    }, 'THANG_30', 30, 'A00');
+    const blurCount = fs.readdirSync(path.join(nxRoot, 'src/components'))
+      .filter(f => f.endsWith('.tsx'))
+      .reduce((acc, f) => acc + ((fs.readFileSync(path.join(nxRoot, 'src/components', f), 'utf8').match(/backdrop-blur/g) || []).length), 0);
+    if (
+      Math.abs(f07C01.rawScore - 25.13) > 0.02 ||
+      !f07Tuple.isCalculated || Math.abs(f07Tuple.rawScore - 24.75) > 0.02 ||
+      x74Res.allSubjects.map(s => s.field).join(',') !== 'literature,geography,civics' ||
+      f22Single.isCalculated !== false ||
+      f01MedFloor.eligibilityStatus.moetSpecialFloorValue !== 22.0 ||
+      f01MedFloor.eligibilityStatus.passedMoetSpecialFloor !== false ||
+      !f36A00.isCalculated || Math.abs(f36A00.rawScore - 26.0) > 0.02 ||
+      blurCount > 2
+    ) {
+      fail(`#83 adversarial guard failed: f07C01=${f07C01.rawScore}, f07Tuple=${f07Tuple.isCalculated}/${f07Tuple.rawScore}, x74=${x74Res.allSubjects.map(s=>s.field).join(',')}, f22Single=${f22Single.isCalculated}, f01Med=${f01MedFloor.eligibilityStatus.moetSpecialFloorValue}/${f01MedFloor.eligibilityStatus.passedMoetSpecialFloor}, f36A00=${f36A00.isCalculated}/${f36A00.rawScore}, blurCount=${blurCount}`);
+    } else {
+      ok(`#83 adversarial edge-case guards pass: F07 C01/tuple, X74 (literature,geography,civics), F22 single-SPT guard, F01 Y khoa 22.0 floor, F36 A00, backdrop-blur=${blurCount} <= 2`);
+    }
+
+    // =========================================================================
+    // #84 REGRESSION GUARDS: Subject matching (Địa lý, Hình họa, Hòa thanh, Văn hóa XH, Khoa học, Ảnh báo chí, Xướng âm), X03/X04/X70/X74, UNIROOTPlatform/Inspector/Portal/Counselor
+    // =========================================================================
+    const inspectorSrc = fs.readFileSync(path.join(nxRoot, 'src/components/UniversityScoringInspector.tsx'), 'utf8');
+    const idxDiaInspect = inspectorSrc.indexOf("lower.includes('địa");
+    const idxVatLyInspect = inspectorSrc.indexOf("lower.includes('vật lý')");
+    const hasBareLyInspect = inspectorSrc.includes("lower.includes('lý')");
+    const hasDrawing2Inspect = inspectorSrc.includes('drawing2');
+
+    const unirootSrc84 = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
+    const calcStart84 = unirootSrc84.indexOf('const resolvedComboSubjectList = useMemo');
+    const calcBlock84 = calcStart84 >= 0 ? unirootSrc84.slice(calcStart84, calcStart84 + 2600) : '';
+    const idxDiaCalc = calcBlock84.indexOf("lower.includes('địa");
+    const idxVatLyCalc = calcBlock84.indexOf("lower.includes('vật lý')");
+    const hasBareLyCalc = calcBlock84.includes("lower.includes('lý')");
+    const excludesSpecialTop3 = unirootSrc84.includes('/^([KQ]|CA)/i.test(c.code)');
+
+    const portalSrc84 = fs.readFileSync(path.join(nxRoot, 'src/components/Scientific4TabPortal.tsx'), 'utf8');
+    const hasWordBoundaryHoaPortal = portalSrc84.includes('/\\bhoa hoc\\b|^hoa$/');
+
+    const counselorSrc84 = fs.readFileSync(path.join(nxRoot, 'src/services/counselorBackend.ts'), 'utf8');
+    const hasFixedT01Counselor = counselorSrc84.includes("T01: ['math', 'literature', 'apt_theThao']");
+    const hasFixedX06Counselor = counselorSrc84.includes("X06: ['math', 'physics', 'informatics']");
+
+    const geminiSrc84 = fs.readFileSync(path.join(nxRoot, 'src/services/geminiService.ts'), 'utf8');
+    const hasStaleT07Gemini = geminiSrc84.includes('T07 (Toán-Lý-Công nghệ)');
+
+    const idHinhHoa = searchMod.getCanonicalSubjectId('Vẽ Hình họa');
+    const idHoaThanh = searchMod.getCanonicalSubjectId('Hòa thanh');
+    const idVanHoaXH = searchMod.getCanonicalSubjectId('Văn hóa xã hội');
+    const idTiengHan = searchMod.getCanonicalSubjectId('Tiếng Hàn');
+    const tokHinhHoa = searchMod.extractSubjectTokensFromQuery('Vẽ Hình họa Hòa thanh');
+    const tokVanHoa = searchMod.extractSubjectTokensFromQuery('Văn hóa xã hội');
+    const tokDiaLy = searchMod.extractSubjectTokensFromQuery('Địa lý');
+    const tokAnhBaoChi = searchMod.extractSubjectTokensFromQuery('Năng khiếu Ảnh báo chí');
+    const matchKhxhHoa = searchMod.doesSubjectMatch('Khoa học xã hội', 'Hóa học');
+    const matchKhtnHoa = searchMod.doesSubjectMatch('Khoa học tự nhiên', 'Hóa học');
+    const matchVanDeVan = searchMod.doesSubjectMatch('Tư duy Khoa học/Giải quyết vấn đề', 'Ngữ văn');
+    const hoaSearchRes = searchMod.searchCombinations({ selectedSubjects: ['Hóa học'] });
+    const hoaFalsePos = hoaSearchRes.filter((r) => !r.combo.subjects.some((s) => /hóa/i.test(s)));
+
+    const emptyInput84 = {
+      thptScores: {},
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2027,
+      admissionYear: 2027,
+    };
+    const x03Fields = engineMod.resolveCombinationSubjects('X03', emptyInput84).allSubjects.map(s => s.field).join(',');
+    const x04Fields = engineMod.resolveCombinationSubjects('X04', emptyInput84).allSubjects.map(s => s.field).join(',');
+    const x70Fields = engineMod.resolveCombinationSubjects('X70', emptyInput84).allSubjects.map(s => s.field).join(',');
+    const n01Fields = engineMod.resolveCombinationSubjects('N01', emptyInput84).allSubjects.map(s => s.field).join(',');
+    const n08Fields = engineMod.resolveCombinationSubjects('N08', emptyInput84).allSubjects.map(s => s.field).join(',');
+    const r04Fields = engineMod.resolveCombinationSubjects('R04', emptyInput84).allSubjects.map(s => s.field).join(',');
+
+    if (
+      idxDiaInspect === -1 || idxVatLyInspect === -1 || idxDiaInspect > idxVatLyInspect || hasBareLyInspect || !hasDrawing2Inspect ||
+      idxDiaCalc === -1 || idxVatLyCalc === -1 || idxDiaCalc > idxVatLyCalc || hasBareLyCalc || !excludesSpecialTop3 ||
+      !hasWordBoundaryHoaPortal || !hasFixedT01Counselor || !hasFixedX06Counselor || hasStaleT07Gemini ||
+      idHinhHoa !== 'my_thuat' ||
+      idHoaThanh !== 'am_nhac' ||
+      idVanHoaXH !== 'bao_chi' ||
+      idTiengHan !== 'tieng_han' ||
+      tokHinhHoa.includes('hoa_hoc') ||
+      tokVanHoa.includes('ngu_van') ||
+      tokDiaLy.includes('vat_ly') ||
+      tokAnhBaoChi.includes('tieng_anh') ||
+      matchKhxhHoa !== false ||
+      matchKhtnHoa !== false ||
+      matchVanDeVan !== false ||
+      hoaFalsePos.length > 0 ||
+      x03Fields !== 'math,literature,technology' ||
+      x04Fields !== 'math,literature,technology' ||
+      x70Fields !== 'literature,history,civics' ||
+      n01Fields !== 'literature,performanceArt10,performanceArt10' ||
+      n08Fields !== 'literature,performanceArt10,performanceArt10' ||
+      r04Fields !== 'literature,performanceArt10,performanceArt10'
+    ) {
+      fail(`#84 regression failed: inspectDia=${idxDiaInspect}/${idxVatLyInspect}/bareLy=${hasBareLyInspect}/d2=${hasDrawing2Inspect}, calcDia=${idxDiaCalc}/${idxVatLyCalc}/bareLy=${hasBareLyCalc}/top3=${excludesSpecialTop3}, portalHoa=${hasWordBoundaryHoaPortal}, counselor=${hasFixedT01Counselor}/${hasFixedX06Counselor}, staleT07=${hasStaleT07Gemini}, ids=${idHinhHoa}/${idHoaThanh}/${idVanHoaXH}/${idTiengHan}, toks=${tokHinhHoa.join(',')}|${tokVanHoa.join(',')}|${tokDiaLy.join(',')}|${tokAnhBaoChi.join(',')}, bleed=${matchKhxhHoa}/${matchKhtnHoa}/${matchVanDeVan}/hoaFP=${hoaFalsePos.length}, fields=${x03Fields}|${x04Fields}|${x70Fields}|${n01Fields}|${n08Fields}|${r04Fields}`);
+    } else {
+      ok(`#84 subject-matching & calculator regression guards pass: Địa lý!=physics (Inspector & UNIROOTPlatform), Khoa học!=Hóa học (${hoaSearchRes.length} exact Hóa combos, 0 bleed), Ảnh báo chí!=Tiếng Anh, vấn đề!=Ngữ văn, Hình họa/Hòa thanh!=hoa_hoc, Xướng âm!=math, Top-3 excludes K01/Q00`);
+    }
+
+    // =========================================================================
+    // #85 REGRESSION GUARDS: 6 Foreign Languages (D02–D06, DD2) + ContourTerrainCanvas optimizations
+    // =========================================================================
+    const langComboExpected = [
+      { combo: 'D02', field: 'russian', scoreVal: 9.0 },
+      { combo: 'D03', field: 'french', scoreVal: 8.5 },
+      { combo: 'D04', field: 'chinese', scoreVal: 9.25 },
+      { combo: 'D05', field: 'german', scoreVal: 8.75 },
+      { combo: 'D06', field: 'japanese', scoreVal: 9.5 },
+      { combo: 'DD2', field: 'korean', scoreVal: 8.25 },
+    ];
+    let langFailures = [];
+    for (const tc of langComboExpected) {
+      const langInput = {
+        thptScores: { math: 8.0, literature: 8.0, [tc.field]: tc.scoreVal },
+        transcriptAvg6HK: { math: 8.0, literature: 8.0, [tc.field]: tc.scoreVal },
+        priorityRegionCode: 'KV3',
+        priorityObjectCode: 'NONE',
+        rawIncentiveBonus: 0,
+        aspirationOrder: 1,
+        graduationYear: 2027,
+        admissionYear: 2027,
+      };
+      const resolved = engineMod.resolveCombinationSubjects(tc.combo, langInput);
+      if (resolved.sub3.field !== tc.field) {
+        langFailures.push(`${tc.combo}:field=${resolved.sub3.field}!=${tc.field}`);
+      }
+      const resF01 = engineMod.executeAdmissionsCalculation('F01_THPT_111_30', 'KHA', langInput, 'THANG_30', 30, tc.combo);
+      const expF01 = 16 + tc.scoreVal;
+      if (!resF01.isCalculated || Math.abs(resF01.rawScore - expF01) > 0.02) {
+        langFailures.push(`${tc.combo}:F01=${resF01.rawScore}!=${expF01}`);
+      }
+      const resHanu = engineMod.executeAdmissionsCalculation('F06_HANU_NN_40', 'NHF', langInput, 'THANG_40', 40, tc.combo);
+      const expHanu = 16 + tc.scoreVal * 2;
+      if (!resHanu.isCalculated || Math.abs(resHanu.rawScore - expHanu) > 0.02) {
+        langFailures.push(`${tc.combo}:HANU=${resHanu.rawScore}!=${expHanu}`);
+      }
+      const resW2 = engineMod.executeAdmissionsCalculation('F02_THPT_W2_30', 'HAN', langInput, 'THANG_30', 30, tc.combo);
+      const expW2 = (16 + tc.scoreVal * 2) * 0.75;
+      if (!resW2.isCalculated || Math.abs(resW2.rawScore - expW2) > 0.02) {
+        langFailures.push(`${tc.combo}:W2=${resW2.rawScore}!=${expW2}`);
+      }
+      const resFtu = engineMod.executeAdmissionsCalculation('F04_FTU_NN_30', 'NTH', langInput, 'THANG_30', 30, tc.combo);
+      const expFtu = (8 + 8 * 1.5 + tc.scoreVal * 1.5) * 0.75;
+      if (!resFtu.isCalculated || Math.abs(resFtu.rawScore - expFtu) > 0.02) {
+        langFailures.push(`${tc.combo}:FTU=${resFtu.rawScore}!=${expFtu}`);
+      }
+      const resHb = engineMod.executeAdmissionsCalculation('F28_HB_6HK_30', 'KHA', langInput, 'THANG_30', 30, tc.combo);
+      if (!resHb.isCalculated || Math.abs(resHb.rawScore - expF01) > 0.02) {
+        langFailures.push(`${tc.combo}:HB=${resHb.rawScore}!=${expF01}`);
+      }
+    }
+
+    const contourSrc85 = fs.readFileSync(path.join(nxRoot, 'src/components/ContourTerrainCanvas.tsx'), 'utf8');
+    const mouseMoveIdx = contourSrc85.indexOf('const handleMouseMove');
+    const mouseLeaveIdx = contourSrc85.indexOf('const handleMouseLeave');
+    const mouseMoveBlock = mouseMoveIdx >= 0 && mouseLeaveIdx > mouseMoveIdx ? contourSrc85.slice(mouseMoveIdx, mouseLeaveIdx) : '';
+    const contourOk =
+      contourSrc85.includes('ambientCanvas') &&
+      contourSrc85.includes('cachedRect') &&
+      !mouseMoveBlock.includes('getBoundingClientRect') &&
+      contourSrc85.includes("contain: 'strict'");
+
+    if (langFailures.length > 0 || !contourOk) {
+      fail(`#85 regression failed: langFailures=[${langFailures.join('; ')}], contourOk=${contourOk}`);
+    } else {
+      ok('#85 6 foreign languages (D02–D06, DD2 across F01/F02_W2/F04_FTU/F06_HANU/F28_HB) & ContourTerrainCanvas (ambientCanvas, cachedRect, batched Float32Array, contain:strict) pass');
     }
   }
 } catch (err) {

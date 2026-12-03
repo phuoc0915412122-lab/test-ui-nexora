@@ -420,7 +420,6 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
 function careerAiBackendPlugin(): Plugin {
   const PYTHON_CANDIDATE_PATHS = [
     process.env.PYTHON_PATH,
-    'C:\\Users\\LEGION\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe',
     'python',
     'py'
   ].filter(Boolean) as string[];

@@ -13,7 +13,7 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
   zoomLevel: 1.0,
@@ -28,7 +28,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       const saved = localStorage.getItem('nexora_theme_mode');
       if (saved === 'light' || saved === 'dark') return saved;
     } catch {}
-    return 'dark';
+    return 'light';
   });
 
   const [zoomLevel, setZoomState] = useState<number>(() => {
@@ -46,6 +46,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const applyTheme = (mode: ThemeMode) => {
     const root = document.documentElement;
+    root.classList.add('theme-switching');
     if (mode === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
@@ -55,6 +56,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove('dark');
       root.style.colorScheme = 'light';
     }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
     try {
       localStorage.setItem('nexora_theme_mode', mode);
     } catch {}
@@ -62,13 +68,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const applyZoom = (level: number) => {
     const root = document.documentElement;
-    // Mốc 100% (level = 1.0) tương đương 150% kích thước thực tế (zoom = 1.50)
     const effectiveZoom = Math.round(level * 100) / 100;
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new Event('resize'));
       if ((window as any).__lenis?.resize) (window as any).__lenis.resize();
     }
-    root.style.zoom = String(effectiveZoom);
+    root.style.zoom = '';
+    root.style.fontSize = `${Math.round(effectiveZoom * 16 * 100) / 100}px`;
     root.style.setProperty('--nx-ui-zoom', String(effectiveZoom));
     try {
       localStorage.setItem('nexora_ui_zoom_v3', String(level));

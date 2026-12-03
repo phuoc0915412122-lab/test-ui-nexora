@@ -1,22 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { sfx } from '../services/soundEffects';
 import { useTheme } from '../context/ThemeContext';
-import { Bookmark, RefreshCw, KeyRound, Eye, EyeOff, CheckCircle2, X, Volume2, VolumeX, Loader2 } from 'lucide-react';
-import { SYSTEM_UPDATE_COUNT, SYSTEM_LAST_UPDATED } from '../config/systemVersion';
+import { Bookmark, RefreshCw, Volume2, VolumeX, Menu, Search } from 'lucide-react';
+import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT, SYSTEM_LAST_UPDATED } from '../config/systemVersion';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
-import {
-  getStoredDeepSeekKey,
-  setStoredDeepSeekKey,
-  getStoredApiKey,
-  setStoredApiKey,
-  getStoredGroqKey,
-  setStoredGroqKey,
-  getStoredAiProvider,
-  setStoredAiProvider,
-  testDeepSeekApiKey,
-  testGeminiApiKey,
-  testGroqApiKey
-} from '../services/geminiService';
 
 interface BlueprintHeaderRulerProps {
   currentTab: string;
@@ -24,93 +11,33 @@ interface BlueprintHeaderRulerProps {
   currentSectionIndex?: number;
   isGridActive?: boolean;
   onToggleGrid?: () => void;
-  onOpenCommandPalette?: () => void;
   onOpenAIChat: () => void;
+  onOpenCommandPalette?: () => void;
   onTriggerIntro?: () => void;
   viewportSize?: { width: number; height: number };
   onNavigate?: (tab: any) => void;
   savedCount?: number;
   onOpenTestRunner?: () => void;
+  isSidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 /**
- * Technical Blueprint Header Ruler
- * - Monogram + Role: "NX. NEXORA / WEBSITE HỖ TRỢ HƯỚNG NGHIỆP"
- * - Top-bar self-service DeepSeek API Key input (stored strictly in local browser storage)
- * - Clean scroll progress ruler (non-overlapping)
- * - Theme toggle & Accessible Audio toggle
- * - Signature white pill CTA button: "Tham vấn ngay"
+ * Editorial Academic Header Ruler (Single-row clean bar with Menu Toggle & Ctrl+K)
  */
 export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
-  currentTab,
   onOpenAIChat,
+  onOpenCommandPalette,
   onNavigate,
-  savedCount
+  savedCount,
+  isSidebarOpen,
+  onToggleSidebar
 }) => {
   const { theme, toggleTheme, zoomLevel, zoomIn, zoomOut, setZoom } = useTheme();
   const isDarkMode = theme === 'dark';
   const progressFillRef = useRef<HTMLDivElement>(null);
   const [scrollPercent, setScrollPercent] = useState(0);
   const [isAudioMuted, setIsAudioMuted] = useState(false);
-
-  type TopBarProvider = 'deepseek' | 'gemini' | 'groq';
-  const [activeKeyProvider, setActiveKeyProvider] = useState<TopBarProvider>(() => {
-    const p = getStoredAiProvider();
-    return p === 'gemini' || p === 'groq' ? p : 'deepseek';
-  });
-
-  const readProviderKey = (provider: TopBarProvider): string =>
-    provider === 'deepseek' ? getStoredDeepSeekKey() : provider === 'gemini' ? getStoredApiKey() : getStoredGroqKey();
-
-  const writeProviderKey = (provider: TopBarProvider, val: string) => {
-    if (provider === 'deepseek') setStoredDeepSeekKey(val);
-    else if (provider === 'gemini') setStoredApiKey(val);
-    else setStoredGroqKey(val);
-  };
-
-  // Top-bar API Keys self-input state (never pre-filled from source)
-  const [keyInput, setKeyInput] = useState<string>(() => readProviderKey(getStoredAiProvider()));
-  const [showKeyText, setShowKeyText] = useState(false);
-  const [connectedProviders, setConnectedProviders] = useState<Record<TopBarProvider, boolean>>(() => ({
-    deepseek: Boolean(getStoredDeepSeekKey()),
-    gemini: Boolean(getStoredApiKey()),
-    groq: Boolean(getStoredGroqKey())
-  }));
-  const [keyStatus, setKeyStatus] = useState<{
-    type: 'idle' | 'testing' | 'ok' | 'error';
-    message: string;
-  }>(() => {
-    const initialP = getStoredAiProvider();
-    return readProviderKey(initialP)
-      ? { type: 'ok', message: `Đã lưu ${initialP.toUpperCase()} Key cục bộ` }
-      : { type: 'idle', message: '' };
-  });
-
-  // Sync if keys are updated from AICareerCopilot drawer or another tab
-  useEffect(() => {
-    const syncKeys = () => {
-      setConnectedProviders({
-        deepseek: Boolean(getStoredDeepSeekKey()),
-        gemini: Boolean(getStoredApiKey()),
-        groq: Boolean(getStoredGroqKey())
-      });
-      const latest = readProviderKey(activeKeyProvider);
-      setKeyInput(latest);
-      setKeyStatus(
-        latest
-          ? { type: 'ok', message: `Đã lưu ${activeKeyProvider.toUpperCase()} Key cục bộ` }
-          : { type: 'idle', message: '' }
-      );
-    };
-    window.addEventListener('nexora_ai_keys_changed', syncKeys);
-    window.addEventListener('nexora_deepseek_key_changed', syncKeys);
-    window.addEventListener('storage', syncKeys);
-    return () => {
-      window.removeEventListener('nexora_ai_keys_changed', syncKeys);
-      window.removeEventListener('nexora_deepseek_key_changed', syncKeys);
-      window.removeEventListener('storage', syncKeys);
-    };
-  }, [activeKeyProvider]);
 
   useEffect(() => {
     let ticking = false;
@@ -155,51 +82,6 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
     }
   };
 
-  const handleSelectKeyProvider = (provider: TopBarProvider) => {
-    sfx.playUiClick();
-    setActiveKeyProvider(provider);
-    const stored = readProviderKey(provider);
-    setKeyInput(stored);
-    if (stored) {
-      setStoredAiProvider(provider);
-      setKeyStatus({ type: 'ok', message: `Đã lưu ${provider.toUpperCase()} Key cục bộ` });
-    } else {
-      setKeyStatus({ type: 'idle', message: '' });
-    }
-  };
-
-  const handleSaveAndTestApiKey = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    sfx.playUiClick();
-    const trimmed = keyInput.trim().replace(/^["']|["']$/g, '').trim();
-    if (!trimmed) {
-      writeProviderKey(activeKeyProvider, '');
-      setKeyStatus({ type: 'idle', message: '' });
-      return;
-    }
-    writeProviderKey(activeKeyProvider, trimmed);
-    setStoredAiProvider(activeKeyProvider);
-    setKeyStatus({ type: 'testing', message: `Đang kiểm tra ${activeKeyProvider.toUpperCase()}...` });
-    const res = activeKeyProvider === 'deepseek'
-      ? await testDeepSeekApiKey(trimmed)
-      : activeKeyProvider === 'gemini'
-        ? await testGeminiApiKey(trimmed)
-        : await testGroqApiKey(trimmed);
-    if (res.success) {
-      setKeyStatus({ type: 'ok', message: res.message });
-      sfx.playActionSuccess();
-    } else {
-      setKeyStatus({ type: 'error', message: res.message || 'Key chưa hợp lệ hoặc lỗi kết nối' });
-    }
-  };
-
-  const handleClearApiKey = () => {
-    sfx.playUiClick();
-    setKeyInput('');
-    writeProviderKey(activeKeyProvider, '');
-    setKeyStatus({ type: 'idle', message: '' });
-  };
-
   return (
     <header className="w-full max-w-full overflow-x-clip bg-[#07080B]/95 border-b border-[#262630]/80 backdrop-blur-md sticky top-0 z-50 text-[11px] font-mono select-none">
       {/* Precision Scroll Tick Ruler Bar (clean, zero overlapping badge) */}
@@ -220,35 +102,49 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
       </div>
 
       {/* Real-time System Status & Update Counter Bar */}
-      <div className="w-full bg-[#080B10] border-b border-[#1A1D27] px-2 sm:px-6 py-0.5 sm:py-1 text-[9.5px] sm:text-[10px] font-mono text-slate-400 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+      <div className="w-full bg-[#0C0F14] border-b border-[#1E232E] px-2.5 sm:px-6 py-1 text-[11px] font-mono text-slate-300 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 shrink-0">
           <span className="text-slate-300 hidden sm:inline">
-            HỆ THỐNG: <strong className="text-emerald-400 font-bold">HOẠT ĐỘNG CHUẨN XÁC</strong>
+            NEXORA {ACTIVE_SEASON_YEAR}: <strong className="text-emerald-400 font-semibold">Dữ liệu chính quy</strong>
           </span>
-          <span className="text-slate-300 sm:hidden">
-            <strong className="text-emerald-400 font-bold">NEXORA 2026</strong>
+          <span className="text-slate-200 sm:hidden">
+            <strong className="text-emerald-400 font-bold">NEXORA {ACTIVE_SEASON_YEAR}</strong>
           </span>
           <span className="text-slate-600">|</span>
-          <span className="px-1.5 py-0.2 rounded bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 font-bold flex items-center gap-1">
-            <RefreshCw className="w-2.5 h-2.5 text-cyan-400" />
+          <span className="px-1.5 py-0.5 rounded bg-blue-950/70 border border-blue-500/35 text-blue-200 font-semibold inline-flex items-center gap-1">
+            <RefreshCw className="w-3 h-3 text-blue-300" />
             <span>CẬP NHẬT #{SYSTEM_UPDATE_COUNT}</span>
           </span>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-slate-400 text-[9px] sm:text-[9.5px]">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 text-slate-300 text-[11px]">
           <span className="hidden md:inline">300 ĐẠI HỌC · {VERIFIED_COMBINATIONS_219.length} TỔ HỢP · KIỂM CHỨNG ĐỘC LẬP</span>
           <span className="hidden md:inline">·</span>
           <span className="hidden sm:inline">NGÀY {SYSTEM_LAST_UPDATED}</span>
-          <span className="px-1.5 py-0.2 bg-[#141923] border border-[#262630] text-[#60A5FA] font-bold">
+          <span className="px-1.5 py-0.5 rounded bg-[#151A23] border border-[#2A303E] text-blue-300 font-semibold tabular-nums">
             {scrollPercent}%
           </span>
         </div>
       </div>
 
       {/* Consolidated Single Header Row */}
-      <div className="max-w-7xl mx-auto px-2 sm:px-6 h-11 sm:h-13 flex items-center justify-between gap-1 sm:gap-4">
-        {/* Left: Brand Monogram & Role */}
-        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+      <div className="w-full px-2 sm:px-5 h-11 sm:h-13 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Left: Gmail-style Menu Toggle + Brand Monogram & Role */}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          {onToggleSidebar && (
+            <button
+              type="button"
+              onClick={() => {
+                sfx.playUiClick();
+                onToggleSidebar();
+              }}
+              aria-label={isSidebarOpen ? 'Thu gọn thanh điều hướng' : 'Mở thanh điều hướng'}
+              aria-expanded={isSidebarOpen}
+              title={isSidebarOpen ? 'Thu gọn danh mục' : 'Mở rộng danh mục'}
+              className="w-11 h-11 sm:w-9 sm:h-9 rounded-full hover:bg-[#1A1E2B] text-slate-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -269,55 +165,40 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
           </button>
         </div>
 
-        {/* Center: Consolidated Nav Tabs */}
-        <div className="flex items-center gap-0.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5 min-w-0">
-          {[
-            { id: 'home', num: '01', full: 'Cố Vấn & Tuyển Sinh', short: 'Cố Vấn' },
-            { id: 'to-hop', num: '02', full: 'Tra Cứu Tổ Hợp', short: 'Tổ Hợp' },
-            { id: 'truong', num: '03', full: 'Tra Cứu 300 Trường', short: 'Trường' },
-            { id: 'lich-thi', num: '04', full: 'Lịch Thi & Hồ Sơ', short: 'Lịch Thi' },
-          ].map((tab) => {
-            const isActive = currentTab === tab.id || (tab.id === 'to-hop' && (currentTab === 'to-hop-detail' || currentTab === 'to-hop')) || (tab.id === 'truong' && (currentTab === 'truong-detail' || currentTab === 'truong'));
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  sfx.playUiSelect();
-                  onNavigate?.(tab.id);
-                }}
-                className={`px-2 sm:px-3 py-1 sm:py-1.5 whitespace-nowrap text-[11px] sm:text-xs transition-all duration-200 rounded-full flex items-center gap-1 sm:gap-1.5 cursor-pointer shrink-0 ${
-                  isActive
-                    ? 'bg-[#3B82F6]/20 text-white border border-[#3B82F6] font-semibold'
-                    : 'bg-transparent text-slate-200 hover:text-white border border-transparent hover:border-[#262630] font-medium'
-                }`}
-              >
-                <span className={`text-[10px] ${isActive ? 'text-[#60A5FA] font-bold' : 'text-slate-400 font-semibold'}`}>
-                  {tab.num}
-                </span>
-                <span className="hidden sm:inline">{tab.full}</span>
-                <span className="sm:hidden">{tab.short}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Right Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={() => {
+                sfx.playUiClick();
+                onOpenCommandPalette();
+              }}
+              aria-label="Tìm nhanh toàn hệ thống (Ctrl+K)"
+              title="Tìm nhanh ngành, trường, tổ hợp (Ctrl+K)"
+              className="flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-[#2A303E] hover:border-blue-400/60 bg-[#141821] text-slate-200 hover:text-white text-[11px] font-sans transition-colors cursor-pointer shrink-0"
+            >
+              <Search className="w-3.5 h-3.5 text-blue-400" />
+              <span className="hidden md:inline">Tìm nhanh</span>
+              <kbd className="hidden xl:inline-block px-1 py-0.2 text-[11px] font-mono rounded bg-[#1E2430] text-slate-300 border border-[#32394A]">
+                Ctrl+K
+              </kbd>
+            </button>
+          )}
           {savedCount !== undefined && savedCount > 0 && (
             <button
               type="button"
               onClick={() => onNavigate?.('so-sanh')}
-              className="hidden md:flex items-center gap-1.5 text-[11px] font-mono text-[#EAEAE3] hover:text-[#60A5FA] transition-colors cursor-pointer mr-1"
+              className="hidden md:flex items-center gap-1.5 text-[11px] font-mono text-[#EAEAE3] hover:text-[#60A5FA] transition-colors cursor-pointer mr-1 tabular-nums"
             >
-              <Bookmark className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <Bookmark className="w-3.5 h-3.5 text-[#3B82F6] transition-transform duration-200 hover:scale-110" />
               <span>Đã lưu ({savedCount})</span>
             </button>
           )}
 
           {/* UI Zoom Pill (Desktop) */}
           <div
-            className="hidden lg:flex items-center gap-1 px-1.5 py-0.5 rounded-full border border-[#262630] hover:border-[#3B82F6]/60 bg-[#121316] text-[#D1D5DB] text-[10px] font-mono transition-colors"
+            className="hidden lg:flex items-center gap-1 px-1.5 py-0.5 rounded-full border border-[#2A303E] hover:border-[#3B82F6]/60 bg-[#141821] text-[#D1D5DB] text-[11px] font-mono transition-colors"
             title="Tùy chỉnh tỷ lệ phóng to giao diện"
           >
             <button
@@ -367,7 +248,7 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
             }}
             aria-label={isDarkMode ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
             title={isDarkMode ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-            className="w-7 h-7 rounded-full border border-[#262630] hover:border-[#60A5FA] bg-[#121316] text-[#D1D5DB] hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] sm:min-w-8 sm:min-h-8 sm:w-8 sm:h-8 rounded-full border border-[#262630] hover:border-[#60A5FA] bg-[#121316] text-[#D1D5DB] hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer shrink-0"
           >
             {isDarkMode ? '◑' : '◐'}
           </button>
@@ -378,7 +259,7 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
             onClick={handleToggleAudio}
             aria-label={isAudioMuted ? 'Bật hiệu ứng âm thanh' : 'Tắt hiệu ứng âm thanh'}
             title={isAudioMuted ? 'Âm thanh đang tắt — bấm để bật hiệu ứng' : 'Âm thanh đang bật — bấm để tắt hiệu ứng'}
-            className="hidden sm:flex items-center gap-1 px-2 h-7 rounded-full border border-[#262630] hover:border-[#60A5FA] bg-[#121316] text-slate-200 hover:text-white transition-colors cursor-pointer shrink-0 text-[10px]"
+            className="hidden sm:flex items-center gap-1 px-2.5 h-8 rounded-full border border-[#2A303E] hover:border-[#60A5FA] bg-[#141821] text-slate-200 hover:text-white transition-colors cursor-pointer shrink-0 text-[11px]"
           >
             {isAudioMuted ? (
               <VolumeX className="w-3.5 h-3.5 text-rose-400" />
@@ -400,118 +281,6 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
             <span>Tham vấn ngay</span>
           </button>
         </div>
-      </div>
-
-      {/* Top-of-Page Self-Input Multi-Provider AI API Key Bar (DeepSeek / Gemini / Groq) */}
-      <div className="w-full bg-[#0A0D14] border-t border-[#1D2230] px-2 sm:px-6 py-1 sm:py-1.5">
-        <form
-          onSubmit={handleSaveAndTestApiKey}
-          className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-[10px] sm:text-[11px]"
-        >
-          <div className="flex items-center gap-1 shrink-0">
-            <KeyRound className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#60A5FA]" />
-            <div className="flex items-center rounded bg-[#121622] border border-[#242C3F] p-0.5 gap-0.5">
-              {([
-                { id: 'deepseek', label: 'DeepSeek' },
-                { id: 'gemini', label: 'Gemini' },
-                { id: 'groq', label: 'Groq' }
-              ] as const).map((p) => {
-                const isSelected = activeKeyProvider === p.id;
-                const hasStored = connectedProviders[p.id];
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => handleSelectKeyProvider(p.id)}
-                    className={`px-1.5 sm:px-2 py-0.5 rounded text-[9.5px] sm:text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 ${
-                      isSelected
-                        ? 'bg-[#2563EB] text-white'
-                        : 'text-slate-300 hover:text-white hover:bg-[#1B2132]'
-                    }`}
-                  >
-                    <span>{p.label}</span>
-                    {hasStored && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" title={`Đã lưu ${p.label} Key`} />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex flex-1 min-w-0 max-w-xl items-center gap-1 sm:gap-1.5">
-            <div className="relative flex-1">
-              <input
-                type={showKeyText ? 'text' : 'password'}
-                value={keyInput}
-                onChange={(e) => setKeyInput(e.target.value)}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder={
-                  activeKeyProvider === 'deepseek'
-                    ? 'Dán DeepSeek API Key (sk-...) — lưu cục bộ trên trình duyệt'
-                    : activeKeyProvider === 'gemini'
-                      ? 'Dán Google Gemini API Key (AIza...) — lưu cục bộ'
-                      : 'Dán Groq API Key (gsk_...) — lưu cục bộ'
-                }
-                aria-label={`Nhập ${activeKeyProvider.toUpperCase()} API Key cá nhân`}
-                className="w-full h-7 bg-[#121622] border border-[#2A3244] focus:border-[#3B82F6] px-2.5 pr-8 text-[11px] font-mono text-white placeholder-slate-400 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowKeyText(prev => !prev)}
-                aria-label={showKeyText ? 'Ẩn API Key' : 'Hiện API Key'}
-                title={showKeyText ? 'Ẩn API Key' : 'Hiện API Key'}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
-              >
-                {showKeyText ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-
-            <button
-              type="submit"
-              disabled={keyStatus.type === 'testing'}
-              className="h-7 px-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-[10px] uppercase tracking-wide cursor-pointer shrink-0 flex items-center gap-1 disabled:opacity-60"
-            >
-              {keyStatus.type === 'testing' ? (
-                <>
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  <span>Đang kiểm...</span>
-                </>
-              ) : (
-                <span>Lưu &amp; Kết nối</span>
-              )}
-            </button>
-
-            {keyInput.trim().length > 0 && (
-              <button
-                type="button"
-                onClick={handleClearApiKey}
-                title="Xóa khóa API khỏi trình duyệt"
-                aria-label="Xóa khóa API khỏi trình duyệt"
-                className="h-7 px-2 bg-[#161925] hover:bg-rose-950/70 border border-[#2C3347] hover:border-rose-500/60 text-slate-300 hover:text-rose-300 text-[10px] cursor-pointer shrink-0 flex items-center gap-1"
-              >
-                <X className="w-3 h-3" />
-                <span className="hidden sm:inline">Xóa</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0 text-[10px]">
-            {keyStatus.type === 'ok' ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-semibold max-w-[260px] truncate" title={keyStatus.message}>
-                <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                <span className="truncate">{keyStatus.message}</span>
-              </span>
-            ) : keyStatus.type === 'error' ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-rose-950/60 border border-rose-500/40 text-rose-300 font-semibold max-w-[280px] truncate" title={keyStatus.message}>
-                <span className="truncate">⚠ {keyStatus.message}</span>
-              </span>
-            ) : (
-              <span className="text-slate-400">
-                Chế độ CSDL Chuẩn (chọn DeepSeek / Gemini / Groq để nhập key)
-              </span>
-            )}
-          </div>
-        </form>
       </div>
     </header>
   );

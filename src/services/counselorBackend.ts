@@ -484,6 +484,12 @@ export const COMBINATION_SUBJECTS_MAP: Record<string, string[]> = {
   C04: ['literature', 'math', 'geography'],
   C14: ['literature', 'math', 'economicLegal'],
   D01: ['math', 'literature', 'english'],
+  D02: ['math', 'literature', 'russian'],
+  D03: ['math', 'literature', 'french'],
+  D04: ['math', 'literature', 'chinese'],
+  D05: ['math', 'literature', 'german'],
+  D06: ['math', 'literature', 'japanese'],
+  DD2: ['math', 'literature', 'korean'],
   D07: ['math', 'chemistry', 'english'],
   D08: ['math', 'biology', 'english'],
   D09: ['math', 'history', 'english'],
@@ -507,13 +513,19 @@ export const COMBINATION_SUBJECTS_MAP: Record<string, string[]> = {
   M00: ['math', 'literature', 'apt_mamNon'],
   M01: ['literature', 'history', 'apt_mamNon'],
   T00: ['math', 'biology', 'apt_theThao'],
-  T01: ['math', 'chemistry', 'apt_theThao'],
+  T01: ['math', 'literature', 'apt_theThao'],
   R00: ['literature', 'history', 'apt_baoChi'],
   R02: ['literature', 'math', 'apt_baoChi'],
   R03: ['literature', 'english', 'apt_baoChi'],
   S00: ['literature', 'apt_dienXuat'],
   S01: ['math', 'apt_dienXuat'],
-  X06: ['math', 'informatics', 'english'],
+  X01: ['math', 'literature', 'economicLegal'],
+  X02: ['math', 'literature', 'informatics'],
+  X06: ['math', 'physics', 'informatics'],
+  X07: ['math', 'physics', 'technology'],
+  X26: ['math', 'english', 'informatics'],
+  X70: ['literature', 'history', 'economicLegal'],
+  X74: ['literature', 'geography', 'economicLegal'],
   K01: ['math', 'literature', 'informatics']
 };
 
@@ -738,6 +750,12 @@ export async function handleDossierAnalysisRequest({
     math: 'Toán học',
     literature: 'Ngữ văn',
     english: 'Tiếng Anh',
+    russian: 'Tiếng Nga (N2)',
+    french: 'Tiếng Pháp (N3)',
+    chinese: 'Tiếng Trung (N4)',
+    german: 'Tiếng Đức (N5)',
+    japanese: 'Tiếng Nhật (N6)',
+    korean: 'Tiếng Hàn (N7)',
     physics: 'Vật lý',
     chemistry: 'Hóa học',
     biology: 'Sinh học',
@@ -759,13 +777,14 @@ export async function handleDossierAnalysisRequest({
     apt_nangKhieuBaoChi: 'Năng khiếu Báo chí',
     apt_nangKhieuDienXuat: 'Năng khiếu Diễn xuất'
   };
+  const optionalForeignLangKeys = new Set(['russian', 'french', 'chinese', 'german', 'japanese', 'korean']);
   const enteredList: string[] = [];
   const missingList: string[] = [];
   for (const [k, lbl] of Object.entries(subjectLabels)) {
     const val = allScores[k as keyof typeof allScores];
     if (typeof val === 'number' && !isNaN(val) && val >= 0 && val <= 10) {
       enteredList.push(`${lbl}: ${val.toFixed(1)}`);
-    } else if (!k.startsWith('apt_')) {
+    } else if (!k.startsWith('apt_') && !optionalForeignLangKeys.has(k)) {
       missingList.push(lbl);
     }
   }
@@ -925,6 +944,15 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
   const chemVal = typeof scores.chemistry === 'number' ? scores.chemistry : 0;
   const litVal = typeof scores.literature === 'number' ? scores.literature : 0;
   const engVal = typeof scores.english === 'number' ? scores.english : 0;
+  const altLangCandidates = [
+    { key: 'russian', combo: 'D02', label: 'Tiếng Nga', val: typeof scores.russian === 'number' ? scores.russian : 0 },
+    { key: 'french', combo: 'D03', label: 'Tiếng Pháp', val: typeof scores.french === 'number' ? scores.french : 0 },
+    { key: 'chinese', combo: 'D04', label: 'Tiếng Trung', val: typeof scores.chinese === 'number' ? scores.chinese : 0 },
+    { key: 'german', combo: 'D05', label: 'Tiếng Đức', val: typeof scores.german === 'number' ? scores.german : 0 },
+    { key: 'japanese', combo: 'D06', label: 'Tiếng Nhật', val: typeof scores.japanese === 'number' ? scores.japanese : 0 },
+    { key: 'korean', combo: 'DD2', label: 'Tiếng Hàn', val: typeof scores.korean === 'number' ? scores.korean : 0 },
+  ];
+  const bestAltLang = altLangCandidates.reduce((best, cur) => (cur.val > best.val ? cur : best), altLangCandidates[0]);
   const hisVal = typeof scores.history === 'number' ? scores.history : 0;
   const geoVal = typeof scores.geography === 'number' ? scores.geography : 0;
 
@@ -1005,7 +1033,9 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
       : isHumanitiesOriented
       ? ['tâm lý học', 'sư phạm ngữ văn', 'ngôn ngữ anh', 'luật', 'báo chí', 'quan hệ công chúng', 'xã hội học']
       : ['công nghệ thông tin', 'khoa học máy tính', 'bán dẫn', 'tự động hóa'],
-    optimalComboAdvice: engVal >= 8.0
+    optimalComboAdvice: bestAltLang.val >= 7.5 && bestAltLang.val >= engVal
+      ? `Khuyên dùng tổ hợp ${bestAltLang.combo} (Toán, Ngữ văn, ${bestAltLang.label}) để tận dụng thế mạnh ${bestAltLang.label}.`
+      : engVal >= 8.0
       ? 'Khuyên dùng tổ hợp có môn Tiếng Anh (D01, D14, A01) để tận dụng tối đa năng lực ngôn ngữ.'
       : isHumanitiesOriented
       ? 'Khuyên dùng tổ hợp C00 (Văn, Sử, Địa) hoặc D14 theo thế mạnh cốt lõi.'

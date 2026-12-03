@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Calendar,
   MapPin,
@@ -16,7 +17,10 @@ import {
   ShieldCheck,
   Building2,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  BookOpen,
+  DollarSign,
+  Info
 } from 'lucide-react';
 import {
   ADMISSIONS_TIMELINE_2027,
@@ -133,7 +137,20 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
   const [visibleSchoolGuidesCount, setVisibleSchoolGuidesCount] = useState(18);
   const [expandedSchoolCode, setExpandedSchoolCode] = useState<string | null>(null);
   const [timelinePhaseFilter, setTimelinePhaseFilter] = useState<'ALL' | MilestonePhase>('ALL');
+  const [expandedMilestoneIds, setExpandedMilestoneIds] = useState<Record<string, boolean>>({});
+  const [expandedExamIds, setExpandedExamIds] = useState<Record<string, boolean>>({});
+  const [expandedChecklistIds, setExpandedChecklistIds] = useState<Record<string, boolean>>({});
+  const [showHeaderInfo, setShowHeaderInfo] = useState(false);
   const [examRegionFilter, setExamRegionFilter] = useState<'ALL' | ExamRegion>('ALL');
+  const [examCategoryFilter, setExamCategoryFilter] = useState<'ALL' | 'SEPARATE_EXAM' | 'CERTIFICATE'>('ALL');
+
+  const toggleMilestoneDetail = (id: string) => {
+    setExpandedMilestoneIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleExamDetail = (id: string) => {
+    setExpandedExamIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
   const [examSearch, setExamSearch] = useState('');
   const [candidateGender, setCandidateGender] = useState<'ALL' | 'MALE' | 'FEMALE'>('ALL');
   const [checkedIds, setCheckedIds] = useState<string[]>(() => {
@@ -175,6 +192,8 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
   const filteredExams = useMemo(() => {
     const q = examSearch.trim().toLowerCase();
     return getSeparateExamsByYear(activeYear).filter((exam) => {
+      const matchCat = examCategoryFilter === 'ALL' || exam.examCategory === examCategoryFilter;
+      if (!matchCat) return false;
       const matchRegion =
         examRegionFilter === 'ALL' ||
         exam.regions.includes(examRegionFilter) ||
@@ -188,7 +207,7 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
         exam.rounds.some((r) => r.locations.toLowerCase().includes(q))
       );
     });
-  }, [activeYear, examRegionFilter, examSearch]);
+  }, [activeYear, examCategoryFilter, examRegionFilter, examSearch]);
 
   const visibleDossierItems = useMemo(() => {
     return DOSSIER_CHECKLIST_ITEMS.filter((item) => {
@@ -259,104 +278,103 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 py-6 space-y-6 text-slate-100">
       {/* Header */}
-      <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-[#0F172A] via-[#0B111E] to-[#080B12] p-5 sm:p-7 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-950 text-cyan-300 border border-cyan-500/40">
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                CẨM NANG MỐC THỜI GIAN, HỒ SƠ &amp; LỊCH THI RIÊNG
-              </span>
-              {/* Season Switcher */}
-              <div className="inline-flex items-center rounded-full bg-[#121723] border border-slate-700 p-0.5 text-xs font-mono">
-                <button
-                  type="button"
-                  onClick={() => setActiveYear(2027)}
-                  className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
-                    activeYear === 2027 ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Mùa 2027 (Hiện hành)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveYear(2026)}
-                  className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
-                    activeYear === 2026 ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  Lưu trữ 2026
-                </button>
-              </div>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Lịch Tuyển Sinh {activeYear}, Hồ Sơ &amp; Kỳ Thi ĐGNL / V-SAT
+      <div className="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-[#0F172A] via-[#0B111E] to-[#080B12] p-4 sm:p-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-start gap-2 min-w-0 flex-1">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug break-words">
+              Lịch Tuyển Sinh {activeYear}, Hồ Sơ &amp; Kỳ Thi Riêng
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl">
-              Theo dõi mốc nộp hồ sơ Bộ GD&amp;ĐT (Thông tư 06/2026/TT-BGDĐT — tối đa 15 NV, Sư phạm xét NV 1–5), checklist giấy tờ cá nhân hóa và lịch + địa điểm 7 kỳ thi riêng (V-ACT, HSA, TSA, V-SAT, SPT, H-SCA, Bộ Công An).
-            </p>
+            <button
+              type="button"
+              onClick={() => setShowHeaderInfo((prev) => !prev)}
+              aria-expanded={showHeaderInfo}
+              aria-label="Xem hướng dẫn Thông tư 06/2026 & phạm vi dữ liệu"
+              title="Xem hướng dẫn Thông tư 06/2026 & phạm vi dữ liệu"
+              className={`min-w-[36px] min-h-[36px] sm:w-8 sm:h-8 rounded-full border inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                showHeaderInfo
+                  ? 'bg-cyan-600 text-white border-cyan-400'
+                  : 'bg-[#12192B] text-cyan-300 border-slate-700 hover:border-cyan-500/60'
+              }`}
+            >
+              <Info className="w-4 h-4" />
+            </button>
           </div>
-          <div className="rounded-2xl bg-[#12192B] border border-emerald-500/40 px-4 py-3 text-right shrink-0">
-            <span className="text-[11px] font-mono text-emerald-400 uppercase block">Tiến độ hồ sơ</span>
-            <span className="text-xl font-extrabold text-white font-mono">
-              {checkedVisibleCount}/{visibleDossierItems.length} mục ({progressPct}%)
-            </span>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {/* Season Switcher */}
+            <div className="inline-flex items-center rounded-full bg-[#121723] border border-slate-700 p-0.5 text-[11px] font-mono">
+              <button
+                type="button"
+                onClick={() => setActiveYear(2027)}
+                className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
+                  activeYear === 2027 ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Mùa 2027
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveYear(2026)}
+                className={`px-2.5 py-0.5 rounded-full font-bold transition-colors cursor-pointer ${
+                  activeYear === 2026 ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                2026
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setActiveSection('dossier')}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#12192B] border border-emerald-500/40 px-3 py-1 text-[11px] font-mono font-bold text-white hover:border-emerald-400 transition-colors cursor-pointer"
+            >
+              <span className="text-emerald-400 uppercase">Hồ sơ</span>
+              <span>{checkedVisibleCount}/{visibleDossierItems.length} mục ({progressPct}%)</span>
+            </button>
           </div>
         </div>
 
-        {/* 3 Sub-tabs */}
-        <div className="flex flex-wrap gap-2 pt-1 print:hidden">
-          <button
-            type="button"
-            onClick={() => setActiveSection('timeline')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 border transition-colors cursor-pointer ${
-              activeSection === 'timeline'
-                ? 'bg-blue-600 text-white border-blue-400 shadow-lg shadow-blue-900/30'
-                : 'bg-[#121723] text-slate-300 border-slate-700 hover:text-white'
-            }`}
-          >
-            <Calendar className="w-4 h-4" />
-            <span>1. Lịch Tuyển Sinh &amp; Nộp Hồ Sơ ({activeTimeline.length})</span>
-          </button>
+        <div className="nx-accordion-grid" data-open={showHeaderInfo ? 'true' : 'false'}>
+          <div className="nx-accordion-inner">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1 border-t border-slate-800/80">
+              Theo dõi mốc nộp hồ sơ Bộ GD&amp;ĐT (Thông tư 06/2026/TT-BGDĐT — tối đa 15 NV, Sư phạm xét NV 1–5), checklist giấy tờ cá nhân hóa và lịch + địa điểm 10 kỳ thi riêng &amp; 4 nhóm chứng chỉ quốc tế (V-ACT, HSA, TSA, V-SAT, SPT, SP2E, H-SCA, Năng khiếu, Quân đội, Công An, IELTS/SAT/TOEFL/VSTEP).
+            </p>
+          </div>
+        </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveSection('exams')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 border transition-colors cursor-pointer ${
-              activeSection === 'exams'
-                ? 'bg-cyan-600 text-white border-cyan-400 shadow-lg shadow-cyan-900/30'
-                : 'bg-[#121723] text-slate-300 border-slate-700 hover:text-white'
-            }`}
-          >
-            <MapPin className="w-4 h-4" />
-            <span>2. Lịch &amp; Địa Điểm Thi ĐGNL / V-SAT ({getSeparateExamsByYear(activeYear).length} kỳ thi)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveSection('dossier')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 border transition-colors cursor-pointer ${
-              activeSection === 'dossier'
-                ? 'bg-emerald-600 text-white border-emerald-400 shadow-lg shadow-emerald-900/30'
-                : 'bg-[#121723] text-slate-300 border-slate-700 hover:text-white'
-            }`}
-          >
-            <FileCheck2 className="w-4 h-4" />
-            <span>3. Checklist Hồ Sơ ({checkedVisibleCount}/{visibleDossierItems.length})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveSection('guides')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 border transition-colors cursor-pointer ${
-              activeSection === 'guides'
-                ? 'bg-rose-600 text-white border-rose-400 shadow-lg shadow-rose-900/30'
-                : 'bg-[#121723] text-slate-300 border-slate-700 hover:text-white'
-            }`}
-          >
-            <ShieldCheck className="w-4 h-4" />
-            <span>4. Sơ tuyển Công an &amp; Nộp hồ sơ từng trường</span>
-          </button>
+        {/* 4 Sub-tabs — single-row scrollable rail with >= 44px touch targets */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar gap-2 pt-0.5 pb-1 -mx-1 px-1 print:hidden">
+          {[
+            { id: 'timeline' as const, label: `1. Lịch & Hồ sơ (${activeTimeline.length})`, icon: Calendar, activeBg: 'bg-blue-600 border-blue-400' },
+            { id: 'exams' as const, label: `2. Kỳ thi riêng (${getSeparateExamsByYear(activeYear).length})`, icon: MapPin, activeBg: 'bg-cyan-600 border-cyan-400' },
+            { id: 'dossier' as const, label: `3. Checklist (${checkedVisibleCount}/${visibleDossierItems.length})`, icon: FileCheck2, activeBg: 'bg-emerald-600 border-emerald-400' },
+            { id: 'guides' as const, label: '4. Sơ tuyển & Trường', icon: ShieldCheck, activeBg: 'bg-rose-600 border-rose-400' }
+          ].map((tab) => {
+            const TabIcon = tab.icon;
+            const isActive = activeSection === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveSection(tab.id)}
+                className={`relative shrink-0 whitespace-nowrap min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-white border-transparent'
+                    : 'bg-[#121723] text-slate-300 border-slate-700 hover:text-white'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="schedule-tab-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className={`absolute inset-0 rounded-xl border shadow-lg ${tab.activeBg}`}
+                  />
+                )}
+                <TabIcon className="w-4 h-4 relative z-10 shrink-0" />
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -391,8 +409,20 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-xs text-red-300 font-mono">
-                Đánh dấu đỏ = mốc bắt buộc không được trễ hạn
+                Đánh dấu đỏ = mốc bắt buộc không được trễ hạn · Bấm từng mốc để xem chi tiết &amp; link đăng ký
               </span>
+              <button
+                type="button"
+                onClick={() => {
+                  const allOpen = filteredTimeline.every((m) => expandedMilestoneIds[m.id]);
+                  const next: Record<string, boolean> = {};
+                  for (const m of filteredTimeline) next[m.id] = !allOpen;
+                  setExpandedMilestoneIds(next);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-[#121723] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+              >
+                {filteredTimeline.every((m) => expandedMilestoneIds[m.id]) ? 'Thu gọn tất cả ▲' : 'Mở tất cả chi tiết ▼'}
+              </button>
               <button
                 type="button"
                 onClick={() => downloadTimelineIcs(activeYear, filteredTimeline)}
@@ -407,42 +437,127 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
           <div className="space-y-3">
             {filteredTimeline.map((m) => {
               const status = getMilestoneRealtimeBadge(m);
+              const isExpanded = Boolean(expandedMilestoneIds[m.id]);
               return (
                 <div
                   key={m.id}
-                  className={`rounded-2xl border p-4 sm:p-5 transition-colors ${
+                  className={`rounded-2xl border transition-colors ${
                     m.isCritical
                       ? 'bg-[#1A1118] border-red-500/50'
                       : 'bg-[#111622] border-slate-800'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-lg bg-blue-950 text-blue-300 border border-blue-500/40 text-xs font-mono font-bold flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5" />
-                        {m.dateRange}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-mono">
-                        {m.phaseLabel}
-                      </span>
-                      {m.deadlineNote && (
-                        <span className="px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-500/50 text-[11px] font-mono font-bold flex items-center gap-1">
-                          <AlertCircle className="w-3 h-3" />
-                          {m.deadlineNote}
+                  <button
+                    type="button"
+                    onClick={() => toggleMilestoneDetail(m.id)}
+                    aria-expanded={isExpanded}
+                    className="w-full text-left p-4 sm:p-5 cursor-pointer hover:bg-white/[0.02] transition-colors rounded-2xl"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-blue-950 text-blue-300 border border-blue-500/40 text-xs font-mono font-bold flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" />
+                          {m.dateRange}
                         </span>
-                      )}
+                        <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px] font-mono">
+                          {m.phaseLabel}
+                        </span>
+                        {m.deadlineNote && (
+                          <span className="px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-500/50 text-[11px] font-mono font-bold flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {m.deadlineNote}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${status.badgeClass}`}>
+                          {status.label}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-950/70 border border-blue-500/40 text-xs font-semibold text-blue-200">
+                          <span>{isExpanded ? 'Thu gọn' : 'Xem chi tiết & Link'}</span>
+                          {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                        </span>
+                      </div>
                     </div>
-                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${status.badgeClass}`}>
-                      {status.label}
-                    </span>
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">{m.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
-                    <strong className="text-emerald-300">Việc cần làm:</strong> {m.actionRequired}
-                  </p>
-                  <p className="text-xs text-slate-400 mt-1">
-                    <strong className="text-cyan-300">Nơi nộp / thực hiện:</strong> {m.whereToSubmit}
-                  </p>
+                    <h3 className="text-base sm:text-lg font-bold text-white">{m.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+                      <strong className="text-emerald-300">Việc cần làm:</strong> {m.actionRequired}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-1">
+                      <strong className="text-cyan-300">Nơi nộp / thực hiện:</strong> {m.whereToSubmit}
+                    </p>
+                  </button>
+
+                  {m.detail && (
+                    <div className="nx-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
+                      <div className="nx-accordion-inner">
+                        <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-800/80 space-y-3.5 bg-[#0C101A]/75 rounded-b-2xl">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-cyan-300 uppercase">
+                            <Info className="w-3.5 h-3.5" />
+                            <span>Kỳ thi / Sự kiện này là gì?</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{m.detail.whatIsIt}</p>
+                        </div>
+
+                        <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-amber-300 uppercase">
+                            <MapPin className="w-3.5 h-3.5" />
+                            <span>Thi / Nộp ở đâu chi tiết?</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{m.detail.whereDetailed}</p>
+                          {m.detail.feeOrNote && (
+                            <p className="text-xs text-emerald-300 pt-1 border-t border-slate-800/80 flex items-start gap-1.5">
+                              <DollarSign className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                              <span>{m.detail.feeOrNote}</span>
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-2">
+                        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-300 uppercase">
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Thi / Thực hiện thế nào?</span>
+                        </div>
+                        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-5 leading-relaxed">
+                          {m.detail.howItWorks.map((step, sIdx) => (
+                            <li key={sIdx}>{step}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {m.detail.registerLinks.map((lk) => (
+                          <a
+                            key={`reg-${m.id}-${lk.url}-${lk.label}`}
+                            href={lk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <span>{lk.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ))}
+                        {m.detail.infoLinks.map((lk) => (
+                          <a
+                            key={`info-${m.id}-${lk.url}-${lk.label}`}
+                            href={lk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#12192B] hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 hover:text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <span>{lk.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -454,7 +569,29 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
       {activeSection === 'exams' && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="flex flex-wrap gap-1.5 mr-2 pr-2 border-r border-slate-700/80">
+                {(
+                  [
+                    { id: 'ALL', label: 'Tất cả (14)' },
+                    { id: 'SEPARATE_EXAM', label: 'Kỳ thi riêng (10)' },
+                    { id: 'CERTIFICATE', label: 'Chứng chỉ quốc tế (4)' }
+                  ] as const
+                ).map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setExamCategoryFilter(cat.id)}
+                    className={`px-3 py-1.5 rounded-full font-mono font-bold border transition-colors cursor-pointer ${
+                      examCategoryFilter === cat.id
+                        ? 'bg-emerald-950 text-emerald-300 border-emerald-400/60'
+                        : 'bg-[#121723] text-slate-400 border-slate-700 hover:text-white'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
               {(
                 [
                   { id: 'ALL', label: 'Tất cả khu vực' },
@@ -478,96 +615,222 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
               ))}
             </div>
 
-            <div className="relative w-full sm:w-80">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={examSearch}
-                onChange={(e) => setExamSearch(e.target.value)}
-                placeholder="Tìm kỳ thi hoặc tỉnh/thành (VD: Cần Thơ)"
-                className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#121723] border border-slate-700 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
-              />
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  const allOpen = filteredExams.every((ex) => expandedExamIds[ex.id]);
+                  const next: Record<string, boolean> = {};
+                  for (const ex of filteredExams) next[ex.id] = !allOpen;
+                  setExpandedExamIds(next);
+                }}
+                className="px-3 py-2 rounded-xl bg-[#121723] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer shrink-0"
+              >
+                {filteredExams.every((ex) => expandedExamIds[ex.id]) ? 'Thu gọn tất cả ▲' : 'Mở tất cả chi tiết ▼'}
+              </button>
+              <div className="relative flex-1 sm:w-72">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={examSearch}
+                  onChange={(e) => setExamSearch(e.target.value)}
+                  placeholder="Tìm kỳ thi hoặc tỉnh/thành (VD: Cần Thơ)"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#121723] border border-slate-700 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
+                />
+              </div>
             </div>
           </div>
 
           <div className="space-y-4">
-            {filteredExams.map((exam) => (
-              <div
-                key={exam.id}
-                className="rounded-2xl border border-slate-800 bg-[#121723] p-4 sm:p-5 space-y-3.5"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold">
-                        {exam.code}
-                      </span>
-                      <span className="text-xs text-slate-400 font-mono">{exam.regionLabel}</span>
-                    </div>
-                    <h3 className="text-lg font-bold text-white mt-1">{exam.name}</h3>
-                    <p className="text-xs text-slate-300 mt-0.5">
-                      Đơn vị tổ chức: <strong className="text-white">{exam.organizer}</strong> · {exam.formatAndScale}
-                    </p>
-                  </div>
-                  <a
-                    href={exam.officialPortal}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-lg bg-blue-950/70 hover:bg-blue-600 border border-blue-500/40 text-xs font-bold text-blue-200 hover:text-white flex items-center gap-1.5 transition-colors shrink-0"
-                  >
-                    <span>Cổng đăng ký</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+            {filteredExams.map((exam) => {
+              const isExpanded = Boolean(expandedExamIds[exam.id]);
+              return (
+                <div
+                  key={exam.id}
+                  className="rounded-2xl border border-slate-800 bg-[#121723] transition-colors overflow-hidden"
+                >
+                  <div className="p-4 sm:p-5 flex flex-wrap items-start justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleExamDetail(exam.id)}
+                      aria-expanded={isExpanded}
+                      className="flex-1 min-w-[240px] text-left cursor-pointer group"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold">
+                          {exam.code}
+                        </span>
+                        <span className="text-xs text-slate-400 font-mono">{exam.regionLabel}</span>
+                        <span className="text-xs text-emerald-300 font-mono font-semibold">
+                          · {exam.rounds.length} đợt thi
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-white mt-1.5 group-hover:text-cyan-300 transition-colors">
+                        {exam.name}
+                      </h3>
+                      <p className="text-xs text-slate-300 mt-0.5">
+                        Đơn vị tổ chức: <strong className="text-white">{exam.organizer}</strong> · {exam.formatAndScale}
+                      </p>
+                      <p className="text-xs text-blue-300 mt-1.5 font-semibold inline-flex items-center gap-1">
+                        <span>
+                          {isExpanded
+                            ? 'Thu gọn chi tiết kỳ thi ▲'
+                            : 'Bấm để xem chi tiết: là gì · cấu trúc đề & cách thi · lệ phí · điểm thi cụ thể ▼'}
+                        </span>
+                      </p>
+                    </button>
 
-                {exam.portalLinks && exam.portalLinks.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <span className="text-slate-400 font-mono mr-1">Cổng thi các trường thành viên:</span>
-                    {exam.portalLinks.map((pl) => (
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <a
-                        key={pl.url}
-                        href={pl.url}
+                        href={exam.officialPortal}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-700 border border-cyan-500/30 text-cyan-200 hover:text-white inline-flex items-center gap-1 transition-colors"
+                        className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-bold text-white flex items-center gap-1.5 transition-colors"
                       >
-                        <span>{pl.label}</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <span>Cổng đăng ký</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
                       </a>
-                    ))}
+                      <button
+                        type="button"
+                        onClick={() => toggleExamDetail(exam.id)}
+                        aria-expanded={isExpanded}
+                        className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0D1320] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <span>{isExpanded ? 'Thu gọn' : 'Chi tiết'}</span>
+                        {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                      </button>
+                    </div>
                   </div>
-                )}
 
-                <div className="overflow-x-auto">
-                  <table className="w-full table-fixed min-w-[680px] text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                      <tr className="border-b border-slate-800 text-slate-400 font-mono text-xs">
-                        <th className="py-2 pr-3 w-[14%]">Đợt thi</th>
-                        <th className="py-2 px-3 w-[20%]">Thời gian đăng ký</th>
-                        <th className="py-2 px-3 w-[20%]">Ngày thi</th>
-                        <th className="py-2 px-3 w-[20%]">Công bố điểm</th>
-                        <th className="py-2 pl-3 w-[26%]">Địa điểm / Cụm thi</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/70">
-                      {exam.rounds.map((r, i) => (
-                        <tr key={i} className="align-top">
-                          <td className="py-2.5 pr-3 font-bold text-cyan-300 whitespace-normal break-words">{r.roundName}</td>
-                          <td className="py-2.5 px-3 text-slate-200 whitespace-normal break-words">{r.registerWindow}</td>
-                          <td className="py-2.5 px-3 font-bold text-emerald-300 whitespace-normal break-words">{r.examDate}</td>
-                          <td className="py-2.5 px-3 text-slate-300 whitespace-normal break-words">{r.resultDate}</td>
-                          <td className="py-2.5 pl-3 text-slate-300 text-xs leading-relaxed whitespace-normal break-words">{r.locations}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="nx-accordion-grid" data-open={isExpanded ? 'true' : 'false'}>
+                    <div className="nx-accordion-inner">
+                      <div className="px-4 sm:px-5 pb-5 pt-4 border-t border-slate-800 bg-[#0B0F1A]/85 space-y-4">
+                      {/* Kỳ thi này là gì & Lệ phí */}
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+                        <div className="lg:col-span-2 rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-cyan-300 uppercase">
+                            <Info className="w-3.5 h-3.5" />
+                            <span>Kỳ thi này là gì?</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{exam.whatIsIt}</p>
+                        </div>
+
+                        <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-1.5">
+                          <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-300 uppercase">
+                            <DollarSign className="w-3.5 h-3.5" />
+                            <span>Lệ phí dự thi</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-emerald-200 leading-relaxed font-medium">{exam.feeInfo}</p>
+                        </div>
+                      </div>
+
+                      {/* Thi thế nào (Cấu trúc đề & Hình thức) */}
+                      <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-2">
+                        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-amber-300 uppercase">
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Thi thế nào? (Hình thức &amp; Cấu trúc bài thi)</span>
+                        </div>
+                        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-5 leading-relaxed">
+                          {exam.howToTake.map((line, hIdx) => (
+                            <li key={hIdx}>{line}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Thi ở đâu chi tiết */}
+                      <div className="rounded-xl border border-slate-800 bg-[#111726] p-3.5 space-y-2">
+                        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-blue-300 uppercase">
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>Thi ở đâu chi tiết? (Điểm thi &amp; Cụm thi)</span>
+                        </div>
+                        <ul className="space-y-1.5 text-xs sm:text-sm text-slate-200 list-disc pl-5 leading-relaxed">
+                          {exam.detailedVenues.map((v, vIdx) => (
+                            <li key={vIdx}>{v}</li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Đường dẫn đăng ký & Tìm hiểu thông tin */}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {exam.registerLinks.map((lk) => (
+                          <a
+                            key={`ex-reg-${exam.id}-${lk.url}`}
+                            href={lk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <span>{lk.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ))}
+                        {exam.infoLinks.map((lk) => (
+                          <a
+                            key={`ex-info-${exam.id}-${lk.url}`}
+                            href={lk.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#12192B] hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 hover:text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                          >
+                            <span>{lk.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        ))}
+                      </div>
+
+                      {exam.portalLinks && exam.portalLinks.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                          <span className="text-slate-400 font-mono mr-1">Cổng thi các trường thành viên / đơn vị CAND:</span>
+                          {exam.portalLinks.map((pl) => (
+                            <a
+                              key={pl.url}
+                              href={pl.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-2.5 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-700 border border-cyan-500/30 text-cyan-200 hover:text-white inline-flex items-center gap-1 transition-colors"
+                            >
+                              <span>{pl.label}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Bảng lịch trình các đợt */}
+                      <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0F1420] p-3">
+                        <table className="w-full table-fixed min-w-[680px] text-left border-collapse text-xs sm:text-sm">
+                          <thead>
+                            <tr className="border-b border-slate-800 text-slate-400 font-mono text-xs">
+                              <th className="py-2 pr-3 w-[14%]">Đợt thi</th>
+                              <th className="py-2 px-3 w-[20%]">Thời gian đăng ký</th>
+                              <th className="py-2 px-3 w-[20%]">Ngày thi</th>
+                              <th className="py-2 px-3 w-[20%]">Công bố điểm</th>
+                              <th className="py-2 pl-3 w-[26%]">Địa điểm / Cụm thi</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/70">
+                            {exam.rounds.map((r, i) => (
+                              <tr key={i} className="align-top">
+                                <td className="py-2.5 pr-3 font-bold text-cyan-300 whitespace-normal break-words">{r.roundName}</td>
+                                <td className="py-2.5 px-3 text-slate-200 whitespace-normal break-words">{r.registerWindow}</td>
+                                <td className="py-2.5 px-3 font-bold text-emerald-300 whitespace-normal break-words">{r.examDate}</td>
+                                <td className="py-2.5 px-3 text-slate-300 whitespace-normal break-words">{r.resultDate}</td>
+                                <td className="py-2.5 pl-3 text-slate-300 text-xs leading-relaxed whitespace-normal break-words">{r.locations}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <p className="text-xs text-amber-300/95 bg-amber-950/20 border border-amber-500/20 rounded-xl px-3 py-2">
+                        <strong>💡 Lưu ý:</strong> {exam.keyTips}
+                      </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-
-                <p className="text-xs text-amber-300/95 bg-amber-950/20 border border-amber-500/20 rounded-xl px-3 py-2">
-                  <strong>💡 Lưu ý:</strong> {exam.keyTips}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
@@ -575,20 +838,42 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
       {/* SECTION 3: DOSSIER CHECKLIST */}
       {activeSection === 'dossier' && (
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#121723] border border-slate-800 p-4">
-            <div className="space-y-1 flex-1 min-w-[220px]">
-              <div className="flex items-center justify-between text-xs font-mono">
+          <div className="rounded-2xl bg-[#121723] border border-slate-800 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 text-xs font-mono">
                 <span className="text-emerald-300 font-bold">
                   Đã chuẩn bị: {checkedVisibleCount} / {visibleDossierItems.length} giấy tờ
                 </span>
-                <span className="text-white font-bold">{progressPct}%</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-bold">{progressPct}%</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full bg-emerald-400 transition-all duration-300"
-                  style={{ width: `${progressPct}%` }}
-                />
+
+              <div className="flex items-center gap-2 print:hidden">
+                <button
+                  type="button"
+                  onClick={() => typeof window !== 'undefined' && window.print()}
+                  className="px-3 py-1 rounded-xl bg-[#141923] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>In / Lưu PDF</span>
+                </button>
+                {checkedIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setCheckedIds([])}
+                    className="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 flex items-center gap-1 cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Đặt lại</span>
+                  </button>
+                )}
               </div>
+            </div>
+
+            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div
+                className="h-full bg-emerald-400 transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -612,26 +897,6 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
                   </button>
                 ))}
               </div>
-
-              <button
-                type="button"
-                onClick={() => typeof window !== 'undefined' && window.print()}
-                className="px-3 py-1.5 rounded-xl bg-[#141923] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 flex items-center gap-1.5 cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>In / Lưu PDF</span>
-              </button>
-
-              {checkedIds.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setCheckedIds([])}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Đặt lại</span>
-                </button>
-              )}
             </div>
           </div>
 
@@ -643,41 +908,63 @@ export const AdmissionsScheduleAndDossierView: React.FC = () => {
               <div className="divide-y divide-slate-800/70">
                 {grp.items.map((item) => {
                   const isChecked = checkedIds.includes(item.id);
+                  const isItemOpen = !!expandedChecklistIds[item.id];
                   const resolvedTitle = item.titleTemplate.replace(/\{year\}/g, String(activeYear));
                   return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => toggleCheck(item.id)}
-                      className="w-full text-left px-4 py-3.5 flex items-start gap-3 hover:bg-slate-800/30 transition-colors cursor-pointer"
-                    >
-                      <div className="mt-0.5 shrink-0">
-                        {isChecked ? (
-                          <CheckSquare className="w-5 h-5 text-emerald-400" />
-                        ) : (
-                          <Square className="w-5 h-5 text-slate-500" />
-                        )}
-                      </div>
-                      <div className="space-y-1 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className={`text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-white'}`}>
-                            {resolvedTitle}
-                          </span>
-                          <span className="px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-500/30 text-[10px] font-mono font-bold">
-                            {item.requirementType}
-                          </span>
-                          {item.genderScope === 'MALE_ONLY' && (
-                            <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
-                              Chỉ áp dụng thí sinh nam
-                            </span>
+                    <div key={item.id} className="px-4 py-3 hover:bg-slate-800/20 transition-colors">
+                      <div className="flex items-start gap-3">
+                        <button
+                          type="button"
+                          onClick={() => toggleCheck(item.id)}
+                          aria-label={`Đánh dấu ${resolvedTitle}`}
+                          className="mt-0.5 shrink-0 cursor-pointer"
+                        >
+                          {isChecked ? (
+                            <CheckSquare className="w-5 h-5 text-emerald-400" />
+                          ) : (
+                            <Square className="w-5 h-5 text-slate-500 hover:text-slate-300" />
                           )}
-                        </div>
-                        <p className="text-xs text-slate-300">
-                          <strong className="text-slate-400">Đối tượng:</strong> {item.whoNeedsIt} ·{' '}
-                          <strong className="text-amber-300">Lưu ý:</strong> {item.note}
-                        </p>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedChecklistIds((prev) => ({
+                              ...prev,
+                              [item.id]: !prev[item.id]
+                            }))
+                          }
+                          aria-expanded={isItemOpen}
+                          className="flex-1 text-left flex items-start justify-between gap-2 cursor-pointer"
+                        >
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className={`text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-white'}`}>
+                              {resolvedTitle}
+                            </span>
+                            <span className="px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-500/30 text-[11px] font-mono font-bold">
+                              {item.requirementType}
+                            </span>
+                            {item.genderScope === 'MALE_ONLY' && (
+                              <span className="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-500/30 text-[11px] font-mono font-bold">
+                                Chỉ áp dụng thí sinh nam
+                              </span>
+                            )}
+                          </div>
+                          <span className="shrink-0 mt-0.5 text-slate-400">
+                            {isItemOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                          </span>
+                        </button>
                       </div>
-                    </button>
+
+                      <div className="nx-accordion-grid" data-open={isItemOpen ? 'true' : 'false'}>
+                        <div className="nx-accordion-inner">
+                          <p className="text-xs text-slate-300 pt-2 pl-8 leading-relaxed">
+                            <strong className="text-slate-400">Đối tượng:</strong> {item.whoNeedsIt} ·{' '}
+                            <strong className="text-amber-300">Lưu ý:</strong> {item.note}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
               </div>

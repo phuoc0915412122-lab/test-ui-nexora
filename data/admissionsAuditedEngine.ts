@@ -11,6 +11,8 @@
 export type InstitutionStatus = 
   | 'ACTIVE_INDEPENDENT' 
   | 'BRANCH_CAMPUS' 
+  | 'PRIVATE'
+  | 'VNU_MEMBER'
   | 'MERGED_HISTORICAL' 
   | 'MERGED_RESTRUCTURED'
   | 'DUPLICATE_CODE' 
@@ -49,9 +51,14 @@ export interface Institution {
   parent_code?: string; // FK
   institution_status: InstitutionStatus;
   verified_province_city: string;
+  extraProvinces?: string[]; // Các tỉnh/thành có phân hiệu hoặc cơ sở đào tạo khác
   detailed_address_and_history: string;
   primary_sector: SectorGroup;
   official_scheme_or_cutoff_url: string;
+  url_type?: 'SCHEME_DIRECT' | 'OFFICIAL_PORTAL';
+  latest_admission_methods?: string[];
+  cutoff_2026_summary?: string;
+  cutoff_2025_summary?: string;
   verification_status: VerificationStatusType;
   redirect_target_code?: string; // Dùng cho trường đã sáp nhập (DNV -> HCH, LBS -> LBH)
 }
@@ -177,6 +184,10 @@ export interface MajorMethodScoringRecord {
   audited_official_scale: 'THANG_30' | 'THANG_40' | 'THANG_100' | 'THANG_1200' | 'THANG_10';
   scale_max: number;
   audited_official_cutoff: number;
+  cutoff_male?: number;
+  cutoff_female?: number;
+  cand_region_scope?: string;
+  gender_note?: string;
   analytical_normalized_100: number; // Điểm quy đổi 0-100 để so sánh tham chiếu
   moet_quality_floor_30: number | null; // Sàn Bộ GD&ĐT (22.5, 21.0, 19.0, 15.0)
   bonus_and_priority_rule: string;
@@ -888,6 +899,24 @@ export const AUDITED_ELIGIBILITY_RULES: EligibilityRule[] = [
     prerequisite_condition: 'DNV sáp nhập vào HCH; LBS là mã trường Sĩ quan Lục quân 2 LBH; SPK đổi tên theo QĐ 2809/QĐ-TTg',
     tie_breaker_rule: 'Tự động hiển thị mã trường kế thừa hợp pháp trên hệ thống tuyển sinh',
     source_url: 'https://chinhphu.vn'
+  },
+  {
+    rule_id: 'RULE_CAND_PRELIMINARY_SCREENING',
+    scope: 'PROGRAM_GROUP',
+    rule_title: 'Sơ Tuyển, Giới Tính & Phân Vùng Tuyển Sinh CAND (Vùng 1–8)',
+    target_programs: 'ANH, ANS, CSH, CSS, HCA, HCB, HCN, PCH, PCS, AIS (B06)',
+    prerequisite_condition: 'Bắt buộc qua 5 vòng sơ tuyển tại Công an địa phương; phân vùng hộ khẩu Phía Bắc (từ TP. Huế trở ra: Vùng 1, 2, 3, 8 phía Bắc) / Phía Nam (từ Đà Nẵng trở vào: Vùng 4, 5, 6, 7, 8 phía Nam); tách chỉ tiêu và điểm chuẩn riêng Nam/Nữ (nữ thường 10% chỉ tiêu)',
+    tie_breaker_rule: 'Không qua sơ tuyển hoặc sai phân vùng tuyển sinh không đủ điều kiện dự thi Bài thi Bộ Công an',
+    source_url: 'https://bocongan.gov.vn/tuyen-sinh-2026'
+  },
+  {
+    rule_id: 'RULE_CAND_NV1_MANDATORY',
+    scope: 'PROGRAM_GROUP',
+    rule_title: 'Bắt Buộc Đặt Nguyện Vọng 1 (NV1) Khối Công An Nhân Dân',
+    target_programs: 'Tất cả trường/học viện Công an Nhân dân (hệ CAND)',
+    prerequisite_condition: 'Thí sinh đã qua sơ tuyển CAND bắt buộc phải đăng ký mã trường và ngành CAND tại Nguyện vọng 1 (NV1) trên Cổng xét tuyển Bộ GD&ĐT',
+    tie_breaker_rule: 'Nếu đặt ở NV2 trở xuống sẽ không được xét tuyển vào hệ CAND; khi tổng điểm gốc >= 22.50, áp dụng giảm dần [(30 - Tổng gốc)/7.5] × (ĐT + KV + Đth) cho cả điểm ưu tiên và điểm thưởng',
+    source_url: 'https://bocongan.gov.vn/tuyen-sinh-2026'
   }
 ];
 
@@ -942,7 +971,237 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     document_title: 'Cơ sở dữ liệu điểm chuẩn & công thức tính 300 trường đại học năm 2026',
     direct_url: 'https://diemthi.tuyensinh247.com/diem-xet-tuyen.html',
     publication_date: '2026-04-10',
-    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 2.143 ngành tuyển sinh',
+    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 4.260 bản ghi điểm chuẩn - ngành xét tuyển quy chuẩn.',
     verification_status: 'VERIFIED_SECONDARY_TUYENSINH247'
+  },
+  {
+    source_id: 'SRC_06_MOET_ND238_TUITION',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Chính phủ & Bộ Giáo dục và Đào tạo',
+    document_title: 'Nghị định 238/2025/NĐ-CP về cơ chế thu, quản lý học phí và chính sách miễn, giảm học phí GDĐH',
+    direct_url: 'https://vanban.chinhphu.vn/',
+    publication_date: '2025-09-03',
+    exact_evidence_supported: 'Khung trần học phí đại học công lập chưa tự chủ và tự chủ năm học 2025-2026, 2026-2027 theo nhóm ngành (thay thế Nghị định 81/2021 & 97/2023).',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_07_MOET_ND116_PEDAGOGY',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Chính phủ Việt Nam',
+    document_title: 'Nghị định 116/2020/NĐ-CP hỗ trợ tiền đóng học phí và chi phí sinh hoạt sinh viên Sư phạm',
+    direct_url: 'https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=201151',
+    publication_date: '2020-09-25',
+    exact_evidence_supported: 'Miễn 100% học phí và cấp bù sinh hoạt phí 3,63 triệu đồng/tháng cho sinh viên nhóm ngành đào tạo giáo viên.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_08_BKA_HUST_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Đại học Bách khoa Hà Nội (BKA)',
+    document_title: 'Đề án tuyển sinh ĐHBK Hà Nội 2026 — Xét tuyển tài năng, TSA & Điểm thi THPT',
+    direct_url: 'https://ts.hust.edu.vn/',
+    publication_date: '2026-03-18',
+    exact_evidence_supported: 'Điểm chuẩn K00 (TSA), A00/A01/X11/X15, học phí chuẩn 28-35 triệu/năm và chương trình ELITECH 45-65 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_09_KHA_NEU_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Đại học Kinh tế Quốc dân (KHA)',
+    document_title: 'Thông tin tuyển sinh & Đề án học phí ĐH Kinh tế Quốc dân 2025-2026',
+    direct_url: 'https://tuyensinh.neu.edu.vn/',
+    publication_date: '2026-03-22',
+    exact_evidence_supported: 'Điểm chuẩn 26,0-28,6, khung học phí chương trình chuẩn 24-35 triệu/năm và POHE/CLC 45-65 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_10_NTH_FTU_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường Đại học Ngoại thương (NTH)',
+    document_title: 'Đề án tuyển sinh Trường ĐH Ngoại thương 2026 (Hà Nội, TP.HCM, Quảng Ninh)',
+    direct_url: 'https://tuyensinh.ftu.edu.vn/',
+    publication_date: '2026-03-20',
+    exact_evidence_supported: 'Quy đổi IELTS/SAT, điểm chuẩn 27,2-28,5 và biểu phí Chuẩn 28-32 tr/năm, CLC 50-70 tr/năm, Tiên tiến 77-88 tr/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_11_QHI_VNU_UET_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Công nghệ - ĐHQGHN (QHI)',
+    document_title: 'Đề án tuyển sinh Trường ĐH Công nghệ - ĐHQGHN & ĐGNL HSA 2026',
+    direct_url: 'https://tuyensinh.uet.vnu.edu.vn/',
+    publication_date: '2026-03-25',
+    exact_evidence_supported: 'Điểm chuẩn KHMT/AI/Vi mạch 27,2-29,1, xét kết hợp HSA thang 150 và học phí nhóm ngành công nghệ 34-40 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_12_VNU_HSA_2026',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Trung tâm Khảo thí ĐHQGHN',
+    document_title: 'Cấu trúc đề thi & ngưỡng quy đổi Đánh giá năng lực HSA năm 2026',
+    direct_url: 'https://khaothi.vnu.edu.vn/',
+    publication_date: '2026-02-10',
+    exact_evidence_supported: 'Thang điểm 150 gồm Toán & Xử lý số liệu, Ngôn ngữ-Văn học và phần lựa chọn Khoa học / Tiếng Anh.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_13_VNUHCM_VACT_2026',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Trung tâm Khảo thí & ĐGCL ĐHQG-HCM',
+    document_title: 'Cấu trúc kỳ thi Đánh giá năng lực ĐHQG-HCM (V-ACT) 2026 (thang 1200)',
+    direct_url: 'https://thinangluc.vnuhcm.edu.vn/',
+    publication_date: '2026-02-12',
+    exact_evidence_supported: 'Cấu trúc 120 câu trắc nghiệm (1200 điểm) sử dụng tại hơn 100 trường ĐH-CĐ khu vực phía Nam.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_14_QSB_HCMUT_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Bách khoa - ĐHQG TP.HCM (QSB)',
+    document_title: 'Đề án tuyển sinh ĐHBK TP.HCM — Phương thức xét tuyển tổng hợp thang 100',
+    direct_url: 'https://tuyensinh.hcmut.edu.vn/',
+    publication_date: '2026-03-21',
+    exact_evidence_supported: 'Công thức tổng hợp V-ACT + THPT + Học bạ và mức học phí Chuẩn 30 triệu/năm, Tiên tiến 80 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_15_QSC_UIT_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Công nghệ Thông tin - ĐHQG TP.HCM (QSC)',
+    document_title: 'Thông tin tuyển sinh Trường ĐH CNTT TP.HCM năm 2026',
+    direct_url: 'https://tuyensinh.uit.edu.vn/',
+    publication_date: '2026-03-26',
+    exact_evidence_supported: 'Điểm chuẩn TTNT/ATTT/KTPM 26,3-28,3, học phí chuẩn 33-40 triệu/năm và chương trình tiên tiến 50-65 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_16_YHB_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường Đại học Y Hà Nội (YHB)',
+    document_title: 'Đề án tuyển sinh & Biểu học phí Trường ĐH Y Hà Nội 2025-2026',
+    direct_url: 'https://tuyensinh.hmu.edu.vn/',
+    publication_date: '2026-04-01',
+    exact_evidence_supported: 'Điểm chuẩn Y khoa 28,1-28,3 (B00), phân hiệu Thanh Hóa 25,8-26,5, học phí chuẩn từ 16,9 đến 62,2 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_17_YDS_UMP_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Đại học Y Dược TP.HCM (YDS)',
+    document_title: 'Thông báo tuyển sinh và học phí ĐH Y Dược TP.HCM năm 2025-2026',
+    direct_url: 'https://ump.edu.vn/tuyen-sinh',
+    publication_date: '2026-04-02',
+    exact_evidence_supported: 'Điểm chuẩn Y khoa/RHM 27,3-27,8, điều dưỡng/KTYH 21-24,5, học phí từ 30 đến 84,7 triệu đồng/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_18_TCT_CTU_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Đại học Cần Thơ (TCT)',
+    document_title: 'Đề án tuyển sinh Đại học Cần Thơ (cơ sở Cần Thơ, Hậu Giang, Sóc Trăng)',
+    direct_url: 'https://tuyensinh.ctu.edu.vn/',
+    publication_date: '2026-03-28',
+    exact_evidence_supported: 'Ngành trọng điểm ĐBSCL: Kiểm toán, CNTT, Nông nghiệp CNC, Thủy sản; học phí chuẩn 22-37 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_19_KSA_UEH_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Đại học Kinh tế TP.HCM (KSA)',
+    document_title: 'Thông tin tuyển sinh Đại học Kinh tế TP.HCM (TP.HCM & Vĩnh Long)',
+    direct_url: 'https://tuyensinh.ueh.edu.vn/',
+    publication_date: '2026-03-29',
+    exact_evidence_supported: 'Các ngành Kiểm toán, Tài chính, Fintech, Logistics, Khoa học dữ liệu kinh doanh; học phí chuẩn ~1,1-1,4 triệu/tín chỉ.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_20_SPK_HCMUTE_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Sư phạm Kỹ thuật TP.HCM (SPK)',
+    document_title: 'Đề án tuyển sinh & học phí ĐH Sư phạm Kỹ thuật TP.HCM 2026',
+    direct_url: 'https://tuyensinh.hcmute.edu.vn/',
+    publication_date: '2026-03-24',
+    exact_evidence_supported: 'Kỹ thuật điều khiển, Cơ điện tử, Công nghệ ô tô, Sư phạm công nghệ; học phí chuẩn 29-34 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_21_DDK_DUT_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Bách khoa - ĐH Đà Nẵng (DDK)',
+    document_title: 'Thông tin tuyển sinh ĐH Bách khoa Đà Nẵng khu vực Miền Trung 2026',
+    direct_url: 'https://tuyensinh.dut.udn.vn/',
+    publication_date: '2026-03-27',
+    exact_evidence_supported: 'CNTT, Vi mạch bán dẫn, Cơ khí, Kiến trúc miền Trung; học phí chuẩn 26-33 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_22_SPH_HNUE_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Sư phạm Hà Nội (SPH)',
+    document_title: 'Đề án tuyển sinh ĐH Sư phạm Hà Nội & kỳ thi ĐGNL SPT 2026',
+    direct_url: 'https://tuyensinh.hnue.edu.vn/',
+    publication_date: '2026-03-23',
+    exact_evidence_supported: 'Sư phạm Toán, Văn, Anh, Lý, Hóa, Âm nhạc; sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_23_SPS_HCMUE_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Sư phạm TP.HCM (SPS)',
+    document_title: 'Đề án tuyển sinh ĐH Sư phạm TP.HCM & kỳ thi H-SCA 2026',
+    direct_url: 'https://tuyensinh.hcmue.edu.vn/',
+    publication_date: '2026-03-23',
+    exact_evidence_supported: 'Đánh giá năng lực chuyên biệt H-SCA (Toán, Lý, Hóa, Sinh, Văn, Anh) và chính sách miễn học phí sư phạm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_24_BVH_PTIT_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Học viện Công nghệ Bưu chính Viễn thông (BVH)',
+    document_title: 'Thông tin tuyển sinh PTIT (Hà Nội & TP.HCM) năm 2026',
+    direct_url: 'https://tuyensinh.ptit.edu.vn/',
+    publication_date: '2026-03-29',
+    exact_evidence_supported: 'CNTT, ATTT, Truyền thông đa phương tiện, Marketing, Fintech; học phí chuẩn 29-36 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_25_LPH_HLU_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Luật Hà Nội (LPH)',
+    document_title: 'Đề án tuyển sinh Trường ĐH Luật Hà Nội & Phân hiệu Đắk Lắk 2026',
+    direct_url: 'https://tuyensinh.hlu.edu.vn/',
+    publication_date: '2026-03-30',
+    exact_evidence_supported: 'Luật học, Luật kinh tế, Luật thương mại quốc tế (C00, A01, D01); học phí chuẩn 28-35 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_26_LPS_ULAW_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Trường ĐH Luật TP.HCM (LPS)',
+    document_title: 'Thông tin tuyển sinh Trường ĐH Luật TP.HCM năm 2026',
+    direct_url: 'https://tuyensinh.hcmulaw.edu.vn/',
+    publication_date: '2026-03-30',
+    exact_evidence_supported: 'Luật, Luật thương mại quốc tế, Quản trị - Luật; học phí chuẩn 34-41 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_27_DAV_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Học viện Ngoại giao (DAV)',
+    document_title: 'Đề án tuyển sinh Học viện Ngoại giao năm 2026',
+    direct_url: 'https://tuyensinh.dav.edu.vn/',
+    publication_date: '2026-04-01',
+    exact_evidence_supported: 'Quan hệ quốc tế, Truyền thông quốc tế, Luật quốc tế, Kinh doanh quốc tế; học phí 34-45 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_28_HTC_AOF_ADMISSIONS_2026',
+    tier: 'TIER_2_OFFICIAL_UNIVERSITY',
+    issuing_organization: 'Học viện Tài chính (HTC)',
+    document_title: 'Đề án tuyển sinh Học viện Tài chính (Kế toán, Kiểm toán, Hải quan) 2026',
+    direct_url: 'https://tuyensinh.hvtc.edu.vn/',
+    publication_date: '2026-04-02',
+    exact_evidence_supported: 'Kiểm toán, Tài chính doanh nghiệp, Hải quan & Logistics; học phí chuẩn 25-28 triệu/năm, CLC 50-55 triệu/năm.',
+    verification_status: 'VERIFIED_OFFICIAL'
   }
 ];

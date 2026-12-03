@@ -291,4 +291,35 @@ assert.equal(campusResult.body.tuitionByMajorSemester.length, 1);
 assert.equal(campusResult.body.youtubeVideos.length, 1);
 assert.equal(campusResult.body.youtubeVideos[0].url, 'https://www.youtube.com/watch?v=CampusTour99');
 
-console.log('school_profile_research: DeepSeek search, official-source filtering, citations, campus-life & YouTube checks passed');
+// #85 10-photo school gallery, 3000ms carousel cadence, and SVG fallback checks
+const fs = await import('node:fs');
+const path = await import('node:path');
+const { fileURLToPath } = await import('node:url');
+const __testDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__testDir, '..');
+
+const heroSrc = fs.readFileSync(path.join(rootDir, 'src/components/SchoolDetailHero.tsx'), 'utf8');
+assert.ok(heroSrc.includes('CAROUSEL_AUTO_ADVANCE_MS = 3000'), 'SchoolDetailHero must advance every 3000ms');
+
+const galleryPath = path.join(rootDir, 'src/data/schoolPhotoGalleries.json');
+assert.ok(fs.existsSync(galleryPath), 'schoolPhotoGalleries.json must exist');
+const galleryData = JSON.parse(fs.readFileSync(galleryPath, 'utf8'));
+assert.equal(galleryData.totalSchools, 300);
+assert.equal(galleryData.slidesPerSchool, 10);
+assert.ok(Array.isArray(galleryData.campusOverrides?.FPT_CAN_THO) && galleryData.campusOverrides.FPT_CAN_THO.length === 10);
+
+const esbuildPath = path.join(rootDir, 'node_modules/.deno/esbuild@0.28.2/node_modules/esbuild/lib/main.js');
+const { buildSync } = await import('file://' + esbuildPath.replace(/\\/g, '/'));
+const gallerySvcBundle = buildSync({
+  entryPoints: [path.join(rootDir, 'src/services/schoolPhotoGalleryService.ts')],
+  bundle: true,
+  write: false,
+  format: 'esm',
+  platform: 'node',
+  logLevel: 'silent',
+});
+const gallerySvc = await import('data:text/javascript;base64,' + Buffer.from(gallerySvcBundle.outputFiles[0].text).toString('base64'));
+const fallbackUri = gallerySvc.buildCampusFallbackSvgDataUri('FPT-CT', 'ĐH FPT Cần Thơ', 'Cần Thơ', 'Khuôn viên chính', 0, false);
+assert.ok(fallbackUri.startsWith('data:image/svg+xml;charset=UTF-8,') && fallbackUri.includes('FPT-CT'), 'SVG fallback data URI must carry campus badge');
+
+console.log('school_profile_research: DeepSeek search, official-source filtering, citations, campus-life, 300x10 photo gallery & 3s carousel checks passed');

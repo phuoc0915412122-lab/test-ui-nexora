@@ -21,6 +21,7 @@ export class GatewayConcurrencyQueue {
   private userRequestTimestamps: Map<string, number[]> = new Map();
   private promptCache: Map<string, CacheEntry> = new Map();
   private maxCacheSize = 250;
+  private cleanupTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(customLimits?: Partial<SystemGatewayLimits>) {
     this.limits = {
@@ -37,7 +38,15 @@ export class GatewayConcurrencyQueue {
     };
 
     // Clean up expired cache every 60s
-    setInterval(() => this.purgeExpiredCache(), 60000);
+    this.cleanupTimer = setInterval(() => this.purgeExpiredCache(), 60000);
+    (this.cleanupTimer as unknown as { unref?: () => void })?.unref?.();
+  }
+
+  public dispose(): void {
+    if (this.cleanupTimer) {
+      clearInterval(this.cleanupTimer);
+      this.cleanupTimer = null;
+    }
   }
 
   public getLimits(): SystemGatewayLimits {

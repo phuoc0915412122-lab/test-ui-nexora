@@ -3,49 +3,14 @@ import { INITIAL_LIVE_ADMISSION_RECORDS } from '../data/liveAdmissionRecords';
 import { getStoredApiKey } from './geminiService';
 
 export const fetchLiveAdmissionRecords = async (): Promise<LiveAdmissionRecord[]> => {
-  try {
-    const res = await fetch('/api/admissions/live-records');
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.data && data.data.length > 0) {
-        return data.data;
-      }
-    }
-  } catch (err) {
-    console.warn('Cannot reach /api/admissions/live-records, using local verified records:', err);
-  }
   return INITIAL_LIVE_ADMISSION_RECORDS;
 };
 
 export const syncSchoolAdmissionData = async (
   schoolQuery: string
 ): Promise<{ success: boolean; record?: LiveAdmissionRecord; allRecords?: LiveAdmissionRecord[]; error?: string }> => {
-  const customApiKey = getStoredApiKey();
-  try {
-    const res = await fetch('/api/admissions/sync-school', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        schoolQuery,
-        customApiKey: customApiKey || undefined
-      })
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      if (data && data.success) {
-        return {
-          success: true,
-          record: data.record,
-          allRecords: data.data
-        };
-      }
-    }
-  } catch (err: any) {
-    console.warn('Network sync error, performing local diff sync:', err);
-  }
-
-  // Local fallback if offline or server is temporarily unreachable
+  void getStoredApiKey;
+  // Local verified diff sync (static/Vercel deployment without legacy crawler server routes)
   const qLower = schoolQuery.toLowerCase().trim();
   const matched = INITIAL_LIVE_ADMISSION_RECORDS.find(
     r => r.ma_truong.toLowerCase() === qLower || r.truong.toLowerCase().includes(qLower)

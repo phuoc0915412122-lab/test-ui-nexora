@@ -14,302 +14,302 @@
       {
         "id": "R01",
         "dimension": "R",
-        "text": "Thử nghiệm lắp ráp hoặc sửa chữa các thiết bị điện tử gia dụng"
+        "text": "Tự tháo lắp để sửa các đồ điện nhỏ bị hỏng trong nhà (quạt máy, đèn học)"
       },
       {
         "id": "R02",
         "dimension": "R",
-        "text": "Vận hành máy móc cơ khí chính xác hoặc máy cắt CNC"
+        "text": "Tìm hiểu cách hoạt động của động cơ xe máy hoặc ô tô"
       },
       {
         "id": "R03",
         "dimension": "R",
-        "text": "Sửa chữa ô tô, xe máy hoặc các hệ thống truyền động động cơ"
+        "text": "Lắp ráp các bộ mô hình robot, mạch điện tử Arduino hoặc đồ chơi kỹ thuật"
       },
       {
         "id": "R04",
         "dimension": "R",
-        "text": "Thi công lắp đặt đường ống kỹ thuật hoặc mạng lưới điện sinh hoạt"
+        "text": "Thực hành lắp mạch điện vật lý trong phòng thí nghiệm trường học"
       },
       {
         "id": "R05",
         "dimension": "R",
-        "text": "Trồng trọt và chăm sóc cây giống trong nhà kính công nghệ cao"
+        "text": "Trồng cây, chăm sóc vườn thực vật hoặc thủy canh ngoài trời"
       },
       {
         "id": "R06",
         "dimension": "R",
-        "text": "Đo đạc địa hình và khảo sát công trình xây dựng ngoài trời"
+        "text": "Đo đạc kích thước để vẽ phác thảo mặt bằng góc học tập hoặc sân trường"
       },
       {
         "id": "R07",
         "dimension": "R",
-        "text": "Chế tạo đồ gỗ thủ công hoặc các mô hình kết cấu vật liệu"
+        "text": "Làm đồ thủ công từ gỗ, nhựa hoặc vật liệu tái chế bằng dụng cụ cầm tay"
       },
       {
         "id": "R08",
         "dimension": "R",
-        "text": "Bảo dưỡng phần cứng máy tính và hệ thống thiết bị mạng viễn thông"
+        "text": "Tự vệ sinh, nâng cấp linh kiện phần cứng cho máy tính cá nhân"
       },
       {
         "id": "R09",
         "dimension": "R",
-        "text": "Điều khiển thiết bị bay không người lái (drone) phục vụ giám sát nông - lâm nghiệp"
+        "text": "Điều khiển flycam hoặc các thiết bị bay điều khiển từ xa ngoài trời"
       },
       {
         "id": "R10",
         "dimension": "R",
-        "text": "Chăm sóc và điều trị các vấn đề sức khỏe của vật nuôi, thú cưng"
+        "text": "Chăm sóc, theo dõi sức khỏe hàng ngày cho thú cưng hoặc vật nuôi"
       },
       {
         "id": "I01",
         "dimension": "I",
-        "text": "Phân tích số liệu và giải các bài toán tối ưu hóa logic phức tạp"
+        "text": "Giải các bài toán tư duy logic hoặc câu đố suy luận nhiều bước"
       },
       {
         "id": "I02",
         "dimension": "I",
-        "text": "Lập trình và nghiên cứu các mô hình học máy, trí tuệ nhân tạo (AI)"
+        "text": "Viết những đoạn mã lập trình nhỏ để máy tính tự động giải bài tập"
       },
       {
         "id": "I03",
         "dimension": "I",
-        "text": "Tiến hành thí nghiệm hóa học để tìm ra hợp chất hoặc vật liệu mới"
+        "text": "Thực hiện thí nghiệm hóa học ở trường để quan sát phản ứng của các chất"
       },
       {
         "id": "I04",
         "dimension": "I",
-        "text": "Nghiên cứu cấu trúc gen và phản ứng sinh học của tế bào dưới kính hiển vi"
+        "text": "Quan sát mẫu tế bào sinh học dưới kính hiển vi trong giờ thực hành"
       },
       {
         "id": "I05",
         "dimension": "I",
-        "text": "Đọc và phản biện các bài báo khoa học quốc tế chuyên sâu"
+        "text": "Tìm đọc các bài viết giải thích hiện tượng khoa học hoặc công nghệ mới"
       },
       {
         "id": "I06",
         "dimension": "I",
-        "text": "Phân tích nguyên nhân gốc rễ của sự cố hệ thống công nghệ thông tin"
+        "text": "Tìm nguyên nhân vì sao một phần mềm hoặc trò chơi điện tử bị lỗi"
       },
       {
         "id": "I07",
         "dimension": "I",
-        "text": "Nghiên cứu các lý thuyết kinh tế học vĩ mô và xu hướng dịch chuyển thị trường"
+        "text": "Tìm hiểu cách giá cả thị trường tăng giảm ảnh hưởng tới thói quen mua sắm"
       },
       {
         "id": "I08",
         "dimension": "I",
-        "text": "Khảo sát và phân tích hành vi tâm lý của người tiêu dùng"
+        "text": "Quan sát để đoán hiểu tâm lý, lý do khiến người khác chọn mua một món đồ"
       },
       {
         "id": "I09",
         "dimension": "I",
-        "text": "Mô phỏng động lực học chất lưu hoặc các hiện tượng thiên văn vũ trụ"
+        "text": "Xem các chương trình tài liệu khám phá vũ trụ, thiên văn hoặc lực tự nhiên"
       },
       {
         "id": "I10",
         "dimension": "I",
-        "text": "Nghiên cứu phương pháp dịch tễ học và phòng ngừa dịch bệnh lây nhiễm"
+        "text": "Tìm hiểu cơ chế vi khuẩn, virus gây bệnh lây lan trong cộng đồng"
       },
       {
         "id": "A01",
         "dimension": "A",
-        "text": "Sáng tác giai điệu âm nhạc, hòa âm phối khí hoặc chơi nhạc cụ"
+        "text": "Chơi một loại nhạc cụ hoặc tự ngân nga sáng tác giai điệu bài hát"
       },
       {
         "id": "A02",
         "dimension": "A",
-        "text": "Thiết kế giao diện người dùng (UI/UX) cho ứng dụng di động"
+        "text": "Thiết kế bố cục màu sắc cho giao diện trang web hoặc màn hình ứng dụng"
       },
       {
         "id": "A03",
         "dimension": "A",
-        "text": "Viết kịch bản phim, truyện ngắn hoặc bài phê bình nghệ thuật"
+        "text": "Viết truyện ngắn, nhật ký sáng tạo hoặc kịch bản tiểu phẩm cho lớp"
       },
       {
         "id": "A04",
         "dimension": "A",
-        "text": "Vẽ tranh, thiết kế đồ họa 3D hoặc sáng tác truyện tranh"
+        "text": "Vẽ tranh minh họa, truyện tranh hoặc phác họa nhân vật bằng tay hay máy tính"
       },
       {
         "id": "A05",
         "dimension": "A",
-        "text": "Thiết kế không gian nội thất, bài trí ánh sáng và cảnh quan sống"
+        "text": "Sắp xếp lại bàn học, ánh sáng góc phòng sao cho đẹp mắt hơn"
       },
       {
         "id": "A06",
         "dimension": "A",
-        "text": "Nhiếp ảnh nghệ thuật và biên dựng video sáng tạo nội dung số"
+        "text": "Chụp ảnh phong cảnh hoặc dựng video ngắn đăng lên mạng xã hội"
       },
       {
         "id": "A07",
         "dimension": "A",
-        "text": "Sáng tạo ý tưởng quảng cáo độc đáo và thông điệp nhận diện thương hiệu"
+        "text": "Nghĩ ra câu slogan hoặc ý tưởng poster độc đáo cho sự kiện của trường"
       },
       {
         "id": "A08",
         "dimension": "A",
-        "text": "Thiết kế bộ sưu tập trang phục thời trang hoặc phụ kiện tạo xu hướng"
+        "text": "Phối trang phục, chọn phụ kiện theo phong cách thời trang riêng"
       },
       {
         "id": "A09",
         "dimension": "A",
-        "text": "Tham gia diễn xuất kịch nghệ, điện ảnh hoặc hoạt động sân khấu"
+        "text": "Tham gia diễn kịch, lồng tiếng hoặc biểu diễn văn nghệ trước khán giả"
       },
       {
         "id": "A10",
         "dimension": "A",
-        "text": "Biên đạo các tiết mục múa hoặc sáng tạo các tác phẩm điêu khắc"
+        "text": "Tập nhảy, biên đạo tiết mục múa hoặc nặn tượng đất sét tạo hình"
       },
       {
         "id": "S01",
         "dimension": "S",
-        "text": "Giảng dạy, truyền đạt kiến thức và hướng dẫn học sinh giải quyết vấn đề"
+        "text": "Giảng lại bài tập khó giúp bạn cùng lớp hiểu rõ cách làm"
       },
       {
         "id": "S02",
         "dimension": "S",
-        "text": "Lắng nghe, thấu cảm và tư vấn tâm lý cho người gặp khó khăn tinh thần"
+        "text": "Lắng nghe tâm sự để động viên bạn bè lúc gặp chuyện buồn"
       },
       {
         "id": "S03",
         "dimension": "S",
-        "text": "Chăm sóc y tế, an ủi và hỗ trợ bệnh nhân trong quá trình phục hồi"
+        "text": "Tìm hiểu cách sơ cứu, chăm sóc người ốm hoặc người bị thương nhẹ"
       },
       {
         "id": "S04",
         "dimension": "S",
-        "text": "Điều phối và tham gia các hoạt động công tác xã hội, thiện nguyện vì cộng đồng"
+        "text": "Tham gia các hoạt động tình nguyện vì cộng đồng hoặc bảo vệ môi trường"
       },
       {
         "id": "S05",
         "dimension": "S",
-        "text": "Hướng dẫn và can thiệp giáo dục hòa nhập cho trẻ em có hoàn cảnh đặc biệt"
+        "text": "Kiên nhẫn hướng dẫn các em nhỏ học bài hoặc chơi trò chơi tập thể"
       },
       {
         "id": "S06",
         "dimension": "S",
-        "text": "Đào tạo kỹ năng mềm và phát triển năng lực cá nhân cho giới trẻ"
+        "text": "Chia sẻ mẹo học tập hiệu quả hoặc kỹ năng thuyết trình cho các bạn khác"
       },
       {
         "id": "S07",
         "dimension": "S",
-        "text": "Hòa giải xung đột và xây dựng sự đồng thuận trong một tập thể"
+        "text": "Đứng ra hòa giải giúp hai người bạn đang mâu thuẫn hiểu nhau hơn"
       },
       {
         "id": "S08",
         "dimension": "S",
-        "text": "Cung cấp thông tin trợ giúp pháp lý hoặc an sinh xã hội cho người dân"
+        "text": "Tìm hiểu quyền lợi cơ bản của học sinh, người lao động theo quy định pháp luật"
       },
       {
         "id": "S09",
         "dimension": "S",
-        "text": "Tổ chức các sự kiện văn hóa cộng đồng gắn kết mọi người"
+        "text": "Tổ chức các buổi sinh hoạt, trò chơi gắn kết thành viên trong lớp"
       },
       {
         "id": "S10",
         "dimension": "S",
-        "text": "Đồng hành và chăm sóc người cao tuổi, người khuyết tật trong đời sống hàng ngày"
+        "text": "Giúp đỡ ông bà, người lớn tuổi hoặc người khuyết tật trong sinh hoạt hàng ngày"
       },
       {
         "id": "E01",
         "dimension": "E",
-        "text": "Thuyết phục đối tác và khách hàng tin tưởng vào giải pháp của mình"
+        "text": "Thuyết phục bạn bè trong nhóm đồng ý với ý tưởng đề xuất của mình"
       },
       {
         "id": "E02",
         "dimension": "E",
-        "text": "Đàm phán các điều khoản thương mại và ký kết hợp đồng kinh tế"
+        "text": "Thử bán đồ tự làm, gian hàng hội chợ trường hoặc trao đổi mua bán nhỏ"
       },
       {
         "id": "E03",
         "dimension": "E",
-        "text": "Lãnh đạo và truyền cảm hứng làm việc cho một đội ngũ dự án"
+        "text": "Làm nhóm trưởng phân công việc cho các bạn trong bài tập thuyết trình"
       },
       {
         "id": "E04",
         "dimension": "E",
-        "text": "Lập kế hoạch khởi nghiệp kinh doanh và tìm kiếm nguồn vốn đầu tư"
+        "text": "Lên ý tưởng mở một quán nước, shop nhỏ hoặc dự án kinh doanh tuổi học trò"
       },
       {
         "id": "E05",
         "dimension": "E",
-        "text": "Thiết kế chiến lược tiếp thị đa kênh để chiếm lĩnh thị phần"
+        "text": "Nghĩ cách quảng bá sự kiện của CLB sao cho thật nhiều học sinh tham gia"
       },
       {
         "id": "E06",
         "dimension": "E",
-        "text": "Thuyết trình dự án và bảo vệ quan điểm trước hội đồng đầu tư"
+        "text": "Đứng trước lớp thuyết trình, bảo vệ quan điểm trong buổi tranh biện"
       },
       {
         "id": "E07",
         "dimension": "E",
-        "text": "Theo dõi các chỉ số tài chính, tối ưu hóa lợi nhuận kinh doanh"
+        "text": "Tính toán tiền thu chi, lãi lỗ cho gian hàng hội chợ hoặc quỹ lớp"
       },
       {
         "id": "E08",
         "dimension": "E",
-        "text": "Chịu trách nhiệm ra quyết định chiến lược trong điều kiện cạnh tranh gay gắt"
+        "text": "Tự tin ra quyết định lựa chọn hướng đi cho cả đội khi thi đấu thi đua"
       },
       {
         "id": "E09",
         "dimension": "E",
-        "text": "Tuyển dụng nhân sự tài năng và bố trí vị trí phù hợp với thế mạnh"
+        "text": "Nhận ra thế mạnh riêng của từng bạn để rủ vào đúng vị trí trong nhóm"
       },
       {
         "id": "E10",
         "dimension": "E",
-        "text": "Mở rộng mạng lưới quan hệ kinh doanh quốc tế và tìm kiếm cơ hội thị trường"
+        "text": "Chủ động làm quen với nhiều bạn mới từ các lớp khác hoặc trường khác"
       },
       {
         "id": "C01",
         "dimension": "C",
-        "text": "Lập bảng cân đối kế toán và kiểm tra tính hợp lệ của báo cáo tài chính"
+        "text": "Ghi chép sổ thu chi hàng tuần của bản thân một cách rõ ràng, ngay ngắn"
       },
       {
         "id": "C02",
         "dimension": "C",
-        "text": "Kiểm toán, rà soát chứng từ chi tiêu để ngăn ngừa gian lận sai sót"
+        "text": "Rà soát lại từng bước bài làm hoặc hóa đơn xem có sai sót số liệu nào không"
       },
       {
         "id": "C03",
         "dimension": "C",
-        "text": "Thiết lập quy trình quản lý hồ sơ tài liệu lưu trữ khoa học, chuẩn mực"
+        "text": "Sắp xếp tài liệu, vở ghi học tập hoặc tệp tin trên máy tính theo thư mục gọn gàng"
       },
       {
         "id": "C04",
         "dimension": "C",
-        "text": "Thực hiện tính toán lương, phụ cấp và các khoản trích theo lương chính xác"
+        "text": "Dùng bảng tính Excel hoặc Google Sheets để lập bảng điểm tổng kết cá nhân"
       },
       {
         "id": "C05",
         "dimension": "C",
-        "text": "Rà soát tính chuẩn xác của các điều khoản văn bản theo quy định pháp luật"
+        "text": "Đọc kỹ các điều khoản nội quy, hướng dẫn dự thi trước khi điền đơn đăng ký"
       },
       {
         "id": "C06",
         "dimension": "C",
-        "text": "Kiểm kê định kỳ tài sản, hàng hóa trong kho theo hệ thống mã vạch"
+        "text": "Kiểm đếm đồ dùng, sách vở trong tủ lớp hoặc danh sách điểm danh chính xác"
       },
       {
         "id": "C07",
         "dimension": "C",
-        "text": "Thực hiện đối soát số dư tài khoản ngân hàng và sao kê tự động"
+        "text": "Đối chiếu lại số tiền còn dư theo danh sách những khoản đã mua trong tuần"
       },
       {
         "id": "C08",
         "dimension": "C",
-        "text": "Theo dõi và giám sát tiến độ công việc theo bảng kế hoạch chi tiết (Gantt chart)"
+        "text": "Lập thời khóa biểu chi tiết theo từng khung giờ để hoàn thành deadline đúng hạn"
       },
       {
         "id": "C09",
         "dimension": "C",
-        "text": "Vận hành hệ thống cơ sở dữ liệu có cấu trúc và sao lưu bảo mật thông tin"
+        "text": "Nhập liệu vào bảng biểu ngăn nắp để dễ tra cứu thông tin khi cần"
       },
       {
         "id": "C10",
         "dimension": "C",
-        "text": "Tuân thủ nghiêm ngặt các quy chuẩn an toàn lao động và quy chế nội bộ"
+        "text": "Tuân thủ đúng giờ giấc, nội quy đã đề ra của trường lớp"
       }
     ]
   },

@@ -49,6 +49,12 @@ export const CULTURAL_SUBJECTS_META: Array<{
   { key: 'math', label: 'Toán', isMandatoryGraduation: true },
   { key: 'literature', label: 'Ngữ văn', isMandatoryGraduation: true },
   { key: 'english', label: 'Tiếng Anh' },
+  { key: 'russian', label: 'Tiếng Nga (N2)' },
+  { key: 'french', label: 'Tiếng Pháp (N3)' },
+  { key: 'chinese', label: 'Tiếng Trung (N4)' },
+  { key: 'german', label: 'Tiếng Đức (N5)' },
+  { key: 'japanese', label: 'Tiếng Nhật (N6)' },
+  { key: 'korean', label: 'Tiếng Hàn (N7)' },
   { key: 'physics', label: 'Vật lý' },
   { key: 'chemistry', label: 'Hóa học' },
   { key: 'biology', label: 'Sinh học' },
@@ -313,6 +319,7 @@ export interface GradebookAnalysisSummary {
   avg6SemComboScore: number;
   estimatedExamRange: [number, number];
   estimatedExamMidpoint: number;
+  isEstimatedFromLowerGrades: boolean;
   strongestSubjects: string[];
   seniorGrowthNote: string;
   weakestMandatoryNote: string;
@@ -344,7 +351,25 @@ const ELECTIVE_COMBO_MAPPING: Array<{
   { code: 'X03', name: 'Toán – Ngữ văn – Công nghệ', subjects: ['math', 'literature', 'technology'] },
   { code: 'X07', name: 'Toán – Vật lý – Công nghệ', subjects: ['math', 'physics', 'technology'] },
   { code: 'X27', name: 'Toán – Công nghệ – Tiếng Anh', subjects: ['math', 'technology', 'english'] },
-  { code: 'C00', name: 'Ngữ văn – Lịch sử – Địa lý', subjects: ['literature', 'history', 'geography'] }
+  { code: 'C00', name: 'Ngữ văn – Lịch sử – Địa lý', subjects: ['literature', 'history', 'geography'] },
+  { code: 'D02', name: 'Toán – Ngữ văn – Tiếng Nga', subjects: ['math', 'literature', 'russian'] },
+  { code: 'D03', name: 'Toán – Ngữ văn – Tiếng Pháp', subjects: ['math', 'literature', 'french'] },
+  { code: 'D04', name: 'Toán – Ngữ văn – Tiếng Trung', subjects: ['math', 'literature', 'chinese'] },
+  { code: 'D05', name: 'Toán – Ngữ văn – Tiếng Đức', subjects: ['math', 'literature', 'german'] },
+  { code: 'D06', name: 'Toán – Ngữ văn – Tiếng Nhật', subjects: ['math', 'literature', 'japanese'] },
+  { code: 'DD2', name: 'Toán – Ngữ văn – Tiếng Hàn', subjects: ['math', 'literature', 'korean'] },
+  { code: 'D22', name: 'Toán – Vật lý – Tiếng Nga', subjects: ['math', 'physics', 'russian'] },
+  { code: 'D24', name: 'Toán – Vật lý – Tiếng Pháp', subjects: ['math', 'physics', 'french'] },
+  { code: 'D25', name: 'Toán – Vật lý – Tiếng Trung', subjects: ['math', 'physics', 'chinese'] },
+  { code: 'D26', name: 'Toán – Vật lý – Tiếng Đức', subjects: ['math', 'physics', 'german'] },
+  { code: 'D23', name: 'Toán – Vật lý – Tiếng Nhật', subjects: ['math', 'physics', 'japanese'] },
+  { code: 'DH1', name: 'Toán – Vật lý – Tiếng Hàn', subjects: ['math', 'physics', 'korean'] },
+  { code: 'X29', name: 'Toán – GDKT&PL – Tiếng Nga', subjects: ['math', 'economicLegal', 'russian'] },
+  { code: 'X33', name: 'Toán – GDKT&PL – Tiếng Pháp', subjects: ['math', 'economicLegal', 'french'] },
+  { code: 'X37', name: 'Toán – GDKT&PL – Tiếng Trung', subjects: ['math', 'economicLegal', 'chinese'] },
+  { code: 'X41', name: 'Toán – GDKT&PL – Tiếng Đức', subjects: ['math', 'economicLegal', 'german'] },
+  { code: 'X45', name: 'Toán – GDKT&PL – Tiếng Nhật', subjects: ['math', 'economicLegal', 'japanese'] },
+  { code: 'X49', name: 'Toán – GDKT&PL – Tiếng Hàn', subjects: ['math', 'economicLegal', 'korean'] }
 ];
 
 export function createEmptySemesterGradebook(): SemesterGradebook {
@@ -364,18 +389,18 @@ export function createEmptySemesterGradebook(): SemesterGradebook {
 }
 
 /**
- * Hồ sơ mẫu thực tế từ buổi thuyết trình: Học sinh Diệp Trọng Khang
- * (ESFJ | Holland R:86 I:82 A:19 S:31 E:50 C:25 | KHMT | Tư duy logic | Giao tiếp | 400 triệu/năm | Cần Thơ hoặc TP.HCM)
+ * Hồ sơ mẫu tham chiếu mặc định (Lớp 12):
+ * Định hướng Khoa học máy tính | Khối tự nhiên & phân tích
  */
 export const SAMPLE_DIEP_TRONG_KHANG_PROFILE = {
-  studentName: 'Diệp Trọng Khang',
-  mbtiType: 'ESFJ',
+  studentName: 'Học sinh mẫu (Lớp 12)',
+  mbtiType: '',
   riasecScores: { R: 86, I: 82, A: 19, S: 31, E: 50, C: 25 },
   careerInterests: 'Khoa học máy tính',
   careerStrengths: 'Tư duy logic',
   careerWeaknesses: 'Khả năng giao tiếp',
   electiveSubjects: ['english', 'physics'] as [string, string],
-  maxTuition: 400,
+  maxTuition: 40,
   selectedLocations: ['NAM', 'DBSCL'] as Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>,
   gradebook: {
     math: { notStudied: false, hk1_10: 8.5, hk2_10: 8.7, hk1_11: 9.0, hk2_11: 8.5, hk1_12: 9.5, hk2_12: 9.5 },
@@ -399,6 +424,7 @@ export function analyzeSemesterGradebook(
   const rows: GradebookAnalysisSummary['subjectRows'] = [];
   const grade12Map: Record<string, number> = {};
   const avg6Map: Record<string, number> = {};
+  const hasGrade12Map: Record<string, boolean> = {};
 
   for (const meta of CULTURAL_SUBJECTS_META) {
     const rec = gradebook[meta.key];
@@ -433,7 +459,7 @@ export function analyzeSemesterGradebook(
 
     // Fallback to single score input if 6-semester cells were not filled
     const fallbackSingle = singleScoresFallback[meta.key];
-    if (!notStudied && validAll.length === 0 && typeof fallbackSingle === 'number' && Number.isFinite(fallbackSingle) && fallbackSingle > 0) {
+    if (!notStudied && validAll.length === 0 && typeof fallbackSingle === 'number' && Number.isFinite(fallbackSingle) && fallbackSingle >= 0) {
       validAll.push(fallbackSingle);
       valid12.push(fallbackSingle);
       semesters.hk1_12 = fallbackSingle;
@@ -444,6 +470,7 @@ export function analyzeSemesterGradebook(
     const avg12 = valid12.length > 0 ? Number((valid12.reduce((a, b) => a + b, 0) / valid12.length).toFixed(2)) : avg6;
     const avg10_11 = valid10_11.length > 0 ? valid10_11.reduce((a, b) => a + b, 0) / valid10_11.length : null;
 
+    hasGrade12Map[meta.key] = valid12.length > 0;
     if (avg12 !== null) grade12Map[meta.key] = avg12;
     if (avg6 !== null) avg6Map[meta.key] = avg6;
 
@@ -469,16 +496,29 @@ export function analyzeSemesterGradebook(
     });
   }
 
-  // Determine optimal combo formed by Math + Literature + 2 Electives
+  // Strictly constrain optimal combo suggestions to Math + Literature + declared 2 Electives
   const graduationPool = new Set(['math', 'literature', electiveSubjects[0], electiveSubjects[1]].filter(Boolean));
-  const candidateCombos = ELECTIVE_COMBO_MAPPING.filter(c =>
-    c.subjects.every(s => graduationPool.has(s) && typeof grade12Map[s] === 'number')
+  const poolCombos = ELECTIVE_COMBO_MAPPING.filter(c =>
+    c.subjects.every(s => graduationPool.has(s))
+  );
+  const candidateCombos = poolCombos.filter(c =>
+    c.subjects.every(s => typeof grade12Map[s] === 'number')
   );
 
-  // If math + 2 electives forms a combo (like A01 = math + physics + english), prioritize it first when its score is highest
-  let chosenCombo = candidateCombos[0] || ELECTIVE_COMBO_MAPPING[0];
+  // Fallback combo purely within declared electives if poolCombos had no pre-mapped triple (never jump to undeclared subjects)
+  const fallbackDeclaredCombo = poolCombos[0] || (
+    electiveSubjects[0] && electiveSubjects[1]
+      ? {
+          code: 'TO_HOP_TU_CHON',
+          name: `Toán – ${CULTURAL_SUBJECTS_META.find(m => m.key === electiveSubjects[0])?.label || electiveSubjects[0]} – ${CULTURAL_SUBJECTS_META.find(m => m.key === electiveSubjects[1])?.label || electiveSubjects[1]}`,
+          subjects: ['math', electiveSubjects[0], electiveSubjects[1]] as [string, string, string]
+        }
+      : { code: 'D01', name: 'Toán – Ngữ văn – Tiếng Anh', subjects: ['math', 'literature', 'english'] as [string, string, string] }
+  );
+
+  let chosenCombo = candidateCombos[0] || fallbackDeclaredCombo;
   let best12Score = -1;
-  for (const combo of (candidateCombos.length > 0 ? candidateCombos : ELECTIVE_COMBO_MAPPING)) {
+  for (const combo of (candidateCombos.length > 0 ? candidateCombos : poolCombos)) {
     const [s1, s2, s3] = combo.subjects;
     if (typeof grade12Map[s1] === 'number' && typeof grade12Map[s2] === 'number' && typeof grade12Map[s3] === 'number') {
       const sum12 = Number((grade12Map[s1] + grade12Map[s2] + grade12Map[s3]).toFixed(2));
@@ -491,12 +531,17 @@ export function analyzeSemesterGradebook(
 
   const [c1, c2, c3] = chosenCombo.subjects;
   const hasFullComboScores =
-    best12Score > 0 ||
+    best12Score >= 0 ||
     (typeof grade12Map[c1] === 'number' &&
       typeof grade12Map[c2] === 'number' &&
       typeof grade12Map[c3] === 'number');
 
-  const grade12ComboScore = best12Score > 0
+  const isEstimatedFromLowerGrades = Boolean(
+    hasFullComboScores &&
+    (!hasGrade12Map[c1] || !hasGrade12Map[c2] || !hasGrade12Map[c3])
+  );
+
+  const grade12ComboScore = best12Score >= 0
     ? best12Score
     : hasFullComboScores
       ? Number((grade12Map[c1] + grade12Map[c2] + grade12Map[c3]).toFixed(2))
@@ -541,6 +586,7 @@ export function analyzeSemesterGradebook(
     avg6SemComboScore,
     estimatedExamRange: [estLow, estHigh],
     estimatedExamMidpoint: estMid,
+    isEstimatedFromLowerGrades,
     strongestSubjects,
     seniorGrowthNote,
     weakestMandatoryNote
@@ -852,22 +898,54 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     strategicNote: 'Đặc biệt đáng cân nhắc khi gia đình có ngân sách lớn (như 400 triệu/năm) và học sinh giỏi Tiếng Anh (9.2–9.5).'
   },
 
-  // --- ĐH FPT (TP.HCM & CẦN THƠ) ---
+  // --- ĐH FPT HÀ NỘI (HÒA LẠC), CẦN THƠ & TP.HCM (TÁCH ĐỘC LẬP TỪNG PHÂN HIỆU) ---
   {
-    id: 'fpt_cntt_ai',
+    id: 'fpt_ha_noi_cntt',
     schoolCode: 'FPT',
-    schoolName: 'ĐH FPT (Cơ sở TP.HCM & Cần Thơ)',
-    city: 'TP.HCM / Cần Thơ',
-    region: 'NAM',
+    schoolName: 'ĐH FPT — Cơ sở Hà Nội (Hòa Lạc)',
+    city: 'Hà Nội',
+    region: 'BAC',
+    domain: 'IT_CS_AI',
+    programName: 'Kỹ thuật phần mềm, Trí tuệ nhân tạo & An toàn thông tin',
+    programType: 'CLC_TIEN_TIEN',
+    benchmarkDisplay: '21.00 (KHMT) / 18.00 (ngành khác) · Kết hợp THPT + L12',
+    benchmarkScale30Equiv: 21.0,
+    tuitionPerYearMln: 94.8,
+    tuitionDisplay: '~94,8 triệu/năm (tối đa 31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+    admissionMethodNote: 'Điểm chuẩn K22 2026: KHMT 21.0đ, ngành khác 18.0đ / Top 50 SchoolRank',
+    strategicNote: 'Cơ sở chính Hòa Lạc (Hà Nội): môi trường doanh nghiệp F-Ville, thực tập OJT tại FPT Software.'
+  },
+  {
+    id: 'fpt_can_tho_cntt',
+    schoolCode: 'FPT',
+    schoolName: 'ĐH FPT — Phân hiệu Cần Thơ',
+    city: 'Cần Thơ',
+    region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật phần mềm, Trí tuệ nhân tạo & Hệ thống thông tin',
     programType: 'CLC_TIEN_TIEN',
-    benchmarkDisplay: '21.00 / 30 (hoặc Top 50 SchoolRank)',
-    benchmarkScale30Equiv: 21.5,
-    tuitionPerYearMln: 57.4,
-    tuitionDisplay: 'Khoảng 57,4 triệu/năm (chỉ chiếm ~14% ngân sách 400 triệu)',
-    admissionMethodNote: 'Học bạ SchoolRank, Điểm thi THPT, Học bổng tài năng',
-    strategicNote: 'Môi trường giàu hoạt động CLB, thuyết trình và thực tập doanh nghiệp OJT — giúp cải thiện giao tiếp rất nhanh.'
+    benchmarkDisplay: '21.00 (KHMT) / 18.00 (ngành khác) · Kết hợp THPT + L12',
+    benchmarkScale30Equiv: 21.0,
+    tuitionPerYearMln: 56.4,
+    tuitionDisplay: '~46,4–66,4 triệu/năm (15,48–22,12 tr/kỳ · Đã ưu đãi 30% ĐBSCL)',
+    admissionMethodNote: 'Điểm chuẩn K22 2026: KHMT 21.0đ, ngành khác 18.0đ / Top 50 SchoolRank',
+    strategicNote: 'Số 600 Nguyễn Văn Cừ nối dài (Cần Thơ): hưởng chính sách ưu đãi 30% học phí khu vực ĐBSCL.'
+  },
+  {
+    id: 'fpt_hcm_cntt',
+    schoolCode: 'FPT',
+    schoolName: 'ĐH FPT — Cơ sở TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
+    region: 'NAM',
+    domain: 'IT_CS_AI',
+    programName: 'Kỹ thuật phần mềm, Trí tuệ nhân tạo & Vi mạch bán dẫn',
+    programType: 'CLC_TIEN_TIEN',
+    benchmarkDisplay: '21.00 (KHMT) / 18.00 (ngành khác) · Kết hợp THPT + L12',
+    benchmarkScale30Equiv: 21.0,
+    tuitionPerYearMln: 94.8,
+    tuitionDisplay: '~94,8 triệu/năm (tối đa 31,6 tr/kỳ; dự bị 13,1 tr/mức)',
+    admissionMethodNote: 'Điểm chuẩn K22 2026: KHMT 21.0đ, ngành khác 18.0đ / Top 50 SchoolRank',
+    strategicNote: 'Cơ sở Khu CNC Thủ Đức (TP.HCM): giàu câu lạc bộ công nghệ và thực tập OJT tại doanh nghiệp đối tác.'
   },
 
   // --- CÁC CHƯƠNG TRÌNH ĐIỂM KỊCH TRẦN (CẢNH BÁO TRÁNH NẾU ĐIỂM DỰ KIẾN < 28.5) ---
@@ -1400,7 +1478,7 @@ export function buildStructuredFuturePanorama(params: {
   const mbti: MBTIProfileMeta = hasMbti
     ? MBTI_PROFILES_CATALOG[mbtiKey]
     : {
-        code: 'Chưa đo',
+        code: '',
         title: 'Chưa xác định nhóm tính cách MBTI (Khuyến nghị làm 12 câu MBTI)',
         archetype: 'Hồ sơ mở · Linh hoạt định vị vai trò theo sở thích và năng lực thực tế',
         summary: 'Chưa có kết quả MBTI chính thức. Em có thể làm nhanh bài trắc nghiệm 12 câu MBTI để hệ thống gợi ý vai trò nghề nghiệp phù hợp tính cách.',
@@ -1432,8 +1510,8 @@ export function buildStructuredFuturePanorama(params: {
   ].sort((a, b) => b.score - a.score);
 
   const canonicalHollandCode = hasRiasecInput
-    ? (hollandItems.filter(x => x.score > 0).slice(0, 3).map(x => x.code).join('') || 'Chưa đo')
-    : 'Chưa đo';
+    ? (hollandItems.filter(x => x.score > 0).slice(0, 3).map(x => x.code).join('') || 'Cân bằng')
+    : 'Chưa làm bài trắc nghiệm Holland';
   const hollandBreakdown = hollandItems.map(item => {
     let comment = !hasRiasecInput
       ? 'Chưa có dữ liệu — hãy làm bài trắc nghiệm Holland hoặc nhập điểm (0–100)'
@@ -1460,8 +1538,10 @@ export function buildStructuredFuturePanorama(params: {
     val.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
 
   const passion = params.careerInterests.trim() || 'Đang khám phá nhóm ngành phù hợp';
-  const strength = params.careerStrengths.trim() || 'Chờ cập nhật thế mạnh học tập';
-  const barrier = params.careerWeaknesses.trim() || 'Chưa ghi nhận rào cản cụ thể';
+  const rawStrength = params.careerStrengths.trim();
+  const rawBarrier = params.careerWeaknesses.trim();
+  const strength = rawStrength || 'Đang đánh giá theo điểm học tập & tổ hợp thế mạnh';
+  const barrier = rawBarrier || 'Không ghi nhận rào cản đáng kể';
   const activeMajorName = (params.chosenMajorName || '').trim();
   const activeMajorFold = foldVi(activeMajorName);
 
@@ -1504,52 +1584,59 @@ export function buildStructuredFuturePanorama(params: {
   const effectiveScore = typeof params.chosenScore === 'number' && Number.isFinite(params.chosenScore) && params.chosenScore > 0
     ? params.chosenScore
     : params.gradebookSummary.grade12ComboScore;
+  const strengthClause = rawStrength
+    ? `phù hợp phát triển thế mạnh "${rawStrength}"`
+    : `phù hợp lộ trình phát triển năng lực theo kết quả học tập hiện tại`;
+  const mbtiDisplayPhrase = mbti.code ? `nhóm tính cách ${mbti.code}` : 'chưa thực hiện trắc nghiệm MBTI';
+  const hollandDisplayPhrase = hasRiasecInput ? `mật mã Holland ${canonicalHollandCode}` : 'chưa thực hiện trắc nghiệm Holland';
+  const mbtiShortTag = mbti.code || 'Mở rộng';
+
   const synthesisInsight = activeMajorName
-    ? `Định hướng trọng tâm ngành ${activeMajorName} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}${params.chosenSchoolName ? ` · Mục tiêu: ${params.chosenSchoolName}` : ''}); hồ sơ ${mbti.code} và Holland ${canonicalHollandCode} phù hợp phát triển thế mạnh "${strength}".`
-    : `Khớp nhóm ngành ${domainLabel} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}); tính cách ${mbti.code} hợp phát triển thế mạnh "${strength}".`;
+    ? `Định hướng trọng tâm ngành ${activeMajorName} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}${params.chosenSchoolName ? ` · Mục tiêu: ${params.chosenSchoolName}` : ''}); hồ sơ ${mbtiDisplayPhrase} và ${hollandDisplayPhrase} ${strengthClause}.`
+    : `Khớp nhóm ngành ${domainLabel} (${effectiveComboCode || 'Tổ hợp mở'}${effectiveScore > 0 ? ` · ${effectiveScore}/30` : ''}); ${mbtiDisplayPhrase} ${strengthClause}.`;
 
   const domainMajorGroupsMap: Record<CuratedUniversityProgram['domain'], MajorPriorityGroup[]> = {
     BUSINESS_ECONOMICS: [
       { priorityLabel: 'Ưu tiên 1 (Khớp đam mê & nhu cầu cao nhất)', badgeColor: 'blue', majors: ['Kiểm toán', 'Tài chính - Ngân hàng', 'Kinh doanh quốc tế'], whyFit: `Phù hợp định hướng "${passion}" và nền tảng ${effectiveComboCode}.` },
       { priorityLabel: 'Ưu tiên 2 (Phân tích & Kinh tế số)', badgeColor: 'emerald', majors: ['Khoa học dữ liệu trong Kinh tế', 'Công nghệ tài chính (Fintech)', 'Thương mại điện tử'], whyFit: `Kết hợp tư duy phân tích định lượng và xu hướng chuyển đổi số tài chính.` },
       { priorityLabel: 'Ưu tiên 3 (Chuỗi cung ứng & Quản trị)', badgeColor: 'amber', majors: ['Logistics & Quản lý chuỗi cung ứng', 'Quản trị kinh doanh', 'Marketing'], whyFit: `Mở rộng cơ hội việc làm tại các tập đoàn đa quốc gia và doanh nghiệp xuất nhập khẩu.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Kinh tế`, badgeColor: 'purple', majors: ['Tư vấn Tài chính & Phân tích Nghiệp vụ (Financial BA)', 'Quản trị Nhân sự & Truyền thông Doanh nghiệp'], whyFit: `Phát huy bản năng tổ chức và kết nối đội nhóm đặc trưng của ${mbti.code}.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Kinh tế`, badgeColor: 'purple', majors: ['Tư vấn Tài chính & Phân tích Nghiệp vụ (Financial BA)', 'Quản trị Nhân sự & Truyền thông Doanh nghiệp'], whyFit: mbti.code ? `Phát huy bản năng tổ chức và kết nối đội nhóm đặc trưng của ${mbti.code}.` : `Gợi ý lộ trình quản trị và phân tích linh hoạt khi chưa cố định mã MBTI.` }
     ],
     MEDICAL_PHARMA: [
       { priorityLabel: 'Ưu tiên 1 (Lâm sàng & Điều trị)', badgeColor: 'blue', majors: ['Y khoa', 'Răng Hàm Mặt', 'Y học cổ truyền'], whyFit: `Định hướng nghề nghiệp chuyên sâu chăm sóc sức khỏe bền vững.` },
       { priorityLabel: 'Ưu tiên 2 (Dược phẩm & Xét nghiệm)', badgeColor: 'emerald', majors: ['Dược học', 'Kỹ thuật xét nghiệm y học', 'Kỹ thuật hình ảnh y học'], whyFit: `Phát huy thế mạnh Hóa – Sinh và tính cẩn trọng, chuẩn xác cao.` },
       { priorityLabel: 'Ưu tiên 3 (Chăm sóc & Y tế dự phòng)', badgeColor: 'amber', majors: ['Điều dưỡng', 'Dinh dưỡng', 'Y tế công cộng'], whyFit: `Điểm chuẩn mềm hơn nhưng nhu cầu tuyển dụng bệnh viện trong và ngoài nước rất cao.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Y tế`, badgeColor: 'purple', majors: ['Bác sĩ tư vấn / Quản trị Bệnh viện', 'Điều dưỡng trưởng & Chăm sóc cộng đồng'], whyFit: `Kết hợp sự tận tâm, thấu cảm con người của ${mbti.code} với chuyên môn y khoa.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Y tế`, badgeColor: 'purple', majors: ['Bác sĩ tư vấn / Quản trị Bệnh viện', 'Điều dưỡng trưởng & Chăm sóc cộng đồng'], whyFit: mbti.code ? `Kết hợp sự tận tâm, thấu cảm con người của ${mbti.code} với chuyên môn y khoa.` : `Phát huy sự tận tâm và cẩn trọng trong môi trường chăm sóc sức khỏe.` }
     ],
     LAW_SOCIAL_MEDIA: [
       { priorityLabel: 'Ưu tiên 1 (Pháp lý & Kinh doanh)', badgeColor: 'blue', majors: ['Luật kinh tế', 'Luật thương mại quốc tế', 'Luật học'], whyFit: `Khớp tư duy lập luận chặt chẽ và hiểu biết xã hội.` },
       { priorityLabel: 'Ưu tiên 2 (Đối ngoại & Truyền thông)', badgeColor: 'emerald', majors: ['Quan hệ quốc tế', 'Truyền thông đa phương tiện', 'Báo chí'], whyFit: `Phát huy khả năng ngôn ngữ, ngoại giao và kể chuyện truyền thông.` },
       { priorityLabel: 'Ưu tiên 3 (Tâm lý & Quản trị nhân lực)', badgeColor: 'amber', majors: ['Tâm lý học', 'Quan hệ công chúng (PR)', 'Quản trị nhân lực'], whyFit: `Gắn liền tương tác con người và quản trị tổ chức hiện đại.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Xã hội`, badgeColor: 'purple', majors: ['Chuyên viên Pháp chế & Tuân thủ Doanh nghiệp', 'Trưởng nhóm Truyền thông / Thương hiệu'], whyFit: `Tối ưu khả năng kết nối và đàm phán của ${mbti.code}.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Xã hội`, badgeColor: 'purple', majors: ['Chuyên viên Pháp chế & Tuân thủ Doanh nghiệp', 'Trưởng nhóm Truyền thông / Thương hiệu'], whyFit: mbti.code ? `Tối ưu khả năng kết nối và đàm phán của ${mbti.code}.` : `Phù hợp vai trò pháp chế, đàm phán và truyền thông đa phương tiện.` }
     ],
     PEDAGOGY: [
       { priorityLabel: 'Ưu tiên 1 (Sư phạm trọng điểm - Miễn học phí NĐ116)', badgeColor: 'blue', majors: ['Sư phạm Toán học', 'Sư phạm Tiếng Anh', 'Sư phạm Ngữ văn'], whyFit: `Miễn 100% học phí + hỗ trợ 3,63 triệu/tháng, đầu ra ổn định.` },
       { priorityLabel: 'Ưu tiên 2 (Giáo dục nền tảng & Công nghệ)', badgeColor: 'emerald', majors: ['Sư phạm Tin học', 'Giáo dục Tiểu học', 'Giáo dục Mầm non'], whyFit: `Nhu cầu giáo viên GDPT 2018 rất cao trên toàn quốc.` },
       { priorityLabel: 'Ưu tiên 3 (Ngôn ngữ & Đào tạo doanh nghiệp)', badgeColor: 'amber', majors: ['Ngôn ngữ Anh', 'Ngôn ngữ Trung / Nhật / Hàn', 'Công nghệ giáo dục'], whyFit: `Linh hoạt làm việc tại trường học, trung tâm hoặc doanh nghiệp FDI.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Giáo dục`, badgeColor: 'purple', majors: ['Giảng dạy song ngữ & Cố vấn học tập', 'Thiết kế chương trình đào tạo (L&D)'], whyFit: `Khớp năng lực dẫn dắt, khích lệ người khác của ${mbti.code}.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Giáo dục`, badgeColor: 'purple', majors: ['Giảng dạy song ngữ & Cố vấn học tập', 'Thiết kế chương trình đào tạo (L&D)'], whyFit: mbti.code ? `Khớp năng lực dẫn dắt, khích lệ người khác của ${mbti.code}.` : `Phù hợp công tác giảng dạy, cố vấn học tập và thiết kế đào tạo.` }
     ],
     ENGINEERING_SEMI: [
       { priorityLabel: 'Ưu tiên 1 (Công nghệ phần cứng mũi nhọn)', badgeColor: 'blue', majors: ['Thiết kế Vi mạch Bán dẫn', 'Kỹ thuật Điều khiển & Tự động hóa', 'Cơ điện tử'], whyFit: `Làn sóng đầu tư bán dẫn & tự động hóa công nghiệp giai đoạn 2026–2035.` },
       { priorityLabel: 'Ưu tiên 2 (Cơ khí & Di chuyển xanh)', badgeColor: 'emerald', majors: ['Công nghệ Kỹ thuật Ô tô', 'Kỹ thuật Cơ khí', 'Kỹ thuật Hàng không'], whyFit: `Phát huy tư duy vật lý thực nghiệm và thiên hướng kỹ thuật thực hành.` },
       { priorityLabel: 'Ưu tiên 3 (Hạ tầng & Năng lượng)', badgeColor: 'amber', majors: ['Kỹ thuật Điện', 'Kỹ thuật Xây dựng', 'Quản lý Công nghiệp'], whyFit: `Nền tảng vững chắc cho các dự án hạ tầng và khu công nghiệp.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Kỹ thuật`, badgeColor: 'purple', majors: ['Quản lý Sản xuất / QA Engineer', 'Kỹ sư Giải pháp Kỹ thuật (Sales Engineer)'], whyFit: `Cầu nối giữa xưởng/phòng lab kỹ thuật với khách hàng doanh nghiệp.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Kỹ thuật`, badgeColor: 'purple', majors: ['Quản lý Sản xuất / QA Engineer', 'Kỹ sư Giải pháp Kỹ thuật (Sales Engineer)'], whyFit: `Cầu nối giữa xưởng/phòng lab kỹ thuật với khách hàng doanh nghiệp.` }
     ],
     ARTS_ARCHITECTURE: [
       { priorityLabel: 'Ưu tiên 1 (Không gian & Thiết kế số)', badgeColor: 'blue', majors: ['Kiến trúc', 'Thiết kế đồ họa', 'Thiết kế nội thất'], whyFit: `Phát huy óc thẩm mỹ và sáng tạo thị giác.` },
       { priorityLabel: 'Ưu tiên 2 (Truyền thông & Sản phẩm số)', badgeColor: 'emerald', majors: ['Thiết kế UI/UX & Mỹ thuật số', 'Truyền thông đa phương tiện'], whyFit: `Ứng dụng công nghệ vào thiết kế trải nghiệm người dùng hiện đại.` },
       { priorityLabel: 'Ưu tiên 3 (Quy hoạch & Công nghiệp)', badgeColor: 'amber', majors: ['Thiết kế công nghiệp', 'Quy hoạch vùng và đô thị'], whyFit: `Kết hợp nghệ thuật với kỹ thuật bền vững.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Sáng tạo`, badgeColor: 'purple', majors: ['Art Director / Product Designer', 'Quản lý Dự án Sáng tạo'], whyFit: `Giúp kết nối khách hàng với đội ngũ thiết kế.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Sáng tạo`, badgeColor: 'purple', majors: ['Art Director / Product Designer', 'Quản lý Dự án Sáng tạo'], whyFit: `Giúp kết nối khách hàng với đội ngũ thiết kế.` }
     ],
     IT_CS_AI: [
-      { priorityLabel: 'Ưu tiên 1 (Khớp đam mê & học lực nhất)', badgeColor: 'blue', majors: ['Khoa học máy tính', 'Công nghệ thông tin', 'Kỹ thuật phần mềm'], whyFit: `Khớp trực tiếp định hướng "${passion}", mật mã ${canonicalHollandCode} và nền tảng ${effectiveComboCode}.` },
+      { priorityLabel: 'Ưu tiên 1 (Khớp đam mê & học lực nhất)', badgeColor: 'blue', majors: ['Khoa học máy tính', 'Công nghệ thông tin', 'Kỹ thuật phần mềm'], whyFit: `Khớp trực tiếp định hướng "${passion}", ${hollandDisplayPhrase} và nền tảng ${effectiveComboCode}.` },
       { priorityLabel: 'Ưu tiên 2 (Mũi nhọn nghiên cứu & logic)', badgeColor: 'emerald', majors: ['Khoa học dữ liệu', 'Trí tuệ nhân tạo (AI)', 'An toàn thông tin'], whyFit: `Phát huy tối đa chỉ số Nghiên cứu (I = ${iScore}) và thế mạnh "${strength}".` },
       { priorityLabel: 'Ưu tiên 3 (Kỹ thuật hệ thống & Phần cứng)', badgeColor: 'amber', majors: ['Hệ thống thông tin', 'Kỹ thuật máy tính', 'Thiết kế vi mạch bán dẫn'], whyFit: `Phù hợp chỉ số Kỹ thuật (R = ${rScore}) cùng nền tảng Toán - Lý/Tin.` },
-      { priorityLabel: `Giao thoa tính cách ${mbti.code} × Công nghệ`, badgeColor: 'purple', majors: ['Hệ thống thông tin quản lý (MIS / Business Analyst)', 'Thương mại điện tử & Công nghệ số'], whyFit: `Cầu nối giữa nền tảng kỹ thuật máy tính với con người và doanh nghiệp theo thế mạnh ${mbti.code}.` }
+      { priorityLabel: `Giao thoa tính cách ${mbtiShortTag} × Công nghệ`, badgeColor: 'purple', majors: ['Hệ thống thông tin quản lý (MIS / Business Analyst)', 'Thương mại điện tử & Công nghệ số'], whyFit: mbti.code ? `Cầu nối giữa nền tảng kỹ thuật máy tính với con người và doanh nghiệp theo thế mạnh ${mbti.code}.` : `Kết nối nền tảng kỹ thuật phần mềm với phân tích nghiệp vụ doanh nghiệp.` }
     ]
   };
 
@@ -2238,7 +2325,13 @@ export function buildStructuredFuturePanorama(params: {
       return `Luyện chia sẻ quan điểm trong nhóm học tập nhỏ 3–5 phút mỗi tuần để cải thiện "${barrier}".`;
     }
     if (/(so mau|benh vien|ngat)/i.test(foldVi(barrier))) {
-      return `Ưu tiên các nhánh ít tiếp xúc lâm sàng trực tiếp trong ${activeMajorName || domainLabel} để giảm áp lực "${barrier}".`;
+      const isHealthDomain = /(y khoa|bac si|dieu duong|rang ham mat|duoc|y hoc|suc khoe|xet nghiem|phuc hoi chuc nang|772)/i.test(
+        foldVi(`${activeMajorName} ${domainLabel} ${params.chosenMajorCode || ''}`)
+      );
+      if (isHealthDomain) {
+        return `Ưu tiên các nhánh ít tiếp xúc lâm sàng trực tiếp trong ${activeMajorName || domainLabel} để giảm áp lực "${barrier}".`;
+      }
+      return `Tận dụng ưu thế môi trường làm việc văn phòng/kỹ thuật của ngành ${activeMajorName || domainLabel} để tránh yếu tố "${barrier}".`;
     }
     if (/(tap trung|tri hoan|luoi|mat tap trung)/i.test(foldVi(barrier))) {
       return `Áp dụng khung học tập 25 phút tập trung (Pomodoro) và đặt mốc kiểm tra hằng tuần để giải quyết "${barrier}".`;
@@ -2572,6 +2665,8 @@ export const MBTI_ASSESSMENT_QUESTIONS_12: MbtiAssessmentQuestion[] = [
 
 export function evaluateMbtiAssessment(answers: Record<number, 'A' | 'B'>): {
   code: string;
+  isComplete: boolean;
+  answeredAxesCount: number;
   axesSummary: Array<{
     axisId: 'EI' | 'SN' | 'TF' | 'JP';
     winnerCode: string;
@@ -2596,6 +2691,17 @@ export function evaluateMbtiAssessment(answers: Record<number, 'A' | 'B'>): {
     else if (ans === 'B') counts[q.optionB.pole]++;
   }
 
+  let answeredAxesCount = 0;
+  for (const [cA, cB] of [
+    ['E', 'I'],
+    ['S', 'N'],
+    ['T', 'F'],
+    ['J', 'P']
+  ] as const) {
+    if (counts[cA] + counts[cB] > 0) answeredAxesCount += 1;
+  }
+  const isComplete = answeredAxesCount === 4;
+
   const computeAxis = (
     axisId: 'EI' | 'SN' | 'TF' | 'JP',
     cA: 'E' | 'S' | 'T' | 'J',
@@ -2603,10 +2709,11 @@ export function evaluateMbtiAssessment(answers: Record<number, 'A' | 'B'>): {
   ) => {
     const a = counts[cA];
     const b = counts[cB];
+    const hasVotes = a + b > 0;
     const total = a + b || 1;
-    const pA = Math.round((a / total) * 100);
-    const pB = 100 - pA;
-    const winnerCode = a >= b ? cA : cB;
+    const pA = hasVotes ? Math.round((a / total) * 100) : 50;
+    const pB = hasVotes ? 100 - pA : 50;
+    const winnerCode = !hasVotes ? '?' : a >= b ? cA : cB;
     return { axisId, winnerCode, percentA: pA, percentB: pB };
   };
 
@@ -2616,7 +2723,9 @@ export function evaluateMbtiAssessment(answers: Record<number, 'A' | 'B'>): {
   const jp = computeAxis('JP', 'J', 'P');
 
   return {
-    code: `${ei.winnerCode}${sn.winnerCode}${tf.winnerCode}${jp.winnerCode}`,
+    code: isComplete ? `${ei.winnerCode}${sn.winnerCode}${tf.winnerCode}${jp.winnerCode}` : 'CHUA_DU',
+    isComplete,
+    answeredAxesCount,
     axesSummary: [ei, sn, tf, jp]
   };
 }

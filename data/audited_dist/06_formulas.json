@@ -184,6 +184,37 @@
     "worked_example": "Toán 8.0, Văn 8.0, NN 9.0 -> Raw=33.5 -> P_eff=((40-33.5)/10)*P_40"
   },
   {
+    "formula_id": "F06_HANU_NN_40",
+    "formula_family": "HANU_SCALE_40",
+    "formula_name": "ĐH Hà Nội (NHF) - Ngoại Ngữ Nhân Hệ Số 2 (Thang 40)",
+    "method_id": "PT100_THPT",
+    "formula_math": "ĐXT (Thang 40) = (Toán + Ngữ văn + Ngoại ngữ * 2) + Bonus_40_Eff + Priority_40_Eff",
+    "excel_expression_template": "=(Toan + Van + NN*2) + Bonus_40_Eff + Priority_40_Eff",
+    "input_variables": [
+      "Toan",
+      "Van",
+      "NN",
+      "Bonus",
+      "Priority"
+    ],
+    "input_scales": [
+      "10",
+      "10",
+      "10",
+      "4",
+      "2.75"
+    ],
+    "subject_coefficients": {
+      "Toan": 1,
+      "Van": 1,
+      "NN": 2
+    },
+    "priority_rules": "Giảm dần từ 30.0/40 theo tỷ lệ ((40 - S)/10) * (P_30 * 4/3); điểm cộng trần 4.0/40",
+    "final_official_scale": "THANG_40",
+    "normalized_100_method": "(DXT / 40) * 100",
+    "worked_example": "Toán 8.0, Văn 8.5, Ngoại ngữ 9.2 -> Raw = 8.0 + 8.5 + 18.4 = 34.90/40"
+  },
+  {
     "formula_id": "F07_QSB_TH_100",
     "formula_family": "VNUHCM_COMPREHENSIVE_100",
     "formula_name": "ĐH Bách Khoa TP.HCM (QSB) - Xét Tổng Hợp Thang 100 (70-20-10)",
@@ -1044,5 +1075,121 @@
     "final_official_scale": "THANG_30",
     "normalized_100_method": "(DXT / 30) * 100",
     "worked_example": "Toán 9.2, Hóa 8.8, Sinh 9.0 (Tổng 27.0), IELTS 6.5 -> Hợp lệ xét kết hợp -> DXT = 27.0 + P_eff"
+  },
+  {
+    "formula_id": "F07_MATH_DOUBLE_30",
+    "formula_family": "THPT_MATH_DOUBLE_30",
+    "formula_name": "Toán Nhân Đôi Quy Về Thang 30 (BKA IT1/IT2/EE2, KHA Toán × 2)",
+    "method_id": "PT100_THPT",
+    "formula_math": "ĐXT = [(Toán * 2 + M2 + M3) * 3/4] + Bonus_30_Eff + Priority_30_Eff",
+    "excel_expression_template": "=(Toan*2 + M2 + M3)*3/4 + Bonus_Eff + Priority_Eff",
+    "input_variables": [
+      "Toan",
+      "M2",
+      "M3",
+      "Bonus",
+      "Priority"
+    ],
+    "input_scales": [
+      "10",
+      "10",
+      "10",
+      "3",
+      "2.75"
+    ],
+    "subject_coefficients": {
+      "Toan": 2,
+      "M2": 1,
+      "M3": 1
+    },
+    "priority_rules": "Giảm tuyến tính điểm ưu tiên theo điểm gốc từ 22.5/30; điểm cộng tối đa 3.0đ riêng",
+    "final_official_scale": "THANG_30",
+    "normalized_100_method": "(DXT / 30) * 100",
+    "worked_example": "Toán 9.0, Vật lý 8.0, Tiếng Anh 8.5 -> Raw = (9*2 + 8 + 8.5)*0.75 = 25.88/30"
+  },
+  {
+    "formula_id": "F02_THANG_40",
+    "formula_family": "THPT_SCALE_40",
+    "formula_name": "Thang 40 - Môn Chính Nhân Đôi (Ngoại ngữ / Toán × 2)",
+    "method_id": "PT100_THPT",
+    "formula_math": "ĐXT (Thang 40) = (M_Chính * 2 + M2 + M3) + Bonus_40_Eff + Priority_40_Eff",
+    "excel_expression_template": "=(MC*2 + M2 + M3) + Bonus_40_Eff + Priority_40_Eff",
+    "input_variables": [
+      "MC",
+      "M2",
+      "M3",
+      "Bonus",
+      "Priority"
+    ],
+    "input_scales": [
+      "10",
+      "10",
+      "10",
+      "4",
+      "2.75"
+    ],
+    "subject_coefficients": {
+      "MC": 2,
+      "M2": 1,
+      "M3": 1
+    },
+    "priority_rules": "Giảm tuyến tính ưu tiên từ ngưỡng 30.0/40",
+    "final_official_scale": "THANG_40",
+    "normalized_100_method": "(DXT / 40) * 100",
+    "worked_example": "Tiếng Anh 9.0 (×2), Toán 8.5, Ngữ văn 8.0 -> Raw = 34.50/40"
+  },
+  {
+    "formula_id": "F11_TSA_100",
+    "formula_family": "HUST_TSA_100",
+    "formula_name": "Đánh Giá Tư Duy (TSA) ĐH Bách Khoa Hà Nội - Thang 100",
+    "method_id": "PT402_DGNL",
+    "formula_math": "ĐXT = TSA_100 + Bonus_100_Eff + Priority_100_Eff",
+    "excel_expression_template": "=TSA_100 + Bonus_100_Eff + Priority_100_Eff",
+    "input_variables": [
+      "TSA_100",
+      "Bonus",
+      "Priority"
+    ],
+    "input_scales": [
+      "100",
+      "10",
+      "2.75"
+    ],
+    "subject_coefficients": {
+      "TSA": 1
+    },
+    "priority_rules": "Giảm tuyến tính ưu tiên từ ngưỡng 75.0/100",
+    "final_official_scale": "THANG_100",
+    "normalized_100_method": "DXT (Đã là thang 100)",
+    "worked_example": "TSA = 78.50/100 -> DXT = 78.50 + Priority_100_Eff"
+  },
+  {
+    "formula_id": "F05_IELTS_COMBO_30",
+    "formula_family": "CCNN_COMBO_30",
+    "formula_name": "Xét Kết Hợp Chứng Chỉ IELTS Quy Đổi Thay Tiếng Anh (Thang 30)",
+    "method_id": "PT301_XTTN",
+    "formula_math": "ĐXT = M1 + M2 + IELTS_QuyDoi_10 + Priority_30_Eff (Khóa cộng trùng CCNN)",
+    "excel_expression_template": "=M1 + M2 + IELTS_QD10 + Priority_Eff",
+    "input_variables": [
+      "M1",
+      "M2",
+      "IELTS",
+      "Priority"
+    ],
+    "input_scales": [
+      "10",
+      "10",
+      "9.0",
+      "2.75"
+    ],
+    "subject_coefficients": {
+      "M1": 1,
+      "M2": 1,
+      "IELTS_QD10": 1
+    },
+    "priority_rules": "Khóa điểm cộng CCNN theo TT 06/2026 để chống nhân đôi chứng chỉ",
+    "final_official_scale": "THANG_30",
+    "normalized_100_method": "(DXT / 30) * 100",
+    "worked_example": "Toán 9.0, Ngữ văn 8.0, IELTS 6.5 (quy đổi 9.0/10) -> Raw = 26.00/30"
   }
 ]

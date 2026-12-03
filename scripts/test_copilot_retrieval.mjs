@@ -115,4 +115,32 @@ const verifiedDb = await loadTsModule('src/data/verifiedAdmissionDatabase.ts');
   console.log('PASS 8: GDCD->GDKT&PL transitions (isLegacy2006=false) and KHTN/KHXH legacy 2006 combos (isLegacy2006=true) verified');
 }
 
+// 9. #84 Expanded 350-combo catalog retrieval: D08, X74, Y01, Q00, DH2, unique CA3/CA4
+{
+  const ca3Rows = verifiedDb.VERIFIED_COMBINATIONS_219.filter((c) => c.code === 'CA3');
+  const ca4Rows = verifiedDb.VERIFIED_COMBINATIONS_219.filter((c) => c.code === 'CA4');
+  assert.equal(ca3Rows.length, 1, `Expected unique CA3, got ${ca3Rows.length}`);
+  assert.equal(ca4Rows.length, 1, `Expected unique CA4, got ${ca4Rows.length}`);
+  assert.equal(ca3Rows[0].isLegacy2006, false, 'CA3 must be active');
+  assert.equal(ca4Rows[0].isLegacy2006, false, 'CA4 must be active');
+
+  for (const [code, expectedSub] of [
+    ['D08', 'Sinh học'],
+    ['X74', 'Địa lý'],
+    ['Y01', 'Tiếng Nhật'],
+    ['Q00', 'HSA'],
+    ['DH2', 'Tiếng Hàn'],
+  ]) {
+    const found = searchEngine.searchCombinations({ searchQuery: code }).find((x) => x.combo.code === code);
+    assert.ok(found, `${code} missing from searchCombinations`);
+    assert.ok(
+      found.combo.subjects.some((s) => s.includes(expectedSub)) || found.combo.name.includes(expectedSub),
+      `${code} expected "${expectedSub}", got ${JSON.stringify(found.combo.subjects)}`
+    );
+    const ctx = retriever.retrieveRelevantWebData(`Cho mình thông tin tổ hợp ${code}`);
+    assert.ok(ctx.includes(`Tổ hợp ${code}:`), `knowledgeRetriever failed to extract ${code}:\n${ctx}`);
+  }
+  console.log('PASS 9: D08, X74 (Địa lý), Y01 (Tiếng Nhật), Q00 (HSA), DH2 & unique CA3/CA4 retrieved cleanly');
+}
+
 console.log('ALL COPILOT & COMBO SELF-TESTS PASSED.');

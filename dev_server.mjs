@@ -15,7 +15,6 @@ const PORT = parseInt(process.env.PORT || '8443', 10);
 
 const PYTHON_CANDIDATE_PATHS = [
   process.env.PYTHON_PATH,
-  'C:\\Users\\LEGION\\AppData\\Local\\Programs\\DeepSeek Harness\\resources\\runtime\\primary-runtime\\dependencies\\python\\python.exe',
   'python',
   'py'
 ].filter(Boolean);

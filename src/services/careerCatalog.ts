@@ -1,5 +1,6 @@
 import seedData from '../data/seed_data.json';
 import official2026ProgramEvidenceData from '../data/official2026ProgramEvidence.json';
+import officialInstitutionTuitionFactsData from '../data/officialInstitutionTuitionFacts.json';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
 import type { Institution, MajorMethodScoringRecord } from '../data/admissionsAuditedEngine';
@@ -67,6 +68,7 @@ const CANONICAL_NAME_BY_CODE: Record<string, string> = {
   '7480109': 'Khoa học dữ liệu',
   '7480201': 'Công nghệ thông tin',
   '7480202': 'An toàn thông tin',
+  '7460101': 'Toán học',
   '7520114': 'Kỹ thuật cơ điện tử',
   '7520130': 'Công nghệ kỹ thuật ô tô',
   '7520208': 'Kỹ thuật vi mạch bán dẫn',
@@ -111,6 +113,8 @@ const CANONICAL_NAME_BY_CODE: Record<string, string> = {
   '7140218': 'Sư phạm Lịch sử',
   '7140219': 'Sư phạm Địa lý',
   '7140220': 'Sư phạm Giáo dục Thể chất',
+  '7140221': 'Sư phạm Âm nhạc',
+  '7140222': 'Sư phạm Mỹ thuật',
   '7140231': 'Sư phạm Tiếng Anh',
   '7140246': 'Giáo dục công dân / Pháp luật',
   '7220201': 'Ngôn ngữ Anh',
@@ -134,6 +138,7 @@ const CANONICAL_NAME_BY_CODE: Record<string, string> = {
   '7620201': 'Lâm nghiệp',
   '7620301': 'Nuôi trồng thủy sản',
   '7540101': 'Công nghệ thực phẩm',
+  '7420101': 'Sinh học',
   '7420201': 'Công nghệ sinh học',
   '7850101': 'Quản lý tài nguyên và môi trường',
 };
@@ -153,6 +158,8 @@ function resolveStandard7DigitMajorCode(majorName: string, _sector?: string): st
     [['su pham lich su', 'su pham su'], '7140218'],
     [['su pham dia ly', 'su pham dia'], '7140219'],
     [['su pham giao duc the chat', 'giao duc the chat'], '7140220'],
+    [['su pham am nhac', 'giao duc am nhac'], '7140221'],
+    [['su pham my thuat', 'su pham mi thuat', 'giao duc my thuat'], '7140222'],
     [['giao duc tieu hoc'], '7140202'],
     [['giao duc mam non', 'su pham mam non'], '7140201'],
   ];
@@ -241,6 +248,7 @@ function resolveStandard7DigitMajorCode(majorName: string, _sector?: string): st
     [['huan luyen mua'], '7210244'],
     [['quan ly the duc the thao'], '7810301'],
     [['tam ly hoc'], '7310401'],
+    [['toan hoc', 'toan ung dung', 'toan tin'], '7460101'],
     [['xay dung dang', 'chinh quyen'], '7310202'],
     [['thu y'], '7640101'],
     [['nuoi trong thuy san'], '7620301'],
@@ -248,6 +256,7 @@ function resolveStandard7DigitMajorCode(majorName: string, _sector?: string): st
     [['nong hoc', 'khoa hoc cay trong'], '7620109'],
     [['chan nuoi'], '7620105'],
     [['cong nghe sinh hoc'], '7420201'],
+    [['sinh hoc'], '7420101'],
     [['xay dung'], '7580201'],
     [['moi truong'], '7850101'],
   ];
@@ -266,7 +275,7 @@ const baseNormalizeName = (value: string): string => normalizeName(
 );
 
 const INSTITUTION_TUITION_OVERRIDES_MLN: Record<string, number> = {
-  BUV: 280,
+  BUV: 350,
   RMU: 350,
   FUV: 450,
   VIN: 350,
@@ -281,6 +290,33 @@ const INSTITUTION_TUITION_OVERRIDES_MLN: Record<string, number> = {
   PKA: 36,
   DTU: 34,
   DNC: 32,
+  // Public / Autonomous university verified midpoints (prevents flat ~29tr across distinct campuses)
+  QHI: 37,
+  QSC: 36,
+  BKA: 34,
+  QSB: 33,
+  BVH: 32,
+  KHA: 24,
+  NTH: 30,
+  KSA: 37,
+  UEH: 37,
+  DDK: 29,
+  SPK: 32,
+  IUH: 33,
+  DCN: 24,
+  GHA: 18,
+  TLA: 20,
+  GTA: 19,
+  TCT: 19,
+  LPH: 31,
+  LPS: 37,
+  TMU: 26,
+  DKS: 21,
+  DLS: 21,
+  DAV: 39,
+  YHB: 42,
+  HMU: 42,
+  YDS: 52,
 };
 
 export function normalizeRecordCutoffToScale30(rec: MajorMethodScoringRecord): {
@@ -331,6 +367,31 @@ export function isPedagogyMajorOrRecord(majorCode?: string, majorName?: string):
   return /^(su pham\b|giao duc (mam non|tieu hoc|dac biet|cong dan|the chat|quoc phong|chinh tri|phap luat)\b)/.test(n);
 }
 
+interface OfficialTuitionFactRow {
+  institutionCode?: string;
+  programCode?: string;
+  programName?: string;
+  annualVnd?: number;
+}
+
+const OFFICIAL_TUITION_BY_INST_CODE = (() => {
+  const map = new Map<string, OfficialTuitionFactRow[]>();
+  const facts = ((officialInstitutionTuitionFactsData as any)?.facts || []) as OfficialTuitionFactRow[];
+  for (const row of facts) {
+    const rawInst = String(row.institutionCode || '').toUpperCase();
+    const parenMatch = rawInst.match(/\(([A-Z0-9]{2,5})\)/);
+    const code = (parenMatch ? parenMatch[1] : rawInst).trim();
+    if (!code || !Number.isFinite(Number(row.annualVnd))) continue;
+    let bucket = map.get(code);
+    if (!bucket) {
+      bucket = [];
+      map.set(code, bucket);
+    }
+    bucket.push(row);
+  }
+  return map;
+})();
+
 export function estimateSchoolProgramTuitionMln(
   inst: Institution,
   majorCode?: string,
@@ -338,26 +399,95 @@ export function estimateSchoolProgramTuitionMln(
   anchorAvgMln?: number
 ): number {
   const code = String(inst?.institution_code || '').toUpperCase().trim();
-  if (typeof INSTITUTION_TUITION_OVERRIDES_MLN[code] === 'number') {
-    return INSTITUTION_TUITION_OVERRIDES_MLN[code];
-  }
   const resolvedCode = majorCode || resolveStandard7DigitMajorCode(majorName || '', inst?.primary_sector);
   const isPedagogy = isPedagogyMajorOrRecord(resolvedCode, majorName);
   if (isPedagogy) return 0;
   if (inst?.primary_sector === 'CONG_AN_QUAN_DOI' || resolvedCode.startsWith('786') || code === 'ZNH') return 0;
+
+  const nmNorm = normalizeName(majorName || '');
+  const isClcOrIntl = /\b(clc|ctclc|chat luong cao|tien tien|elitech|tieng anh|tang cuong|quoc te|pohe|nhat|pfiev|tai nang|isb)\b/.test(nmNorm);
+
+  // 1. Lookup exact program annualVnd from officialInstitutionTuitionFacts.json (CTU/TCT, HCMUS/QST, etc.)
+  const officialRows = OFFICIAL_TUITION_BY_INST_CODE.get(code);
+  if (officialRows && officialRows.length > 0 && (nmNorm || resolvedCode)) {
+    const cleanTarget = normalizeName(String(majorName || '').replace(/\(\*\)/g, ''));
+    const rowIsClcOrIntl = (row: OfficialTuitionFactRow): boolean => {
+      const pn = normalizeName(String(row.programName || ''));
+      const pc = String(row.programCode || '').trim().toUpperCase();
+      return /\b(clc|ctclc|chat luong cao|tien tien|elitech|tieng anh|tang cuong|quoc te|pohe|nhat|pfiev|tai nang|isb)\b/.test(pn) || /(_DKD|_CLC|_TT|_TN|C)$/.test(pc);
+    };
+    const matchingTrackRows = officialRows.filter((r) => rowIsClcOrIntl(r) === isClcOrIntl);
+    const searchPool = matchingTrackRows.length > 0 ? matchingTrackRows : officialRows;
+    const exactMatch =
+      searchPool.find((r) => resolvedCode && String(r.programCode || '').trim() === resolvedCode) ||
+      searchPool.find((r) => normalizeName(String(r.programName || '').replace(/\(\*\)/g, '')) === cleanTarget) ||
+      searchPool.find((r) => {
+        const pn = normalizeName(String(r.programName || '').replace(/\(\*\)/g, ''));
+        return pn.length >= 5 && cleanTarget.length >= 5 && (pn.includes(cleanTarget) || cleanTarget.includes(pn));
+      });
+    if (exactMatch && typeof exactMatch.annualVnd === 'number' && exactMatch.annualVnd > 0) {
+      return Number((exactMatch.annualVnd / 1_000_000).toFixed(1));
+    }
+  }
+
+  // 2. Track & major-specific official profiles across flagship universities
+  if (code === 'YHB' || code === 'HMU') {
+    if (nmNorm.includes('rang ham mat')) return 80;
+    if (nmNorm.includes('y khoa')) return 55.2;
+    if (nmNorm.includes('cong tac xa hoi') || nmNorm.includes('tam ly hoc') || nmNorm.includes('y te cong cong')) return 19.1;
+    if (nmNorm.includes('dieu duong') || nmNorm.includes('ho sinh') || nmNorm.includes('dinh duong')) return 31;
+    return 42;
+  }
+  if (code === 'BKA') {
+    if (isClcOrIntl || nmNorm.includes('ke toan') || nmNorm.includes('global ict') || nmNorm.includes('it e')) return 55;
+    return 32;
+  }
+  if (code === 'QSB') {
+    if (isClcOrIntl) return 84;
+    return 32;
+  }
+  if (code === 'KHA') return isClcOrIntl ? 54 : 24;
+  if (code === 'NTH') return isClcOrIntl ? 52 : 27;
+  if (code === 'KSA') return isClcOrIntl ? 62 : 37;
+  if (code === 'BVH') return isClcOrIntl ? 52 : 32;
+  if (code === 'SPK') return isClcOrIntl ? 52 : 32;
+  if (code === 'DDK') return isClcOrIntl ? 42 : 29;
+  if (code === 'LPH') return isClcOrIntl ? 58 : 31;
+  if (code === 'LPS') return isClcOrIntl ? 72 : 37;
+  if (code === 'TCT') return isClcOrIntl ? 38 : 22.8;
+  if (code === 'QSC') return isClcOrIntl ? 58 : 36;
+  if (code === 'QHI') return isClcOrIntl ? 45 : 37;
+
+  if (typeof INSTITUTION_TUITION_OVERRIDES_MLN[code] === 'number') {
+    const base = INSTITUTION_TUITION_OVERRIDES_MLN[code];
+    return isClcOrIntl && base < 80 ? Number((base * 1.45).toFixed(1)) : base;
+  }
+
+  if (inst?.institution_status === 'PRIVATE') {
+    return isClcOrIntl ? 75 : 55;
+  }
 
   if (typeof anchorAvgMln === 'number' && Number.isFinite(anchorAvgMln) && anchorAvgMln > 0) {
     return anchorAvgMln;
   }
   const sectorAvg = getSectorTuitionBenchmark(inst?.primary_sector || '')?.avg2026_2027;
   const sectorRounded = typeof sectorAvg === 'number' && Number.isFinite(sectorAvg) ? Math.round(sectorAvg) : 25;
-  return Math.max(15, sectorRounded);
+  const baseSector = Math.max(15, sectorRounded);
+  return isClcOrIntl ? Number((baseSector * 1.5).toFixed(1)) : baseSector;
 }
 
 const MAJOR_FAMILY_MATCHERS: Array<{
   matchesQuery: (n: string) => boolean;
-  matchesRecord: (rn: string) => boolean;
+  matchesRecord: (rn: string, instCode?: string) => boolean;
 }> = [
+  {
+    matchesQuery: (n) => n === '7480201' || n === 'cong nghe thong tin' || n === 'cntt',
+    matchesRecord: (rn, instCode) =>
+      /\bcong nghe thong tin\b|\bcntt\b/.test(rn) ||
+      (instCode === 'BKA' &&
+        /\b(khoa hoc may tinh|ky thuat may tinh|khoa hoc du lieu va tri tue nhan tao|global ict|it1|it2|it e6|it e7|it e10)\b/.test(rn)),
+  },
+  { matchesQuery: (n) => n === '7460101' || /^toan hoc\b|^toan ung dung\b|^toan tin\b/.test(n), matchesRecord: (rn) => /^toan (hoc|ung dung|tin)\b/.test(rn) && !/su pham/.test(rn) },
   { matchesQuery: (n) => n === '7480107' || n === 'tri tue nhan tao', matchesRecord: (rn) => rn.includes('tri tue nhan tao') && !/^cong nghe thong tin\b/.test(rn) },
   { matchesQuery: (n) => n === '7480109' || n === 'khoa hoc du lieu', matchesRecord: (rn) => rn.includes('khoa hoc du lieu') },
   { matchesQuery: (n) => /vi mach|ban dan/.test(n), matchesRecord: (rn) => /vi mach|ban dan/.test(rn) },
@@ -455,7 +585,7 @@ function getMatchedDbRecords(majorQuery: string): MajorMethodScoringRecord[] {
   const familyRule = MAJOR_FAMILY_MATCHERS.find((f) => f.matchesQuery(n) || (bn && f.matchesQuery(bn)));
   if (familyRule) {
     for (const item of indexedDbRecords) {
-      if (familyRule.matchesRecord(item.norm)) {
+      if (familyRule.matchesRecord(item.norm, item.rec.institution_code)) {
         matched.set(item.rec.record_id, item.rec);
       }
     }
@@ -593,6 +723,61 @@ for (const major of catalogByCanonicalKey.values()) {
 
 export const CAREER_CATALOG: CareerCatalogEntry[] = [...catalogByCanonicalKey.values()]
   .sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+
+const NON_UNIQUE_PLACEHOLDER_KEYS = new Set([
+  'dang cap nhat',
+  'chinh thuc',
+  'khong co ma',
+  'ai-major',
+  'na',
+  'n a',
+]);
+
+export function getSelectableMajorKey(major: {
+  id?: string | null;
+  codeTT09?: string | null;
+  name?: string | null;
+} | null | undefined): string {
+  if (!major) return '';
+  const id = String(major.id || '').trim();
+  const code = String(major.codeTT09 || '').trim();
+  const name = String(major.name || '').trim();
+  if (id && !NON_UNIQUE_PLACEHOLDER_KEYS.has(normalizeName(id)) && id !== 'major_Đang cập nhật') {
+    return id;
+  }
+  if (/^\d{7}$/.test(code)) {
+    return code;
+  }
+  return name;
+}
+
+export function resolveCatalogMajorByKey(
+  selectedKey: string | null | undefined,
+  catalogList: CareerCatalogEntry[] = CAREER_CATALOG
+): CareerCatalogEntry | null {
+  const key = String(selectedKey || '').trim();
+  if (!key) return null;
+  const normKey = normalizeName(key);
+  if (!normKey || NON_UNIQUE_PLACEHOLDER_KEYS.has(normKey)) return null;
+
+  // 1. Unique internal catalog ID first (handles all UNMAPPED-* entries safely)
+  const byId = catalogList.find((m) => m.id === key);
+  if (byId) return byId;
+
+  // 2. Official 7-digit TT09 / 6-digit TT74 code only (never match placeholder strings)
+  if (/^\d{6,7}$/.test(key)) {
+    const byCode = catalogList.find((m) => m.codeTT09 === key || m.codeTT74 === key);
+    if (byCode) return byCode;
+  }
+
+  // 3. Exact normalized major name
+  const byExactName = catalogList.find((m) => normalizeName(m.name) === normKey);
+  if (byExactName) return byExactName;
+
+  // 4. Parenthetical base name match when unambiguous
+  const stripParens = (v: string) => normalizeName(v.replace(/\s*\([^)]*\)/g, ' '));
+  return catalogList.find((m) => stripParens(m.name) === stripParens(key)) || null;
+}
 
 /**
  * Resolve occupation options from the selected major, including direct seed

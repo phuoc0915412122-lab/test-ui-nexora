@@ -493,8 +493,8 @@ export function runBrowserTestSuite(cycleNumber: number = 1): TestSuiteSummary {
   record(s5Id, s5Name, 'DATA-01', 'Đầy đủ 300 trường đại học đã kiểm toán sẵn sàng trong bộ nhớ', 'data_sanity',
     AUDITED_INSTITUTIONS_300.length === 300, 'AUDITED_INSTITUTIONS_300.length === 300', `Số lượng trường: ${AUDITED_INSTITUTIONS_300.length}`, '300 trường Quốc gia');
 
-  record(s5Id, s5Name, 'DATA-02', 'Danh mục tổ hợp môn xét tuyển sẵn sàng trong CSDL kiểm toán', 'data_sanity',
-    VERIFIED_COMBINATIONS_219.length >= 70, 'VERIFIED_COMBINATIONS_219.length >= 70', `Số lượng tổ hợp: ${VERIFIED_COMBINATIONS_219.length}`, 'Tổ hợp mã A00 đến Z29');
+  record(s5Id, s5Name, 'DATA-02', 'Danh mục đầy đủ tổ hợp môn xét tuyển chuẩn Bộ GD&ĐT sẵn sàng trong CSDL kiểm toán', 'data_sanity',
+    VERIFIED_COMBINATIONS_219.length >= 344, 'VERIFIED_COMBINATIONS_219.length >= 344', `Số lượng tổ hợp: ${VERIFIED_COMBINATIONS_219.length}`, '345 chuẩn Bộ GD&ĐT + 5 bài thi riêng');
 
   record(s5Id, s5Name, 'DATA-03', 'CSDL điểm chuẩn kiểm toán chứa trên 1.800 bản ghi thực tế', 'data_sanity',
     AUDITED_MAJOR_METHOD_SCORING_DB.length >= 1800, 'AUDITED_MAJOR_METHOD_SCORING_DB >= 1800', `Số bản ghi: ${AUDITED_MAJOR_METHOD_SCORING_DB.length}`, 'Hơn 1.800 bản ghi');

@@ -104,9 +104,9 @@ const defaultContingency: ContingencyPlan = {
 };
 
 const defaultContextValue: UserJourneyContextType = {
-  selectedComboCode: 'A01',
+  selectedComboCode: '',
   selectedCombo: SUBJECT_COMBINATIONS.find(c => c.code === 'A01') || SUBJECT_COMBINATIONS[0],
-  targetScore: 26.5,
+  targetScore: 0,
   targetRegion: 'All',
   maxTuition: 50,
   selectedMajor: MAJORS_DATA[0],
@@ -124,8 +124,8 @@ const defaultContextValue: UserJourneyContextType = {
 export const UserJourneyContext = createContext<UserJourneyContextType>(defaultContextValue);
 
 export const UserJourneyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [selectedComboCode, setSelectedComboCode] = useState<string>('A01');
-  const [targetScore, setTargetScore] = useState<number>(26.5);
+  const [selectedComboCode, setSelectedComboCode] = useState<string>('');
+  const [targetScore, setTargetScore] = useState<number>(0);
   const [targetRegion, setTargetRegion] = useState<string>('All');
   const [maxTuition, setMaxTuition] = useState<number>(50);
   const [selectedMajorId, setSelectedMajorId] = useState<string>(MAJORS_DATA[0].id);

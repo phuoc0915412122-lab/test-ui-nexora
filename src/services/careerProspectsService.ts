@@ -243,6 +243,39 @@ export function resolveAuditedCareerProspects(
     };
   }
 
+  // 5A. SƯ PHẠM TOÁN HỌC (Phân tách riêng khỏi Sư phạm tổng quát)
+  if (norm.includes('su pham toan')) {
+    return {
+      sectorTitle: 'Giáo dục Toán học THPT/THCS, Chuyên Toán & EdTech Phân tích',
+      salaryRange: {
+        fresher: '9,5 – 16 triệu/tháng (+ hỗ trợ sinh hoạt phí theo NĐ 116)',
+        midLevel: '18 – 38 triệu/tháng (trường chuyên / song ngữ quốc tế)',
+        senior: '40 – 85+ triệu/tháng (tổ trưởng chuyên môn / EdTech Lead)'
+      },
+      directlyRelatedJobs: [
+        'Giáo viên Toán THPT / THCS tại hệ thống trường công lập và trường chuyên',
+        'Giáo viên Toán hệ Cambridge / IB bằng tiếng Anh tại trường Song ngữ Quốc tế',
+        'Chuyên gia Bồi dưỡng Học sinh giỏi Toán, Olympic và ĐGNL/TSA/HSA',
+        'Chuyên viên Phát triển Học liệu Toán số & Thiết kế Ngân hàng đề thích ứng (EdTech)',
+        'Nghiên cứu viên Phương pháp dạy học Toán hoặc Chuyên viên Khảo thí Sở GD&ĐT'
+      ],
+      employers: [
+        'Hệ thống trường THPT công lập, THPT Chuyên trực thuộc Sở GD&ĐT & Bộ GD&ĐT',
+        'Trường Song ngữ & Quốc tế (Vinschool, TH School, BVIS, Olympia, Archimedes)',
+        'Các nền tảng EdTech & Học viện luyện thi tư duy Toán (Vuihoc, Hocmai, Marathon)',
+        'Viện Khoa học Giáo dục Việt Nam & Trung tâm Khảo thí ĐHQG',
+        'Trường Đại học, Cao đẳng đào tạo ngành Khoa học tự nhiên & Kỹ thuật'
+      ],
+      keySkills: [
+        'Phương pháp sư phạm Toán học & Tư duy giải toán nâng cao',
+        'Ứng dụng GeoGebra, LaTeX, Python trực quan hóa hình học và giải tích',
+        'Dạy Toán bằng Tiếng Anh theo khung chương trình quốc tế (IGCSE/A-Level)',
+        'Xây dựng ma trận đề đánh giá năng lực tư duy logic cho học sinh'
+      ],
+      prospectSummary: `Cử nhân Sư phạm Toán tại ${schoolLabel} được miễn học phí và hưởng trợ cấp 3,63 triệu/tháng theo Nghị định 116. Nhờ nền tảng tư duy logic vượt trội, sinh viên Sư phạm Toán vừa có đầu ra ổn định tại trường công lập/chuyên, vừa rất được săn đón tại các trường quốc tế và công ty công nghệ giáo dục.`
+    };
+  }
+
   // 5. NHÓM SƯ PHẠM & GIÁO DỤC
   if (
     norm.includes('su pham') || 
@@ -406,6 +439,76 @@ export function resolveAuditedCareerProspects(
     };
   }
 
+  // 8A-1. DƯỢC HỌC (Chuyên biệt Dược phẩm, R&D Bào chế & Dược lâm sàng)
+  if (
+    (norm.includes('duoc hoc') || norm.includes('duoc sy') || norm.includes('duoc si') || norm.includes('hoa duoc')) &&
+    !norm.includes('y khoa') &&
+    !norm.includes('bac si')
+  ) {
+    return {
+      sectorTitle: 'Dược học Lâm sàng, Bào chế & Công nghiệp Dược phẩm',
+      salaryRange: {
+        fresher: '11 – 18 triệu/tháng',
+        midLevel: '22 – 45 triệu/tháng (Dược sĩ lâm sàng / QA-QC / Medical Rep)',
+        senior: '50 – 110+ triệu/tháng (Quản lý sản xuất GMP / Giám đốc Y khoa)'
+      },
+      directlyRelatedJobs: [
+        'Dược sĩ Lâm sàng tư vấn sử dụng thuốc an toàn tại bệnh viện đa khoa',
+        'Chuyên viên Nghiên cứu & Phát triển công thức bào chế thuốc mới (Pharmaceutical R&D)',
+        'Chuyên viên Đảm bảo Chất lượng & Kiểm nghiệm Dược phẩm chuẩn GMP-WHO / EU-GMP',
+        'Quản lý Chuỗi nhà thuốc GPP, Dược sĩ phụ trách chuyên môn nhà thuốc',
+        'Chuyên viên Đăng ký thuốc (Regulatory Affairs) & Trình dược viên Y khoa (Medical Rep)'
+      ],
+      employers: [
+        'Nhà máy sản xuất dược phẩm đạt chuẩn EU-GMP / Japan-GMP (DHG Pharma, Imexpharm, Traphaco, Pymepharco)',
+        'Tập đoàn Dược phẩm đa quốc gia (Sanofi, AstraZeneca, Novartis, GSK, Pfizer Việt Nam)',
+        'Khoa Dược tại các Bệnh viện tuyến Trung ương và Bệnh viện tư nhân (Vinmec, Tâm Anh, FV)',
+        'Hệ thống Chuỗi bán lẻ dược phẩm chuẩn GPP (Long Châu, Pharmacity, An Khang)',
+        'Viện Kiểm nghiệm Thuốc Trung ương & Cục Quản lý Dược (Bộ Y tế)'
+      ],
+      keySkills: [
+        'Dược lý học, Dược động học & Cảnh giác tương tác thuốc',
+        'Kỹ thuật bào chế, Phân tích kiểm nghiệm (HPLC, GC-MS)',
+        'Quy chuẩn Thực hành tốt GMP, GLP, GSP, GDP, GPP & GxP',
+        'Ngoại ngữ chuyên ngành để đọc tài liệu thử nghiệm lâm sàng quốc tế'
+      ],
+      prospectSummary: `Sinh viên Dược học tại ${schoolLabel} được đào tạo bài bản từ hóa dược, bào chế đến thực hành dược lâm sàng. Thị trường dược phẩm Việt Nam tăng trưởng ổn định 2 chữ số cùng xu hướng chuyển giao công nghệ sản xuất thuốc EU-GMP tạo nhu cầu lớn cho dược sĩ làm R&D, QA/QC và dược lâm sàng bệnh viện.`
+    };
+  }
+
+  // 8A-2. Y KHOA & BÁC SĨ ĐA KHOA (Chuyên biệt Khám chữa bệnh & Nội trú)
+  if (norm.includes('y khoa') || norm.includes('bac si')) {
+    return {
+      sectorTitle: 'Y khoa Lâm sàng, Bác sĩ Nội trú & Điều trị Chuyên khoa',
+      salaryRange: {
+        fresher: '12 – 20 triệu/tháng (thực hành 12–18 tháng cấp Giấy phép hành nghề)',
+        midLevel: '30 – 65 triệu/tháng (Bác sĩ Chuyên khoa I / Thạc sĩ Y khoa)',
+        senior: '75 – 200+ triệu/tháng (Bác sĩ CKII / Trưởng khoa / Phẫu thuật viên)'
+      },
+      directlyRelatedJobs: [
+        'Bác sĩ Điều trị Đa khoa & Bác sĩ Nội trú các chuyên khoa Nội, Ngoại, Sản, Nhi',
+        'Phẫu thuật viên / Bác sĩ Hồi sức Cấp cứu (ICU) và Chẩn đoán hình ảnh tại bệnh viện',
+        'Bác sĩ Gia đình / Y học Dự phòng chăm sóc sức khỏe cộng đồng tuyến cơ sở',
+        'Giảng viên Lâm sàng tại Đại học Y Dược & Nghiên cứu viên Thử nghiệm lâm sàng (PI)',
+        'Giám đốc Chuyên môn hoặc Bác sĩ chủ chốt tại Bệnh viện / Phòng khám Quốc tế'
+      ],
+      employers: [
+        'Bệnh viện hạng đặc biệt & tuyến Trung ương (Bạch Mai, Việt Đức, Chợ Rẫy, TW Huế, Nhi TW)',
+        'Hệ thống Bệnh viện Đa khoa Quốc tế & Tư nhân lớn (Vinmec, Tâm Anh, FV, Hoàn Mỹ, Hồng Ngọc)',
+        'Bệnh viện Đa khoa Tỉnh/Thành phố & Trung tâm Y tế dự phòng',
+        'Các Trường Đại học Y Dược & Viện Nghiên cứu Lâm sàng Quốc tế (OUCRU, Woolcock)',
+        'Tổ chức Y tế Quốc tế (WHO, CDC, UNICEF) trong các dự án y tế công cộng'
+      ],
+      keySkills: [
+        'Thăm khám lâm sàng, Biện luận chẩn đoán & Y học thực chứng (EBM)',
+        'Kỹ năng thủ thuật y khoa, Cấp cứu hồi sức & Đọc cận lâm sàng',
+        'Giao tiếp đồng cảm với bệnh nhân và phối hợp đa chuyên khoa',
+        'Y đức chuẩn mực, Khả năng chịu áp lực cao và học tập suốt đời'
+      ],
+      prospectSummary: `Chương trình Bác sĩ Y khoa 6 năm tại ${schoolLabel} gắn liền thực tập lâm sàng liên tục tại các bệnh viện thực hành. Sau khi hoàn tất 12–18 tháng thực hành lấy Giấy phép hành nghề (theo Luật Khám bệnh, chữa bệnh mới) và học lên Bác sĩ Nội trú / CKI, vị thế nghề nghiệp và thu nhập luôn thuộc nhóm đỉnh cao của xã hội.`
+    };
+  }
+
   // 8. NHÓM Y KHOA, DƯỢC HỌC & KHOA HỌC SỨC KHỎE
   if (
     norm.includes('y khoa') || 
@@ -506,35 +609,118 @@ export function resolveAuditedCareerProspects(
     norm.includes('cong nghe thong tin') ||
     norm.includes('tin hoc') ||
     norm.includes('an ninh mang') ||
-    norm.includes('iot') ||
-    norm.includes('gis') ||
+    /\biot\b/.test(norm) ||
+    /\bgis\b/.test(norm) ||
     norm.includes('ban do so') ||
     norm.includes('vien tham') ||
     norm.includes('trac dia')
   ) {
-    const isAiData = norm.includes('tri tue nhan tao') || norm.includes('du lieu') || /\bai\b/.test(norm);
-    const isSec = norm.includes('an toan') || norm.includes('an ninh mang');
-    const fresherSalary = isAiData
+    const isData = norm.includes('khoa hoc du lieu') || norm.includes('du lieu');
+    const isAi = (norm.includes('tri tue nhan tao') || /\bai\b/.test(norm)) && !isData;
+    const isSec = norm.includes('an toan') || norm.includes('an ninh mang') || norm.includes('mang may tinh') || norm.includes('truyen thong du lieu');
+    const isSoftEng = norm.includes('ky thuat phan mem') || norm.includes('phan mem');
+    const isCS = norm.includes('khoa hoc may tinh');
+    const fresherSalary = (isAi || isData)
       ? '16 – 27 triệu/tháng'
       : isSec
         ? '15 – 25 triệu/tháng'
-        : norm.includes('phan mem')
-          ? '14 – 23 triệu/tháng'
+        : isSoftEng || isCS
+          ? '14 – 24 triệu/tháng'
           : '13 – 21 triệu/tháng';
+
+    const jobsByBranch = isAi
+      ? [
+          'Kỹ sư Trí tuệ nhân tạo & AI Tạo sinh (AI / GenAI Engineer)',
+          'Kỹ sư Học máy & Học sâu (Machine Learning / Deep Learning Engineer)',
+          'Kỹ sư Thị giác máy tính & Xử lý ngôn ngữ tự nhiên (CV / NLP Engineer)',
+          'Nhà nghiên cứu & Tối ưu mô hình AI ứng dụng (Applied AI Scientist)'
+        ]
+      : isData
+        ? [
+            'Nhà khoa học Dữ liệu & Phân tích dự báo (Data Scientist)',
+            'Kỹ sư Đường ống & Nền tảng Dữ liệu lớn (Data Engineer)',
+            'Chuyên viên Phân tích Kinh doanh & Dữ liệu (BI / Analytics Specialist)',
+            'Kiến trúc sư Kho dữ liệu & Mô hình phân tích (Data Architect)'
+          ]
+        : isSoftEng
+          ? [
+              'Kỹ sư Phát triển Phần mềm (Fullstack / Backend / Mobile Engineer)',
+              'Kiến trúc sư Phần mềm & Hệ thống phân tán (Software Architect)',
+              'Kỹ sư Đảm bảo Chất lượng & Kiểm thử tự động (QA / SDET Engineer)',
+              'Quản lý Kỹ thuật Sản phẩm Phần mềm (Technical Product Lead)'
+            ]
+          : isCS
+            ? [
+                'Kỹ sư Thuật toán & Hệ thống Cốt lõi (Systems / Algorithms Engineer)',
+                'Nhà nghiên cứu Khoa học Máy tính & Tính toán hiệu năng cao',
+                'Kỹ sư Biên dịch, Đồ họa máy tính & Hệ điều hành (Compiler / Core Engineer)',
+                'Kỹ sư Hạ tầng Phần mềm quy mô lớn (Distributed Systems Engineer)'
+              ]
+            : isSec
+              ? [
+                  'Chuyên viên An ninh mạng & Kiểm thử xâm nhập (Pentester / Red Team)',
+                  'Kỹ sư Giám sát & Ứng cứu sự cố An toàn thông tin (SOC Analyst)',
+                  'Kiến trúc sư Bảo mật Hệ thống & Đám mây (Cloud Security Architect)',
+                  'Kỹ sư Hạ tầng Mạng & Truyền thông dữ liệu (Network / DevSecOps)'
+                ]
+              : [
+                  'Kỹ sư Công nghệ thông tin & Phát triển ứng dụng doanh nghiệp',
+                  'Kỹ sư Điện toán đám mây & Hạ tầng số (Cloud / DevOps Engineer)',
+                  'Chuyên viên Phân tích Nghiệp vụ & Tích hợp hệ thống (IT BA / SI)',
+                  'Quản trị Cơ sở dữ liệu & Vận hành hệ thống số (DBA / SysAdmin)'
+                ];
+
+    const skillsByBranch = isAi
+      ? [
+          'Học sâu, LLM Fine-tuning & MLOps (PyTorch, TensorFlow, LangChain)',
+          'Toán ứng dụng cho AI (Đại số tuyến tính, Xác suất, Tối ưu hóa)',
+          'Xử lý dữ liệu đa phương thức (NLP, Computer Vision)',
+          'Triển khai mô hình AI hiệu năng cao trên GPU/Cloud'
+        ]
+      : isData
+        ? [
+            'Thống kê ứng dụng, SQL chuyên sâu & Khai phá dữ liệu (Python/R)',
+            'Xây dựng Data Pipeline & Lakehouse (Spark, Airflow, dbt, Kafka)',
+            'Trực quan hóa dữ liệu & Ra quyết định kinh doanh (PowerBI, Tableau)',
+            'Mô hình hóa dự báo và A/B Testing trong sản phẩm số'
+          ]
+        : isSoftEng
+          ? [
+              'Quy trình phát triển phần mềm Agile/Scrum, Clean Architecture & Design Patterns',
+              'Thành thạo TypeScript, Java, Go, React/Node.js & Thiết kế API',
+              'Kiểm thử tự động, CI/CD và Quản trị vòng đời ứng dụng',
+              'Tối ưu hiệu năng, khả năng mở rộng và bảo trì mã nguồn lớn'
+            ]
+          : isCS
+            ? [
+                'Cấu trúc dữ liệu, Giải thuật nâng cao & Lý thuyết độ phức tạp tính toán',
+                'Lập trình hệ thống (C/C++, Rust, Go), Hệ điều hành & Mạng máy tính',
+                'Thiết kế hệ thống phân tán chịu lỗi & Cơ sở dữ liệu lõi',
+                'Tư duy toán học rời rạc và nghiên cứu giải pháp công nghệ nền tảng'
+              ]
+            : [
+                'Cấu trúc dữ liệu, Lập trình (Python, Java, TypeScript) & Cơ sở dữ liệu',
+                'Kiến trúc hệ thống, Điện toán đám mây (AWS/GCP/Azure) & DevOps',
+                'An toàn thông tin mạng, quản trị hệ thống & phân tích nghiệp vụ',
+                'Tư duy giải quyết vấn đề và làm việc nhóm đa chức năng'
+              ];
+
     return {
-      sectorTitle: 'Công nghệ Thông tin, Trí tuệ Nhân tạo & Chuyển đổi Số',
+      sectorTitle: isAi
+        ? 'Trí tuệ Nhân tạo & Học máy (AI / ML)'
+        : isData
+          ? 'Khoa học Dữ liệu & Phân tích Kinh doanh (Data Science & BI)'
+          : isSoftEng
+            ? 'Kỹ thuật Phần mềm & Kiến trúc Hệ thống'
+            : isCS
+              ? 'Khoa học Máy tính & Thuật toán Lõi'
+              : 'Công nghệ Thông tin, Mạng & An toàn Thông tin',
       salaryRange: {
         fresher: fresherSalary,
-        midLevel: isAiData ? '32 – 65 triệu/tháng' : '28 – 55 triệu/tháng',
+        midLevel: (isAi || isData) ? '32 – 65 triệu/tháng' : '28 – 55 triệu/tháng',
         senior: '65 – 145+ triệu/tháng ($3.000 – $6.500 USD)'
       },
-      directlyRelatedJobs: [
-        'Kỹ sư Phần mềm (Fullstack / Backend / Frontend Engineer)',
-        'Kỹ sư Trí tuệ Nhân tạo & Học máy (AI/ML Engineer)',
-        'Kỹ sư Dữ liệu lớn & Kiến trúc sư Dữ liệu (Data Engineer / Data Architect)',
-        'Chuyên viên An ninh mạng & Kiểm thử xâm nhập (Cybersecurity / Pentester)',
-        'Kỹ sư Điện toán đám mây & DevOps (DevOps / Cloud Architect)'
-      ],
+      directlyRelatedJobs: jobsByBranch,
       employers: [
         'Tập đoàn công nghệ hàng đầu (FPT, Viettel, VNPT, VNG, CMC, MoMo)',
         'Trung tâm R&D quốc tế tại Việt Nam (Samsung, LG, Grab, Bosch, Shopee)',
@@ -542,13 +728,78 @@ export function resolveAuditedCareerProspects(
         'Công ty xuất khẩu phần mềm thị trường Mỹ, Nhật Bản, Châu Âu',
         'Startups công nghệ đổi mới sáng tạo & Viện nghiên cứu AI'
       ],
-      keySkills: [
-        'Cấu trúc dữ liệu & Thuật toán tối ưu',
-        'Ngôn ngữ lập trình cốt lõi (Python, Java, C++, TypeScript, Go)',
-        'Thiết kế kiến trúc hệ thống phân tán & Microservices',
-        'Khung làm việc AI/ML (PyTorch, TensorFlow, LLM Fine-tuning)'
+      keySkills: skillsByBranch,
+      prospectSummary: `Kỹ sư ${majorName} tại ${schoolLabel} được săn đón hàng đầu nhờ nền tảng ${isAi ? 'mô hình học máy & AI tạo sinh' : isData ? 'toán thống kê & khai phá dữ liệu lớn' : isSoftEng ? 'quy trình kỹ nghệ phần mềm & kiến trúc ứng dụng' : isCS ? 'thuật toán lõi & tính toán hệ thống' : 'hạ tầng CNTT, điện toán đám mây và chuyển đổi số'}. Mức thu nhập khởi điểm thuộc nhóm cao nhất thị trường và rộng mở cơ hội làm việc toàn cầu.`
+    };
+  }
+
+  // 10A. KỸ THUẬT Ô TÔ & XE ĐIỆN (Automotive & EV Engineering)
+  if (norm.includes('o to')) {
+    return {
+      sectorTitle: 'Kỹ thuật Ô tô, Xe điện (EV) & Hệ thống Truyền động Thông minh',
+      salaryRange: {
+        fresher: '12 – 19 triệu/tháng',
+        midLevel: '22 – 42 triệu/tháng',
+        senior: '45 – 95+ triệu/tháng'
+      },
+      directlyRelatedJobs: [
+        'Kỹ sư Thiết kế hệ truyền động, Khung gầm & Pin xe điện (EV Powertrain / BMS)',
+        'Kỹ sư Điện – Điện tử Ô tô, Lập trình ECU và Hệ thống hỗ trợ lái ADAS',
+        'Kỹ sư Chẩn đoán kỹ thuật cao & Cố vấn Dịch vụ tại Trung tâm 3S chính hãng',
+        'Kỹ sư Quản lý Dây chuyền lắp ráp, Sơn/Hàn Robot & Kiểm định chất lượng QA/QC Ô tô',
+        'Chuyên viên Đăng kiểm phương tiện cơ giới & Giám định bảo hiểm kỹ thuật ô tô'
       ],
-      prospectSummary: `Kỹ sư ${majorName} tại ${schoolLabel} được săn đón hàng đầu nhờ tư duy thuật toán vững vàng và khả năng triển khai công nghệ mới. Xu hướng bùng nổ của AI tạo sinh, điện toán đám mây và an ninh mạng mang lại mức lương khởi điểm cao nhất thị trường và cơ hội làm việc quốc tế.`
+      employers: [
+        'Tổ hợp sản xuất & R&D Ô tô – Xe điện (VinFast, THACO Auto, Toyota, Hyundai Thành Công, Ford)',
+        'Tập đoàn Công nghệ Phụ trợ Ô tô toàn cầu (Bosch Việt Nam, Denso, ZF, Continental)',
+        'Hệ thống Đại lý 3S chính hãng (Mercedes-Benz, BMW, Lexus, Honda, Kia, Mazda)',
+        'Các Trung tâm Đăng kiểm & Viện Nghiên cứu Cơ khí Động lực',
+        'Doanh nghiệp Công nghệ Vận tải Thông minh & Hạ tầng trạm sạc xe điện'
+      ],
+      keySkills: [
+        'Thiết kế CAD/CAE ô tô (CATIA, SolidWorks, NX, ANSYS)',
+        'Mạng giao tiếp CAN Bus, Chẩn đoán ECU & Hệ thống điện áp cao trên EV',
+        'Cơ học ô tô, Động lực học truyền động & Công nghệ chẩn đoán lỗi',
+        'Tiêu chuẩn an toàn chức năng ô tô (ISO 26262) & Quản trị xưởng 5S'
+      ],
+      prospectSummary: `Sinh viên ngành ${majorName} tại ${schoolLabel} được trang bị cả cơ khí động lực truyền thống lẫn công nghệ xe điện (EV) và hệ thống điều khiển điện tử ADAS. Sự mở rộng của các nhà máy ô tô nội địa và trung tâm R&D của Bosch/VinFast mang lại việc làm kỹ sư dồi dào từ khâu thiết kế đến dịch vụ hậu mãi 3S.`
+    };
+  }
+
+  // 10B. KỸ THUẬT ĐIỆN & NĂNG LƯỢNG TÁI TẠO (Electrical & Power Systems)
+  if (
+    (norm.includes('ky thuat dien') || norm.includes('he thong dien') || norm.includes('nang luong tai tao')) &&
+    !norm.includes('dien tu') &&
+    !norm.includes('co dien tu')
+  ) {
+    return {
+      sectorTitle: 'Hệ thống Điện Công nghiệp, M&E & Năng lượng Tái tạo',
+      salaryRange: {
+        fresher: '12 – 19 triệu/tháng',
+        midLevel: '22 – 42 triệu/tháng',
+        senior: '45 – 95+ triệu/tháng'
+      },
+      directlyRelatedJobs: [
+        'Kỹ sư Vận hành, Bảo dưỡng Nhà máy điện & Trạm biến áp 110kV–500kV',
+        'Kỹ sư Thiết kế & Thi công Hệ thống Cơ điện công trình (M&E / HVAC)',
+        'Kỹ sư Phát triển Dự án Điện gió ngoài khơi, Điện mặt trời & Tích trữ BESS',
+        'Kỹ sư Điều độ Hệ thống điện, Rơ-le bảo vệ & Lưới điện thông minh (Smart Grid)',
+        'Kỹ sư Tủ bảng điện công nghiệp, Biến tần & Kiểm toán tiết kiệm năng lượng'
+      ],
+      employers: [
+        'Tập đoàn Điện lực Việt Nam (EVN), Tổng công ty Truyền tải Điện Quốc gia (EVNNPT) & các PC tỉnh',
+        'Tập đoàn Năng lượng Đa quốc gia (Schneider Electric, ABB, Siemens Energy, GE Vernova)',
+        'Nhà thầu Cơ điện hàng đầu & Chủ đầu tư Năng lượng sạch (REE, Trung Nam, BIM Energy, PC1)',
+        'Các Khu công nghiệp FDI & Tổ hợp nhà máy lớn cần đội ngũ kỹ sư tiện ích (Facility/Utility)',
+        'Tập đoàn Dầu khí Việt Nam (PVN) và Ban Quản lý Dự án Hạ tầng Điện lực'
+      ],
+      keySkills: [
+        'Thiết kế & Tính toán lưới điện trên ETAP, PSS/E, AutoCAD Electrical, Revit MEP',
+        'Bảo vệ rơ-le, Hệ thống SCADA trạm biến áp & Tủ đóng cắt trung/hạ thế',
+        'Quy chuẩn an toàn điện quốc gia (QCVN QTĐ) & Tiêu chuẩn IEC',
+        'Tích hợp nguồn năng lượng tái tạo và quản lý dự án EPC điện lực'
+      ],
+      prospectSummary: `Kỹ sư ${majorName} tốt nghiệp tại ${schoolLabel} đóng vai trò thiết yếu trong Quy hoạch điện VIII và cam kết Net Zero 2050 của Việt Nam. Nhu cầu nâng cấp lưới truyền tải 500kV, mở rộng nhà máy FDI và phát triển điện gió/mặt trời đảm bảo tỷ lệ việc làm rất cao với thu nhập tăng đều theo thâm niên.`
     };
   }
 
@@ -603,7 +854,152 @@ export function resolveAuditedCareerProspects(
     };
   }
 
-  // 11. NHÓM KINH TẾ, THƯƠNG MẠI, TÀI CHÍNH, LOGISTICS & MARKETING
+  // 11-PRE. LUẬT HỌC, LUẬT KINH TẾ & PHÁP CHẾ (Đặt TRƯỚC Kinh tế để "Luật kinh tế" không bị match nhầm bởi "kinh te")
+  if (
+    (norm.includes('luat') || norm.includes('phap che') || norm.includes('tu phap') || norm.includes('so huu tri tue')) &&
+    !norm.includes('giao duc phap luat')
+  ) {
+    return {
+      sectorTitle: norm.includes('kinh te')
+        ? 'Luật Kinh tế, Pháp chế Thương mại & Trọng tài Quốc tế'
+        : 'Hệ thống Tư pháp, Pháp lý Doanh nghiệp & Tranh tụng Quốc tế',
+      salaryRange: {
+        fresher: '10 – 18 triệu/tháng (trợ lý luật sư / pháp chế tập sự)',
+        midLevel: '24 – 48 triệu/tháng',
+        senior: '55 – 150+ triệu/tháng (Luật sư thành danh / Giám đốc Pháp chế)'
+      },
+      directlyRelatedJobs: norm.includes('kinh te')
+        ? [
+            'Chuyên viên Pháp chế Doanh nghiệp (In-house Corporate & M&A Counsel)',
+            'Luật sư Tư vấn Hợp đồng Thương mại, Đầu tư FDI & Sở hữu trí tuệ',
+            'Trọng tài viên / Thư ký Trọng tài thương mại giải quyết tranh chấp kinh doanh',
+            'Chuyên viên Tuân thủ Pháp lý Ngân hàng – Tài chính – Chứng khoán (Compliance)',
+            'Chuyên gia Tư vấn Pháp luật Thuế, Hải quan và Phòng vệ thương mại quốc tế'
+          ]
+        : [
+            'Luật sư tranh tụng dân sự / hình sự / thương mại quốc tế',
+            'Chuyên viên Pháp chế doanh nghiệp (In-house Legal Counsel)',
+            'Thẩm phán, Kiểm sát viên tại hệ thống Tòa án & Viện kiểm sát nhân dân',
+            'Công chứng viên, Thừa phát lại, Trọng tài viên thương mại quốc tế',
+            'Chuyên gia tư vấn tuân thủ pháp lý M&A & Bảo hộ sở hữu trí tuệ'
+          ],
+      employers: [
+        'Các hãng luật danh tiếng trong nước và quốc tế (Baker McKenzie, YKVN, VILAF, LNT)',
+        'Bộ phận Pháp chế của tập đoàn kinh tế, ngân hàng thương mại, công ty đa quốc gia',
+        'Các cơ quan tư pháp nhà nước: Tòa án nhân dân, Viện kiểm sát nhân dân, Bộ Tư pháp',
+        'Trung tâm Trọng tài Quốc tế Việt Nam (VIAC) & Sở Kế hoạch – Đầu tư',
+        'Văn phòng công chứng, Cục Sở hữu trí tuệ, hãng kiểm toán – tư vấn thuế Big 4'
+      ],
+      keySkills: [
+        'Tư duy lập luận pháp lý & Phân tích rủi ro hợp đồng kinh tế',
+        'Soạn thảo & Rà soát hợp đồng thương mại song ngữ (Việt – Anh)',
+        'Kỹ năng tranh tụng trước tòa án và hội đồng trọng tài',
+        'Cập nhật văn bản quy phạm pháp luật mới (Luật Doanh nghiệp, Đầu tư, Đất đai)'
+      ],
+      prospectSummary: `Cử nhân ngành ${majorName} tại ${schoolLabel} sở hữu tư duy pháp lý chuẩn xác và bản lĩnh tranh biện vững vàng. Làn sóng đầu tư nước ngoài, giao dịch M&A và hội nhập kinh tế quốc tế khiến chuyên viên pháp chế doanh nghiệp và luật sư thương mại trở thành vị trí chiến lược được săn đón.`
+    };
+  }
+
+  // 11A. LOGISTICS & QUẢN LÝ CHUỖI CUNG ỨNG
+  if (norm.includes('logistics') || norm.includes('chuoi cung ung') || norm.includes('xuat nhap khau')) {
+    return {
+      sectorTitle: 'Logistics Quốc tế, Vận tải Đa phương thức & Chuỗi Cung ứng Toàn cầu',
+      salaryRange: {
+        fresher: '11 – 18 triệu/tháng',
+        midLevel: '22 – 42 triệu/tháng',
+        senior: '48 – 110+ triệu/tháng (Supply Chain Director)'
+      },
+      directlyRelatedJobs: [
+        'Chuyên viên Chứng từ Xuất nhập khẩu & Khai báo Hải quan điện tử (Docs/CUS)',
+        'Chuyên viên Điều phối Vận tải Biển / Hàng không & Giao nhận 3PL (Freight Forwarder)',
+        'Chuyên viên Hoạch định Cung – Cầu & Tồn kho (Demand / Supply Planner)',
+        'Chuyên viên Thu mua Chiến lược & Quản trị Nhà cung cấp (Strategic Sourcing)',
+        'Quản lý Vận hành Kho thông minh & Trung tâm Phân phối Thương mại điện tử'
+      ],
+      employers: [
+        'Hãng tàu & Tập đoàn Logistics toàn cầu (Maersk, DHL, Kuehne+Nagel, DB Schenker, Nippon Express)',
+        'Doanh nghiệp Khai thác Cảng biển lớn (Tân Cảng Sài Gòn, Gemadept, Viconship, Cảng Hải Phòng)',
+        'Tập đoàn Sản xuất Đa quốc gia (Samsung, Intel, Foxconn, Nike, Adidas, Unilever)',
+        'Trung tâm Fulfillment Thương mại điện tử (Shopee Express, Lazada Logistics, Giao Hàng Nhanh)',
+        'Hệ thống Siêu thị Bán lẻ & Xuất khẩu Nông sản, Thủy sản, Dệt may'
+      ],
+      keySkills: [
+        'Nghiệp vụ Incoterms 2020, Vận đơn (B/L, AWB), L/C & Thủ tục Hải quan VNACCS',
+        'Phần mềm ERP / WMS / SAP MM-SD & Phân tích tối ưu chi phí vận tải',
+        'Tiếng Anh thương mại – giao nhận quốc tế (hoặc Tiếng Trung/Nhật làm việc với nhà máy)',
+        'Kỹ năng đàm phán cước vận tải và xử lý sự cố chuỗi cung ứng kịp thời'
+      ],
+      prospectSummary: `Tốt nghiệp ngành ${majorName} tại ${schoolLabel}, sinh viên bước thẳng vào trục xương sống của nền kinh tế xuất khẩu Việt Nam. Sự bùng nổ của thương mại điện tử xuyên biên giới, cảng nước sâu Lạch Huyện – Cái Mép và dịch chuyển sản xuất toàn cầu đảm bảo nhu cầu nhân lực Logistics tăng trưởng liên tục.`
+    };
+  }
+
+  // 11B. MARKETING & TRUYỀN THÔNG SỐ
+  if (norm.includes('marketing') || norm.includes('tiep thi')) {
+    return {
+      sectorTitle: 'Chiến lược Thương hiệu, Digital Marketing & Tăng trưởng Đa kênh',
+      salaryRange: {
+        fresher: '10 – 17 triệu/tháng',
+        midLevel: '20 – 45 triệu/tháng',
+        senior: '48 – 120+ triệu/tháng (Brand / Growth Marketing Director)'
+      },
+      directlyRelatedJobs: [
+        'Chuyên viên Quản trị Thương hiệu (Brand Executive / Assistant Brand Manager)',
+        'Chuyên viên Digital & Performance Marketing (Facebook/Google/TikTok Ads, SEO)',
+        'Chuyên viên Chiến lược Nội dung & Sáng tạo Đa nền tảng (Content / Social Lead)',
+        'Chuyên viên Nghiên cứu Thị trường & Phân tích Hành vi Khách hàng (Consumer Insights)',
+        'Quản lý Kênh Thương mại Điện tử & Trade Marketing (E-commerce / Retail Activation)'
+      ],
+      employers: [
+        'Tập đoàn FMCG & Bán lẻ hàng đầu (Unilever, P&G, Nestlé, Masan Consumer, Suntory PepsiCo)',
+        'Hệ thống Global Agency Sáng tạo & Truyền thông (Ogilvy, Dentsu, Publicis, GroupM, MullenLowe)',
+        'Nền tảng Công nghệ, Ngân hàng số & Ví điện tử (Shopee, TikTok, MoMo, VNPAY, Techcombank)',
+        'Tổ hợp Khảo sát Thị trường Quốc tế (NielsenIQ, Kantar, Ipsos)',
+        'Doanh nghiệp Khởi nghiệp tăng trưởng nhanh (D2C Brands) & Xuất khẩu thương hiệu'
+      ],
+      keySkills: [
+        'Tư duy định vị thương hiệu (STP, 4P/7P) & Lập kế hoạch truyền thông tích hợp (IMC)',
+        'Phân tích dữ liệu chiến dịch (GA4, Meta Ads, CRM, Cohort Analysis, ROI/ROAS)',
+        'Sáng tạo nội dung đa định dạng, Kể chuyện thương hiệu (Storytelling) & AI Content Tools',
+        'Thuyết trình, Quản lý ngân sách chiến dịch và Phối hợp đa agency'
+      ],
+      prospectSummary: `Sinh viên ${majorName} tại ${schoolLabel} kết hợp giữa thấu hiểu tâm lý người tiêu dùng và khả năng đo lường dữ liệu marketing hiện đại. Trong kỷ nguyên kinh tế số và D2C, marketer giỏi dữ liệu và sáng tạo có lộ trình thăng tiến rất nhanh lên vị trí Brand Manager hoặc Head of Growth.`
+    };
+  }
+
+  // 11C. KẾ TOÁN & KIỂM TOÁN DOANH NGHIỆP
+  if (norm.includes('ke toan') || norm.includes('kiem toan')) {
+    return {
+      sectorTitle: 'Kế toán Doanh nghiệp, Kiểm toán Độc lập & Tư vấn Thuế IFRS',
+      salaryRange: {
+        fresher: '10 – 17 triệu/tháng',
+        midLevel: '20 – 45 triệu/tháng (Senior Auditor / Kế toán trưởng SME)',
+        senior: '50 – 130+ triệu/tháng (Audit Manager / CFO / Giám đốc Tài chính)'
+      },
+      directlyRelatedJobs: [
+        'Kiểm toán viên Độc lập (Financial Audit / Risk Advisory) tại Big 4 & hãng kiểm toán',
+        'Kế toán Tổng hợp / Kế toán Thuế lập báo cáo tài chính chuẩn VAS & IFRS',
+        'Chuyên viên Kế toán Quản trị, Kiểm soát chi phí & Ngân sách (FP&A / Cost Controller)',
+        'Chuyên viên Kiểm toán Nội bộ & Đánh giá kiểm soát rủi ro doanh nghiệp',
+        'Chuyên viên Tư vấn Thuế, Giá chuyển nhượng (Transfer Pricing) & Thẩm định tài chính M&A'
+      ],
+      employers: [
+        'Nhóm Hãng Kiểm toán & Tư vấn Toàn cầu Big 4 (PwC, Deloitte, EY, KPMG) cùng Grant Thornton, Mazars, RSM',
+        'Phòng Tài chính – Kế toán tại Tập đoàn niêm yết VN30 & Doanh nghiệp FDI sản xuất/công nghệ',
+        'Hệ thống Ngân hàng Thương mại, Công ty Chứng khoán & Công ty Bảo hiểm',
+        'Các Tập đoàn Đa quốc gia cần đội ngũ chuyển đổi chuẩn mực báo cáo quốc tế IFRS',
+        'Cơ quan Thanh tra Tài chính, Thuế nhà nước & Kho bạc Nhà nước'
+      ],
+      keySkills: [
+        'Chuẩn mực Kế toán Việt Nam (VAS) & Lộ trình Chuẩn mực Quốc tế (IFRS)',
+        'Thành thạo Phần mềm Kế toán/ERP (MISA, SAP FICO, Oracle NetSuite) & Excel nâng cao',
+        'Kiến thức Luật Thuế GTGT, Thuế TNDN, Thuế TNCN & Quyết toán thuế',
+        'Tích lũy chứng chỉ nghề nghiệp giá trị cao (ACCA, CPA Việt Nam, ICAEW, CMA)'
+      ],
+      prospectSummary: `Cử nhân ngành ${majorName} tại ${schoolLabel} là một trong những nghề nghiệp ổn định và có lộ trình chuẩn hóa quốc tế rõ ràng nhất (ACCA, CPA). Khi Việt Nam triển khai áp dụng IFRS cho doanh nghiệp niêm yết và siết minh bạch tài chính, kế – kiểm toán viên am hiểu ERP và chuẩn quốc tế có mức đãi ngộ rất cao.`
+    };
+  }
+
+  // 11. NHÓM KINH TẾ, THƯƠNG MẠI, TÀI CHÍNH & QUẢN TRỊ CHUNG
   if (
     norm.includes('kinh doanh') || 
     norm.includes('thuong mai') || 
@@ -814,7 +1210,45 @@ export function resolveAuditedCareerProspects(
     };
   }
 
-  // 16. NHÓM NÔNG NGHIỆP, THỦY SẢN, THÚ Y & CÔNG NGHỆ THỰC PHẨM
+  // 16A. CÔNG NGHỆ THỰC PHẨM (Tách hoàn toàn khỏi Thú y - không nhắc Bác sĩ Thú y)
+  if (
+    norm.includes('cong nghe thuc pham') ||
+    norm.includes('che bien thuc pham') ||
+    norm.includes('an toan thuc pham') ||
+    norm.includes('dinh duong va khoa hoc thuc pham')
+  ) {
+    return {
+      sectorTitle: 'Công nghệ Chế biến Thực phẩm, Food R&D & Quản lý Chất lượng HACCP/ISO',
+      salaryRange: {
+        fresher: '11 – 18 triệu/tháng',
+        midLevel: '20 – 40 triệu/tháng (Food R&D Lead / QA Manager)',
+        senior: '45 – 95+ triệu/tháng (Giám đốc Sản xuất / Giám đốc R&D Thực phẩm)'
+      },
+      directlyRelatedJobs: [
+        'Kỹ sư Nghiên cứu & Phát triển Sản phẩm Thực phẩm mới (Food R&D / Formulation)',
+        'Chuyên viên Đảm bảo & Kiểm soát Chất lượng Thực phẩm (Food QA/QC)',
+        'Kỹ sư Vận hành Dây chuyền Chế biến, Sấy thăng hoa, Tiết trùng UHT & Đóng gói',
+        'Chuyên gia Đánh giá Cảm quan (Sensory Scientist) & Cải tiến hương vị/dinh dưỡng',
+        'Chuyên viên Đánh giá & Tư vấn Tiêu chuẩn An toàn Thực phẩm quốc tế (HACCP, ISO 22000, FSSC)'
+      ],
+      employers: [
+        'Tập đoàn Thực phẩm – Đồ uống hàng đầu (Vinamilk, Masan Consumer, TH True Milk, Nestlé, Acecook, Ajinomoto)',
+        'Doanh nghiệp Chế biến Nông sản & Thủy sản xuất khẩu lớn (Vĩnh Hoàn, Minh Phú, Lộc Trời, NutiFood)',
+        'Chuỗi Hệ thống Kiểm nghiệm & Chứng nhận Quốc tế (SGS, Intertek, Bureau Veritas, Eurofins)',
+        'Công ty Hương liệu – Phụ gia thực phẩm toàn cầu (Givaudan, Symrise, Kerry)',
+        'Viện Công nghiệp Thực phẩm, Trung tâm Kỹ thuật Tiêu chuẩn Đo lường Chất lượng (QUATEST)'
+      ],
+      keySkills: [
+        'Hóa sinh thực phẩm, Vi sinh vật thực phẩm & Công nghệ bảo quản sau thu hoạch',
+        'Quản trị Hệ thống An toàn Thực phẩm (HACCP, ISO 22000, FSSC 22000, BRC, Halal)',
+        'Thiết kế thí nghiệm phát triển sản phẩm (R&D) & Đánh giá cảm quan thống kê',
+        'Kỹ thuật phân tích thành phần dinh dưỡng, hạn sử dụng (Shelf-life) và bao bì thông minh'
+      ],
+      prospectSummary: `Kỹ sư ${majorName} tốt nghiệp tại ${schoolLabel} làm chủ chuỗi giá trị từ nghiên cứu công thức (Food R&D), công nghệ chế biến sâu đến kiểm soát chất lượng xuất khẩu đạt chuẩn châu Âu/Mỹ. Ngành thực phẩm – đồ uống Việt Nam luôn duy trì sức cầu nhân lực kỹ sư QA/QC và R&D rất lớn bất kể chu kỳ kinh tế.`
+    };
+  }
+
+  // 16. NHÓM NÔNG NGHIỆP, THỦY SẢN & THÚ Y
   if (
     norm.includes('nong nghiep') || 
     norm.includes('thuy san') || 
@@ -856,9 +1290,75 @@ export function resolveAuditedCareerProspects(
     };
   }
 
+  // 16B. NHÓM TOÁN HỌC, TOÁN ỨNG DỤNG & TOÁN TIN (Quantitative & Modeling)
+  if (
+    (norm.includes('toan hoc') || norm.includes('toan ung dung') || norm.includes('toan tin')) &&
+    !norm.includes('su pham')
+  ) {
+    return {
+      sectorTitle: 'Toán học, Toán ứng dụng, Định lượng & Mô hình hóa Dữ liệu',
+      salaryRange: {
+        fresher: '14 – 24 triệu/tháng',
+        midLevel: '28 – 55 triệu/tháng',
+        senior: '55 – 120+ triệu/tháng'
+      },
+      directlyRelatedJobs: [
+        'Chuyên viên phân tích dữ liệu định lượng (Quantitative Analyst)',
+        'Kỹ sư mô hình toán & Tối ưu hóa hệ thống (Mathematical Modeling Engineer)',
+        'Chuyên viên định phí bảo hiểm (Actuary)',
+        'Nhà nghiên cứu toán ứng dụng, Khoa học dữ liệu & Học máy'
+      ],
+      employers: [
+        'Ngân hàng thương mại, Quỹ đầu tư tài chính & Công ty bảo hiểm (Prudential, Manulife, AIA, Bảo Việt)',
+        'Tập đoàn công nghệ, Trung tâm R&D AI & Phân tích dữ liệu lớn (Viettel, FPT, VNG, MoMo)',
+        'Công ty tư vấn chiến lược, Logistics tối ưu hóa & Thương mại điện tử',
+        'Viện Toán học (VAST), Trường Đại học & Tổ chức nghiên cứu quốc tế'
+      ],
+      keySkills: [
+        'Giải tích, Đại số tuyến tính, Xác suất thống kê & Quá trình ngẫu nhiên',
+        'Tối ưu hóa lồi, Mô hình toán tài chính & Định phí bảo hiểm',
+        'Lập trình phân tích định lượng (Python, R, MATLAB, C++, SQL)',
+        'Nền tảng thuật toán học máy và suy diễn thống kê nâng cao'
+      ],
+      prospectSummary: `Cử nhân ngành ${majorName} tại ${schoolLabel} sở hữu nền tảng tư duy logic và định lượng xuất sắc. Đây là ngành lõi cung cấp nhân lực cho phân tích dữ liệu định lượng (Quant), định phí bảo hiểm (Actuary), tối ưu hóa AI và nghiên cứu sau đại học.`
+    };
+  }
+
+  // 17A. SINH HỌC & CÔNG NGHỆ SINH HỌC (Tách hoàn toàn khỏi R&D Materials Scientist)
+  if (norm.includes('sinh hoc') && !norm.includes('su pham')) {
+    return {
+      sectorTitle: 'Sinh học Thực nghiệm, Công nghệ Sinh học Y – Nông & Sinh học Phân tử',
+      salaryRange: {
+        fresher: '11 – 18 triệu/tháng (học bổng Thạc sĩ/Tiến sĩ nước ngoài: $1.200 – $2.400/tháng)',
+        midLevel: '20 – 42 triệu/tháng (Lab Specialist / Clinical Research)',
+        senior: '45 – 95+ triệu/tháng (Principal Investigator / Lab Director)'
+      },
+      directlyRelatedJobs: [
+        'Chuyên viên Phòng thí nghiệm Sinh học phân tử, Xét nghiệm Di truyền (PCR, Giải trình tự Gen NGS)',
+        'Chuyên viên Nghiên cứu Công nghệ Sinh học Y dược, Vaccine, Tế bào gốc & Sinh phẩm',
+        'Chuyên viên Công nghệ Vi sinh, Lên men công nghiệp & Chế phẩm sinh học nông nghiệp',
+        'Chuyên viên Theo dõi Thử nghiệm Lâm sàng (CRA – Clinical Research Associate)',
+        'Chuyên viên Tin sinh học (Bioinformatics), Bảo tồn đa dạng sinh học & Đánh giá sinh thái'
+      ],
+      employers: [
+        'Hệ thống Viện Công nghệ Sinh học (VAST), Viện Pasteur TP.HCM / Nha Trang, Viện Vệ sinh Dịch tễ TW',
+        'Trung tâm Xét nghiệm Di truyền & Y học chính xác (Gene Solutions, Gentis, Medlatec, Diag)',
+        'Doanh nghiệp Công nghệ Sinh học – Vaccine & Thủy sản sạch (Nanogen, Vabiotech, Navetco, Việt Úc)',
+        'Bệnh viện Đa khoa Quốc tế có Trung tâm Hỗ trợ sinh sản IVF & Tế bào gốc (Vinmec, Tâm Anh, Từ Dũ)',
+        'Tổ chức Nghiên cứu Lâm sàng Đa quốc gia (IQVIA, Parexel) & Đại học Nghiên cứu Quốc tế'
+      ],
+      keySkills: [
+        'Kỹ thuật Sinh học phân tử (DNA/RNA Extraction, Real-time PCR, ELISA, Western Blot)',
+        'Kỹ thuật nuôi cấy mô tế bào, Vi sinh vô trùng & Vận hành quy trình an toàn sinh học (BSL)',
+        'Phân tích dữ liệu sinh học bằng R / Python và Thiết kế thí nghiệm thống kê',
+        'Đọc viết bài báo khoa học tiếng Anh chuẩn Scopus/ISI để săn học bổng hoặc làm R&D'
+      ],
+      prospectSummary: `Cử nhân ngành ${majorName} tại ${schoolLabel} nắm vững nền tảng di truyền phân tử, vi sinh và công nghệ tế bào. Sự phát triển mạnh của y học chính xác (xét nghiệm gen, vaccine mRNA, tế bào gốc) và nông nghiệp công nghệ sinh học mở ra cơ hội việc làm tại phòng lab doanh nghiệp lẫn học bổng Thạc sĩ/Tiến sĩ quốc tế.`
+    };
+  }
+
   // 17. NHÓM KHOA HỌC TỰ NHIÊN, VẬT LIỆU, MÔI TRƯỜNG & HÀN LÂM
   if (
-    norm.includes('toan hoc') || 
     norm.includes('vat ly') || 
     norm.includes('hoa hoc') || 
     norm.includes('sinh hoc') || 

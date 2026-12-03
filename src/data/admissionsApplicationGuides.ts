@@ -11,6 +11,7 @@ export const POLICE_INSTITUTION_CODES = new Set([
   'HCN',
   'PCH',
   'PCS',
+  'AIS',
 ]);
 
 export interface PoliceScreeningRound {
@@ -161,7 +162,7 @@ export const POLICE_MAJOR_SCREENING_GUIDES: PoliceMajorScreeningGuide[] = [
     id: 'PCCC_CNCH',
     majorGroupTitle: 'Phòng cháy chữa cháy & Cứu nạn, cứu hộ (PCCC & CNCH)',
     schoolCodes: ['PCH', 'PCS'],
-    schoolNames: ['Trường Đại học PCCC — Cơ sở Phía Bắc (Hà Nội)', 'Trường Đại học PCCC — Cơ sở Phía Nam (TP.HCM)'],
+    schoolNames: ['Trường Đại học PCCC — Cơ sở Phía Bắc (Hà Nội)', 'Trường Đại học PCCC — Cơ sở Phía Nam (Đồng Nai)'],
     examCombinations: ['A00', 'A01', 'D01', 'D07'],
     bcaExamCodes: 'CA1 (Vật lý), CA2 (Hóa học)',
     majorSpecificNote:
@@ -206,8 +207,8 @@ export const POLICE_MAJOR_SCREENING_GUIDES: PoliceMajorScreeningGuide[] = [
   {
     id: 'NGON_NGU_CAND',
     majorGroupTitle: 'Ngôn ngữ Anh / Ngôn ngữ Trung Quốc (CAND)',
-    schoolCodes: ['ANH'],
-    schoolNames: ['Học viện An ninh nhân dân / Học viện Quốc tế (Bộ Công an)'],
+    schoolCodes: ['ANH', 'AIS'],
+    schoolNames: ['Học viện An ninh nhân dân', 'Học viện Quốc tế (Bộ Công an · Mã B06 / AIS)'],
     examCombinations: ['A01', 'D01', 'D04'],
     bcaExamCodes: 'CA1 (Vật lý), CA2 (Hóa học), CA3 (Sinh học), CA4 (Địa lý)',
     majorSpecificNote:
@@ -316,13 +317,20 @@ export function getPoliceScreeningGuidesFor(
   return POLICE_MAJOR_SCREENING_GUIDES;
 }
 
+export const ACTIVE_ADMISSIONS_YEAR =
+  new Date().getMonth() >= 7 ? new Date().getFullYear() + 1 : new Date().getFullYear();
+
 const MILITARY_BRANCH_HINTS =
-  /quan su|luc quan|bien phong|phong khong|khong quan|hai quan|tang thiet giap|phao binh|cong binh|thong tin si quan|dac cong|hoa hoc|hau can quan|quan y|ky thuat quan su|khoa hoc quan su|chinh tri si quan|tinh bao/;
+  /\b(quan su|luc quan|bien phong|phong khong|khong quan|hai quan|tang thiet giap|phao binh|cong binh|thong tin si quan|si quan|dac cong|phong hoa|hau can quan|quan y|ky thuat quan su|khoa hoc quan su|chinh tri si quan|tinh bao quoc phong)\b/;
 
 function detectSectorTag(school: Institution): string {
   const nameF = foldText(school.official_name);
   if (POLICE_INSTITUTION_CODES.has(school.code)) return 'Công an nhân dân';
-  if (school.primary_sector === 'CONG_AN_QUAN_DOI' || MILITARY_BRANCH_HINTS.test(nameF)) {
+  const isVnuCivilianCampus = /^Q[A-Z]{2}$/.test(school.code) && school.primary_sector !== 'CONG_AN_QUAN_DOI';
+  if (
+    school.primary_sector === 'CONG_AN_QUAN_DOI' ||
+    (!isVnuCivilianCampus && MILITARY_BRANCH_HINTS.test(nameF))
+  ) {
     return 'Trường Quân đội (Sơ tuyển)';
   }
   if (school.primary_sector === 'KIEN_TRUC_NGHE_THUAT_TDTT') return 'Kiến trúc / Nghệ thuật / TDTT (Năng khiếu)';
@@ -362,7 +370,9 @@ export function buildSchoolApplicationGuide(
   const usesDirectAdmission = /tuyen thang|xet tuyen thang|giai quoc gia|hoc sinh gioi/.test(methodsJoined);
 
   const portalTypeLabel =
-    school.url_type === 'SCHEME_DIRECT' ? 'Đề án tuyển sinh 2026 chính thức' : 'Cổng tuyển sinh chính thức của trường';
+    school.url_type === 'SCHEME_DIRECT'
+      ? `Đề án tuyển sinh ${ACTIVE_ADMISSIONS_YEAR} chính thức`
+      : 'Cổng tuyển sinh chính thức của trường';
 
   const steps: SchoolApplicationStep[] = [];
 
@@ -402,9 +412,9 @@ export function buildSchoolApplicationGuide(
   } else {
     steps.push({
       order: 1,
-      title: 'Bước 1 · Kiểm tra đề án, mã ngành & tổ hợp môn 2026 tại cổng trường',
+      title: `Bước 1 · Kiểm tra đề án, mã ngành & tổ hợp môn ${ACTIVE_ADMISSIONS_YEAR} tại cổng trường`,
       channel: school.official_scheme_or_cutoff_url,
-      details: `Đối chiếu chính xác mã ngành, tổ hợp xét tuyển và ngưỡng đảm bảo chất lượng đầu vào 2026 của ${school.official_name} (${schoolRecords.length} bản ghi phương thức đã đối soát).`,
+      details: `Đối chiếu chính xác mã ngành, tổ hợp xét tuyển và ngưỡng đảm bảo chất lượng đầu vào ${ACTIVE_ADMISSIONS_YEAR} của ${school.official_name} (${schoolRecords.length} bản ghi phương thức đã đối soát).`,
     });
   }
 
@@ -439,7 +449,7 @@ export function buildSchoolApplicationGuide(
   const requiredDocuments: string[] = [
     'CCCD gắn chip & Tài khoản đăng ký xét tuyển Bộ GD&ĐT',
     'Học bạ THPT đủ 6 học kỳ (bản gốc đối chiếu + bản sao chứng thực)',
-    'Giấy chứng nhận kết quả thi THPT 2026 & Giấy chứng nhận tốt nghiệp tạm thời',
+    `Giấy chứng nhận kết quả thi THPT ${ACTIVE_ADMISSIONS_YEAR} & Giấy chứng nhận tốt nghiệp tạm thời`,
   ];
   if (usesSeparateExam) {
     requiredDocuments.push('Phiếu báo điểm / Chứng nhận kết quả thi ĐGNL / ĐGTD (HSA, V-ACT, TSA, V-SAT, SPT...)');
@@ -451,7 +461,7 @@ export function buildSchoolApplicationGuide(
     requiredDocuments.push('Bộ hồ sơ sơ tuyển Quân sự do Ban CHQS địa phương cấp + Phiếu khám sức khỏe quân sự');
   }
   if (isAptitude) {
-    requiredDocuments.push('Giấy báo dự thi & Phiếu điểm thi môn Năng khiếu 2026');
+    requiredDocuments.push(`Giấy báo dự thi & Phiếu điểm thi môn Năng khiếu ${ACTIVE_ADMISSIONS_YEAR}`);
   }
   requiredDocuments.push('Giấy xác nhận đối tượng ưu tiên (Hộ nghèo, Con thương binh, DTTS...) nếu có');
 
@@ -469,7 +479,7 @@ export function buildSchoolApplicationGuide(
     );
   }
   if (school.cutoff_2026_summary) {
-    importantNotes.push(`Tham chiếu 2026: ${school.cutoff_2026_summary}`);
+    importantNotes.push(`Điểm chuẩn tham chiếu 2026: ${school.cutoff_2026_summary}`);
   }
 
   return {

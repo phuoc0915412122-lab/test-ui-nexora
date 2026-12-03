@@ -132,10 +132,10 @@ export const PerMajorSemesterTuitionTable: React.FC<PerMajorTuitionTableProps> =
                   <td className="py-2.5 px-3 align-top">
                     <div className="font-semibold text-white">{row.majorName}</div>
                     <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                      <span className="px-1.5 py-0.5 rounded bg-[#1b1e2e] border border-[#2d3147] text-[10px] font-mono text-slate-300">
+                      <span className="px-1.5 py-0.5 rounded bg-[#1b1e2e] border border-[#2d3147] text-[11px] font-mono text-slate-300">
                         {row.majorCode}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30 text-[10px] text-indigo-300">
+                      <span className="px-1.5 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/30 text-[11px] text-indigo-300">
                         {row.programTrack}
                       </span>
                     </div>
@@ -150,7 +150,7 @@ export const PerMajorSemesterTuitionTable: React.FC<PerMajorTuitionTableProps> =
                     >
                       {row.semesterEstimate}
                     </span>
-                    <div className="text-[10px] text-slate-400 mt-1">{row.billingCycle}</div>
+                    <div className="text-[11px] text-slate-400 mt-1">{row.billingCycle}</div>
                   </td>
                   <td className="py-2.5 px-3 align-top whitespace-nowrap font-mono text-slate-200">
                     {row.annualMln === 0 ? '0 đ/năm' : `~${row.annualMln} triệu/năm`}
@@ -249,15 +249,15 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-[10px] font-mono font-bold text-indigo-300">
+              <span className="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-mono font-bold text-indigo-300">
                 {code}
               </span>
               {profile.isFlagshipVerified ? (
-                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-semibold text-emerald-300 flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-emerald-300 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Hồ sơ đời sống & Kênh YouTube chính thức
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-[10px] font-semibold text-sky-300">
+                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-[11px] font-semibold text-sky-300">
                   Hồ sơ theo khối đào tạo & Tìm kiếm trực tiếp
                 </span>
               )}
@@ -328,7 +328,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                 Kết quả tra cứu trực tiếp từ trang chính thức & YouTube ({researchResult.institutionName || code})
               </div>
               {researchResult.checkedAt && (
-                <span className="text-[10px] font-mono text-emerald-400/80">
+                <span className="text-[11px] font-mono text-emerald-400/80">
                   Cập nhật: {new Date(researchResult.checkedAt).toLocaleString('vi-VN')}
                 </span>
               )}
@@ -344,14 +344,14 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                     <div key={idx} className="p-3 rounded-lg bg-[#141923] border border-[#283142] space-y-1">
                       {item.title && <div className="text-xs font-bold text-white">{item.title}</div>}
                       <p className="text-xs text-slate-200 leading-relaxed">{item.detail}</p>
-                      <blockquote className="text-[10px] italic text-slate-400 border-l-2 border-emerald-500/50 pl-2">
+                      <blockquote className="text-[11px] italic text-slate-400 border-l-2 border-emerald-500/50 pl-2">
                         "{item.evidenceQuote}"
                       </blockquote>
                       <a
                         href={item.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline"
                       >
                         Nguồn chính thức <ExternalLink className="w-2.5 h-2.5" />
                       </a>
@@ -371,14 +371,14 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                     <div key={idx} className="p-3 rounded-lg bg-[#19161b] border border-amber-500/25 space-y-1">
                       {item.title && <div className="text-xs font-bold text-amber-200">{item.title}</div>}
                       <p className="text-xs text-slate-200 leading-relaxed">{item.detail}</p>
-                      <blockquote className="text-[10px] italic text-slate-400 border-l-2 border-amber-500/50 pl-2">
+                      <blockquote className="text-[11px] italic text-slate-400 border-l-2 border-amber-500/50 pl-2">
                         "{item.evidenceQuote}"
                       </blockquote>
                       <a
                         href={item.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline"
                       >
                         Nguồn chính thức <ExternalLink className="w-2.5 h-2.5" />
                       </a>
@@ -406,7 +406,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                         href={row.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] text-sky-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:underline"
                       >
                         Xem thông báo học phí gốc <ExternalLink className="w-2.5 h-2.5" />
                       </a>
@@ -434,7 +434,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                         <span className="text-xs font-bold text-white line-clamp-2">{vid.title}</span>
                         <Youtube className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                       </div>
-                      <div className="text-[10px] text-rose-300 font-medium">{vid.channelName}</div>
+                      <div className="text-[11px] text-rose-300 font-medium">{vid.channelName}</div>
                       {vid.summary && <p className="text-[11px] text-slate-300 line-clamp-2">{vid.summary}</p>}
                     </a>
                   ))}
@@ -458,7 +458,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-white">{item.title}</span>
                   {item.tag && (
-                    <span className="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-[10px] text-sky-300">
+                    <span className="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/25 text-[11px] text-sky-300">
                       {item.tag}
                     </span>
                   )}
@@ -483,7 +483,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-amber-200">{item.title}</span>
                   {item.tag && (
-                    <span className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[10px] text-amber-300">
+                    <span className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-300">
                       {item.tag}
                     </span>
                   )}
@@ -544,7 +544,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<SchoolCampusLifeAndTuitionT
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-white">{link.title}</span>
                 </div>
-                <div className="text-[10px] font-medium text-rose-300">{link.channelOrQuery}</div>
+                <div className="text-[11px] font-medium text-rose-300">{link.channelOrQuery}</div>
                 <p className="text-[11px] text-slate-300 leading-relaxed">{link.summary}</p>
               </div>
               <ExternalLink className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />

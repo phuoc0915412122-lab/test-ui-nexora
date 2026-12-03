@@ -1,5 +1,17 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import { useTheme } from '../context/ThemeContext';
 import type { RiasecCode } from '../services/assessment/recommendationEngine';
+
+// Light-mode WCAG AA (>= 4.5:1 on #FFFEFB / #F7F2E8) vertex accents
+const LIGHT_AXIS_ACCENT_HEX: Record<RiasecCode, string> = {
+  R: '#B45309',
+  I: '#0369A1',
+  A: '#6D28D9',
+  S: '#15803D',
+  E: '#92400E',
+  C: '#0E7490',
+};
 
 /**
  * Thứ tự chuẩn John Holland RIASEC Calculus (theo chiều kim đồng hồ quanh lục giác):
@@ -140,9 +152,57 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
   subtitle,
   className = '',
 }) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const prefersReducedMotion = useReducedMotion();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [draggingCode, setDraggingCode] = useState<RiasecCode | null>(null);
   const [hoveredCode, setHoveredCode] = useState<RiasecCode | null>(null);
+
+  const svgPalette = useMemo(
+    () =>
+      isLight
+        ? {
+            ringFill: 'rgba(239, 231, 216, 0.78)',
+            ringOuterStroke: '#8C7A64',
+            ringInnerStroke: '#B8A68E',
+            spokeStroke: '#9E8B73',
+            polyGradStart: '#1E3A5F',
+            polyGradEnd: '#9A551C',
+            polyStroke: '#1E3A5F',
+            centerFill: '#FFFEFB',
+            centerStroke: '#8C7A64',
+            centerMetaText: '#5C4F42',
+            centerCodeText: '#15803D',
+            inactiveLabelText: '#2B2118',
+            subLabelText: '#4A3D31',
+            gridNumText: '#5C4F42',
+            dotStroke: '#FFFEFB',
+            inactiveDotFill: '#6B5D4D',
+          }
+        : {
+            ringFill: 'rgba(15, 23, 42, 0.52)',
+            ringOuterStroke: '#334155',
+            ringInnerStroke: '#1E293B',
+            spokeStroke: '#334155',
+            polyGradStart: '#06B6D4',
+            polyGradEnd: '#10B981',
+            polyStroke: '#22D3EE',
+            centerFill: '#090D16',
+            centerStroke: '#1E293B',
+            centerMetaText: '#94A3B8',
+            centerCodeText: '#34D399',
+            inactiveLabelText: '#CBD5E1',
+            subLabelText: '#94A3B8',
+            gridNumText: '#64748B',
+            dotStroke: '#F8FAFC',
+            inactiveDotFill: '#64748B',
+          },
+    [isLight]
+  );
+
+  const getAxisAccent = (code: RiasecCode) =>
+    isLight ? LIGHT_AXIS_ACCENT_HEX[code] : RIASEC_HEXAGON_META[code].accentHex;
 
   const vw = compact ? 360 : 440;
   const vh = compact ? 304 : 386;
@@ -270,8 +330,8 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
         >
           <defs>
             <linearGradient id="riasecCompactPolyFill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#10B981" stopOpacity="0.28" />
+              <stop offset="0%" stopColor={svgPalette.polyGradStart} stopOpacity={isLight ? '0.24' : '0.34'} />
+              <stop offset="100%" stopColor={svgPalette.polyGradEnd} stopOpacity={isLight ? '0.18' : '0.28'} />
             </linearGradient>
           </defs>
 
@@ -285,8 +345,8 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               <polygon
                 key={level}
                 points={ringPts}
-                fill={level === 100 ? 'rgba(15, 23, 42, 0.55)' : 'none'}
-                stroke={level === 100 ? '#334155' : '#1E293B'}
+                fill={level === 100 ? svgPalette.ringFill : 'none'}
+                stroke={level === 100 ? svgPalette.ringOuterStroke : svgPalette.ringInnerStroke}
                 strokeWidth={level === 100 ? 1.25 : 1}
                 strokeDasharray={level === 50 ? '3 3' : undefined}
               />
@@ -301,16 +361,19 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               y1={cy}
               x2={pt.outerX}
               y2={pt.outerY}
-              stroke="#334155"
+              stroke={svgPalette.spokeStroke}
               strokeWidth={1}
             />
           ))}
 
-          {/* Data polygon */}
-          <polygon
+          {/* Spring-morphing data polygon */}
+          <motion.polygon
             points={polygonPoints}
+            initial={false}
+            animate={{ points: polygonPoints }}
+            transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 210, damping: 24 }}
             fill="url(#riasecCompactPolyFill)"
-            stroke="#22D3EE"
+            stroke={svgPalette.polyStroke}
             strokeWidth={2}
             strokeLinejoin="round"
           />
@@ -320,7 +383,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             x={cx}
             y={cy - 3}
             textAnchor="middle"
-            fill="#94A3B8"
+            fill={svgPalette.centerMetaText}
             fontSize="9"
             fontFamily="ui-monospace, monospace"
             fontWeight="700"
@@ -331,7 +394,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             x={cx}
             y={cy + 12}
             textAnchor="middle"
-            fill="#F8FAFC"
+            fill={isLight ? '#1F1A15' : '#F8FAFC'}
             fontSize="14"
             fontFamily="ui-monospace, monospace"
             fontWeight="800"
@@ -345,21 +408,22 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             const anchor =
               Math.abs(pt.ux) < 0.2 ? 'middle' : pt.ux > 0 ? 'start' : 'end';
             const labelOffsetY = pt.uy < -0.5 ? -4 : pt.uy > 0.5 ? 8 : 2;
+            const accent = getAxisAccent(pt.code);
             return (
               <g key={`compact-pt-${pt.code}`}>
                 <circle
                   cx={pt.x}
                   cy={pt.y}
                   r={isTop3 ? 4.5 : 3.2}
-                  fill={isTop3 ? pt.meta.accentHex : '#64748B'}
-                  stroke="#0A0F1B"
+                  fill={isTop3 ? accent : svgPalette.inactiveDotFill}
+                  stroke={svgPalette.dotStroke}
                   strokeWidth={1.5}
                 />
                 <text
                   x={pt.labelX}
                   y={pt.labelY + labelOffsetY}
                   textAnchor={anchor}
-                  fill={isTop3 ? '#F8FAFC' : '#94A3B8'}
+                  fill={isTop3 ? (isLight ? accent : '#F8FAFC') : svgPalette.inactiveLabelText}
                   fontSize="11.5"
                   fontFamily="ui-monospace, monospace"
                   fontWeight={isTop3 ? '800' : '600'}
@@ -370,7 +434,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                   x={pt.labelX}
                   y={pt.labelY + labelOffsetY + 11}
                   textAnchor={anchor}
-                  fill="#94A3B8"
+                  fill={svgPalette.subLabelText}
                   fontSize="8.5"
                   fontFamily="sans-serif"
                 >
@@ -408,8 +472,8 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
           >
             <defs>
               <linearGradient id="riasecInteractiveFill" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#10B981" stopOpacity="0.28" />
+                <stop offset="0%" stopColor={svgPalette.polyGradStart} stopOpacity={isLight ? '0.24' : '0.34'} />
+                <stop offset="100%" stopColor={svgPalette.polyGradEnd} stopOpacity={isLight ? '0.18' : '0.28'} />
               </linearGradient>
             </defs>
 
@@ -423,8 +487,8 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                 <g key={level}>
                   <polygon
                     points={ringPts}
-                    fill={level === 100 ? 'rgba(15, 23, 42, 0.5)' : 'none'}
-                    stroke={level === 100 ? '#334155' : '#1E293B'}
+                    fill={level === 100 ? svgPalette.ringFill : 'none'}
+                    stroke={level === 100 ? svgPalette.ringOuterStroke : svgPalette.ringInnerStroke}
                     strokeWidth={level === 100 ? 1.5 : 1}
                     strokeDasharray={level === 50 ? '4 3' : undefined}
                   />
@@ -432,9 +496,10 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                     <text
                       x={cx + 5}
                       y={cy - r + 4}
-                      fill="#475569"
+                      fill={svgPalette.gridNumText}
                       fontSize="9.5"
                       fontFamily="ui-monospace, monospace"
+                      fontWeight="600"
                     >
                       {level}
                     </text>
@@ -446,6 +511,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             {/* Radial spokes + clickable/draggable spoke hit strips */}
             {axisPoints.map((pt) => {
               const isHighlighted = draggingCode === pt.code || hoveredCode === pt.code;
+              const accent = getAxisAccent(pt.code);
               return (
                 <g key={`axis-${pt.code}`}>
                   <line
@@ -453,9 +519,9 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                     y1={cy}
                     x2={pt.outerX}
                     y2={pt.outerY}
-                    stroke={isHighlighted ? pt.meta.accentHex : '#334155'}
+                    stroke={isHighlighted ? accent : svgPalette.spokeStroke}
                     strokeWidth={isHighlighted ? 2 : 1.1}
-                    strokeOpacity={isHighlighted ? 0.9 : 0.85}
+                    strokeOpacity={isHighlighted ? 0.95 : 0.85}
                   />
                   {interactive && (
                     <line
@@ -478,11 +544,14 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               );
             })}
 
-            {/* Filled data polygon */}
-            <polygon
+            {/* Spring-morphing filled data polygon (1:1 tracking when dragging, spring when clicking/presets) */}
+            <motion.polygon
               points={polygonPoints}
+              initial={false}
+              animate={{ points: polygonPoints }}
+              transition={draggingCode || prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 220, damping: 24 }}
               fill="url(#riasecInteractiveFill)"
-              stroke="#22D3EE"
+              stroke={svgPalette.polyStroke}
               strokeWidth={2.4}
               strokeLinejoin="round"
               style={{ pointerEvents: 'none' }}
@@ -490,12 +559,12 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
 
             {/* Center badge inside hexagon */}
             <g style={{ pointerEvents: 'none' }}>
-              <circle cx={cx} cy={cy} r={24} fill="#090D16" fillOpacity="0.88" stroke="#1E293B" strokeWidth={1.2} />
+              <circle cx={cx} cy={cy} r={24} fill={svgPalette.centerFill} fillOpacity="0.94" stroke={svgPalette.centerStroke} strokeWidth={1.4} />
               <text
                 x={cx}
                 y={cy - 4}
                 textAnchor="middle"
-                fill="#94A3B8"
+                fill={svgPalette.centerMetaText}
                 fontSize="8.5"
                 fontFamily="ui-monospace, monospace"
                 fontWeight="700"
@@ -506,7 +575,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                 x={cx}
                 y={cy + 11}
                 textAnchor="middle"
-                fill="#34D399"
+                fill={svgPalette.centerCodeText}
                 fontSize="13.5"
                 fontFamily="ui-monospace, monospace"
                 fontWeight="800"
@@ -519,6 +588,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             {axisPoints.map((pt) => {
               const isTop3 = top3Set.has(pt.code);
               const isHighlighted = draggingCode === pt.code || hoveredCode === pt.code;
+              const accent = getAxisAccent(pt.code);
               const anchor =
                 Math.abs(pt.ux) < 0.2 ? 'middle' : pt.ux > 0 ? 'start' : 'end';
               const yAdjust = pt.uy < -0.5 ? -8 : pt.uy > 0.5 ? 10 : 2;
@@ -528,7 +598,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                     x={pt.labelX}
                     y={pt.labelY + yAdjust}
                     textAnchor={anchor}
-                    fill={isHighlighted || isTop3 ? pt.meta.accentHex : '#CBD5E1'}
+                    fill={isHighlighted || isTop3 ? accent : svgPalette.inactiveLabelText}
                     fontSize="13.5"
                     fontFamily="ui-monospace, monospace"
                     fontWeight="800"
@@ -539,7 +609,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                     x={pt.labelX}
                     y={pt.labelY + yAdjust + 13}
                     textAnchor={anchor}
-                    fill="#94A3B8"
+                    fill={svgPalette.subLabelText}
                     fontSize="10.5"
                     fontFamily="sans-serif"
                     fontWeight="600"
@@ -555,6 +625,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               const isDragging = draggingCode === pt.code;
               const isHovered = hoveredCode === pt.code;
               const isTop3 = top3Set.has(pt.code);
+              const accent = getAxisAccent(pt.code);
               return (
                 <g
                   key={`handle-${pt.code}`}
@@ -575,20 +646,20 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                   className={interactive ? (isDragging ? 'cursor-grabbing outline-none' : 'cursor-grab outline-none') : ''}
                 >
                   {/* Large touch/pointer hit zone */}
-                  <circle r={18} fill="transparent" />
+                  <circle r={20} fill="transparent" />
                   {/* Active halo */}
                   {(isDragging || isHovered || isTop3) && (
                     <circle
                       r={isDragging ? 13 : 11}
-                      fill={pt.meta.accentHex}
+                      fill={accent}
                       fillOpacity={isDragging ? 0.28 : 0.16}
                     />
                   )}
                   {/* Visible corner handle */}
                   <circle
                     r={isDragging ? 8 : 6.5}
-                    fill={pt.meta.accentHex}
-                    stroke="#F8FAFC"
+                    fill={accent}
+                    stroke={svgPalette.dotStroke}
                     strokeWidth={2}
                   />
                 </g>

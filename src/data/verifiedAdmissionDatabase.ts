@@ -78,7 +78,8 @@ export interface VerifiedProgramAdmission {
 }
 
 /**
- * 219 TỔ HỢP XÉT TUYỂN CHUẨN QUỐC GIA (218 TỔ HỢP TRUYỀN THỐNG + 01 K01 ĐẶC THÙ)
+ * 350 TỔ HỢP XÉT TUYỂN CHÍNH THỨC (345 CHUẨN BỘ GD&ĐT + 5 MÃ BÀI THI RIÊNG CA1–CA4 & Q00)
+ * Đồng bộ GDPT 2018 (X01–X99, Y01–Y11), 23 cặp chuyển đổi GDCD ↔ GDKT&PL, và 43 mã KHTN/KHXH lịch sử 2006.
  */
 export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
   {
@@ -94,6 +95,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "popularRank": 1,
     "majorCount": 480,
     "benchmarkRange": "18.0 - 29.5",
+    "isLegacy2006": false,
     "description": "Tổ hợp truyền thống cho các khối ngành Kỹ thuật, Công nghệ thông tin, Bán dẫn, Khoa học tự nhiên."
   },
   {
@@ -109,6 +111,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "popularRank": 2,
     "majorCount": 460,
     "benchmarkRange": "18.5 - 29.2",
+    "isLegacy2006": false,
     "description": "Tổ hợp vàng cho ngành Công nghệ cao, Robot, Trí tuệ nhân tạo, Vi mạch và Kỹ thuật chuẩn quốc tế."
   },
   {
@@ -124,6 +127,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "popularRank": 15,
     "majorCount": 65,
     "benchmarkRange": "17.0 - 26.5",
+    "isLegacy2006": false,
     "description": "Ứng dụng trong Kỹ thuật Y sinh, Công nghệ Sinh học và Nông nghiệp sinh học."
   },
   {
@@ -138,6 +142,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Khoa học tự nhiên mở rộng",
     "majorCount": 35,
     "benchmarkRange": "17.5 - 25.5",
+    "isLegacy2006": false,
     "description": "Khối quân sự, Công nghệ an ninh và Chiến lược."
   },
   {
@@ -152,6 +157,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Khoa học tự nhiên mở rộng",
     "majorCount": 40,
     "benchmarkRange": "17.0 - 25.0",
+    "isLegacy2006": false,
     "description": "Kỹ thuật Trắc địa, Bản đồ và Viễn thám."
   },
   {
@@ -166,6 +172,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Khoa học tự nhiên mở rộng",
     "majorCount": 25,
     "benchmarkRange": "16.5 - 24.5",
+    "isLegacy2006": false,
     "description": "Khảo cổ học khoa học, Bảo tồn di sản hóa học."
   },
   {
@@ -180,6 +187,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Khoa học tự nhiên mở rộng",
     "majorCount": 30,
     "benchmarkRange": "16.5 - 24.5",
+    "isLegacy2006": false,
     "description": "Địa chất thủy văn, Thổ nhưỡng và Môi trường."
   },
   {
@@ -194,11 +202,12 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Khoa học tự nhiên mở rộng",
     "majorCount": 45,
     "benchmarkRange": "17.0 - 25.5",
+    "isLegacy2006": false,
     "description": "Quy hoạch phát triển kinh tế vùng và Di sản địa chất."
   },
   {
     "code": "A08",
-    "name": "Toán, Lịch sử, Giáo dục công dân",
+    "name": "Toán, Lịch sử, GDKT&PL (GDCD)",
     "subjects": [
       "Toán",
       "Lịch sử",
@@ -213,12 +222,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã A08 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X17",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã A08 tương đương trực tiếp tổ hợp mới X17."
     }
   },
   {
     "code": "A09",
-    "name": "Toán, Địa lý, Giáo dục công dân",
+    "name": "Toán, Địa lý, GDKT&PL (GDCD)",
     "subjects": [
       "Toán",
       "Địa lý",
@@ -233,12 +243,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã A09 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X21",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã A09 tương đương trực tiếp tổ hợp mới X21."
     }
   },
   {
     "code": "A10",
-    "name": "Toán, Vật lý, Giáo dục công dân",
+    "name": "Toán, Vật lý, GDKT&PL (GDCD)",
     "subjects": [
       "Toán",
       "Vật lý",
@@ -253,13 +264,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "equivalentCode": "X12",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã A10 với điểm GDKT&PL hoặc chuyển sang mã mới X12."
+      "equivalentCode": "X05",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã A10 tương đương trực tiếp tổ hợp mới X05."
     }
   },
   {
     "code": "A11",
-    "name": "Toán, Hóa học, Giáo dục công dân",
+    "name": "Toán, Hóa học, GDKT&PL (GDCD)",
     "subjects": [
       "Toán",
       "Hóa học",
@@ -274,1084 +285,9 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "equivalentCode": "X14",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã A11 với điểm GDKT&PL hoặc chuyển sang mã mới X14."
+      "equivalentCode": "X09",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã A11 tương đương trực tiếp tổ hợp mới X09."
     }
-  },
-  {
-    "code": "A16",
-    "name": "Toán, Khoa học tự nhiên, Ngữ văn",
-    "subjects": [
-      "Toán",
-      "KHTN",
-      "Ngữ văn"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên mở rộng",
-    "majorCount": 50,
-    "benchmarkRange": "19.0 - 26.5",
-    "isLegacy2006": true,
-    "description": "Báo chí khoa học, Xuất bản và Quản lý công nghệ. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "B00",
-    "name": "Toán, Hóa học, Sinh học",
-    "subjects": [
-      "Toán",
-      "Hóa học",
-      "Sinh học"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
-    "popularRank": 4,
-    "majorCount": 220,
-    "benchmarkRange": "19.0 - 28.8",
-    "description": "Tổ hợp bắt buộc cho Y đa khoa, Răng Hàm Mặt, Dược học, Thú y và Y tế kỹ thuật."
-  },
-  {
-    "code": "B01",
-    "name": "Toán, Sinh học, Lịch sử",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Lịch sử"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên mở rộng",
-    "majorCount": 20,
-    "benchmarkRange": "16.5 - 23.5",
-    "description": "Lịch sử tự nhiên, Bảo tàng sinh học."
-  },
-  {
-    "code": "B02",
-    "name": "Toán, Sinh học, Địa lý",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Địa lý"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên mở rộng",
-    "majorCount": 35,
-    "benchmarkRange": "17.0 - 24.5",
-    "description": "Lâm nghiệp, Sinh thái cảnh quan và Tài nguyên rừng."
-  },
-  {
-    "code": "B03",
-    "name": "Toán, Sinh học, Ngữ văn",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Ngữ văn"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên mở rộng",
-    "majorCount": 30,
-    "benchmarkRange": "17.5 - 25.0",
-    "description": "Tâm lý học thần kinh, Y xã hội học."
-  },
-  {
-    "code": "B04",
-    "name": "Toán, Sinh học, Giáo dục công dân",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "GDKT&PL (GDCD)"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên mở rộng",
-    "majorCount": 25,
-    "benchmarkRange": "17.0 - 24.0",
-    "isLegacy2006": false,
-    "description": "Đạo đức sinh học, Quản lý y tế công cộng.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "equivalentCode": "B09",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã B04 với điểm GDKT&PL hoặc chuyển sang mã mới B09."
-    }
-  },
-  {
-    "code": "B08",
-    "name": "Toán, Sinh học, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Tiếng Anh"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
-    "popularRank": 18,
-    "majorCount": 95,
-    "benchmarkRange": "19.0 - 27.5",
-    "description": "Phù hợp Công nghệ Sinh học Quốc tế, Kỹ thuật Y sinh và Môi trường."
-  },
-  {
-    "code": "C00",
-    "name": "Ngữ văn, Lịch sử, Địa lý",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "Địa lý"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 8,
-    "majorCount": 310,
-    "benchmarkRange": "19.0 - 29.5",
-    "description": "Tổ hợp truyền thống khối C: Báo chí, Truyền thông đa phương tiện, Văn hóa học, Luật học."
-  },
-  {
-    "code": "C01",
-    "name": "Ngữ văn, Toán, Vật lý",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Vật lý"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 19,
-    "majorCount": 140,
-    "benchmarkRange": "18.0 - 26.5",
-    "description": "Kiến trúc, Quản trị công, Kinh tế xây dựng và Địa lý ứng dụng."
-  },
-  {
-    "code": "C02",
-    "name": "Ngữ văn, Toán, Hóa học",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Hóa học"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 80,
-    "benchmarkRange": "17.5 - 25.5",
-    "description": "Sư phạm Hóa, Quản lý tài nguyên và Khoa học môi trường."
-  },
-  {
-    "code": "C03",
-    "name": "Ngữ văn, Toán, Lịch sử",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Lịch sử"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 21,
-    "majorCount": 120,
-    "benchmarkRange": "19.0 - 27.2",
-    "description": "Công an, Quân đội, Quản lý nhà nước, Lịch sử."
-  },
-  {
-    "code": "C04",
-    "name": "Ngữ văn, Toán, Địa lý",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Địa lý"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 24,
-    "majorCount": 110,
-    "benchmarkRange": "18.5 - 26.0",
-    "description": "Kinh tế địa phương, Địa chính, Bất động sản kinh tế."
-  },
-  {
-    "code": "C14",
-    "name": "Ngữ văn, Toán, Giáo dục công dân",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "GDKT&PL (GDCD)"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 95,
-    "benchmarkRange": "19.5 - 27.5",
-    "isLegacy2006": false,
-    "description": "Luật kinh tế, Quản lý nhà nước, Công tác xã hội.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "equivalentCode": "X01",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã C14 với điểm GDKT&PL hoặc chuyển sang mã mới X01."
-    }
-  },
-  {
-    "code": "C19",
-    "name": "Ngữ văn, Lịch sử, Giáo dục công dân",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "GDKT&PL (GDCD)"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 115,
-    "benchmarkRange": "20.0 - 28.5",
-    "isLegacy2006": false,
-    "description": "Sư phạm Lịch sử, Luật tư pháp, Xây dựng Đảng và chính quyền.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "equivalentCode": "X19",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã C19 với điểm GDKT&PL hoặc chuyển sang mã mới X19."
-    }
-  },
-  {
-    "code": "C20",
-    "name": "Ngữ văn, Địa lý, Giáo dục công dân",
-    "subjects": [
-      "Ngữ văn",
-      "Địa lý",
-      "GDKT&PL (GDCD)"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 90,
-    "benchmarkRange": "19.0 - 27.0",
-    "isLegacy2006": false,
-    "description": "Sư phạm Địa lý, Xã hội học, Quản lý hành chính công.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "equivalentCode": "X20",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã C20 với điểm GDKT&PL hoặc chuyển sang mã mới X20."
-    }
-  },
-  {
-    "code": "D01",
-    "name": "Toán, Ngữ văn, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 3,
-    "majorCount": 520,
-    "benchmarkRange": "19.0 - 29.0",
-    "description": "Tổ hợp tuyển sinh quy mô lớn nhất Việt Nam: Kinh tế đối ngoại, Ngoại thương, Tài chính, Quản trị, Luật kinh tế."
-  },
-  {
-    "code": "D02",
-    "name": "Toán, Ngữ văn, Tiếng Nga",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Nga"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 30,
-    "benchmarkRange": "18.0 - 24.5",
-    "description": "Ngôn ngữ Nga, Quan hệ quốc tế và Ngoại giao song phương."
-  },
-  {
-    "code": "D03",
-    "name": "Toán, Ngữ văn, Tiếng Pháp",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Pháp"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 45,
-    "benchmarkRange": "19.0 - 26.5",
-    "description": "Ngôn ngữ Pháp, Pháp ngữ thương mại quốc tế."
-  },
-  {
-    "code": "D04",
-    "name": "Toán, Ngữ văn, Tiếng Trung",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Trung"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 9,
-    "majorCount": 160,
-    "benchmarkRange": "21.0 - 28.5",
-    "description": "Ngôn ngữ Trung Quốc, Thương mại Hoa ngữ, Logistics song phương."
-  },
-  {
-    "code": "D05",
-    "name": "Toán, Ngữ văn, Tiếng Đức",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Đức"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 30,
-    "benchmarkRange": "19.0 - 25.5",
-    "description": "Ngôn ngữ Đức, Hợp tác kỹ thuật công nghiệp Đức."
-  },
-  {
-    "code": "D06",
-    "name": "Toán, Ngữ văn, Tiếng Nhật",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tiếng Nhật"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 11,
-    "majorCount": 110,
-    "benchmarkRange": "20.0 - 27.5",
-    "description": "Ngôn ngữ Nhật Bản, CNTT liên kết Nhật, Kỹ sư IT thị trường Nhật."
-  },
-  {
-    "code": "D07",
-    "name": "Toán, Hóa học, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Hóa học",
-      "Tiếng Anh"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
-    "popularRank": 5,
-    "majorCount": 340,
-    "benchmarkRange": "18.5 - 28.8",
-    "description": "Mũi nhọn cho Kỹ thuật Hóa học, Công nghệ thực phẩm, Khoa học vật liệu và Kinh tế kỹ thuật."
-  },
-  {
-    "code": "D09",
-    "name": "Toán, Lịch sử, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Lịch sử",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 140,
-    "benchmarkRange": "19.0 - 27.5",
-    "description": "Kinh tế đối ngoại, Quan hệ quốc tế và Luật quốc tế."
-  },
-  {
-    "code": "D10",
-    "name": "Toán, Địa lý, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Địa lý",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 130,
-    "benchmarkRange": "18.5 - 27.0",
-    "description": "Logistics toàn cầu, Quản trị chuỗi cung ứng quốc tế."
-  },
-  {
-    "code": "D14",
-    "name": "Ngữ văn, Lịch sử, Tiếng Anh",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "popularRank": 13,
-    "majorCount": 220,
-    "benchmarkRange": "20.0 - 28.5",
-    "description": "Sư phạm Tiếng Anh, Quốc tế học, Ngoại giao và Du lịch lữ hành."
-  },
-  {
-    "code": "D15",
-    "name": "Ngữ văn, Địa lý, Tiếng Anh",
-    "subjects": [
-      "Ngữ văn",
-      "Địa lý",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 170,
-    "benchmarkRange": "19.5 - 27.5",
-    "description": "Địa lý kinh tế, Du lịch sinh thái, Phát triển bền vững."
-  },
-  {
-    "code": "D78",
-    "name": "Ngữ văn, KHXH, Tiếng Anh",
-    "subjects": [
-      "Ngữ văn",
-      "KHXH",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 180,
-    "benchmarkRange": "20.5 - 28.5",
-    "isLegacy2006": true,
-    "description": "Khoa học xã hội hiện đại, Truyền thông số. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "D84",
-    "name": "Toán, GDKT&PL (GDCD), Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "GDKT&PL (GDCD)",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 160,
-    "benchmarkRange": "21.0 - 28.2",
-    "isLegacy2006": false,
-    "description": "Luật thương mại quốc tế, Trọng tài kinh tế.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "equivalentCode": "X17",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã D84 với điểm GDKT&PL hoặc chuyển sang mã mới X17."
-    }
-  },
-  {
-    "code": "D90",
-    "name": "Toán, KHTN, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "KHTN",
-      "Tiếng Anh"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
-    "majorCount": 130,
-    "benchmarkRange": "19.0 - 27.0",
-    "isLegacy2006": true,
-    "description": "Công nghệ sinh học, Môi trường và Khoa học ứng dụng. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "D96",
-    "name": "Toán, KHXH, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "KHXH",
-      "Tiếng Anh"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
-    "majorCount": 140,
-    "benchmarkRange": "20.0 - 28.0",
-    "isLegacy2006": true,
-    "description": "Quản trị công, Kinh tế phát triển. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "X01",
-    "name": "Toán, Ngữ văn, Giáo dục Kinh tế & Pháp luật",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "GDKT&PL"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "majorCount": 80,
-    "benchmarkRange": "19.0 - 27.5",
-    "description": "Tổ hợp GDPT 2018 cốt lõi cho Luật, Kinh tế chính trị, Quản trị công và Chính sách công."
-  },
-  {
-    "code": "X02",
-    "name": "Toán, Ngữ văn, Tin học",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "popularRank": 12,
-    "majorCount": 140,
-    "benchmarkRange": "20.0 - 27.8",
-    "description": "Giao thoa giữa thuật toán và ngôn ngữ - Truyền thông số, Thiết kế UI/UX."
-  },
-  {
-    "code": "X03",
-    "name": "Toán, Lịch sử, Tin học",
-    "subjects": [
-      "Toán",
-      "Lịch sử",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "majorCount": 50,
-    "benchmarkRange": "18.5 - 25.5",
-    "description": "Nhân văn số (Digital Humanities), Lưu trữ số."
-  },
-  {
-    "code": "X04",
-    "name": "Toán, Địa lý, Tin học",
-    "subjects": [
-      "Toán",
-      "Địa lý",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "majorCount": 60,
-    "benchmarkRange": "18.5 - 25.8",
-    "description": "Hệ thống thông tin địa lý (GIS), Bản đồ số vệ tinh."
-  },
-  {
-    "code": "X05",
-    "name": "Toán, Giáo dục KT&PL, Tin học",
-    "subjects": [
-      "Toán",
-      "GDKT&PL",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "majorCount": 95,
-    "benchmarkRange": "20.0 - 27.2",
-    "description": "Fintech (Công nghệ tài chính), An toàn giao dịch trực tuyến."
-  },
-  {
-    "code": "X06",
-    "name": "Toán, Vật lý, Tin học",
-    "subjects": [
-      "Toán",
-      "Vật lý",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "popularRank": 6,
-    "majorCount": 260,
-    "benchmarkRange": "21.0 - 29.0",
-    "description": "Tổ hợp đột phá mới cho thí sinh định hướng Lập trình phần mềm, Hệ thống nhúng và Kỹ thuật máy tính."
-  },
-  {
-    "code": "X07",
-    "name": "Toán, Công nghệ CN, Tin học",
-    "subjects": [
-      "Toán",
-      "Công nghệ",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "majorCount": 75,
-    "benchmarkRange": "19.0 - 26.0",
-    "description": "Tự động hóa nhà máy, Smart Factory và IoT công nghiệp."
-  },
-  {
-    "code": "X10",
-    "name": "Toán, Hóa học, Tin học",
-    "subjects": [
-      "Toán",
-      "Hóa học",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "popularRank": 22,
-    "majorCount": 85,
-    "benchmarkRange": "19.5 - 26.5",
-    "description": "Hóa tin học, Mô phỏng phân tử, Thiết kế thuốc với AI và Vật liệu tính toán."
-  },
-  {
-    "code": "X18",
-    "name": "Toán, Sinh học, Tin học",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "popularRank": 23,
-    "majorCount": 90,
-    "benchmarkRange": "20.0 - 27.0",
-    "description": "Tin sinh học (Bioinformatics), Phân tích hệ gen và Y học tính toán hiện đại."
-  },
-  {
-    "code": "X26",
-    "name": "Toán, Tin học, Tiếng Anh",
-    "subjects": [
-      "Toán",
-      "Tin học",
-      "Tiếng Anh"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "popularRank": 7,
-    "majorCount": 280,
-    "benchmarkRange": "21.5 - 29.1",
-    "description": "Tổ hợp thịnh hành cho Trí tuệ nhân tạo, An ninh mạng và Khoa học dữ liệu."
-  },
-  {
-    "code": "T01",
-    "name": "Toán, Ngữ văn, Năng khiếu TDTT",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Năng khiếu TDTT"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "popularRank": 16,
-    "majorCount": 110,
-    "benchmarkRange": "18.5 - 26.0",
-    "description": "Giáo dục thể chất, Huấn luyện thể thao và Quản lý thể dục thể thao."
-  },
-  {
-    "code": "T07",
-    "name": "Ngữ văn, Tiếng Anh, Năng khiếu TDTT",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Năng khiếu TDTT"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "popularRank": 14,
-    "majorCount": 120,
-    "benchmarkRange": "19.0 - 26.5",
-    "description": "Quản lý sự kiện thể thao quốc tế, Giáo dục thể chất và Truyền thông thể thao."
-  },
-  {
-    "code": "V00",
-    "name": "Toán, Vật lý, Vẽ mỹ thuật",
-    "subjects": [
-      "Toán",
-      "Vật lý",
-      "Vẽ mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 65,
-    "benchmarkRange": "20.0 - 26.8",
-    "description": "Ngành Kiến trúc công trình, Quy hoạch vùng và đô thị."
-  },
-  {
-    "code": "V01",
-    "name": "Toán, Ngữ văn, Vẽ Hình họa",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Vẽ Hình họa"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 50,
-    "benchmarkRange": "19.5 - 26.0",
-    "description": "Kiến trúc, Quy hoạch đô thị và Thiết kế nội thất (môn năng khiếu Vẽ Hình họa)."
-  },
-  {
-    "code": "V02",
-    "name": "Toán, Tiếng Anh, Vẽ mỹ thuật",
-    "subjects": [
-      "Toán",
-      "Tiếng Anh",
-      "Vẽ mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 40,
-    "benchmarkRange": "20.0 - 26.5",
-    "description": "Kiến trúc tiên tiến quốc tế, Thiết kế đô thị bền vững."
-  },
-  {
-    "code": "H00",
-    "name": "Ngữ văn, Năng khiếu 1, Năng khiếu 2",
-    "subjects": [
-      "Ngữ văn",
-      "Vẽ màu",
-      "Vẽ hình họa người"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 70,
-    "benchmarkRange": "21.0 - 27.5",
-    "description": "Thiết kế đồ họa, Thiết kế thời trang, Hội họa ứng dụng."
-  },
-  {
-    "code": "H01",
-    "name": "Toán, Ngữ văn, Vẽ mỹ thuật",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Vẽ mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 60,
-    "benchmarkRange": "20.5 - 27.0",
-    "description": "Thiết kế công nghiệp, Thiết kế Game và Hoạt hình 3D."
-  },
-  {
-    "code": "H02",
-    "name": "Toán, Vẽ hình họa mỹ thuật, Vẽ trang trí màu",
-    "subjects": [
-      "Toán",
-      "Hình họa",
-      "Trang trí màu"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 45,
-    "benchmarkRange": "20.0 - 26.5",
-    "description": "Mỹ thuật công nghiệp, Thiết kế nội thất."
-  },
-  {
-    "code": "M00",
-    "name": "Ngữ văn, Toán, Năng khiếu mầm non",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "NK Mầm non"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 55,
-    "benchmarkRange": "19.0 - 25.5",
-    "description": "Giáo dục mầm non, Chăm sóc trẻ mầm non."
-  },
-  {
-    "code": "M01",
-    "name": "Ngữ văn, Lịch sử, Năng khiếu mầm non",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "NK Mầm non"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 40,
-    "benchmarkRange": "18.5 - 25.0",
-    "description": "Giáo dục mầm non chất lượng cao."
-  },
-  {
-    "code": "T00",
-    "name": "Toán, Sinh học, Năng khiếu TDTT",
-    "subjects": [
-      "Toán",
-      "Sinh học",
-      "Năng khiếu TDTT"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 45,
-    "benchmarkRange": "18.0 - 24.5",
-    "description": "Giáo dục Thể chất, Huấn luyện thể thao, Y học thể thao."
-  },
-  {
-    "code": "R00",
-    "name": "Ngữ văn, Lịch sử, Năng khiếu báo chí",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "NK Báo chí"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 30,
-    "benchmarkRange": "22.0 - 28.5",
-    "description": "Báo chí chuyên nghiệp, Báo ảnh, Truyền hình."
-  },
-  {
-    "code": "K01",
-    "name": "Toán (x3) + Ngữ văn (x1) + Lý/Hóa/Sinh/Tin (x2)",
-    "subjects": [
-      "Toán",
-      "Ngữ văn",
-      "Lý/Hóa/Sinh/Tin (x2)"
-    ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "KHTN & Kỹ thuật",
-    "popularRank": 10,
-    "majorCount": 85,
-    "benchmarkRange": "23.0 - 28.8",
-    "description": "Tổ hợp K01 đặc thù của ĐH Bách khoa Hà Nội và các trường Kỹ thuật trọng điểm."
-  },
-  {
-    "code": "CA1",
-    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Vật lý (Bài thi Bộ Công an CA1)",
-    "subjects": [
-      "Toán + Văn + Sử + Anh",
-      "Vật lý (Tự chọn CA1)",
-      "Bài thi Bộ CA"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
-    "popularRank": 18,
-    "majorCount": 40,
-    "benchmarkRange": "19.5 - 26.5",
-    "description": "Mã bài thi CA1 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Vật lý (15đ).",
-    "isLegacy2006": false
-  },
-  {
-    "code": "CA2",
-    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Hóa học (Bài thi Bộ Công an CA2)",
-    "subjects": [
-      "Toán + Văn + Sử + Anh",
-      "Hóa học (Tự chọn CA2)",
-      "Bài thi Bộ CA"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
-    "popularRank": 19,
-    "majorCount": 35,
-    "benchmarkRange": "20.0 - 26.8",
-    "isLegacy2006": false,
-    "description": "Mã bài thi CA2 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Hóa học (15đ)."
-  },
-  {
-    "code": "CA3",
-    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Sinh học (Bài thi Bộ Công an CA3)",
-    "subjects": [
-      "Toán + Văn + Sử + Anh",
-      "Sinh học (Tự chọn CA3)",
-      "Bài thi Bộ CA"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
-    "popularRank": 20,
-    "majorCount": 25,
-    "benchmarkRange": "20.0 - 26.5",
-    "isLegacy2006": false,
-    "description": "Mã bài thi CA3 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Sinh học (15đ). Phù hợp Nghiệp vụ & Y khoa CAND."
-  },
-  {
-    "code": "CA4",
-    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Địa lý (Bài thi Bộ Công an CA4)",
-    "subjects": [
-      "Toán + Văn + Sử + Anh",
-      "Địa lý (Tự chọn CA4)",
-      "Bài thi Bộ CA"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
-    "popularRank": 21,
-    "majorCount": 30,
-    "benchmarkRange": "20.0 - 26.8",
-    "isLegacy2006": false,
-    "description": "Mã bài thi CA4 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Địa lý (15đ). Phù hợp khối C00/C03/D01 & Chính trị CAND."
-  },
-  {
-    "code": "D43",
-    "name": "Ngữ văn, Địa lý, Tiếng Nhật",
-    "subjects": [
-      "Ngữ văn",
-      "Địa lý",
-      "Tiếng Nhật"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Xã hội & Ngoại ngữ",
-    "majorCount": 25,
-    "benchmarkRange": "19.0 - 25.5",
-    "description": "Ngôn ngữ Nhật, Nhật Bản học, Du lịch và Thương mại Việt - Nhật."
-  },
-  {
-    "code": "D63",
-    "name": "Ngữ văn, Lịch sử, Tiếng Nhật",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "Tiếng Nhật"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
-    "majorCount": 30,
-    "benchmarkRange": "20.0 - 26.0",
-    "description": "Ngôn ngữ & Văn hóa Nhật Bản, Đông phương học và Ngoại giao song phương."
-  },
-  {
-    "code": "DD2",
-    "name": "Ngữ văn, Toán, Tiếng Hàn",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Tiếng Hàn"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
-    "popularRank": 25,
-    "majorCount": 65,
-    "benchmarkRange": "21.5 - 28.0",
-    "description": "Ngôn ngữ Hàn Quốc, Thương mại điện tử song ngữ và Hàn Quốc học."
-  },
-  {
-    "code": "DH1",
-    "name": "Ngữ văn, Lịch sử, Tiếng Hàn",
-    "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "Tiếng Hàn"
-    ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Xã hội & Ngoại ngữ",
-    "majorCount": 28,
-    "benchmarkRange": "19.5 - 26.2",
-    "description": "Ngôn ngữ Hàn Quốc, Hàn Quốc học, Văn hóa & Đối ngoại Việt - Hàn."
-  },
-  {
-    "code": "N00",
-    "name": "Ngữ văn, Năng khiếu Âm nhạc 1, Năng khiếu Âm nhạc 2",
-    "subjects": [
-      "Ngữ văn",
-      "Âm nhạc 1",
-      "Âm nhạc 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 35,
-    "benchmarkRange": "20.0 - 26.5",
-    "description": "Thanh nhạc, Biểu diễn nhạc cụ truyền thống & phương Tây, Sư phạm Âm nhạc."
-  },
-  {
-    "code": "N01",
-    "name": "Ngữ văn, Xướng âm, Biểu diễn nhạc cụ",
-    "subjects": [
-      "Ngữ văn",
-      "Xướng âm",
-      "Biểu diễn nhạc cụ"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 36,
-    "benchmarkRange": "21.0 - 28.0",
-    "description": "Biểu diễn nhạc cụ phương Tây (Piano, Violin, Cello...), Nhạc cụ dân tộc truyền thống."
-  },
-  {
-    "code": "N02",
-    "name": "Ngữ văn, Ký xướng âm, Hát hoặc Biểu diễn nhạc cụ",
-    "subjects": [
-      "Ngữ văn",
-      "Ký xướng âm",
-      "Hát hoặc Nhạc cụ"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 30,
-    "benchmarkRange": "19.5 - 26.5",
-    "description": "Sư phạm Âm nhạc, Nhạc nhẹ ứng dụng và Quản lý nghệ thuật biểu diễn."
-  },
-  {
-    "code": "N03",
-    "name": "Ngữ văn, Ghi âm & Biên tập âm nhạc, Xướng âm",
-    "subjects": [
-      "Ngữ văn",
-      "Ghi âm & Biên tập",
-      "Xướng âm"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 25,
-    "benchmarkRange": "20.5 - 27.0",
-    "description": "Kỹ thuật Âm thanh, Sản xuất âm nhạc (Music Production), Biên tập âm thanh đài truyền hình."
-  },
-  {
-    "code": "N04",
-    "name": "Ngữ văn, Năng khiếu Thuyết minh, Năng khiếu Âm nhạc",
-    "subjects": [
-      "Ngữ văn",
-      "NK Thuyết minh",
-      "NK Âm nhạc"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 22,
-    "benchmarkRange": "19.0 - 25.5",
-    "description": "MC Âm nhạc, Biên tập viên sự kiện và Quản lý sản phẩm nghệ thuật âm nhạc."
-  },
-  {
-    "code": "N05",
-    "name": "Ngữ văn, Xướng âm, Chuyên môn Âm nhạc",
-    "subjects": [
-      "Ngữ văn",
-      "Xướng âm",
-      "Chuyên môn Âm nhạc"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 28,
-    "benchmarkRange": "20.0 - 27.0",
-    "description": "Sáng tác âm nhạc, Lý luận và Phê bình âm nhạc học, Chỉ huy dàn hợp xướng."
-  },
-  {
-    "code": "N06",
-    "name": "Ngữ văn, Ghi âm & Biên tập âm nhạc, Chuyên môn Âm nhạc",
-    "subjects": [
-      "Ngữ văn",
-      "Ghi âm & Biên tập",
-      "Chuyên môn Âm nhạc"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 20,
-    "benchmarkRange": "19.5 - 26.0",
-    "description": "Biên tập âm nhạc điện ảnh, sản xuất âm thanh phòng thu và công nghệ âm nhạc số."
-  },
-  {
-    "code": "N07",
-    "name": "Ngữ văn, Chuyên môn Âm nhạc 1, Chuyên môn Âm nhạc 2",
-    "subjects": [
-      "Ngữ văn",
-      "Chuyên môn Âm nhạc 1",
-      "Chuyên môn Âm nhạc 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 22,
-    "benchmarkRange": "20.5 - 27.5",
-    "description": "Biểu diễn nhạc cụ thính phòng, Piano cổ điển, Thanh nhạc chuyên sâu."
-  },
-  {
-    "code": "N08",
-    "name": "Ngữ văn, Hòa thanh, Phát triển chủ đề và phổ thơ",
-    "subjects": [
-      "Ngữ văn",
-      "Hòa thanh",
-      "Phát triển chủ đề & Phổ thơ"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 18,
-    "benchmarkRange": "20.0 - 26.5",
-    "description": "Sáng tác ca khúc, nhạc kịch, hòa âm phối khí hiện đại."
-  },
-  {
-    "code": "N09",
-    "name": "Ngữ văn, Chỉ huy dàn nhạc, Xướng âm",
-    "subjects": [
-      "Ngữ văn",
-      "Chỉ huy dàn nhạc",
-      "Xướng âm"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 15,
-    "benchmarkRange": "21.0 - 27.0",
-    "description": "Chỉ huy dàn nhạc giao hưởng, chỉ huy hợp xướng và dàn nhạc dân tộc."
-  },
-  {
-    "code": "S00",
-    "name": "Ngữ văn, Năng khiếu Sân khấu 1, Năng khiếu Sân khấu 2",
-    "subjects": [
-      "Ngữ văn",
-      "Sân khấu 1",
-      "Sân khấu 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "majorCount": 30,
-    "benchmarkRange": "21.0 - 27.0",
-    "description": "Đạo diễn điện ảnh, Diễn viên kịch, Biên kịch và Nghệ thuật truyền hình."
   },
   {
     "code": "A12",
@@ -1381,7 +317,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
   },
   {
     "code": "A15",
-    "name": "Toán, Khoa học tự nhiên, GDCD/GDKT&PL",
+    "name": "Toán, Khoa học tự nhiên, GDCD",
     "subjects": [
       "Toán",
       "Khoa học tự nhiên",
@@ -1391,6 +327,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "KHTN & Kỹ thuật",
     "isLegacy2006": true,
     "description": "Kết hợp Toán - KHTN và tư duy pháp luật kinh tế. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
+  },
+  {
+    "code": "A16",
+    "name": "Toán, Khoa học tự nhiên, Ngữ văn",
+    "subjects": [
+      "Toán",
+      "Khoa học tự nhiên",
+      "Ngữ văn"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên mở rộng",
+    "majorCount": 50,
+    "benchmarkRange": "19.0 - 26.5",
+    "isLegacy2006": true,
+    "description": "Báo chí khoa học, Xuất bản và Quản lý công nghệ. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
     "code": "A17",
@@ -1419,28 +370,86 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "description": "Phù hợp hóa học ứng dụng và quản lý chất lượng. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
-    "code": "A19",
-    "name": "Toán, Vật lý, Công nghệ",
-    "subjects": [
-      "Toán",
-      "Vật lý",
-      "Công nghệ"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp mới GDPT 2018 gắn liền thực hành kỹ thuật công nghiệp."
-  },
-  {
-    "code": "A20",
-    "name": "Toán, Hóa học, Công nghệ",
+    "code": "B00",
+    "name": "Toán, Hóa học, Sinh học",
     "subjects": [
       "Toán",
       "Hóa học",
-      "Công nghệ"
+      "Sinh học"
     ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Dành cho kỹ thuật vật liệu và sản xuất công nghiệp."
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
+    "popularRank": 4,
+    "majorCount": 220,
+    "benchmarkRange": "19.0 - 28.8",
+    "isLegacy2006": false,
+    "description": "Tổ hợp bắt buộc cho Y đa khoa, Răng Hàm Mặt, Dược học, Thú y và Y tế kỹ thuật."
+  },
+  {
+    "code": "B01",
+    "name": "Toán, Sinh học, Lịch sử",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Lịch sử"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên mở rộng",
+    "majorCount": 20,
+    "benchmarkRange": "16.5 - 23.5",
+    "isLegacy2006": false,
+    "description": "Lịch sử tự nhiên, Bảo tàng sinh học."
+  },
+  {
+    "code": "B02",
+    "name": "Toán, Sinh học, Địa lý",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Địa lý"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên mở rộng",
+    "majorCount": 35,
+    "benchmarkRange": "17.0 - 24.5",
+    "isLegacy2006": false,
+    "description": "Lâm nghiệp, Sinh thái cảnh quan và Tài nguyên rừng."
+  },
+  {
+    "code": "B03",
+    "name": "Toán, Sinh học, Ngữ văn",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Ngữ văn"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên mở rộng",
+    "majorCount": 30,
+    "benchmarkRange": "17.5 - 25.0",
+    "isLegacy2006": false,
+    "description": "Tâm lý học thần kinh, Y xã hội học."
+  },
+  {
+    "code": "B04",
+    "name": "Toán, Sinh học, GDKT&PL (GDCD)",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "GDKT&PL (GDCD)"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên mở rộng",
+    "majorCount": 25,
+    "benchmarkRange": "17.0 - 24.0",
+    "isLegacy2006": false,
+    "description": "Đạo đức sinh học, Quản lý y tế công cộng.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X13",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã B04 tương đương trực tiếp tổ hợp mới X13."
+    }
   },
   {
     "code": "B05",
@@ -1456,28 +465,99 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "description": "Phù hợp chăm sóc sức khỏe cộng đồng và tâm lý. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
-    "code": "B06",
-    "name": "Toán, Sinh học, Công nghệ",
+    "code": "B08",
+    "name": "Toán, Sinh học, Tiếng Anh",
     "subjects": [
       "Toán",
       "Sinh học",
-      "Công nghệ"
+      "Tiếng Anh"
     ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Ứng dụng công nghệ vào sinh học và nông lâm ngư nghiệp."
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
+    "popularRank": 18,
+    "majorCount": 95,
+    "benchmarkRange": "19.0 - 27.5",
+    "isLegacy2006": false,
+    "description": "Phù hợp Công nghệ Sinh học Quốc tế, Kỹ thuật Y sinh và Môi trường."
   },
   {
-    "code": "B09",
-    "name": "Toán, Sinh học, GDKT&PL",
+    "code": "C00",
+    "name": "Ngữ văn, Lịch sử, Địa lý",
     "subjects": [
-      "Toán",
-      "Sinh học",
-      "GDKT&PL"
+      "Ngữ văn",
+      "Lịch sử",
+      "Địa lý"
     ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Đào tạo quản trị y tế và kinh tế sinh học."
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 8,
+    "majorCount": 310,
+    "benchmarkRange": "19.0 - 29.5",
+    "isLegacy2006": false,
+    "description": "Tổ hợp truyền thống khối C: Báo chí, Truyền thông đa phương tiện, Văn hóa học, Luật học."
+  },
+  {
+    "code": "C01",
+    "name": "Ngữ văn, Toán, Vật lý",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Vật lý"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 19,
+    "majorCount": 140,
+    "benchmarkRange": "18.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Kiến trúc, Quản trị công, Kinh tế xây dựng và Địa lý ứng dụng."
+  },
+  {
+    "code": "C02",
+    "name": "Ngữ văn, Toán, Hóa học",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Hóa học"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 80,
+    "benchmarkRange": "17.5 - 25.5",
+    "isLegacy2006": false,
+    "description": "Sư phạm Hóa, Quản lý tài nguyên và Khoa học môi trường."
+  },
+  {
+    "code": "C03",
+    "name": "Ngữ văn, Toán, Lịch sử",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Lịch sử"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 21,
+    "majorCount": 120,
+    "benchmarkRange": "19.0 - 27.2",
+    "isLegacy2006": false,
+    "description": "Công an, Quân đội, Quản lý nhà nước, Lịch sử."
+  },
+  {
+    "code": "C04",
+    "name": "Ngữ văn, Toán, Địa lý",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Địa lý"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 24,
+    "majorCount": 110,
+    "benchmarkRange": "18.5 - 26.0",
+    "isLegacy2006": false,
+    "description": "Kinh tế địa phương, Địa chính, Bất động sản kinh tế."
   },
   {
     "code": "C05",
@@ -1489,6 +569,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Kết hợp năng lực ngôn ngữ với nền tảng lý hóa."
   },
   {
@@ -1501,6 +582,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp các ngành giáo dục, tâm lý và môi trường."
   },
   {
@@ -1513,6 +595,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phục vụ truyền thông khoa học, bảo tồn và du lịch."
   },
   {
@@ -1525,6 +608,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Xét tuyển phổ biến ở các ngành khoa học sức khỏe và dinh dưỡng."
   },
   {
@@ -1537,6 +621,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp ngành Địa lý tự nhiên và Khí tượng."
   },
   {
@@ -1549,7 +634,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Ứng dụng hóa học trong bảo tồn văn hóa lịch sử."
+  },
+  {
+    "code": "C11",
+    "name": "Ngữ văn, Hóa học, Địa lý",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "Địa lý"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Hóa học, Địa lý theo danh mục chuẩn Bộ GD&ĐT."
   },
   {
     "code": "C12",
@@ -1561,6 +660,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp ngành khoa học xã hội và nhân văn."
   },
   {
@@ -1573,7 +673,29 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp bảo tồn thiên nhiên và phát triển bền vững."
+  },
+  {
+    "code": "C14",
+    "name": "Ngữ văn, Toán, GDKT&PL (GDCD)",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "GDKT&PL (GDCD)"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 95,
+    "benchmarkRange": "19.5 - 27.5",
+    "isLegacy2006": false,
+    "description": "Luật kinh tế, Quản lý nhà nước, Công tác xã hội.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X01",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C14 tương đương trực tiếp tổ hợp mới X01."
+    }
   },
   {
     "code": "C15",
@@ -1590,7 +712,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
   },
   {
     "code": "C16",
-    "name": "Ngữ văn, Vật lý, GDKT&PL (GDCD)/GDKT&PL",
+    "name": "Ngữ văn, Vật lý, GDKT&PL (GDCD)",
     "subjects": [
       "Ngữ văn",
       "Vật lý",
@@ -1603,12 +725,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã C16 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X58",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C16 tương đương trực tiếp tổ hợp mới X58."
     }
   },
   {
     "code": "C17",
-    "name": "Ngữ văn, Hóa học, GDKT&PL (GDCD)/GDKT&PL",
+    "name": "Ngữ văn, Hóa học, GDKT&PL (GDCD)",
     "subjects": [
       "Ngữ văn",
       "Hóa học",
@@ -1621,12 +744,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã C17 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X62",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C17 tương đương trực tiếp tổ hợp mới X62."
     }
   },
   {
     "code": "C18",
-    "name": "Ngữ văn, Sinh học, GDKT&PL (GDCD)/GDKT&PL",
+    "name": "Ngữ văn, Sinh học, GDKT&PL (GDCD)",
     "subjects": [
       "Ngữ văn",
       "Sinh học",
@@ -1639,8 +763,204 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã C18 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X66",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C18 tương đương trực tiếp tổ hợp mới X66."
     }
+  },
+  {
+    "code": "C19",
+    "name": "Ngữ văn, Lịch sử, GDKT&PL (GDCD)",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "GDKT&PL (GDCD)"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 115,
+    "benchmarkRange": "20.0 - 28.5",
+    "isLegacy2006": false,
+    "description": "Sư phạm Lịch sử, Luật tư pháp, Xây dựng Đảng và chính quyền.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X70",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C19 tương đương trực tiếp tổ hợp mới X70."
+    }
+  },
+  {
+    "code": "C20",
+    "name": "Ngữ văn, Địa lý, GDKT&PL (GDCD)",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "GDKT&PL (GDCD)"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 90,
+    "benchmarkRange": "19.0 - 27.0",
+    "isLegacy2006": false,
+    "description": "Sư phạm Địa lý, Xã hội học, Quản lý hành chính công.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X74",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã C20 tương đương trực tiếp tổ hợp mới X74."
+    }
+  },
+  {
+    "code": "D01",
+    "name": "Toán, Ngữ văn, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 3,
+    "majorCount": 520,
+    "benchmarkRange": "19.0 - 29.0",
+    "isLegacy2006": false,
+    "description": "Tổ hợp tuyển sinh quy mô lớn nhất Việt Nam: Kinh tế đối ngoại, Ngoại thương, Tài chính, Quản trị, Luật kinh tế."
+  },
+  {
+    "code": "D02",
+    "name": "Toán, Ngữ văn, Tiếng Nga",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Nga"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 30,
+    "benchmarkRange": "18.0 - 24.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Nga, Quan hệ quốc tế và Ngoại giao song phương."
+  },
+  {
+    "code": "D03",
+    "name": "Toán, Ngữ văn, Tiếng Pháp",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Pháp"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 45,
+    "benchmarkRange": "19.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Pháp, Pháp ngữ thương mại quốc tế."
+  },
+  {
+    "code": "D04",
+    "name": "Toán, Ngữ văn, Tiếng Trung",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 9,
+    "majorCount": 160,
+    "benchmarkRange": "21.0 - 28.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Trung Quốc, Thương mại Hoa ngữ, Logistics song phương."
+  },
+  {
+    "code": "D05",
+    "name": "Toán, Ngữ văn, Tiếng Đức",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Đức"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 30,
+    "benchmarkRange": "19.0 - 25.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Đức, Hợp tác kỹ thuật công nghiệp Đức."
+  },
+  {
+    "code": "D06",
+    "name": "Toán, Ngữ văn, Tiếng Nhật",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 11,
+    "majorCount": 110,
+    "benchmarkRange": "20.0 - 27.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Nhật Bản, CNTT liên kết Nhật, Kỹ sư IT thị trường Nhật."
+  },
+  {
+    "code": "D07",
+    "name": "Toán, Hóa học, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Hóa học",
+      "Tiếng Anh"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
+    "popularRank": 5,
+    "majorCount": 340,
+    "benchmarkRange": "18.5 - 28.8",
+    "isLegacy2006": false,
+    "description": "Mũi nhọn cho Kỹ thuật Hóa học, Công nghệ thực phẩm, Khoa học vật liệu và Kinh tế kỹ thuật."
+  },
+  {
+    "code": "D08",
+    "name": "Toán, Sinh học, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Tiếng Anh"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
+    "popularRank": 11,
+    "isLegacy2006": false,
+    "description": "Toán – Sinh học – Tiếng Anh (tương đương môn B08): Xét tuyển Y khoa, Điều dưỡng, Công nghệ sinh học, Dược học chương trình quốc tế."
+  },
+  {
+    "code": "D09",
+    "name": "Toán, Lịch sử, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Lịch sử",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 140,
+    "benchmarkRange": "19.0 - 27.5",
+    "isLegacy2006": false,
+    "description": "Kinh tế đối ngoại, Quan hệ quốc tế và Luật quốc tế."
+  },
+  {
+    "code": "D10",
+    "name": "Toán, Địa lý, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 130,
+    "benchmarkRange": "18.5 - 27.0",
+    "isLegacy2006": false,
+    "description": "Logistics toàn cầu, Quản trị chuỗi cung ứng quốc tế."
   },
   {
     "code": "D11",
@@ -1652,6 +972,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phổ biến trong xét tuyển kinh doanh và ngoại ngữ."
   },
   {
@@ -1664,6 +985,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp khối ngành thực phẩm, du lịch và hóa học."
   },
   {
@@ -1676,7 +998,39 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phục vụ đào tạo điều dưỡng và tâm lý hội nhập."
+  },
+  {
+    "code": "D14",
+    "name": "Ngữ văn, Lịch sử, Tiếng Anh",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "popularRank": 13,
+    "majorCount": 220,
+    "benchmarkRange": "20.0 - 28.5",
+    "isLegacy2006": false,
+    "description": "Sư phạm Tiếng Anh, Quốc tế học, Ngoại giao và Du lịch lữ hành."
+  },
+  {
+    "code": "D15",
+    "name": "Ngữ văn, Địa lý, Tiếng Anh",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 170,
+    "benchmarkRange": "19.5 - 27.5",
+    "isLegacy2006": false,
+    "description": "Địa lý kinh tế, Du lịch sinh thái, Phát triển bền vững."
   },
   {
     "code": "D16",
@@ -1688,6 +1042,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp xét tuyển kết hợp Địa lý và Tiếng Đức."
   },
   {
@@ -1700,6 +1055,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp xét tuyển kết hợp Địa lý và Tiếng Nga."
   },
   {
@@ -1712,6 +1068,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp khối kinh tế và hợp tác Nhật Bản."
   },
   {
@@ -1724,6 +1081,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Dành cho thí sinh hệ song ngữ Pháp."
   },
   {
@@ -1736,6 +1094,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp chuỗi cung ứng và thương mại khu vực."
   },
   {
@@ -1748,6 +1107,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp chương trình kỹ thuật hợp tác Đức."
   },
   {
@@ -1760,6 +1120,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp khoa học hóa chất dành cho hệ Tiếng Nga."
   },
   {
@@ -1772,6 +1133,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phục vụ chương trình kỹ thuật Việt - Nhật."
   },
   {
@@ -1784,6 +1146,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Dành cho hệ đào tạo kỹ sư và y dược Pháp ngữ."
   },
   {
@@ -1796,6 +1159,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp toán hóa kết hợp Tiếng Trung."
   },
   {
@@ -1808,6 +1172,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp chương trình kỹ thuật Việt - Đức."
   },
   {
@@ -1820,6 +1185,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Dành cho các ngành kỹ thuật trọng điểm."
   },
   {
@@ -1832,6 +1198,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Rất phổ biến tại Bách khoa và ĐH Việt Nhật."
   },
   {
@@ -1844,6 +1211,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp truyền thống cho chương trình PFIEV."
   },
   {
@@ -1856,6 +1224,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Kết hợp toán lý với ngoại ngữ Trung."
   },
   {
@@ -1868,6 +1237,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Dành cho hợp tác đào tạo điều dưỡng và sinh học."
   },
   {
@@ -1880,6 +1250,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp toán sinh kết hợp Tiếng Nga."
   },
   {
@@ -1892,6 +1263,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phục vụ chương trình y sinh và nông nghiệp Nhật Bản."
   },
   {
@@ -1904,6 +1276,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp khối khoa học sức khỏe hệ Pháp ngữ."
   },
   {
@@ -1916,6 +1289,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp ngành Y học cổ truyền và dược liệu."
   },
   {
@@ -1928,6 +1302,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp ngoại ngữ Đức và khu vực học."
   },
   {
@@ -1940,7 +1315,23 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Dành cho khu vực học và ngôn ngữ Nga."
+  },
+  {
+    "code": "D43",
+    "name": "Ngữ văn, Địa lý, Tiếng Nhật",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Xã hội & Ngoại ngữ",
+    "majorCount": 25,
+    "benchmarkRange": "19.0 - 25.5",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Nhật, Nhật Bản học, Du lịch và Thương mại Việt - Nhật."
   },
   {
     "code": "D44",
@@ -1952,6 +1343,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp văn hóa, truyền thông Pháp ngữ."
   },
   {
@@ -1964,7 +1356,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Xét tuyển phổ biến khối xã hội và ngôn ngữ Trung."
+  },
+  {
+    "code": "D51",
+    "name": "Ngữ văn, Vật lý, Tiếng Đức",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Tiếng Đức"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Vật lý, Tiếng Đức theo danh mục chuẩn Bộ GD&ĐT."
   },
   {
     "code": "D52",
@@ -1976,7 +1382,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp chuyên ngành ngôn ngữ Nga."
+  },
+  {
+    "code": "D53",
+    "name": "Ngữ văn, Vật lý, Tiếng Nhật",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Vật lý, Tiếng Nhật theo danh mục chuẩn Bộ GD&ĐT."
   },
   {
     "code": "D54",
@@ -1988,6 +1408,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp xét tuyển ngoại ngữ Pháp."
   },
   {
@@ -2000,6 +1421,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp xét tuyển ngoại ngữ Trung."
   },
   {
@@ -2012,6 +1434,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Phù hợp các ngành ngoại ngữ và lịch sử."
   },
   {
@@ -2024,7 +1447,23 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp xã hội kết hợp Tiếng Nga."
+  },
+  {
+    "code": "D63",
+    "name": "Ngữ văn, Lịch sử, Tiếng Nhật",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "majorCount": 30,
+    "benchmarkRange": "20.0 - 26.0",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ & Văn hóa Nhật Bản, Đông phương học và Ngoại giao song phương."
   },
   {
     "code": "D64",
@@ -2036,6 +1475,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Rất phổ biến tại Học viện Ngoại giao và ĐH Ngoại ngữ."
   },
   {
@@ -2048,11 +1488,12 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "XA_HOI_NGOAI_NGU",
     "categoryLabel": "Xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
     "description": "Tổ hợp khối xã hội kết hợp Tiếng Trung."
   },
   {
     "code": "D66",
-    "name": "Ngữ văn, GDKT&PL (GDCD)/GDKT&PL, Tiếng Anh",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Anh",
     "subjects": [
       "Ngữ văn",
       "GDKT&PL (GDCD)",
@@ -2065,13 +1506,32 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "equivalentCode": "X25",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Nhiều trường vẫn xét mã D66 với điểm GDKT&PL hoặc chuyển sang mã mới X25."
+      "equivalentCode": "X78",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D66 tương đương trực tiếp tổ hợp mới X78."
+    }
+  },
+  {
+    "code": "D67",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Đức",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL (GDCD)",
+      "Tiếng Đức"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, GDKT&PL (GDCD), Tiếng Đức theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X94",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D67 tương đương trực tiếp tổ hợp mới X94."
     }
   },
   {
     "code": "D68",
-    "name": "Ngữ văn, GDKT&PL (GDCD)/GDKT&PL, Tiếng Nga",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Nga",
     "subjects": [
       "Ngữ văn",
       "GDKT&PL (GDCD)",
@@ -2084,12 +1544,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D68 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X82",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D68 tương đương trực tiếp tổ hợp mới X82."
     }
   },
   {
     "code": "D69",
-    "name": "Ngữ văn, GDKT&PL (GDCD)/GDKT&PL, Tiếng Nhật",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Nhật",
     "subjects": [
       "Ngữ văn",
       "GDKT&PL (GDCD)",
@@ -2102,12 +1563,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D69 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X98",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D69 tương đương trực tiếp tổ hợp mới X98."
     }
   },
   {
     "code": "D70",
-    "name": "Ngữ văn, GDKT&PL (GDCD)/GDKT&PL, Tiếng Pháp",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Pháp",
     "subjects": [
       "Ngữ văn",
       "GDKT&PL (GDCD)",
@@ -2120,7 +1582,27 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D70 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X86",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D70 tương đương trực tiếp tổ hợp mới X86."
+    }
+  },
+  {
+    "code": "D71",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Tiếng Trung",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL (GDCD)",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, GDKT&PL (GDCD), Tiếng Trung theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X90",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D71 tương đương trực tiếp tổ hợp mới X90."
     }
   },
   {
@@ -2135,6 +1617,86 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "categoryLabel": "Xã hội & Ngoại ngữ",
     "isLegacy2006": true,
     "description": "Kết hợp ngoại ngữ với kiến thức khoa học tự nhiên. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
+  },
+  {
+    "code": "D73",
+    "name": "Ngữ văn, Khoa học tự nhiên, Tiếng Đức",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Tiếng Đức"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Tiếng Đức) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D74",
+    "name": "Ngữ văn, Khoa học tự nhiên, Tiếng Nga",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Tiếng Nga"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Tiếng Nga) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D75",
+    "name": "Ngữ văn, Khoa học tự nhiên, Tiếng Nhật",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Tiếng Nhật) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D76",
+    "name": "Ngữ văn, Khoa học tự nhiên, Tiếng Pháp",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Tiếng Pháp"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Tiếng Pháp) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D77",
+    "name": "Ngữ văn, Khoa học tự nhiên, Tiếng Trung",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Tiếng Trung) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D78",
+    "name": "Ngữ văn, Khoa học xã hội, Tiếng Anh",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 180,
+    "benchmarkRange": "20.5 - 28.5",
+    "isLegacy2006": true,
+    "description": "Khoa học xã hội hiện đại, Truyền thông số. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
     "code": "D79",
@@ -2189,8 +1751,42 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "description": "Tổ hợp KHXH kết hợp Tiếng Pháp. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
+    "code": "D83",
+    "name": "Ngữ văn, Khoa học xã hội, Tiếng Trung",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Tiếng Trung) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "D84",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "GDKT&PL (GDCD)",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 160,
+    "benchmarkRange": "21.0 - 28.2",
+    "isLegacy2006": false,
+    "description": "Luật thương mại quốc tế, Trọng tài kinh tế.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X25",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D84 tương đương trực tiếp tổ hợp mới X25."
+    }
+  },
+  {
     "code": "D85",
-    "name": "Toán, GDKT&PL (GDCD)/GDKT&PL, Tiếng Đức",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Đức",
     "subjects": [
       "Toán",
       "GDKT&PL (GDCD)",
@@ -2203,12 +1799,32 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D85 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X41",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D85 tương đương trực tiếp tổ hợp mới X41."
+    }
+  },
+  {
+    "code": "D86",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Nga",
+    "subjects": [
+      "Toán",
+      "GDKT&PL (GDCD)",
+      "Tiếng Nga"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, GDKT&PL (GDCD), Tiếng Nga theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X29",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D86 tương đương trực tiếp tổ hợp mới X29."
     }
   },
   {
     "code": "D87",
-    "name": "Toán, GDKT&PL (GDCD)/GDKT&PL, Tiếng Pháp",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Pháp",
     "subjects": [
       "Toán",
       "GDKT&PL (GDCD)",
@@ -2221,12 +1837,13 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D87 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X33",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D87 tương đương trực tiếp tổ hợp mới X33."
     }
   },
   {
     "code": "D88",
-    "name": "Toán, GDKT&PL (GDCD)/GDKT&PL, Tiếng Nhật",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Nhật",
     "subjects": [
       "Toán",
       "GDKT&PL (GDCD)",
@@ -2239,8 +1856,43 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "gdpt2018Transition": {
       "replacedSubject": "GDCD",
       "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã D88 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+      "equivalentCode": "X45",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D88 tương đương trực tiếp tổ hợp mới X45."
     }
+  },
+  {
+    "code": "D89",
+    "name": "Toán, GDKT&PL (GDCD), Tiếng Trung",
+    "subjects": [
+      "Toán",
+      "GDKT&PL (GDCD)",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, GDKT&PL (GDCD), Tiếng Trung theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "X37",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Mã D89 tương đương trực tiếp tổ hợp mới X37."
+    }
+  },
+  {
+    "code": "D90",
+    "name": "Toán, Khoa học tự nhiên, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Khoa học tự nhiên",
+      "Tiếng Anh"
+    ],
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "Khoa học tự nhiên & Kỹ thuật",
+    "majorCount": 130,
+    "benchmarkRange": "19.0 - 27.0",
+    "isLegacy2006": true,
+    "description": "Công nghệ sinh học, Môi trường và Khoa học ứng dụng. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
     "code": "D91",
@@ -2308,6 +1960,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "description": "Tổ hợp Toán-KHTN kết hợp Tiếng Trung. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
+    "code": "D96",
+    "name": "Toán, Khoa học xã hội, Tiếng Anh",
+    "subjects": [
+      "Toán",
+      "Khoa học xã hội",
+      "Tiếng Anh"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội, Kinh tế & Ngôn ngữ",
+    "majorCount": 140,
+    "benchmarkRange": "20.0 - 28.0",
+    "isLegacy2006": true,
+    "description": "Quản trị công, Kinh tế phát triển. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
+  },
+  {
     "code": "D97",
     "name": "Toán, Khoa học xã hội, Tiếng Pháp",
     "subjects": [
@@ -2334,31 +2001,191 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     "description": "Tổ hợp Toán-KHXH kết hợp Tiếng Đức. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
   },
   {
-    "code": "K00",
-    "name": "Đánh giá tư duy (ĐHBK Hà Nội / TSA)",
+    "code": "D99",
+    "name": "Toán, Khoa học xã hội, Tiếng Nga",
     "subjects": [
-      "Tư duy Toán học",
-      "Tư duy Đọc hiểu",
-      "Tư duy Khoa học/Giải quyết vấn đề"
+      "Toán",
+      "Khoa học xã hội",
+      "Tiếng Nga"
     ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "KHTN & Kỹ thuật",
-    "description": "Mã tổ hợp chuẩn quy đổi kết quả Kỳ thi Đánh giá tư duy (TSA) thang 100."
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Toán, Khoa học xã hội, Tiếng Nga) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
   },
   {
-    "code": "X09",
-    "name": "Toán, Ngữ văn, Công nghệ",
+    "code": "DD0",
+    "name": "Toán, Khoa học xã hội, Tiếng Nhật",
+    "subjects": [
+      "Toán",
+      "Khoa học xã hội",
+      "Tiếng Nhật"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Toán, Khoa học xã hội, Tiếng Nhật) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "DD1",
+    "name": "Toán, Khoa học xã hội, Tiếng Trung",
+    "subjects": [
+      "Toán",
+      "Khoa học xã hội",
+      "Tiếng Trung"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Toán, Khoa học xã hội, Tiếng Trung) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "DD2",
+    "name": "Ngữ văn, Toán, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "popularRank": 25,
+    "majorCount": 65,
+    "benchmarkRange": "21.5 - 28.0",
+    "isLegacy2006": false,
+    "description": "Ngôn ngữ Hàn Quốc, Thương mại điện tử song ngữ và Hàn Quốc học."
+  },
+  {
+    "code": "DH1",
+    "name": "Ngữ văn, Địa lý, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp Ngữ văn – Địa lý – Tiếng Hàn xét tuyển Ngôn ngữ Hàn Quốc, Hàn Quốc học, Du lịch & Truyền thông."
+  },
+  {
+    "code": "DH2",
+    "name": "Ngữ văn, Hóa học, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp Ngữ văn – Hóa học – Tiếng Hàn xét tuyển Ngôn ngữ và Văn hóa Hàn Quốc."
+  },
+  {
+    "code": "DH3",
+    "name": "Ngữ văn, Vật lý, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp Ngữ văn – Vật lý – Tiếng Hàn xét tuyển Ngôn ngữ Hàn Quốc và Kỹ thuật liên kết Hàn Quốc."
+  },
+  {
+    "code": "DH4",
+    "name": "Ngữ văn, Sinh học, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Sinh học",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp Ngữ văn – Sinh học – Tiếng Hàn xét tuyển Ngôn ngữ Hàn Quốc và Khối ngành Khoa học đời sống."
+  },
+  {
+    "code": "DH5",
+    "name": "Ngữ văn, Lịch sử, Tiếng Hàn",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Tiếng Hàn"
+    ],
+    "category": "XA_HOI_NGOAI_NGU",
+    "categoryLabel": "Khoa học xã hội & Ngoại ngữ",
+    "isLegacy2006": false,
+    "description": "Tổ hợp Ngữ văn – Lịch sử – Tiếng Hàn xét tuyển Hàn Quốc học, Đông phương học và Quan hệ quốc tế."
+  },
+  {
+    "code": "X01",
+    "name": "Toán, Ngữ văn, GDKT&PL",
     "subjects": [
       "Toán",
       "Ngữ văn",
-      "Công nghệ"
+      "GDKT&PL"
     ],
     "category": "GDPT_MOI",
     "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp GDPT 2018 gắn với thiết kế và công nghệ ứng dụng."
+    "popularRank": 15,
+    "majorCount": 80,
+    "benchmarkRange": "19.0 - 27.5",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 cốt lõi (Toán – Ngữ văn – GDKT&PL, tương đương C14) cho Luật, Kinh tế chính trị, Quản trị công và Chính sách công.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C14",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C14 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X12",
+    "code": "X02",
+    "name": "Toán, Ngữ văn, Tin học",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
+    "popularRank": 12,
+    "majorCount": 140,
+    "benchmarkRange": "20.0 - 27.8",
+    "isLegacy2006": false,
+    "description": "Toán – Ngữ văn – Tin học: Xét tuyển Khối Công an nhân dân (CSH, ANS, CSS, ANH), An ninh mạng, CNTT và Truyền thông số."
+  },
+  {
+    "code": "X03",
+    "name": "Toán, Ngữ văn, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Toán – Ngữ văn – Công nghệ công nghiệp: Tổ hợp GDPT 2018 xét tuyển Kỹ thuật công nghiệp, Quản lý công nghiệp và Công nghệ ứng dụng."
+  },
+  {
+    "code": "X04",
+    "name": "Toán, Ngữ văn, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Toán – Ngữ văn – Công nghệ nông nghiệp: Tổ hợp GDPT 2018 xét tuyển Kinh tế nông nghiệp, Nông nghiệp công nghệ cao và Phát triển nông thôn."
+  },
+  {
+    "code": "X05",
     "name": "Toán, Vật lý, GDKT&PL",
     "subjects": [
       "Toán",
@@ -2366,11 +2193,61 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "GDKT&PL"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Kết hợp nền tảng kỹ thuật với kinh tế pháp luật."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Vật lý – GDKT&PL, tương đương mã A10) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "A10",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã A10 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X14",
+    "code": "X06",
+    "name": "Toán, Vật lý, Tin học",
+    "subjects": [
+      "Toán",
+      "Vật lý",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
+    "popularRank": 13,
+    "majorCount": 260,
+    "benchmarkRange": "21.0 - 29.0",
+    "isLegacy2006": false,
+    "description": "Toán – Vật lý – Tin học: Tổ hợp mũi nhọn GDPT 2018 cho Khoa học máy tính, Trí tuệ nhân tạo, Kỹ thuật phần mềm và Vi mạch bán dẫn."
+  },
+  {
+    "code": "X07",
+    "name": "Toán, Vật lý, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Vật lý",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "popularRank": 16,
+    "isLegacy2006": false,
+    "description": "Toán – Vật lý – Công nghệ công nghiệp: Tổ hợp GDPT 2018 chuẩn Bộ GD&ĐT (thay mã cũ A19) cho Cơ khí, Cơ điện tử, Kỹ thuật nhiệt và Tự động hóa."
+  },
+  {
+    "code": "X08",
+    "name": "Toán, Vật lý, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Vật lý",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Vật lý, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X09",
     "name": "Toán, Hóa học, GDKT&PL",
     "subjects": [
       "Toán",
@@ -2378,23 +2255,234 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "GDKT&PL"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp GDPT 2018 kết hợp Hóa học và GDKT&PL."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Hóa học – GDKT&PL, tương đương mã A11) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "A11",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã A11 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X16",
-    "name": "Toán, Tiếng Anh, Công nghệ",
+    "code": "X10",
+    "name": "Toán, Hóa học, Tin học",
     "subjects": [
       "Toán",
-      "Tiếng Anh",
-      "Công nghệ"
+      "Hóa học",
+      "Tin học"
     ],
     "category": "GDPT_MOI",
     "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp kỹ thuật thực hành kết hợp tiếng Anh."
+    "popularRank": 17,
+    "majorCount": 85,
+    "benchmarkRange": "19.5 - 26.5",
+    "isLegacy2006": false,
+    "description": "Toán – Hóa học – Tin học: Tổ hợp GDPT 2018 cho Hóa tin, Khoa học dữ liệu, Công nghệ vật liệu và Kỹ thuật hóa học."
+  },
+  {
+    "code": "X11",
+    "name": "Toán, Hóa học, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Hóa học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Hóa học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X12",
+    "name": "Toán, Hóa học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Hóa học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Hóa học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X13",
+    "name": "Toán, Sinh học, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Sinh học – GDKT&PL, tương đương mã B04) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "B04",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã B04 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X14",
+    "name": "Toán, Sinh học, Tin học",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Sinh học, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X15",
+    "name": "Toán, Sinh học, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Sinh học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X16",
+    "name": "Toán, Sinh học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Sinh học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
   },
   {
     "code": "X17",
+    "name": "Toán, Lịch sử, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Lịch sử",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Lịch sử – GDKT&PL, tương đương mã A08) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "A08",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã A08 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X18",
+    "name": "Toán, Lịch sử, Tin học",
+    "subjects": [
+      "Toán",
+      "Lịch sử",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Lịch sử, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X19",
+    "name": "Toán, Lịch sử, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Lịch sử",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Lịch sử, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X20",
+    "name": "Toán, Lịch sử, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Lịch sử",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Lịch sử, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X21",
+    "name": "Toán, Địa lý, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Địa lý – GDKT&PL, tương đương mã A09) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "A09",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã A09 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X22",
+    "name": "Toán, Địa lý, Tin học",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Địa lý, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X23",
+    "name": "Toán, Địa lý, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Địa lý, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X24",
+    "name": "Toán, Địa lý, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Địa lý, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X25",
     "name": "Toán, Tiếng Anh, GDKT&PL",
     "subjects": [
       "Toán",
@@ -2402,11 +2490,641 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "GDKT&PL"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp mới thay thế D01/A01 ở khối Kinh tế, Kiểm toán và Luật."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Anh – GDKT&PL, tương đương mã D84) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D84",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D84 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X19",
+    "code": "X26",
+    "name": "Toán, Tiếng Anh, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
+    "popularRank": 14,
+    "majorCount": 280,
+    "benchmarkRange": "21.5 - 29.1",
+    "isLegacy2006": false,
+    "description": "Toán – Tiếng Anh – Tin học: Tổ hợp GDPT 2018 vàng cho CNTT quốc tế, An toàn thông tin, Fintech và Phân tích dữ liệu kinh doanh."
+  },
+  {
+    "code": "X27",
+    "name": "Toán, Tiếng Anh, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Anh, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X28",
+    "name": "Toán, Tiếng Anh, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Anh, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X29",
+    "name": "Toán, Tiếng Nga, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Nga",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Nga – GDKT&PL, tương đương mã D86) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D86",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D86 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X30",
+    "name": "Toán, Tiếng Nga, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Nga",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nga, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X31",
+    "name": "Toán, Tiếng Nga, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Nga",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nga, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X32",
+    "name": "Toán, Tiếng Nga, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Nga",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nga, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X33",
+    "name": "Toán, Tiếng Pháp, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Pháp",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Pháp – GDKT&PL, tương đương mã D87) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D87",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D87 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X34",
+    "name": "Toán, Tiếng Pháp, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Pháp",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Pháp, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X35",
+    "name": "Toán, Tiếng Pháp, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Pháp",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Pháp, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X36",
+    "name": "Toán, Tiếng Pháp, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Pháp",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Pháp, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X37",
+    "name": "Toán, Tiếng Trung, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Trung",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Trung – GDKT&PL, tương đương mã D89) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D89",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D89 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X38",
+    "name": "Toán, Tiếng Trung, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Trung",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Trung, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X39",
+    "name": "Toán, Tiếng Trung, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Trung",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Trung, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X40",
+    "name": "Toán, Tiếng Trung, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Trung",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Trung, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X41",
+    "name": "Toán, Tiếng Đức, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Đức",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Đức – GDKT&PL, tương đương mã D85) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D85",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D85 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X42",
+    "name": "Toán, Tiếng Đức, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Đức",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Đức, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X43",
+    "name": "Toán, Tiếng Đức, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Đức",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Đức, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X44",
+    "name": "Toán, Tiếng Đức, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Đức",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Đức, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X45",
+    "name": "Toán, Tiếng Nhật, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Nhật",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Toán – Tiếng Nhật – GDKT&PL, tương đương mã D88) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D88",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D88 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X46",
+    "name": "Toán, Tiếng Nhật, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Nhật",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nhật, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X47",
+    "name": "Toán, Tiếng Nhật, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Nhật",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nhật, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X48",
+    "name": "Toán, Tiếng Nhật, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Nhật",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Nhật, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X49",
+    "name": "Toán, Tiếng Hàn, GDKT&PL",
+    "subjects": [
+      "Toán",
+      "Tiếng Hàn",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Hàn, GDKT&PL theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X50",
+    "name": "Toán, Tiếng Hàn, Tin học",
+    "subjects": [
+      "Toán",
+      "Tiếng Hàn",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Hàn, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X51",
+    "name": "Toán, Tiếng Hàn, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Hàn",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Hàn, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X52",
+    "name": "Toán, Tiếng Hàn, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tiếng Hàn",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tiếng Hàn, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X53",
+    "name": "Toán, GDKT&PL, Tin học",
+    "subjects": [
+      "Toán",
+      "GDKT&PL",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, GDKT&PL, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X54",
+    "name": "Toán, GDKT&PL, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "GDKT&PL",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, GDKT&PL, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X55",
+    "name": "Toán, GDKT&PL, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "GDKT&PL",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, GDKT&PL, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X56",
+    "name": "Toán, Tin học, Công nghệ công nghiệp",
+    "subjects": [
+      "Toán",
+      "Tin học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tin học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X57",
+    "name": "Toán, Tin học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Toán",
+      "Tin học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Toán, Tin học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X58",
+    "name": "Ngữ văn, Vật lý, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Vật lý – GDKT&PL, tương đương mã C16) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C16",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C16 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X59",
+    "name": "Ngữ văn, Vật lý, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Vật lý, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X60",
+    "name": "Ngữ văn, Vật lý, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Vật lý, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X61",
+    "name": "Ngữ văn, Vật lý, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Vật lý, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X62",
+    "name": "Ngữ văn, Hóa học, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Hóa học – GDKT&PL, tương đương mã C17) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C17",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C17 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X63",
+    "name": "Ngữ văn, Hóa học, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Hóa học, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X64",
+    "name": "Ngữ văn, Hóa học, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Hóa học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X65",
+    "name": "Ngữ văn, Hóa học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Hóa học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Hóa học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X66",
+    "name": "Ngữ văn, Sinh học, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Sinh học",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Sinh học – GDKT&PL, tương đương mã C18) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C18",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C18 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X67",
+    "name": "Ngữ văn, Sinh học, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Sinh học",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Sinh học, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X68",
+    "name": "Ngữ văn, Sinh học, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Sinh học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Sinh học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X69",
+    "name": "Ngữ văn, Sinh học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Sinh học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Sinh học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X70",
     "name": "Ngữ văn, Lịch sử, GDKT&PL",
     "subjects": [
       "Ngữ văn",
@@ -2414,11 +3132,57 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "GDKT&PL"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp cốt lõi khối Luật và Khoa học chính trị."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Ngữ văn – Lịch sử – GDKT&PL (tương đương C19): Tổ hợp GDPT 2018 trọng tâm cho Luật, Báo chí, Chính trị học và Quản trị văn phòng.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C19",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C19 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X20",
+    "code": "X71",
+    "name": "Ngữ văn, Lịch sử, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Lịch sử, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X72",
+    "name": "Ngữ văn, Lịch sử, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Lịch sử, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X73",
+    "name": "Ngữ văn, Lịch sử, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Lịch sử, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X74",
     "name": "Ngữ văn, Địa lý, GDKT&PL",
     "subjects": [
       "Ngữ văn",
@@ -2426,59 +3190,18 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "GDKT&PL"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp xã hội thực tiễn theo GDPT 2018."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Ngữ văn – Địa lý – GDKT&PL (tương đương C20): Tổ hợp GDPT 2018 xét tuyển Luật, Quản trị kinh doanh, Du lịch, Quản lý đất đai và Địa lý kinh tế.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "C20",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã C20 (thay môn GDCD cũ)."
+    }
   },
   {
-    "code": "X21",
-    "name": "Ngữ văn, Tiếng Anh, Tin học",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Tin học"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Phù hợp khối truyền thông số và thương mại điện tử."
-  },
-  {
-    "code": "X22",
-    "name": "Ngữ văn, Tiếng Anh, Công nghệ",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Công nghệ"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp giao thoa nghệ thuật truyền thông và công nghệ."
-  },
-  {
-    "code": "X25",
-    "name": "Ngữ văn, Tiếng Anh, GDKT&PL",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "GDKT&PL"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Tổ hợp chuẩn GDPT 2018 thay cho D66."
-  },
-  {
-    "code": "X54",
-    "name": "Toán, Tin học, Tiếng Nhật",
-    "subjects": [
-      "Toán",
-      "Tin học",
-      "Tiếng Nhật"
-    ],
-    "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Phù hợp định hướng kỹ sư cầu nối CNTT Nhật Bản."
-  },
-  {
-    "code": "X70",
+    "code": "X75",
     "name": "Ngữ văn, Địa lý, Tin học",
     "subjects": [
       "Ngữ văn",
@@ -2486,8 +3209,1655 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
       "Tin học"
     ],
     "category": "GDPT_MOI",
-    "categoryLabel": "GDPT Mới (Tin & Công nghệ)",
-    "description": "Phù hợp truyền thông dữ liệu và du lịch số."
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Địa lý, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X76",
+    "name": "Ngữ văn, Địa lý, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Địa lý, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X77",
+    "name": "Ngữ văn, Địa lý, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Địa lý, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X78",
+    "name": "Ngữ văn, Tiếng Anh, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Anh – GDKT&PL, tương đương mã D66) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D66",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D66 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X79",
+    "name": "Ngữ văn, Tiếng Anh, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Anh, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X80",
+    "name": "Ngữ văn, Tiếng Anh, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Anh, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X81",
+    "name": "Ngữ văn, Tiếng Anh, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Anh, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X82",
+    "name": "Ngữ văn, Tiếng Nga, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nga",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Nga – GDKT&PL, tương đương mã D68) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D68",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D68 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X83",
+    "name": "Ngữ văn, Tiếng Nga, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nga",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nga, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X84",
+    "name": "Ngữ văn, Tiếng Nga, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nga",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nga, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X85",
+    "name": "Ngữ văn, Tiếng Nga, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nga",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nga, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X86",
+    "name": "Ngữ văn, Tiếng Pháp, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Pháp",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Pháp – GDKT&PL, tương đương mã D70) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D70",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D70 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X87",
+    "name": "Ngữ văn, Tiếng Pháp, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Pháp",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Pháp, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X88",
+    "name": "Ngữ văn, Tiếng Pháp, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Pháp",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Pháp, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X89",
+    "name": "Ngữ văn, Tiếng Pháp, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Pháp",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Pháp, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X90",
+    "name": "Ngữ văn, Tiếng Trung, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Trung",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Trung – GDKT&PL, tương đương mã D71) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D71",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D71 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X91",
+    "name": "Ngữ văn, Tiếng Trung, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Trung",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Trung, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X92",
+    "name": "Ngữ văn, Tiếng Trung, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Trung",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Trung, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X93",
+    "name": "Ngữ văn, Tiếng Trung, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Trung",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Trung, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X94",
+    "name": "Ngữ văn, Tiếng Đức, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Đức",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Đức – GDKT&PL, tương đương mã D67) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D67",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D67 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X95",
+    "name": "Ngữ văn, Tiếng Đức, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Đức",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Đức, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X96",
+    "name": "Ngữ văn, Tiếng Đức, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Đức",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Đức, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X97",
+    "name": "Ngữ văn, Tiếng Đức, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Đức",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Đức, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "X98",
+    "name": "Ngữ văn, Tiếng Nhật, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nhật",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 (Ngữ văn – Tiếng Nhật – GDKT&PL, tương đương mã D69) theo danh mục chuẩn Bộ GD&ĐT.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "equivalentCode": "D69",
+      "note": "Tổ hợp GDPT 2018 mới dùng môn Giáo dục Kinh tế & Pháp luật (GDKT&PL), tương đương bộ 3 môn với mã D69 (thay môn GDCD cũ)."
+    }
+  },
+  {
+    "code": "X99",
+    "name": "Ngữ văn, Tiếng Nhật, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nhật",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nhật, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y01",
+    "name": "Ngữ văn, Tiếng Nhật, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nhật",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nhật, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y02",
+    "name": "Ngữ văn, Tiếng Nhật, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Nhật",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Nhật, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y03",
+    "name": "Ngữ văn, Tiếng Hàn, GDKT&PL",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Hàn",
+      "GDKT&PL"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Hàn, GDKT&PL theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y04",
+    "name": "Ngữ văn, Tiếng Hàn, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Hàn",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Hàn, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y05",
+    "name": "Ngữ văn, Tiếng Hàn, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Hàn",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Hàn, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y06",
+    "name": "Ngữ văn, Tiếng Hàn, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Hàn",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tiếng Hàn, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y07",
+    "name": "Ngữ văn, GDKT&PL, Tin học",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL",
+      "Tin học"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, GDKT&PL, Tin học theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y08",
+    "name": "Ngữ văn, GDKT&PL, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, GDKT&PL, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y09",
+    "name": "Ngữ văn, GDKT&PL, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, GDKT&PL, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y10",
+    "name": "Ngữ văn, Tin học, Công nghệ công nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tin học",
+      "Công nghệ công nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tin học, Công nghệ công nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "Y11",
+    "name": "Ngữ văn, Tin học, Công nghệ nông nghiệp",
+    "subjects": [
+      "Ngữ văn",
+      "Tin học",
+      "Công nghệ nông nghiệp"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "GDPT 2018 Mới (GDKT&PL, Tin, Công nghệ)",
+    "isLegacy2006": false,
+    "description": "Tổ hợp GDPT 2018 mới gồm 3 môn Ngữ văn, Tin học, Công nghệ nông nghiệp theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "H00",
+    "name": "Ngữ văn, Vẽ màu, Vẽ hình họa người",
+    "subjects": [
+      "Ngữ văn",
+      "Vẽ màu",
+      "Vẽ hình họa người"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 70,
+    "benchmarkRange": "21.0 - 27.5",
+    "isLegacy2006": false,
+    "description": "Thiết kế đồ họa, Thiết kế thời trang, Hội họa ứng dụng."
+  },
+  {
+    "code": "H01",
+    "name": "Toán, Ngữ văn, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 60,
+    "benchmarkRange": "20.5 - 27.0",
+    "isLegacy2006": false,
+    "description": "Thiết kế công nghiệp, Thiết kế Game và Hoạt hình 3D."
+  },
+  {
+    "code": "H02",
+    "name": "Toán, Hình họa, Trang trí màu",
+    "subjects": [
+      "Toán",
+      "Hình họa",
+      "Trang trí màu"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 45,
+    "benchmarkRange": "20.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Mỹ thuật công nghiệp, Thiết kế nội thất."
+  },
+  {
+    "code": "H03",
+    "name": "Toán, Khoa học tự nhiên, Vẽ Năng khiếu",
+    "subjects": [
+      "Toán",
+      "Khoa học tự nhiên",
+      "Vẽ Năng khiếu"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp mỹ thuật ứng dụng kết hợp KHTN. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
+  },
+  {
+    "code": "H04",
+    "name": "Toán, Tiếng Anh, Vẽ Năng khiếu",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Vẽ Năng khiếu"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Rất phổ biến tại ĐH Kiến trúc và FPT/VLU."
+  },
+  {
+    "code": "H05",
+    "name": "Ngữ văn, Khoa học xã hội, Vẽ Năng khiếu",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Vẽ Năng khiếu"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Kết hợp cảm thụ xã hội và mỹ thuật. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
+  },
+  {
+    "code": "H06",
+    "name": "Ngữ văn, Tiếng Anh, Vẽ Mỹ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp sáng tạo hàng đầu cho ngành Thiết kế & Multimedia."
+  },
+  {
+    "code": "H07",
+    "name": "Toán, Hình họa, Trang trí",
+    "subjects": [
+      "Toán",
+      "Hình họa",
+      "Trang trí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp 2 môn vẽ cho trường Mỹ thuật và Kiến trúc."
+  },
+  {
+    "code": "H08",
+    "name": "Ngữ văn, Lịch sử, Vẽ Mỹ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Phù hợp mỹ thuật ứng dụng và di sản văn hóa."
+  },
+  {
+    "code": "V00",
+    "name": "Toán, Vật lý, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Vật lý",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 65,
+    "benchmarkRange": "20.0 - 26.8",
+    "isLegacy2006": false,
+    "description": "Ngành Kiến trúc công trình, Quy hoạch vùng và đô thị."
+  },
+  {
+    "code": "V01",
+    "name": "Toán, Ngữ văn, Vẽ Hình họa",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Vẽ Hình họa"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 50,
+    "benchmarkRange": "19.5 - 26.0",
+    "isLegacy2006": false,
+    "description": "Kiến trúc, Quy hoạch đô thị và Thiết kế nội thất (môn năng khiếu Vẽ Hình họa)."
+  },
+  {
+    "code": "V02",
+    "name": "Toán, Tiếng Anh, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 40,
+    "benchmarkRange": "20.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Kiến trúc tiên tiến quốc tế, Thiết kế đô thị bền vững."
+  },
+  {
+    "code": "V03",
+    "name": "Toán, Hóa học, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Hóa học",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp khối Kiến trúc - Xây dựng."
+  },
+  {
+    "code": "V04",
+    "name": "Ngữ văn, Tiếng Anh, Vẽ Mỹ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Ngữ văn – Tiếng Anh – Vẽ Mỹ thuật (mã khối V tương đương môn H06): Xét tuyển Thiết kế đồ họa, Thời trang, Kiến trúc nội thất quốc tế."
+  },
+  {
+    "code": "V05",
+    "name": "Ngữ văn, Vật lý, Vẽ Mỹ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển ngành Kiến trúc công trình."
+  },
+  {
+    "code": "V06",
+    "name": "Toán, Địa lý, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Địa lý",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Phù hợp quy hoạch đô thị và cảnh quan."
+  },
+  {
+    "code": "V07",
+    "name": "Toán, Tiếng Đức, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Đức",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Đức, Vẽ Mỹ thuật theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "V08",
+    "name": "Toán, Tiếng Nga, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Nga",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Nga, Vẽ Mỹ thuật theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "V09",
+    "name": "Toán, Tiếng Nhật, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Nhật",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Nhật, Vẽ Mỹ thuật theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "V10",
+    "name": "Toán, Tiếng Pháp, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Pháp",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Pháp, Vẽ Mỹ thuật theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "V11",
+    "name": "Toán, Tiếng Trung, Vẽ Mỹ thuật",
+    "subjects": [
+      "Toán",
+      "Tiếng Trung",
+      "Vẽ Mỹ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Trung, Vẽ Mỹ thuật theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M00",
+    "name": "Ngữ văn, Toán, Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 55,
+    "benchmarkRange": "19.0 - 25.5",
+    "isLegacy2006": false,
+    "description": "Giáo dục mầm non, Chăm sóc trẻ mầm non."
+  },
+  {
+    "code": "M01",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 40,
+    "benchmarkRange": "18.5 - 25.0",
+    "isLegacy2006": false,
+    "description": "Giáo dục mầm non chất lượng cao."
+  },
+  {
+    "code": "M02",
+    "name": "Toán, Năng khiếu MN 1, Năng khiếu MN 2",
+    "subjects": [
+      "Toán",
+      "Năng khiếu MN 1",
+      "Năng khiếu MN 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển Giáo dục Mầm non với Toán + 2 bài thi năng khiếu."
+  },
+  {
+    "code": "M03",
+    "name": "Ngữ văn, Năng khiếu MN 1, Năng khiếu MN 2",
+    "subjects": [
+      "Ngữ văn",
+      "Năng khiếu MN 1",
+      "Năng khiếu MN 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển Sư phạm Mầm non phổ biến toàn quốc."
+  },
+  {
+    "code": "M04",
+    "name": "Toán, Đọc diễn cảm, Hát - Múa",
+    "subjects": [
+      "Toán",
+      "Đọc diễn cảm",
+      "Hát - Múa"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp kiểm tra giọng đọc, kể chuyện và hát múa."
+  },
+  {
+    "code": "M05",
+    "name": "Ngữ văn, Khoa học xã hội, Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Năng khiếu Mầm non) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "M06",
+    "name": "Ngữ văn, Địa lý, Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Kết hợp Văn-Địa và năng khiếu sư phạm."
+  },
+  {
+    "code": "M07",
+    "name": "Ngữ văn, GDKT&PL (GDCD), Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "GDKT&PL (GDCD)",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp sư phạm mầm non và công tác thanh thiếu nhi.",
+    "gdpt2018Transition": {
+      "replacedSubject": "GDCD",
+      "newSubject": "GDKT&PL",
+      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã M07 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
+    }
+  },
+  {
+    "code": "M08",
+    "name": "Ngữ văn, Năng khiếu 1, Năng khiếu 2",
+    "subjects": [
+      "Ngữ văn",
+      "Năng khiếu 1",
+      "Năng khiếu 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Năng khiếu 1, Năng khiếu 2 theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M09",
+    "name": "Toán, Tiếng Anh, Năng khiếu Mầm non",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Dành cho sư phạm mầm non định hướng song ngữ."
+  },
+  {
+    "code": "M10",
+    "name": "Toán, Tiếng Anh, Năng khiếu 1",
+    "subjects": [
+      "Toán",
+      "Tiếng Anh",
+      "Năng khiếu 1"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Tiếng Anh, Năng khiếu 1 theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M11",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Mầm non",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Mầm non theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M13",
+    "name": "Toán, Sinh học, Năng khiếu Mầm non",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Năng khiếu Mầm non"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Sinh học, Năng khiếu Mầm non theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M14",
+    "name": "Ngữ văn, Toán, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Toán, Năng khiếu Báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M15",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M16",
+    "name": "Ngữ văn, Vật lý, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Vật lý, Năng khiếu Báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M17",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Lịch sử, Năng khiếu Báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M18",
+    "name": "Ngữ văn, Toán, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Toán, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M19",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M20",
+    "name": "Ngữ văn, Vật lý, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Vật lý, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M21",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Lịch sử, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M22",
+    "name": "Ngữ văn, Toán, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Toán, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M23",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M24",
+    "name": "Ngữ văn, Vật lý, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Vật lý",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Vật lý, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "M25",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Lịch sử, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "N00",
+    "name": "Ngữ văn, Âm nhạc 1, Âm nhạc 2",
+    "subjects": [
+      "Ngữ văn",
+      "Âm nhạc 1",
+      "Âm nhạc 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 35,
+    "benchmarkRange": "20.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Thanh nhạc, Biểu diễn nhạc cụ truyền thống & phương Tây, Sư phạm Âm nhạc."
+  },
+  {
+    "code": "N01",
+    "name": "Ngữ văn, Xướng âm, Biểu diễn nhạc cụ",
+    "subjects": [
+      "Ngữ văn",
+      "Xướng âm",
+      "Biểu diễn nhạc cụ"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 36,
+    "benchmarkRange": "21.0 - 28.0",
+    "isLegacy2006": false,
+    "description": "Biểu diễn nhạc cụ phương Tây (Piano, Violin, Cello...), Nhạc cụ dân tộc truyền thống."
+  },
+  {
+    "code": "N02",
+    "name": "Ngữ văn, Ký xướng âm, Hát hoặc Nhạc cụ",
+    "subjects": [
+      "Ngữ văn",
+      "Ký xướng âm",
+      "Hát hoặc Nhạc cụ"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 30,
+    "benchmarkRange": "19.5 - 26.5",
+    "isLegacy2006": false,
+    "description": "Sư phạm Âm nhạc, Nhạc nhẹ ứng dụng và Quản lý nghệ thuật biểu diễn."
+  },
+  {
+    "code": "N03",
+    "name": "Ngữ văn, Ghi âm & Biên tập, Xướng âm",
+    "subjects": [
+      "Ngữ văn",
+      "Ghi âm & Biên tập",
+      "Xướng âm"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 25,
+    "benchmarkRange": "20.5 - 27.0",
+    "isLegacy2006": false,
+    "description": "Kỹ thuật Âm thanh, Sản xuất âm nhạc (Music Production), Biên tập âm thanh đài truyền hình."
+  },
+  {
+    "code": "N04",
+    "name": "Ngữ văn, NK Thuyết minh, NK Âm nhạc",
+    "subjects": [
+      "Ngữ văn",
+      "NK Thuyết minh",
+      "NK Âm nhạc"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 22,
+    "benchmarkRange": "19.0 - 25.5",
+    "isLegacy2006": false,
+    "description": "MC Âm nhạc, Biên tập viên sự kiện và Quản lý sản phẩm nghệ thuật âm nhạc."
+  },
+  {
+    "code": "N05",
+    "name": "Ngữ văn, Xướng âm, Chuyên môn Âm nhạc",
+    "subjects": [
+      "Ngữ văn",
+      "Xướng âm",
+      "Chuyên môn Âm nhạc"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 28,
+    "benchmarkRange": "20.0 - 27.0",
+    "isLegacy2006": false,
+    "description": "Sáng tác âm nhạc, Lý luận và Phê bình âm nhạc học, Chỉ huy dàn hợp xướng."
+  },
+  {
+    "code": "N06",
+    "name": "Ngữ văn, Ghi âm & Biên tập, Chuyên môn Âm nhạc",
+    "subjects": [
+      "Ngữ văn",
+      "Ghi âm & Biên tập",
+      "Chuyên môn Âm nhạc"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 20,
+    "benchmarkRange": "19.5 - 26.0",
+    "isLegacy2006": false,
+    "description": "Biên tập âm nhạc điện ảnh, sản xuất âm thanh phòng thu và công nghệ âm nhạc số."
+  },
+  {
+    "code": "N07",
+    "name": "Ngữ văn, Chuyên môn Âm nhạc 1, Chuyên môn Âm nhạc 2",
+    "subjects": [
+      "Ngữ văn",
+      "Chuyên môn Âm nhạc 1",
+      "Chuyên môn Âm nhạc 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 22,
+    "benchmarkRange": "20.5 - 27.5",
+    "isLegacy2006": false,
+    "description": "Biểu diễn nhạc cụ thính phòng, Piano cổ điển, Thanh nhạc chuyên sâu."
+  },
+  {
+    "code": "N08",
+    "name": "Ngữ văn, Hòa thanh, Phát triển chủ đề & Phổ thơ",
+    "subjects": [
+      "Ngữ văn",
+      "Hòa thanh",
+      "Phát triển chủ đề & Phổ thơ"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 18,
+    "benchmarkRange": "20.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Sáng tác ca khúc, nhạc kịch, hòa âm phối khí hiện đại."
+  },
+  {
+    "code": "N09",
+    "name": "Ngữ văn, Chỉ huy dàn nhạc, Xướng âm",
+    "subjects": [
+      "Ngữ văn",
+      "Chỉ huy dàn nhạc",
+      "Xướng âm"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 15,
+    "benchmarkRange": "21.0 - 27.0",
+    "isLegacy2006": false,
+    "description": "Chỉ huy dàn nhạc giao hưởng, chỉ huy hợp xướng và dàn nhạc dân tộc."
+  },
+  {
+    "code": "R00",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 30,
+    "benchmarkRange": "22.0 - 28.5",
+    "isLegacy2006": false,
+    "description": "Báo chí chuyên nghiệp, Báo ảnh, Truyền hình."
+  },
+  {
+    "code": "R01",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu nghệ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Năng khiếu nghệ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Phục vụ khối ngành Văn hóa nghệ thuật và Truyền hình."
+  },
+  {
+    "code": "R02",
+    "name": "Ngữ văn, Toán, Năng khiếu nghệ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Toán",
+      "Năng khiếu nghệ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Kết hợp năng lực học thuật và cảm thụ nghệ thuật."
+  },
+  {
+    "code": "R03",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu nghệ thuật",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu nghệ thuật"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Phù hợp sản xuất nội dung truyền hình và sự kiện."
+  },
+  {
+    "code": "R04",
+    "name": "Ngữ văn, Biểu diễn nghệ thuật, Văn hóa xã hội",
+    "subjects": [
+      "Ngữ văn",
+      "Biểu diễn nghệ thuật",
+      "Văn hóa xã hội"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Dành cho khối trường Văn hóa Nghệ thuật."
+  },
+  {
+    "code": "R05",
+    "name": "Ngữ văn, Tiếng Anh, Kiến thức truyền thông",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Kiến thức truyền thông"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp chuyên biệt Học viện Báo chí & Tuyên truyền (AJC)."
+  },
+  {
+    "code": "R06",
+    "name": "Ngữ văn, Khoa học tự nhiên, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Năng khiếu Báo chí) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R07",
+    "name": "Toán, Ngữ văn, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Ngữ văn, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R08",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Ảnh báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R09",
+    "name": "Ngữ văn, Khoa học tự nhiên, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Năng khiếu Ảnh báo chí) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R11",
+    "name": "Toán, Ngữ văn, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Ngữ văn, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R12",
+    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Tiếng Anh",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Tiếng Anh, Năng khiếu Quay phim truyền hình theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R13",
+    "name": "Ngữ văn, Khoa học tự nhiên, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Năng khiếu Quay phim truyền hình) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R15",
+    "name": "Toán, Ngữ văn, Năng khiếu Báo chí",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Ngữ văn, Năng khiếu Báo chí theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R16",
+    "name": "Ngữ văn, Khoa học xã hội, Năng khiếu Báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Năng khiếu Báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Năng khiếu Báo chí) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R17",
+    "name": "Ngữ văn, Khoa học xã hội, Năng khiếu Ảnh báo chí",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Năng khiếu Ảnh báo chí"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Năng khiếu Ảnh báo chí) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R18",
+    "name": "Ngữ văn, Khoa học xã hội, Năng khiếu Quay phim truyền hình",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Năng khiếu Quay phim truyền hình"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Năng khiếu Quay phim truyền hình) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R19",
+    "name": "Ngữ văn, Năng khiếu Báo chí, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Năng khiếu Báo chí",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Năng khiếu Báo chí, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R20",
+    "name": "Ngữ văn, Năng khiếu Ảnh báo chí, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Năng khiếu Ảnh báo chí",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Năng khiếu Ảnh báo chí, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R21",
+    "name": "Ngữ văn, Năng khiếu Quay phim truyền hình, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Năng khiếu Quay phim truyền hình",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Năng khiếu Quay phim truyền hình, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R22",
+    "name": "Toán, Ngữ văn, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Toán, Ngữ văn, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R23",
+    "name": "Ngữ văn, Lịch sử, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Lịch sử",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Lịch sử, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R24",
+    "name": "Ngữ văn, Địa lý, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp xét tuyển đại học gồm 3 môn Ngữ văn, Địa lý, Chứng chỉ Tiếng Anh quy đổi theo danh mục chuẩn Bộ GD&ĐT."
+  },
+  {
+    "code": "R25",
+    "name": "Ngữ văn, Khoa học tự nhiên, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học tự nhiên",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học tự nhiên, Chứng chỉ Tiếng Anh quy đổi) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "R26",
+    "name": "Ngữ văn, Khoa học xã hội, Chứng chỉ Tiếng Anh quy đổi",
+    "subjects": [
+      "Ngữ văn",
+      "Khoa học xã hội",
+      "Chứng chỉ Tiếng Anh quy đổi"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": true,
+    "description": "Tổ hợp CT GDPT 2006 cũ (Ngữ văn, Khoa học xã hội, Chứng chỉ Tiếng Anh quy đổi) sử dụng bài thi tổ hợp KHTN/KHXH đã ngừng tổ chức từ GDPT 2018."
+  },
+  {
+    "code": "S00",
+    "name": "Ngữ văn, Sân khấu 1, Sân khấu 2",
+    "subjects": [
+      "Ngữ văn",
+      "Sân khấu 1",
+      "Sân khấu 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 30,
+    "benchmarkRange": "21.0 - 27.0",
+    "isLegacy2006": false,
+    "description": "Đạo diễn điện ảnh, Diễn viên kịch, Biên kịch và Nghệ thuật truyền hình."
+  },
+  {
+    "code": "S01",
+    "name": "Toán, NK Sân khấu 1, NK Sân khấu 2",
+    "subjects": [
+      "Toán",
+      "NK Sân khấu 1",
+      "NK Sân khấu 2"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp kỹ thuật điện ảnh và quay phim."
+  },
+  {
+    "code": "T00",
+    "name": "Toán, Sinh học, Năng khiếu TDTT",
+    "subjects": [
+      "Toán",
+      "Sinh học",
+      "Năng khiếu TDTT"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "majorCount": 45,
+    "benchmarkRange": "18.0 - 24.5",
+    "isLegacy2006": false,
+    "description": "Giáo dục Thể chất, Huấn luyện thể thao, Y học thể thao."
+  },
+  {
+    "code": "T01",
+    "name": "Toán, Ngữ văn, Năng khiếu TDTT",
+    "subjects": [
+      "Toán",
+      "Ngữ văn",
+      "Năng khiếu TDTT"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "popularRank": 16,
+    "majorCount": 110,
+    "benchmarkRange": "18.5 - 26.0",
+    "isLegacy2006": false,
+    "description": "Giáo dục thể chất, Huấn luyện thể thao và Quản lý thể dục thể thao."
   },
   {
     "code": "T02",
@@ -2499,6 +4869,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
     "description": "Tổ hợp năng khiếu thể chất kết hợp Sinh học."
   },
   {
@@ -2511,6 +4882,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
     "description": "Phù hợp ngành Quản lý và Huấn luyện thể thao."
   },
   {
@@ -2523,6 +4895,7 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
     "description": "Kết hợp tư duy tự nhiên và năng khiếu vận động."
   },
   {
@@ -2553,7 +4926,21 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
     "description": "Tổ hợp xét tuyển kinh doanh thể thao."
+  },
+  {
+    "code": "T07",
+    "name": "Ngữ văn, Địa lý, Năng khiếu TDTT",
+    "subjects": [
+      "Ngữ văn",
+      "Địa lý",
+      "Năng khiếu TDTT"
+    ],
+    "category": "NANG_KHIEU_KHAC",
+    "categoryLabel": "Năng khiếu & Nghệ thuật",
+    "isLegacy2006": false,
+    "description": "Tổ hợp chuẩn Bộ GD&ĐT (Ngữ văn – Địa lý – Năng khiếu TDTT) xét tuyển Giáo dục thể chất, Quản lý thể dục thể thao."
   },
   {
     "code": "T08",
@@ -2574,276 +4961,59 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     }
   },
   {
-    "code": "H03",
-    "name": "Toán, Khoa học tự nhiên, Vẽ Năng khiếu",
-    "subjects": [
-      "Toán",
-      "Khoa học tự nhiên",
-      "Vẽ Năng khiếu"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "isLegacy2006": true,
-    "description": "Tổ hợp mỹ thuật ứng dụng kết hợp KHTN. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "H04",
-    "name": "Toán, Tiếng Anh, Vẽ Năng khiếu",
-    "subjects": [
-      "Toán",
-      "Tiếng Anh",
-      "Vẽ Năng khiếu"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Rất phổ biến tại ĐH Kiến trúc và FPT/VLU."
-  },
-  {
-    "code": "H05",
-    "name": "Ngữ văn, Khoa học xã hội, Vẽ Năng khiếu",
-    "subjects": [
-      "Ngữ văn",
-      "Khoa học xã hội",
-      "Vẽ Năng khiếu"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "isLegacy2006": true,
-    "description": "Kết hợp cảm thụ xã hội và mỹ thuật. (Lưu ý: Bài thi tổ hợp KHTN/KHXH chỉ thuộc CT GDPT 2006, đã ngừng tổ chức từ GDPT 2018)."
-  },
-  {
-    "code": "H06",
-    "name": "Ngữ văn, Tiếng Anh, Vẽ Mỹ thuật",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Vẽ Mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp sáng tạo hàng đầu cho ngành Thiết kế & Multimedia."
-  },
-  {
-    "code": "H07",
-    "name": "Toán, Hình họa, Trang trí",
-    "subjects": [
-      "Toán",
-      "Hình họa",
-      "Trang trí"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp 2 môn vẽ cho trường Mỹ thuật và Kiến trúc."
-  },
-  {
-    "code": "H08",
-    "name": "Ngữ văn, Lịch sử, Vẽ Mỹ thuật",
+    "code": "T09",
+    "name": "Ngữ văn, Lịch sử, Năng khiếu TDTT",
     "subjects": [
       "Ngữ văn",
       "Lịch sử",
-      "Vẽ Mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Phù hợp mỹ thuật ứng dụng và di sản văn hóa."
-  },
-  {
-    "code": "V03",
-    "name": "Toán, Hóa học, Vẽ Mỹ thuật",
-    "subjects": [
-      "Toán",
-      "Hóa học",
-      "Vẽ Mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp khối Kiến trúc - Xây dựng."
-  },
-  {
-    "code": "V05",
-    "name": "Ngữ văn, Vật lý, Vẽ Mỹ thuật",
-    "subjects": [
-      "Ngữ văn",
-      "Vật lý",
-      "Vẽ Mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp xét tuyển ngành Kiến trúc công trình."
-  },
-  {
-    "code": "V06",
-    "name": "Toán, Địa lý, Vẽ Mỹ thuật",
-    "subjects": [
-      "Toán",
-      "Địa lý",
-      "Vẽ Mỹ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Phù hợp quy hoạch đô thị và cảnh quan."
-  },
-  {
-    "code": "M02",
-    "name": "Toán, Năng khiếu Mầm non 1, Năng khiếu Mầm non 2",
-    "subjects": [
-      "Toán",
-      "Năng khiếu MN 1",
-      "Năng khiếu MN 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp xét tuyển Giáo dục Mầm non với Toán + 2 bài thi năng khiếu."
-  },
-  {
-    "code": "M03",
-    "name": "Ngữ văn, Năng khiếu Mầm non 1, Năng khiếu Mầm non 2",
-    "subjects": [
-      "Ngữ văn",
-      "Năng khiếu MN 1",
-      "Năng khiếu MN 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp xét tuyển Sư phạm Mầm non phổ biến toàn quốc."
-  },
-  {
-    "code": "M04",
-    "name": "Toán, Đọc diễn cảm, Hát - Múa",
-    "subjects": [
-      "Toán",
-      "Đọc diễn cảm",
-      "Hát - Múa"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp kiểm tra giọng đọc, kể chuyện và hát múa."
-  },
-  {
-    "code": "M06",
-    "name": "Ngữ văn, Địa lý, Năng khiếu Mầm non",
-    "subjects": [
-      "Ngữ văn",
-      "Địa lý",
-      "Năng khiếu Mầm non"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Kết hợp Văn-Địa và năng khiếu sư phạm."
-  },
-  {
-    "code": "M07",
-    "name": "Ngữ văn, GDKT&PL (GDCD), Năng khiếu Mầm non",
-    "subjects": [
-      "Ngữ văn",
-      "GDKT&PL (GDCD)",
-      "Năng khiếu Mầm non"
+      "Năng khiếu TDTT"
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
     "isLegacy2006": false,
-    "description": "Tổ hợp sư phạm mầm non và công tác thanh thiếu nhi.",
-    "gdpt2018Transition": {
-      "replacedSubject": "GDCD",
-      "newSubject": "GDKT&PL",
-      "note": "Theo GDPT 2018, môn GDCD cũ được thay bằng Giáo dục Kinh tế & Pháp luật (GDKT&PL). Các trường giữ mã M07 xét tuyển trực tiếp bằng điểm môn GDKT&PL."
-    }
+    "description": "Tổ hợp Ngữ văn – Lịch sử – Năng khiếu TDTT xét tuyển Giáo dục thể chất và Huấn luyện thể thao."
   },
   {
-    "code": "M09",
-    "name": "Toán, Tiếng Anh, Năng khiếu Mầm non",
+    "code": "T10",
+    "name": "Toán, Vật lý, Năng khiếu TDTT",
     "subjects": [
       "Toán",
-      "Tiếng Anh",
-      "Năng khiếu Mầm non"
+      "Vật lý",
+      "Năng khiếu TDTT"
     ],
     "category": "NANG_KHIEU_KHAC",
     "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Dành cho sư phạm mầm non định hướng song ngữ."
+    "isLegacy2006": false,
+    "description": "Tổ hợp Toán – Vật lý – Năng khiếu TDTT xét tuyển Giáo dục thể chất và Y sinh học thể thao."
   },
   {
-    "code": "R01",
-    "name": "Ngữ văn, Lịch sử, Năng khiếu Biểu diễn nghệ thuật",
+    "code": "K00",
+    "name": "Đánh giá tư duy (ĐHBK Hà Nội / TSA)",
     "subjects": [
-      "Ngữ văn",
-      "Lịch sử",
-      "Năng khiếu nghệ thuật"
+      "Tư duy Toán học",
+      "Tư duy Đọc hiểu",
+      "Tư duy Khoa học/Giải quyết vấn đề"
     ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Phục vụ khối ngành Văn hóa nghệ thuật và Truyền hình."
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "KHTN & Kỹ thuật",
+    "isLegacy2006": false,
+    "description": "Mã tổ hợp chuẩn quy đổi kết quả Kỳ thi Đánh giá tư duy (TSA) thang 100."
   },
   {
-    "code": "R02",
-    "name": "Ngữ văn, Toán, Năng khiếu Nghệ thuật",
-    "subjects": [
-      "Ngữ văn",
-      "Toán",
-      "Năng khiếu nghệ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Kết hợp năng lực học thuật và cảm thụ nghệ thuật."
-  },
-  {
-    "code": "R03",
-    "name": "Ngữ văn, Tiếng Anh, Năng khiếu Nghệ thuật",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Năng khiếu nghệ thuật"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Phù hợp sản xuất nội dung truyền hình và sự kiện."
-  },
-  {
-    "code": "R04",
-    "name": "Ngữ văn, Năng khiếu Biểu diễn, Kiến thức văn hóa xã hội",
-    "subjects": [
-      "Ngữ văn",
-      "Biểu diễn nghệ thuật",
-      "Văn hóa xã hội"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Dành cho khối trường Văn hóa Nghệ thuật."
-  },
-  {
-    "code": "R05",
-    "name": "Ngữ văn, Tiếng Anh, Kiến thức truyền thông",
-    "subjects": [
-      "Ngữ văn",
-      "Tiếng Anh",
-      "Kiến thức truyền thông"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp chuyên biệt Học viện Báo chí & Tuyên truyền (AJC)."
-  },
-  {
-    "code": "S01",
-    "name": "Toán, Năng khiếu Sân khấu 1, Năng khiếu Sân khấu 2",
+    "code": "K01",
+    "name": "Toán (x3) + Ngữ văn (x1) + Lý/Hóa/Sinh/Tin (x2)",
     "subjects": [
       "Toán",
-      "NK Sân khấu 1",
-      "NK Sân khấu 2"
-    ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp kỹ thuật điện ảnh và quay phim."
-  },
-  {
-    "code": "S02",
-    "name": "Ngữ văn, Anh văn, Năng khiếu Sân khấu",
-    "subjects": [
       "Ngữ văn",
-      "Tiếng Anh",
-      "NK Sân khấu"
+      "Lý/Hóa/Sinh/Tin (x2)"
     ],
-    "category": "NANG_KHIEU_KHAC",
-    "categoryLabel": "Năng khiếu & Nghệ thuật",
-    "description": "Tổ hợp nghệ thuật biểu diễn hội nhập."
+    "category": "KHTN_KY_THUAT",
+    "categoryLabel": "KHTN & Kỹ thuật",
+    "popularRank": 10,
+    "majorCount": 85,
+    "benchmarkRange": "23.0 - 28.8",
+    "isLegacy2006": false,
+    "description": "Tổ hợp K01 đặc thù của ĐH Bách khoa Hà Nội và các trường Kỹ thuật trọng điểm."
   },
   {
     "code": "K02",
@@ -2855,45 +5025,91 @@ export const VERIFIED_COMBINATIONS_219: SubjectComboItem[] = [
     ],
     "category": "KHTN_KY_THUAT",
     "categoryLabel": "KHTN & Kỹ thuật",
+    "isLegacy2006": false,
     "description": "Tổ hợp kết hợp chứng chỉ ngoại ngữ và đánh giá năng lực."
   },
   {
-    "code": "CA3",
-    "name": "Toán, Lịch sử, Bài thi ĐGNL Bộ Công an",
+    "code": "CA1",
+    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Vật lý (Bài thi Bộ Công an CA1)",
     "subjects": [
-      "Toán",
-      "Lịch sử",
-      "Bài thi Bộ Công an"
+      "Toán + Văn + Sử + Anh",
+      "Vật lý (Tự chọn CA1)",
+      "Bài thi Bộ CA"
     ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "KHTN & Kỹ thuật",
-    "description": "40% điểm THPT (Toán, Sử) + 60% điểm bài thi đánh giá của Bộ Công an."
+    "category": "GDPT_MOI",
+    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
+    "popularRank": 18,
+    "majorCount": 40,
+    "benchmarkRange": "19.5 - 26.5",
+    "isLegacy2006": false,
+    "description": "Mã bài thi CA1 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Vật lý (15đ)."
+  },
+  {
+    "code": "CA2",
+    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Hóa học (Bài thi Bộ Công an CA2)",
+    "subjects": [
+      "Toán + Văn + Sử + Anh",
+      "Hóa học (Tự chọn CA2)",
+      "Bài thi Bộ CA"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
+    "popularRank": 19,
+    "majorCount": 35,
+    "benchmarkRange": "20.0 - 26.8",
+    "isLegacy2006": false,
+    "description": "Mã bài thi CA2 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Hóa học (15đ)."
+  },
+  {
+    "code": "CA3",
+    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Sinh học (Bài thi Bộ Công an CA3)",
+    "subjects": [
+      "Toán + Văn + Sử + Anh",
+      "Sinh học (Tự chọn CA3)",
+      "Bài thi Bộ CA"
+    ],
+    "category": "GDPT_MOI",
+    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
+    "popularRank": 20,
+    "majorCount": 25,
+    "benchmarkRange": "20.0 - 26.5",
+    "isLegacy2006": false,
+    "description": "Mã bài thi CA3 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Sinh học (15đ). Phù hợp Nghiệp vụ & Y khoa CAND."
   },
   {
     "code": "CA4",
-    "name": "Toán, Tiếng Anh, Bài thi ĐGNL Bộ Công an",
+    "name": "Ngữ văn, Toán, Sử, Anh + Tự chọn Địa lý (Bài thi Bộ Công an CA4)",
     "subjects": [
-      "Toán",
-      "Tiếng Anh",
-      "Bài thi Bộ Công an"
+      "Toán + Văn + Sử + Anh",
+      "Địa lý (Tự chọn CA4)",
+      "Bài thi Bộ CA"
     ],
-    "category": "KHTN_KY_THUAT",
-    "categoryLabel": "KHTN & Kỹ thuật",
-    "description": "Tổ hợp khối trường Công an dành cho an ninh mạng và đối ngoại."
+    "category": "GDPT_MOI",
+    "categoryLabel": "Tổ hợp Bộ Công An & GDPT 2018",
+    "popularRank": 21,
+    "majorCount": 30,
+    "benchmarkRange": "20.0 - 26.8",
+    "isLegacy2006": false,
+    "description": "Mã bài thi CA4 của Bộ Công an (180 phút, thang 100đ): Tự luận Ngữ văn (25đ) + Trắc nghiệm Toán (35đ), Sử (10đ), Tiếng Anh (15đ) + Tự chọn Địa lý (15đ). Phù hợp khối C00/C03/D01 & Chính trị CAND."
   },
   {
-    "code": "DD1",
-    "name": "Ngữ văn, Vật lý, Tiếng Hàn",
+    "code": "Q00",
+    "name": "Đánh giá năng lực HSA (ĐHQG Hà Nội · Thang 150)",
     "subjects": [
-      "Ngữ văn",
-      "Vật lý",
-      "Tiếng Hàn"
+      "Tư duy định lượng (Toán)",
+      "Tư duy định tính (Ngữ văn)",
+      "Khoa học / Tiếng Anh (HSA)"
     ],
-    "category": "XA_HOI_NGOAI_NGU",
-    "categoryLabel": "Xã hội & Ngoại ngữ",
-    "description": "Tổ hợp xét tuyển ngành Ngôn ngữ và Văn hóa Hàn Quốc."
+    "category": "GDPT_MOI",
+    "categoryLabel": "Bài thi Đánh giá năng lực riêng",
+    "popularRank": 22,
+    "isLegacy2006": false,
+    "description": "Mã tổ hợp xét tuyển bằng kết quả Kỳ thi Đánh giá năng lực (HSA) của Đại học Quốc gia Hà Nội (thang 150 điểm: Toán học & Xử lý số liệu 50đ, Văn học - Ngôn ngữ 50đ, Khoa học hoặc Tiếng Anh 50đ)."
   }
 ];
+
+export const VERIFIED_COMBINATIONS_CATALOG: SubjectComboItem[] = VERIFIED_COMBINATIONS_219;
+
 
 /**
  * DANH SÁCH CÁC ĐẠI HỌC HÀNG ĐẦU VIỆT NAM (BẮC - TRUNG - NAM - ĐBSCL) VỚI ĐỐI SOÁT CHÍNH THỨC
@@ -3458,7 +5674,7 @@ export const VERIFIED_UNIVERSITIES: VerifiedUniversity[] = [
         'RMU', 'BUV', 'FPT', 'DKC', 'VLU', 'DVL', 'HSU', 'UEF', 'DDT', 'NTT',
         'HIU', 'DDN', 'PKA', 'CMC', 'GDU', 'SIU', 'UMT', 'EIU', 'TTU', 'DNC',
         'DDU', 'DYD', 'VTT', 'DCL', 'DPC', 'ETU', 'DAD', 'DTD', 'DDB', 'TDD',
-        'DBD', 'THU', 'DCA', 'BMU', 'RHM', 'DTL', 'DTT', 'DMS', 'DPD', 'DQK',
+        'DBD', 'THU', 'DCA', 'BMU', 'VIN', 'DTL', 'DTT', 'DMS', 'DPD', 'DQK',
         'DHK', 'DHD', 'UKB', 'DLH', 'BVU', 'DTE', 'DVH', 'DQT', 'DPT', 'DVP',
         'DTB', 'NTU', 'CCM', 'DLA', 'DCQ', 'TBD', 'DHV', 'DVB', 'DHH', 'VJU',
         'LCDF', 'CIV', 'DSG', 'VGU', 'MIT', 'LNH', 'DPX', 'HPU', 'VHD', 'DDM', 'DVX', 'DDA'
