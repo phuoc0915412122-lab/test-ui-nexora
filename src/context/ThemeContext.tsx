@@ -70,9 +70,15 @@ function computeSoftAccentRgba(hex: string, alpha = 0.1): string {
 function buildSwatches(theme: ThemeMode, accentColor: string, accentDeepColor: string): ColorSwatchItem[] {
   const presetMatch = PRESET_ACCENT_COLORS.find((p) => p.hex === accentColor);
   const accentLabel = presetMatch ? presetMatch.name : 'Màu nhấn tùy chọn';
+  const primaryLabel =
+    accentColor === DEFAULT_ACCENT_COLOR || accentColor === '#004A99'
+      ? 'Xanh chính thống'
+      : presetMatch
+        ? `${presetMatch.name} đậm`
+        : 'Chủ đạo đậm';
   if (theme === 'official') {
     return [
-      { name: 'Xanh chính thống', hex: accentDeepColor, role: 'primary' },
+      { name: primaryLabel, hex: accentDeepColor, role: 'primary' },
       { name: accentColor === DEFAULT_ACCENT_COLOR ? 'Xanh nhấn' : accentLabel, hex: accentColor, role: 'accent' },
       { name: 'Nền chính', hex: '#FFFFFF', role: 'bg-primary' },
       { name: 'Nền phụ', hex: '#F8FAFC', role: 'bg-secondary' },
@@ -119,7 +125,7 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<ThemeMode>(() => {
     try {
-      return normalizeThemeMode(localStorage.getItem('nexora_theme_mode'));
+      return normalizeThemeMode(localStorage.getItem('nexora_theme_mode_v2'));
     } catch {
       return 'official';
     }
@@ -175,7 +181,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.style.setProperty('--nx-accent-soft', computeSoftAccentRgba(accent, 0.1));
 
     try {
-      localStorage.setItem('nexora_theme_mode', mode);
+      localStorage.setItem('nexora_theme_mode_v2', mode);
       localStorage.setItem('nexora_accent_color', accent);
     } catch {
       // ignore

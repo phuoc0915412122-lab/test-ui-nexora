@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useReducedMotion } from 'motion/react';
 import {
   Bookmark,
   Building2,
@@ -108,6 +108,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   );
   const [slidesLoading, setSlidesLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({});
   const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isFocusPaused, setIsFocusPaused] = useState(false);
@@ -118,12 +119,14 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   const [interactionTick, setInteractionTick] = useState(0);
   const [copiedShare, setCopiedShare] = useState(false);
 
-  // Tải kho 10 ảnh theo mã trường & phân hiệu
+  // Tải kho 10 ảnh theo mã trường & phân hiệu (giữ thẻ SVG dự phòng tức thì khi chờ/lỗi mạng)
   useEffect(() => {
     let alive = true;
     setSlidesLoading(true);
     setActiveIndex(0);
+    setLoadedSlides({});
     setFailedSlides({});
+    setSlides(buildFallbackSlides(ribbonCode, fullName, displayProvince, isLight));
 
     loadSchoolPhotoGallery(resolvedCode, campusFocus?.campusId, fullName, displayProvince)
       .then((loaded) => {
@@ -140,7 +143,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
     return () => {
       alive = false;
     };
-  }, [resolvedCode, campusFocus?.campusId, fullName, displayProvince, ribbonCode, isLight]);
+  }, [resolvedCode, campusFocus?.campusId]);
 
   // Tạm dừng xoay vòng khi ẩn tab
   useEffect(() => {
@@ -207,17 +210,34 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   };
 
   const currentSlide = slides[activeIndex] || slides[0];
-  const currentImgSrc = failedSlides[activeIndex]
-    ? buildCampusFallbackSvgDataUri(
+  const fallbackSvgUri = useMemo(
+    () =>
+      buildCampusFallbackSvgDataUri(
         ribbonCode,
         fullName,
         displayProvince,
         currentSlide?.caption || '',
         activeIndex,
         isLight
-      )
-    : currentSlide?.url ||
-      buildCampusFallbackSvgDataUri(ribbonCode, fullName, displayProvince, '', activeIndex, isLight);
+      ),
+    [ribbonCode, fullName, displayProvince, currentSlide?.caption, activeIndex, isLight]
+  );
+  const remoteImgUrl =
+    !slidesLoading &&
+    currentSlide?.url &&
+    !currentSlide.url.startsWith('data:') &&
+    !failedSlides[activeIndex]
+      ? currentSlide.url
+      : null;
+
+  // Timeout fallback: nếu ảnh ngoài phản hồi chậm > 3.5s, chuyển mượt sang thẻ SVG dự phòng
+  useEffect(() => {
+    if (!remoteImgUrl || loadedSlides[activeIndex] || failedSlides[activeIndex]) return;
+    const timer = window.setTimeout(() => {
+      setFailedSlides((prev) => (prev[activeIndex] ? prev : { ...prev, [activeIndex]: true }));
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [remoteImgUrl, activeIndex, loadedSlides, failedSlides]);
 
   const fitToneClass =
     fitBadgeTone === 'safe'
@@ -326,23 +346,31 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
               }
             }}
             className="relative w-full lg:w-[310px] xl:w-[330px] shrink-0 rounded-xl overflow-hidden border border-[#2d3448] aspect-[4/3] lg:aspect-auto lg:h-[360px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            style={{ backgroundColor: '#0D1119' }}
+            style={{ backgroundColor: isLight ? '#F1F5F9' : '#0D1119' }}
           >
-            {slidesLoading ? (
-              <div className="w-full h-full animate-pulse flex items-center justify-center" style={{ backgroundColor: '#161E2E', color: '#94A3B8' }}>
-                <span className="text-xs font-mono">Đang tải ảnh khuôn viên...</span>
-              </div>
-            ) : (
-              <motion.img
-                key={`${resolvedCode}-${activeIndex}-${currentImgSrc}`}
-                src={currentImgSrc}
+            <img
+              src={fallbackSvgUri}
+              alt={currentSlide?.caption || fullName}
+              className="w-full h-full object-cover select-none"
+            />
+            {remoteImgUrl && (
+              <img
+                key={`${resolvedCode}-${activeIndex}-${remoteImgUrl}`}
+                ref={(el) => {
+                  if (el && el.complete && el.naturalWidth > 0 && !loadedSlides[activeIndex]) {
+                    setLoadedSlides((prev) => (prev[activeIndex] ? prev : { ...prev, [activeIndex]: true }));
+                  } else if (el && el.complete && el.naturalWidth === 0 && !failedSlides[activeIndex]) {
+                    setFailedSlides((prev) => (prev[activeIndex] ? prev : { ...prev, [activeIndex]: true }));
+                  }
+                }}
+                src={remoteImgUrl}
                 alt={currentSlide?.caption || fullName}
-                loading="lazy"
-                initial={prefersReducedMotion ? false : { opacity: 0.35 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.32, ease: 'easeOut' }}
+                loading="eager"
+                onLoad={() => setLoadedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
                 onError={() => setFailedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
-                className="w-full h-full object-cover select-none"
+                className={`absolute inset-0 w-full h-full object-cover select-none transition-opacity duration-300 ${
+                  loadedSlides[activeIndex] ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             )}
 
@@ -406,7 +434,11 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
                   {currentSlide?.caption || fullName}
                 </p>
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono" style={{ color: '#CBD5E1' }}>
-                  <span>{SOURCE_LABELS[currentSlide?.sourceType || 'curated_campus']}</span>
+                  <span>
+                    {remoteImgUrl && loadedSlides[activeIndex]
+                      ? SOURCE_LABELS[currentSlide?.sourceType || 'curated_campus']
+                      : SOURCE_LABELS.svg_fallback}
+                  </span>
                   <span>{isPaused ? 'Đã tạm dừng' : 'Tự chuyển 3s'}</span>
                 </div>
               </div>

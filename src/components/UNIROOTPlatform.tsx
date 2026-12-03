@@ -625,17 +625,13 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
           )}
         </AnimatePresence>
 
-        <motion.aside
-          layout={false}
-          initial={false}
-          animate={{ x: 0 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+        <aside
           aria-label="Danh mục chức năng chính"
           data-lenis-prevent="true"
           className={`nexora-gmail-sidebar shrink-0 bg-[#0A0D14] border-r border-[#1E2536] transition-[width] duration-200 flex flex-col py-4 select-none overflow-y-auto overscroll-contain ${
             isSidebarOpen
-              ? 'fixed lg:sticky lg:self-start top-[88px] sm:top-[96px] left-0 z-40 h-[calc(100dvh-88px)] sm:h-[calc(100dvh-96px)] w-[272px] pr-3 shadow-2xl lg:shadow-none'
-              : 'hidden lg:flex lg:sticky lg:self-start lg:top-[96px] h-[calc(100dvh-96px)] w-[68px] pr-2'
+              ? 'max-lg:fixed max-lg:top-[88px] max-lg:sm:top-[96px] max-lg:left-0 max-lg:z-40 lg:sticky lg:self-start lg:top-[90px] lg:z-20 h-[calc(100dvh-88px)] sm:h-[calc(100dvh-96px)] lg:h-[calc(100dvh-90px)] w-[272px] pr-3 shadow-2xl lg:shadow-none'
+              : 'hidden lg:flex lg:sticky lg:self-start lg:top-[90px] lg:z-20 h-[calc(100dvh-90px)] w-[68px] pr-2'
           }`}
         >
           {/* Compose-style Primary CTA */}
@@ -749,7 +745,7 @@ export const UNIROOTPlatform: React.FC<UNIROOTPlatformProps> = ({
               })}
             </div>
           </nav>
-        </motion.aside>
+        </aside>
 
         <main className="flex-1 min-w-0 relative z-10">
         <AnimatePresence mode="popLayout" initial={false}>

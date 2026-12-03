@@ -331,6 +331,7 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
                     setTheme(modeItem.id);
                   }}
                   aria-pressed={isActive}
+                  aria-label={`Giao diện ${modeItem.label}`}
                   title={`Giao diện ${modeItem.label}`}
                   style={
                     isActive
@@ -346,8 +347,8 @@ export const BlueprintHeaderRuler: React.FC<BlueprintHeaderRulerProps> = ({
                   }`}
                 >
                   <IconComp className="w-3 h-3 shrink-0" />
-                  <span className="hidden xl:inline">{modeItem.label}</span>
-                  <span className="xl:hidden hidden sm:inline">{modeItem.shortLabel}</span>
+                  <span className="hidden md:inline">{modeItem.label}</span>
+                  <span className="md:hidden hidden sm:inline">{modeItem.shortLabel}</span>
                 </button>
               );
             })}

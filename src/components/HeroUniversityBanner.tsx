@@ -157,7 +157,7 @@ export const HeroUniversityBanner: React.FC = () => {
 
       {/* Centered Bold Brand Lockup + Crisp Horizontal White Line */}
       <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-        <h1 className="font-sans font-extrabold text-3xl sm:text-5xl md:text-[3.25rem] tracking-[0.14em] text-white leading-none drop-shadow-sm">
+        <h1 className="nx-hero-title font-sans font-extrabold text-3xl sm:text-5xl md:text-[3.25rem] tracking-[0.14em] text-white leading-none drop-shadow-sm">
           NEXORA
         </h1>
         <div

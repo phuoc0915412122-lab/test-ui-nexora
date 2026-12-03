@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="light official">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,25 +67,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
     <script>
       (function () {
+        var root = document.documentElement;
+        var mode = null;
+        var accent = null;
         try {
-          var mode = localStorage.getItem('nexora_theme_mode');
-          var accent = localStorage.getItem('nexora_accent_color');
-          var root = document.documentElement;
-          root.classList.remove('dark', 'light', 'official', 'light-classic', 'dark-classic');
-          if (mode === 'dark' || mode === 'dark-classic') {
-            root.classList.add('dark', 'dark-classic');
-            root.style.colorScheme = 'dark';
-          } else if (mode === 'light' || mode === 'light-classic') {
-            root.classList.add('light', 'light-classic');
-            root.style.colorScheme = 'light';
-          } else {
-            root.classList.add('light', 'official');
-            root.style.colorScheme = 'light';
-          }
-          if (accent && /^#[0-9A-Fa-f]{6}$/.test(accent)) {
-            root.style.setProperty('--nx-accent', accent.toUpperCase());
-          }
+          mode = localStorage.getItem('nexora_theme_mode_v2');
+          accent = localStorage.getItem('nexora_accent_color');
         } catch (e) {}
+        root.classList.remove('dark', 'light', 'official', 'light-classic', 'dark-classic');
+        if (mode === 'dark' || mode === 'dark-classic') {
+          root.classList.add('dark', 'dark-classic');
+          root.style.colorScheme = 'dark';
+        } else if (mode === 'light' || mode === 'light-classic') {
+          root.classList.add('light', 'light-classic');
+          root.style.colorScheme = 'light';
+        } else {
+          root.classList.add('light', 'official');
+          root.style.colorScheme = 'light';
+        }
+        var resolvedAccent = accent && /^#[0-9A-Fa-f]{6}$/.test(accent) ? accent.toUpperCase() : '#0B66B2';
+        root.style.setProperty('--nx-accent', resolvedAccent);
       })();
     </script>
   </head>
