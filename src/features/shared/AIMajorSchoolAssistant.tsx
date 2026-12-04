@@ -252,9 +252,9 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
   };
 
   return (
-    <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-4 space-y-3 text-xs text-[#0F172A]">
+    <div className="rounded-[2px] border border-brand-tint bg-surface-tint p-4 space-y-3 text-xs text-[#0F172A]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-bold text-[#004A99]">
+        <div className="flex items-center gap-2 font-bold text-brand-deep">
           <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>
             Trợ Lý Chọn {mode === 'combo' ? `Ngành & Trường Cho Tổ Hợp ${contextId}` : `Ngành Phù Hợp Tại ${contextName || contextId}`}
@@ -268,7 +268,7 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
               setQuery('');
               setWarningMessage(null);
             }}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#004A99] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-deep hover:underline cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" aria-hidden="true" />
             <span>Đặt lại gợi ý</span>
@@ -282,7 +282,7 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
             key={chip.label}
             type="button"
             onClick={() => handleAnalyze(chip.prompt)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-[#93C5FD] text-[#004A99] hover:bg-[#D8EBFC] font-semibold text-[11px] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-white border border-brand-tint text-brand-deep hover:bg-surface-subhead font-semibold text-[11px] cursor-pointer transition-colors"
           >
             <Lightbulb className="w-3 h-3 shrink-0" aria-hidden="true" />
             <span>{chip.label}</span>
@@ -302,13 +302,12 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Nhập nhu cầu tìm ngành / khoảng điểm (VD: điểm chuẩn 22 đến 25, ngành AI hoặc kinh tế)..."
-          className="flex-1 px-3 py-2 rounded-md bg-white border border-[#B8C4D0] text-xs text-[#0F172A] placeholder:text-[#64748B]"
+          className="flex-1 px-3 py-2 rounded-[2px] bg-white border border-[#B8C4D0] text-xs text-[#0F172A] placeholder:text-[#64748B]"
         />
         <button
           type="submit"
           disabled={isGenerating}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold text-white cursor-pointer disabled:opacity-60 shrink-0"
-          style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] bg-brand text-xs font-bold text-white cursor-pointer disabled:opacity-60 shrink-0"
         >
           {isGenerating ? (
             <>
@@ -338,23 +337,24 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
               Không tìm thấy ngành phù hợp yêu cầu trong phạm vi {records.length} bản ghi hiện có.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+              <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
               {results.map((item) => (
                 <div
                   key={item.recordId}
-                  className="p-3 rounded-md bg-white border border-[#D8DDE2] space-y-1.5"
+                  className="p-3 border-r border-b border-hairline bg-white space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="font-bold text-[#0F172A] leading-snug flex items-center gap-1.5">
-                      <GraduationCap className="w-4 h-4 text-[#0B66B2] shrink-0" aria-hidden="true" />
+                      <GraduationCap className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
                       <span>{item.majorName}</span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-bold text-[11px] shrink-0 tabular-nums">
+                    <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-bold text-[11px] shrink-0 tabular-nums">
                       {formatCutoffScore(item.cutoff, item.scale)}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[11px] text-[#475569]">
-                    <span className="inline-flex items-center gap-1 font-mono font-bold text-[#004A99]">
+                    <span className="inline-flex items-center gap-1 font-mono font-bold text-brand-deep">
                       <Building2 className="w-3 h-3" aria-hidden="true" />
                       {item.schoolCode}
                     </span>
@@ -372,7 +372,7 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
                         if (rec && onSelectRecord) onSelectRecord(rec);
                         else if (onSelectSchoolWithMajor) onSelectSchoolWithMajor(item.schoolCode, item.majorName);
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] font-bold text-brand hover:underline cursor-pointer"
                     >
                       <span>Xem chi tiết</span>
                       <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -380,6 +380,7 @@ export const AIMajorSchoolAssistant: React.FC<AIMajorSchoolAssistantProps> = ({
                   </div>
                 </div>
               ))}
+              </div>
             </div>
           )}
         </div>

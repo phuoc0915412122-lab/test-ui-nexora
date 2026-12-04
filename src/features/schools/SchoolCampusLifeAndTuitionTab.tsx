@@ -58,14 +58,14 @@ export const PerMajorSemesterTuitionTable: React.FC<{
   const visibleRows = showAll ? filteredRows : filteredRows.slice(0, limit);
 
   return (
-    <div className="border border-[#B8C4D0] rounded-lg overflow-hidden bg-white text-xs">
-      <div className="px-4 py-3 bg-[#0B66B2] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white text-xs">
+      <div className="px-4 py-3 bg-brand text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h4 className="font-bold text-xs sm:text-sm flex items-center gap-2 uppercase">
             <Wallet className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Học phí theo Ngành &amp; Học kỳ — {schoolName}</span>
           </h4>
-          <p className="text-[11px] text-[#D8EBFC] mt-0.5">{semesterBillingOverview}</p>
+          <p className="text-[11px] text-white/85 mt-0.5">{semesterBillingOverview}</p>
         </div>
         <div className="relative w-full sm:w-64 shrink-0">
           <Search className="w-3.5 h-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -74,7 +74,7 @@ export const PerMajorSemesterTuitionTable: React.FC<{
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Tìm ngành, mã CT hoặc hệ..."
-            className="w-full pl-8 pr-3 py-1.5 rounded bg-white text-[#0F172A] text-xs placeholder:text-[#64748B]"
+            className="w-full pl-8 pr-3 py-1.5 rounded-[2px] bg-white text-[#0F172A] text-xs placeholder:text-[#64748B]"
           />
         </div>
       </div>
@@ -100,11 +100,11 @@ export const PerMajorSemesterTuitionTable: React.FC<{
                     <td className="font-semibold text-[#0F172A]">
                       {row.majorName}
                       {row.majorCode && (
-                        <span className="ml-1.5 text-[11px] font-mono text-[#004A99]">({row.majorCode})</span>
+                        <span className="ml-1.5 text-[11px] font-mono text-brand-deep">({row.majorCode})</span>
                       )}
                     </td>
                     <td>{row.programTrack}</td>
-                    <td className="text-right font-mono font-bold text-[#004A99] tabular-nums whitespace-nowrap">
+                    <td className="text-right font-mono font-bold text-brand-deep tabular-nums whitespace-nowrap">
                       {row.semesterEstimate}
                     </td>
                     <td className="text-right font-mono font-semibold tabular-nums whitespace-nowrap">
@@ -121,7 +121,7 @@ export const PerMajorSemesterTuitionTable: React.FC<{
               <button
                 type="button"
                 onClick={() => setShowAll((prev) => !prev)}
-                className="text-xs font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                className="text-xs font-bold text-brand hover:underline cursor-pointer"
               >
                 {showAll ? 'Thu gọn bảng học phí' : `Xem thêm ${filteredRows.length - limit} chương trình`}
               </button>
@@ -182,9 +182,9 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
 
   return (
     <div className="space-y-5 text-xs text-[#0F172A]">
-      <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-[2px] border border-brand-tint bg-surface-tint p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="font-extrabold text-sm text-[#004A99] flex items-center gap-1.5">
+          <div className="font-extrabold text-sm text-brand-deep flex items-center gap-1.5">
             <GraduationCap className="w-4 h-4" aria-hidden="true" />
             <span>Đời sống Sinh viên, Áp lực Thi cử &amp; Kênh YouTube — {school.official_name}</span>
           </div>
@@ -194,8 +194,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
           type="button"
           onClick={handleResearchLiveCampusLife}
           disabled={isResearching}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-white font-bold text-xs cursor-pointer disabled:opacity-60 shrink-0"
-          style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-brand text-white font-bold text-xs cursor-pointer disabled:opacity-60 shrink-0"
         >
           {isResearching ? (
             <>
@@ -212,14 +211,14 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
       </div>
 
       {liveError && (
-        <div className="p-3 rounded-md bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] flex items-center gap-2">
+        <div className="p-3 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{liveError}</span>
         </div>
       )}
 
       {liveData && (
-        <div className="rounded-lg border border-[#86EFAC] bg-[#DCFCE7] p-4 space-y-2 text-[#166534]">
+        <div className="rounded-[2px] border border-[#86EFAC] bg-[#DCFCE7] p-4 space-y-2 text-[#166534]">
           <div className="font-bold flex items-center gap-1.5">
             <Globe className="w-4 h-4" aria-hidden="true" />
             <span>Dữ liệu vừa truy xuất từ cổng chính thức &amp; YouTube</span>
@@ -238,30 +237,38 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-2.5">
-          <h4 className="font-extrabold text-[#004A99] uppercase flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4" aria-hidden="true" />
-            <span>Ký túc xá, CLB &amp; Môi trường học tập</span>
-          </h4>
-          {profile.campusLifeHighlights.map((item) => (
-            <div key={item.title} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-              <div className="font-bold text-[#0F172A]">{item.title}</div>
-              <p className="text-[#334155] leading-relaxed">{item.detail}</p>
-            </div>
-          ))}
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline">
+            <h4 className="font-extrabold text-brand-deep uppercase flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
+              <span>Ký túc xá, CLB &amp; Môi trường học tập</span>
+            </h4>
+          </div>
+          <div className="divide-y divide-hairline">
+            {profile.campusLifeHighlights.map((item) => (
+              <div key={item.title} className="p-3.5 space-y-1">
+                <div className="font-bold text-[#0F172A]">{item.title}</div>
+                <p className="text-[#334155] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-2.5">
-          <h4 className="font-extrabold text-[#004A99] uppercase flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4" aria-hidden="true" />
-            <span>Các môn khó, Thi cử &amp; Chuẩn đầu ra</span>
-          </h4>
-          {profile.examsAndChallenges.map((item) => (
-            <div key={item.title} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-              <div className="font-bold text-[#0F172A]">{item.title}</div>
-              <p className="text-[#334155] leading-relaxed">{item.detail}</p>
-            </div>
-          ))}
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline">
+            <h4 className="font-extrabold text-brand-deep uppercase flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+              <span>Các môn khó, Thi cử &amp; Chuẩn đầu ra</span>
+            </h4>
+          </div>
+          <div className="divide-y divide-hairline">
+            {profile.examsAndChallenges.map((item) => (
+              <div key={item.title} className="p-3.5 space-y-1">
+                <div className="font-bold text-[#0F172A]">{item.title}</div>
+                <p className="text-[#334155] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -272,25 +279,27 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
       />
 
       {profile.youtubeLinks.length > 0 && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-3">
-          <h4 className="font-extrabold text-[#004A99] uppercase flex items-center gap-1.5">
-            <Youtube className="w-4 h-4 text-[#991B1B]" aria-hidden="true" />
-            <span>Kênh &amp; Video Trải nghiệm Trường</span>
-          </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline">
+            <h4 className="font-extrabold text-brand-deep uppercase flex items-center gap-1.5">
+              <Youtube className="w-4 h-4 text-[#991B1B]" aria-hidden="true" />
+              <span>Kênh &amp; Video Trải nghiệm Trường</span>
+            </h4>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
             {profile.youtubeLinks.map((yt) => (
               <a
                 key={yt.url}
                 href={yt.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-md border border-[#D8DDE2] bg-[#F8FAFC] hover:border-[#0B66B2] hover:bg-[#EFF6FF] flex items-start justify-between gap-2"
+                className="p-3.5 hover:bg-surface-tint flex items-start justify-between gap-2 transition-colors"
               >
                 <div className="space-y-1">
-                  <div className="font-bold text-[#004A99]">{yt.title}</div>
+                  <div className="font-bold text-brand-deep">{yt.title}</div>
                   <div className="text-[11px] text-[#475569]">{yt.summary}</div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-[#0B66B2] shrink-0" aria-hidden="true" />
+                <ExternalLink className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
               </a>
             ))}
           </div>

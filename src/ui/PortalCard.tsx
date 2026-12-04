@@ -15,9 +15,9 @@ const PAD_CLASSES = {
 };
 
 const TONE_CLASSES = {
-  white: 'bg-white border-[#D8DDE2] text-[#0F172A]',
-  alt: 'bg-[#F8FAFC] border-[#D8DDE2] text-[#0F172A]',
-  ice: 'bg-[#EFF6FF] border-[#93C5FD] text-[#0F172A]',
+  white: 'bg-white border-hairline text-[#0F172A]',
+  alt: 'bg-[#F8FAFC] border-hairline text-[#0F172A]',
+  ice: 'bg-surface-tint border-brand-tint text-[#0F172A]',
 };
 
 export const PortalCard: React.FC<PortalCardProps> = ({
@@ -28,7 +28,7 @@ export const PortalCard: React.FC<PortalCardProps> = ({
 }) => {
   return (
     <div
-      className={`rounded-lg border shadow-xs ${TONE_CLASSES[tone]} ${PAD_CLASSES[padding]} ${className}`.trim()}
+      className={`rounded-[2px] border ${TONE_CLASSES[tone]} ${PAD_CLASSES[padding]} ${className}`.trim()}
     >
       {children}
     </div>

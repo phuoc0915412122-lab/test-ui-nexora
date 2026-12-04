@@ -54,7 +54,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
               value={schoolToAdd}
               onChange={(e) => setSchoolToAdd(e.target.value)}
               aria-label="Chọn trường để thêm vào bảng so sánh"
-              className="px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs max-w-[260px]"
+              className="px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs max-w-[260px]"
             >
               <option value="">+ Chọn trường để thêm so sánh...</option>
               {addableSchools.map((u) => (
@@ -71,8 +71,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                 onAddSavedSchool(schoolToAdd);
                 setSchoolToAdd('');
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md text-white font-bold disabled:opacity-45 cursor-pointer"
-              style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-[2px] bg-brand text-white font-bold disabled:opacity-45 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Thêm trường</span>
@@ -98,7 +97,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectSchool(u.code)}
-                      className="font-mono font-extrabold text-[#004A99] hover:underline cursor-pointer"
+                      className="font-mono font-extrabold text-brand-deep hover:underline cursor-pointer"
                     >
                       {u.code}
                     </button>
@@ -139,7 +138,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                   )
                 ).slice(0, 6);
                 return (
-                  <td key={u.code} className="font-mono font-semibold text-[#004A99]">
+                  <td key={u.code} className="font-mono font-semibold text-brand-deep">
                     {combos.length > 0 ? combos.join(', ') : 'A00, A01, D01'}
                   </td>
                 );
@@ -159,7 +158,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                     ? `${Math.min(...scores30).toFixed(2)} – ${Math.max(...scores30).toFixed(2)} / 30`
                     : `Theo đề án ${ACTIVE_SEASON_YEAR}`;
                 return (
-                  <td key={u.code} className="font-mono font-bold text-[#004A99] tabular-nums">
+                  <td key={u.code} className="font-mono font-bold text-brand-deep tabular-nums">
                     {rangeText}
                   </td>
                 );
@@ -189,7 +188,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                     href={u.official_scheme_or_cutoff_url || 'https://thitotnghiepthpt.edu.vn/'}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#0B66B2] font-bold hover:underline"
+                    className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                   >
                     <span>Đề án</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -197,7 +196,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenCalculator}
-                    className="font-bold text-[#004A99] hover:underline cursor-pointer"
+                    className="font-bold text-brand-deep hover:underline cursor-pointer"
                   >
                     Tính điểm →
                   </button>

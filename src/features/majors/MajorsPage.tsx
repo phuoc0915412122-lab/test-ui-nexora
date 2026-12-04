@@ -50,12 +50,14 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
         title="DANH MỤC NGÀNH ĐÀO TẠO (TT 09 & TT 74) VÀ CHƯƠNG TRÌNH ĐÀO TẠO"
         subtitle="Tra cứu mã ngành cấp IV, tổ hợp xét tuyển, triển vọng việc làm hoặc chuyển sang tra cứu Học phần & Tín chỉ theo trường."
         rightSlot={
-          <div className="flex rounded-md border border-[#B8C4D0] bg-white overflow-hidden">
+          <div className="flex border-b border-hairline bg-white">
             <button
               type="button"
               onClick={() => setMode('catalog')}
-              className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
-                mode === 'catalog' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+              className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                mode === 'catalog'
+                  ? 'border-brand text-brand-deep bg-surface-tint'
+                  : 'border-transparent text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Danh mục {CAREER_CATALOG.length} Ngành
@@ -63,8 +65,10 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
             <button
               type="button"
               onClick={() => setMode('curriculum')}
-              className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
-                mode === 'curriculum' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+              className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                mode === 'curriculum'
+                  ? 'border-brand text-brand-deep bg-surface-tint'
+                  : 'border-transparent text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               Học phần &amp; CTĐT (Kiểu CTU)
@@ -81,7 +85,7 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
         />
       ) : (
         <>
-          <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row gap-3">
+          <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
@@ -92,7 +96,7 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                   setVisibleCount(60);
                 }}
                 placeholder="Tìm tên ngành hoặc mã 7 chữ số TT 09 (VD: 7480201, Y khoa, Luật, Sư phạm...)"
-                className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+                className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
               />
             </div>
             <select
@@ -102,7 +106,7 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                 setVisibleCount(60);
               }}
               aria-label="Lọc theo nhóm ngành"
-              className="px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+              className="px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
               {sectors.map((s) => (
                 <option key={s} value={s}>
@@ -113,8 +117,8 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
           </div>
 
           <div className="text-xs text-[#475569]">
-            Hiển thị <strong className="text-[#004A99] tabular-nums">{Math.min(visibleCount, filteredMajors.length)}</strong> /{' '}
-            <strong className="text-[#004A99] tabular-nums">{filteredMajors.length}</strong> ngành đào tạo
+            Hiển thị <strong className="text-brand-deep tabular-nums">{Math.min(visibleCount, filteredMajors.length)}</strong> /{' '}
+            <strong className="text-brand-deep tabular-nums">{filteredMajors.length}</strong> ngành đào tạo
           </div>
 
           {filteredMajors.length === 0 ? (
@@ -131,17 +135,18 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
                 {filteredMajors.slice(0, visibleCount).map((m) => {
                   const key = getSelectableMajorKey(m);
                   return (
                     <div
                       key={key}
-                      className="rounded-lg border border-[#D8DDE2] bg-white hover:border-[#0B66B2] p-4 flex flex-col justify-between gap-3"
+                      className="p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-bold text-[11px]">
+                          <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-bold text-[11px]">
                             {m.codeTT09}
                           </span>
                           <span className="text-[11px] font-semibold text-[#475569] tabular-nums">
@@ -149,19 +154,19 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                           </span>
                         </div>
                         <h2 className="font-bold text-sm text-[#0F172A] leading-snug flex items-start gap-1.5">
-                          <GraduationCap className="w-4 h-4 text-[#0B66B2] shrink-0 mt-0.5" aria-hidden="true" />
+                          <GraduationCap className="w-4 h-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{m.name}</span>
                         </h2>
                         <div className="text-[11px] text-[#475569]">
-                          Tổ hợp phổ biến: <strong className="text-[#004A99]">{(m.admissionsCombos || []).slice(0, 5).join(', ')}</strong>
+                          Tổ hợp phổ biến: <strong className="text-brand-deep">{(m.admissionsCombos || []).slice(0, 5).join(', ')}</strong>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 pt-1">
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-hairline">
                         <button
                           type="button"
                           onClick={() => onSelectMajor(key)}
-                          className="flex-1 py-2 px-3 rounded bg-[#EFF6FF] hover:bg-[#0B66B2] border border-[#0B66B2] text-[#004A99] hover:text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-brand-deep hover:underline font-bold text-xs cursor-pointer"
                         >
                           <span>Xem chi tiết ngành</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -173,14 +178,16 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                             setMode('curriculum');
                           }}
                           title="Xem học phần CTĐT"
-                          className="p-2 rounded border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#004A99] cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-surface-tint text-brand-deep text-[11px] font-semibold cursor-pointer"
                         >
-                          <BookOpen className="w-4 h-4" aria-hidden="true" />
+                          <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>CTĐT</span>
                         </button>
                       </div>
                     </div>
                   );
                 })}
+                </div>
               </div>
 
               {filteredMajors.length > visibleCount && (
@@ -188,7 +195,7 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + 60)}
-                    className="px-5 py-2.5 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+                    className="px-5 py-2.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
                   >
                     Xem thêm ngành ({visibleCount}/{filteredMajors.length})
                   </button>

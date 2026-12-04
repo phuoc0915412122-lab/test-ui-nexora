@@ -218,8 +218,11 @@ export const CareerEPortfolioAndParentPanel: React.FC<CareerEPortfolioAndParentP
   };
 
   return (
-    <div className="rounded-lg border border-[#B8C4D0] bg-white overflow-hidden text-xs text-[#0F172A]">
-      <div className="px-4 py-3 bg-[#004A99] text-white flex flex-wrap items-center justify-between gap-2">
+    <div className="rounded-[2px] border border-[#B8C4D0] bg-white overflow-hidden text-xs text-[#0F172A]">
+      <div
+        className="px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2"
+        style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+      >
         <div className="font-extrabold uppercase tracking-wide flex items-center gap-2">
           <Users className="w-4 h-4" aria-hidden="true" />
           <span>Kiểm Chứng Mâu Thuẫn · Hồ Sơ Phụ Huynh &amp; E-Portfolio</span>
@@ -237,8 +240,8 @@ export const CareerEPortfolioAndParentPanel: React.FC<CareerEPortfolioAndParentP
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveSection(tab.id as any)}
-                className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors ${
-                  active ? 'bg-white text-[#004A99]' : 'bg-white/15 text-white hover:bg-white/25'
+                className={`px-2.5 py-1 rounded-[2px] text-[11px] font-bold cursor-pointer transition-colors ${
+                  active ? 'bg-white text-brand-deep' : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
               >
                 {tab.label}

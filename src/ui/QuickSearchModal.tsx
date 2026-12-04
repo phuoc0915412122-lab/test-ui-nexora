@@ -79,9 +79,12 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         aria-modal="true"
         aria-labelledby="quick-search-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white border border-[#B8C4D0] rounded-lg shadow-xl overflow-hidden text-[#0F172A]"
+        className="w-full max-w-2xl bg-white border border-[#B8C4D0] rounded-[2px] overflow-hidden text-[#0F172A]"
       >
-        <div className="px-4 py-3 bg-[#004A99] text-white flex items-center justify-between gap-2">
+        <div
+          className="px-4 py-3 text-white flex items-center justify-between gap-2"
+          style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+        >
           <div className="flex items-center gap-2">
             <Search className="w-4 h-4" aria-hidden="true" />
             <h2 id="quick-search-title" className="text-sm font-bold uppercase tracking-wide">
@@ -111,7 +114,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Nhập tên trường (BKA, TCT, CTUMP), mã tổ hợp (A00, D01, X06) hoặc ngành (Y khoa, CNTT)..."
-              className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#B8C4D0] rounded-md text-sm text-[#0F172A] placeholder:text-[#64748B]"
+              className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#B8C4D0] rounded-[2px] text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
           <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
@@ -121,7 +124,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                 onClose();
                 onNavigate('tinh-diem');
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold cursor-pointer hover:bg-[#D8EBFC]"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold cursor-pointer hover:bg-surface-subhead"
             >
               <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Máy tính điểm</span>
@@ -132,7 +135,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                 onClose();
                 onNavigate('ban-do');
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold cursor-pointer hover:bg-[#D8EBFC]"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold cursor-pointer hover:bg-surface-subhead"
             >
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Bản đồ 34 tỉnh</span>
@@ -143,7 +146,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                 onClose();
                 onNavigate('lich-thi');
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold cursor-pointer hover:bg-[#D8EBFC]"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold cursor-pointer hover:bg-surface-subhead"
             >
               <Compass className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Lịch thi 2027</span>
@@ -154,7 +157,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         <div className="max-h-[60dvh] overflow-y-auto divide-y divide-[#D8DDE2] p-4 space-y-4 text-xs">
           {results.schools.length > 0 && (
             <div className="space-y-1.5">
-              <div className="font-bold uppercase text-[11px] text-[#004A99] flex items-center gap-1.5">
+              <div className="font-bold uppercase text-[11px] text-brand-deep flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Trường đại học ({results.schools.length})</span>
               </div>
@@ -167,10 +170,10 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                       onClose();
                       onNavigate('truong-detail', u.code);
                     }}
-                    className="p-2.5 rounded border border-[#D8DDE2] bg-white hover:bg-[#EFF6FF] hover:border-[#0B66B2] text-left cursor-pointer"
+                    className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white hover:bg-surface-tint hover:border-brand text-left cursor-pointer"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-[#004A99]">[{u.code}]</span>
+                      <span className="font-mono font-bold text-brand-deep">[{u.code}]</span>
                       <span className="text-[11px] text-[#475569]">{u.verified_province_city}</span>
                     </div>
                     <div className="font-semibold text-[#0F172A] truncate mt-0.5">{u.official_name}</div>
@@ -182,7 +185,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
           {results.combos.length > 0 && (
             <div className="pt-3 space-y-1.5">
-              <div className="font-bold uppercase text-[11px] text-[#004A99] flex items-center gap-1.5">
+              <div className="font-bold uppercase text-[11px] text-brand-deep flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Tổ hợp môn ({results.combos.length})</span>
               </div>
@@ -195,9 +198,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                       onClose();
                       onNavigate('to-hop-detail', c.code);
                     }}
-                    className="p-2.5 rounded border border-[#D8DDE2] bg-white hover:bg-[#EFF6FF] hover:border-[#0B66B2] text-left cursor-pointer"
+                    className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white hover:bg-surface-tint hover:border-brand text-left cursor-pointer"
                   >
-                    <span className="font-mono font-bold text-[#004A99]">{c.code}</span>
+                    <span className="font-mono font-bold text-brand-deep">{c.code}</span>
                     <span className="text-[#475569]"> · {c.subjects.join(' – ')}</span>
                   </button>
                 ))}
@@ -207,7 +210,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
 
           {results.majors.length > 0 && (
             <div className="pt-3 space-y-1.5">
-              <div className="font-bold uppercase text-[11px] text-[#004A99]">
+              <div className="font-bold uppercase text-[11px] text-brand-deep">
                 Ngành đào tạo ({results.majors.length})
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -219,9 +222,9 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
                       onClose();
                       onNavigate('nganh-detail', m.codeTT09 !== 'Đang cập nhật' ? m.codeTT09 : m.name);
                     }}
-                    className="p-2.5 rounded border border-[#D8DDE2] bg-white hover:bg-[#EFF6FF] hover:border-[#0B66B2] text-left cursor-pointer"
+                    className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white hover:bg-surface-tint hover:border-brand text-left cursor-pointer"
                   >
-                    <span className="font-mono font-bold text-[#004A99]">{m.codeTT09}</span>
+                    <span className="font-mono font-bold text-brand-deep">{m.codeTT09}</span>
                     <span className="text-[#0F172A] font-semibold"> · {m.name}</span>
                   </button>
                 ))}

@@ -109,7 +109,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
   return (
     <section
       aria-label={`Chương trình đào tạo & Học phần - ${curriculum.schoolName}`}
-      className="rounded-lg border border-[#D8DDE2] bg-white text-[#0F172A] p-4 sm:p-6 space-y-5 shadow-xs"
+      className="rounded-[2px] border border-hairline bg-white text-[#0F172A] p-4 sm:p-6 space-y-5"
     >
       <div className="text-center space-y-1">
         <h2
@@ -124,7 +124,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
       </div>
 
       {allowSchoolSwitch && (
-        <div className="p-3 rounded-md border border-[#D8DDE2] bg-[#F8FAFC] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <div className="relative flex-1 sm:max-w-xs">
             <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[#475569]" aria-hidden="true" />
             <input
@@ -132,7 +132,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
               value={schoolFilterText}
               onChange={(e) => setSchoolFilterText(e.target.value)}
               placeholder="Lọc nhanh trường (VD: Cần Thơ, BKA, NEU, FPT)..."
-              className="w-full pl-8 pr-3 py-1.5 rounded border border-[#CBD5E1] bg-white text-xs text-[#0F172A]"
+              className="w-full pl-8 pr-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs text-[#0F172A]"
             />
           </div>
           <select
@@ -143,7 +143,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
               onSchoolChange?.(next);
             }}
             aria-label="Chọn trường đại học xem chương trình đào tạo"
-            className="flex-1 px-3 py-1.5 rounded border border-[#CBD5E1] bg-white text-xs font-medium text-[#0F172A]"
+            className="flex-1 px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs font-medium text-[#0F172A]"
           >
             {filteredSchools.map((s) => (
               <option key={s.code} value={s.code}>
@@ -155,7 +155,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
       )}
 
       {/* Tầng 1: Khung 2 cột Khoa & Ngành kiểu CTU */}
-      <div className="grid grid-cols-1 md:grid-cols-2 border border-[#B8C4D0] rounded-lg overflow-hidden bg-white">
+      <div className="grid grid-cols-1 md:grid-cols-2 border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white">
         <div className="flex flex-col border-b md:border-b-0 md:border-r border-[#B8C4D0]">
           <div
             className="px-3.5 py-2.5 text-center text-xs font-extrabold uppercase tracking-wider text-white"
@@ -173,7 +173,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
               }}
               className={`w-full text-left px-3.5 py-2.5 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                 selectedFacultyId === 'ALL'
-                  ? 'bg-[#EFF6FF] font-bold text-[#004A99]'
+                  ? 'bg-surface-tint font-bold text-brand-deep'
                   : 'bg-white hover:bg-[#F8FAFC] text-[#0F172A]'
               }`}
             >
@@ -193,7 +193,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                   }}
                   className={`w-full text-left px-3.5 py-2.5 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-[#EFF6FF] font-bold text-[#004A99]'
+                      ? 'bg-surface-tint font-bold text-brand-deep'
                       : 'bg-white hover:bg-[#F8FAFC] text-[#0F172A]'
                   }`}
                 >
@@ -228,7 +228,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                   }}
                   className={`w-full text-left px-3.5 py-2.5 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                     isSelected
-                      ? 'bg-[#EFF6FF] font-bold text-[#004A99]'
+                      ? 'bg-surface-tint font-bold text-brand-deep'
                       : 'bg-white hover:bg-[#F8FAFC] text-[#0F172A]'
                   }`}
                 >
@@ -246,7 +246,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
 
       {/* Tầng 2: Bảng học phần chuẩn */}
       {selectedMajor && (
-        <div className="border border-[#B8C4D0] rounded-lg overflow-hidden bg-white">
+        <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white">
           <div
             className="px-4 py-2.5 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-2"
             style={{ backgroundColor: accentColor }}
@@ -323,14 +323,14 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                 )}
               </tbody>
               <tfoot>
-                <tr className="bg-[#EFF6FF] border-t-2 border-[#B8C4D0] text-xs font-bold text-[#0F172A]">
+                <tr className="bg-surface-tint border-t-2 border-[#B8C4D0] text-xs font-bold text-[#0F172A]">
                   <td colSpan={2} className="py-2.5 px-3">
                     Tổng số học phần: <span className="font-mono tabular-nums">{filteredCourses.length}</span>
                   </td>
                   <td className="py-2.5 px-3 text-[#475569] font-medium">
                     Định mức toàn khóa: ~{selectedMajor.totalCreditsTarget} tín chỉ ({selectedMajor.programType})
                   </td>
-                  <td className="py-2.5 px-3 text-center font-mono text-[#004A99] tabular-nums">
+                  <td className="py-2.5 px-3 text-center font-mono text-brand-deep tabular-nums">
                     {displayedCreditsSum} TC
                   </td>
                 </tr>
@@ -339,23 +339,23 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
           </div>
 
           {activeCourseDetail && (
-            <div className="p-3.5 bg-[#EFF6FF] border-t border-[#93C5FD] flex items-start justify-between gap-3 text-xs text-[#0F172A]">
+            <div className="p-3.5 bg-surface-tint border-t border-brand-tint flex items-start justify-between gap-3 text-xs text-[#0F172A]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#0B66B2] text-white font-mono font-bold text-[11px]">
+                  <span className="px-2 py-0.5 rounded-[2px] bg-brand text-white font-mono font-bold text-[11px]">
                     {activeCourseDetail.code}
                   </span>
-                  <strong className="text-sm text-[#004A99]">{activeCourseDetail.name}</strong>
-                  <span className="px-2 py-0.5 rounded bg-white border border-[#93C5FD] font-mono text-[11px]">
+                  <strong className="text-sm text-brand-deep">{activeCourseDetail.name}</strong>
+                  <span className="px-2 py-0.5 rounded-[2px] bg-white border border-brand-tint font-mono text-[11px]">
                     {activeCourseDetail.credits} tín chỉ
                   </span>
                   {activeCourseDetail.semester && (
-                    <span className="px-2 py-0.5 rounded bg-white border border-[#93C5FD] font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded-[2px] bg-white border border-brand-tint font-mono text-[11px]">
                       Học kỳ {activeCourseDetail.semester}
                     </span>
                   )}
                   {activeCourseDetail.group && (
-                    <span className="px-2 py-0.5 rounded bg-white border border-[#93C5FD] text-[11px]">
+                    <span className="px-2 py-0.5 rounded-[2px] bg-white border border-brand-tint text-[11px]">
                       {activeCourseDetail.group}
                     </span>
                   )}
@@ -373,7 +373,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                 type="button"
                 onClick={() => setActiveCourseDetail(null)}
                 aria-label="Đóng chi tiết học phần"
-                className="p-1.5 rounded hover:bg-[#D8EBFC] text-[#004A99] cursor-pointer shrink-0"
+                className="p-1.5 rounded-[2px] hover:bg-surface-subhead text-brand-deep cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -382,7 +382,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
 
           <div className="px-4 py-2 bg-[#F8FAFC] border-t border-[#D8DDE2] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
             <div className="flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[#0B66B2] shrink-0" aria-hidden="true" />
+              <BookOpen className="w-3.5 h-3.5 text-brand shrink-0" aria-hidden="true" />
               <span>
                 Nguồn tham chiếu: <strong className="text-[#0F172A]">{selectedMajor.sourceLabel}</strong>
                 {selectedMajor.moetGroupCode ? ` — ${selectedMajor.moetGroupCode}` : ''}

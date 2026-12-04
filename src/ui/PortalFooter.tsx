@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Check, Copy, GraduationCap, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
+import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
+import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
@@ -15,7 +18,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
   onOpenAIChat,
   onOpenDataModal,
 }) => {
-  const { activeSwatches } = useTheme();
+  const { activeSwatches, footerBgColor } = useTheme();
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
   const handleCopyHex = async (hex: string) => {
@@ -29,32 +32,41 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
   };
 
   return (
-    <footer className="w-full bg-[#003B7A] text-white border-t-4 border-[#0B66B2] mt-12 no-print">
+    <footer
+      className="w-full text-white border-t-[3px] mt-10 no-print"
+      style={{
+        backgroundColor: 'var(--nx-footer-bg, #003B7A)',
+        borderTopColor: 'var(--nx-accent, #0B66B2)',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
         {/* 4-Column Institutional Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
           {/* Column 1: Portal Info & Legal Basis */}
           <div className="space-y-2.5">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded bg-white text-[#003B7A] flex items-center justify-center shrink-0">
+              <div
+                className="w-8 h-8 rounded-[2px] bg-white flex items-center justify-center shrink-0"
+                style={{ color: footerBgColor }}
+              >
                 <GraduationCap className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
                 <div className="font-extrabold text-sm tracking-wide">NEXORA VIỆT NAM</div>
-                <div className="text-[11px] text-[#D8EBFC]">Cổng Tra Cứu Tuyển Sinh ĐH</div>
+                <div className="text-[11px] text-white/80">Cổng Tra Cứu Tuyển Sinh ĐH</div>
               </div>
             </div>
-            <p className="text-[#E2E8F0] leading-relaxed">
+            <p className="text-white/85 leading-relaxed">
               Chuẩn hóa theo Thông tư 06/2026/TT-BGDĐT, Thông tư 74/2026/TT-BGDĐT, Nghị quyết 202/2025/QH15 (34 tỉnh/thành) và Nghị định 238/2025/NĐ-CP.
             </p>
           </div>
 
           {/* Column 2: Admissions & Guidance */}
           <div className="space-y-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/25 pb-1.5">
               Tuyển Sinh &amp; Cố Vấn
             </h3>
-            <ul className="space-y-1.5 text-[#E2E8F0]">
+            <ul className="space-y-1.5 text-white/85">
               <li>
                 <button
                   type="button"
@@ -96,17 +108,17 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
 
           {/* Column 3: Lookup & Tools */}
           <div className="space-y-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/25 pb-1.5">
               Tra Cứu &amp; Công Cụ
             </h3>
-            <ul className="space-y-1.5 text-[#E2E8F0]">
+            <ul className="space-y-1.5 text-white/85">
               <li>
                 <button
                   type="button"
                   onClick={() => onNavigate('to-hop')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Danh mục 350 Tổ hợp môn xét tuyển
+                  Danh mục {VERIFIED_COMBINATIONS_219.length} Tổ hợp môn xét tuyển
                 </button>
               </li>
               <li>
@@ -115,7 +127,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={() => onNavigate('truong')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Danh bạ 300 Trường Đại học &amp; CTĐT
+                  Danh bạ {AUDITED_INSTITUTIONS_300.length} Trường Đại học &amp; CTĐT
                 </button>
               </li>
               <li>
@@ -141,12 +153,15 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
 
           {/* Column 4: Data Scale & Governance */}
           <div className="space-y-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/25 pb-1.5">
               Quy Mô &amp; Minh Bạch
             </h3>
-            <ul className="space-y-1.5 text-[#E2E8F0] tabular-nums">
-              <li>• 300 Cơ sở Đại học · 314 Điểm cơ sở</li>
-              <li>• 350 Tổ hợp môn · 4.260 Bản ghi ngành</li>
+            <ul className="space-y-1.5 text-white/85 tabular-nums">
+              <li>• {AUDITED_INSTITUTIONS_300.length} Cơ sở Đại học · 314 Điểm cơ sở</li>
+              <li>
+                • {VERIFIED_COMBINATIONS_219.length} Tổ hợp môn ·{' '}
+                {AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} Bản ghi ngành
+              </li>
               <li>• 34 Tỉnh/Thành (NQ 202/2025/QH15)</li>
               <li>• Cập nhật #{SYSTEM_UPDATE_COUNT} ({SYSTEM_LAST_UPDATED})</li>
             </ul>
@@ -154,7 +169,8 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               <button
                 type="button"
                 onClick={onOpenDataModal}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white text-[#003B7A] hover:bg-[#EFF6FF] font-bold text-[11px] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-white hover:bg-[#F8FAFC] font-bold text-[11px] cursor-pointer"
+                style={{ color: footerBgColor }}
               >
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Quy chuẩn dữ liệu</span>
@@ -162,7 +178,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('nguon-du-lieu')}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-white/35 text-white hover:bg-white/10 font-semibold text-[11px] cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[2px] border border-white/35 text-white hover:bg-white/10 font-semibold text-[11px] cursor-pointer"
               >
                 <span>Nguồn pháp lý</span>
               </button>
@@ -182,14 +198,14 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   type="button"
                   onClick={() => handleCopyHex(sw.hex)}
                   title={`Sao chép mã màu ${sw.name}: ${sw.hex}`}
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#002855] border border-white/25 hover:border-white text-white cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[2px] bg-black/25 border border-white/25 hover:border-white text-white cursor-pointer transition-colors"
                 >
                   <span
-                    className="w-3 h-3 rounded-sm border border-white/60 shrink-0"
+                    className="w-3 h-3 rounded-[1px] border border-white/60 shrink-0"
                     style={{ backgroundColor: sw.hex }}
                     aria-hidden="true"
                   />
-                  <span className="text-[#D8EBFC]">{sw.name}</span>
+                  <span className="text-white/85">{sw.name}</span>
                   <span className="font-mono font-bold text-white">{sw.hex}</span>
                   {isCopied ? (
                     <span className="inline-flex items-center gap-0.5 text-[#86EFAC] font-bold">
@@ -203,7 +219,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               );
             })}
           </div>
-          <div className="text-[#D8EBFC] shrink-0">
+          <div className="text-white/85 shrink-0">
             © {ACTIVE_SEASON_YEAR} NEXORA · Cổng Thông Tin Tuyển Sinh Đại Học Việt Nam
           </div>
         </div>

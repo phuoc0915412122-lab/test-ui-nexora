@@ -112,7 +112,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
       />
 
       {/* Filter Bar */}
-      <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-3">
+      <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
           <div className="md:col-span-5 relative">
             <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -121,7 +121,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Tìm mã trường (BKA, TCT, CTUMP), tên trường hoặc tỉnh cũ..."
-              className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+              className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
             />
           </div>
           <div className="md:col-span-3">
@@ -129,7 +129,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
               aria-label="Lọc theo 34 tỉnh thành"
-              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+              className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
               <option value="All">Tất cả 34 Tỉnh/Thành</option>
               {PROVINCES_34.map((p) => (
@@ -144,7 +144,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Lọc theo loại hình trường"
-              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+              className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
               <option value="All">Mọi loại hình</option>
               <option value="PUBLIC">Công lập / ĐHQG</option>
@@ -158,7 +158,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               value={sectorFilter}
               onChange={(e) => setSectorFilter(e.target.value)}
               aria-label="Lọc theo lĩnh vực đào tạo"
-              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+              className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
               <option value="All">Mọi lĩnh vực</option>
               {sectorOptions
@@ -184,10 +184,10 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                 key={band.id}
                 type="button"
                 onClick={() => setTuitionBandFilter(band.id as any)}
-                className={`px-2.5 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
+                className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border cursor-pointer ${
                   tuitionBandFilter === band.id
-                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                    ? 'bg-brand text-white border-brand'
+                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                 }`}
               >
                 {band.label}
@@ -199,7 +199,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               type="checkbox"
               checked={showMergedOrDuplicate}
               onChange={(e) => setShowMergedOrDuplicate(e.target.checked)}
-              className="w-3.5 h-3.5 accent-[#0B66B2]"
+              className="w-3.5 h-3.5 accent-brand"
             />
             <span>Hiện mã cũ đã sáp nhập</span>
           </label>
@@ -207,8 +207,8 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
       </div>
 
       <div className="text-xs text-[#475569]">
-        Hiển thị <strong className="text-[#004A99] tabular-nums">{Math.min(visibleCount, filteredUniversities.length)}</strong> /{' '}
-        <strong className="text-[#004A99] tabular-nums">{filteredUniversities.length}</strong> cơ sở đào tạo đại học
+        Hiển thị <strong className="text-brand-deep tabular-nums">{Math.min(visibleCount, filteredUniversities.length)}</strong> /{' '}
+        <strong className="text-brand-deep tabular-nums">{filteredUniversities.length}</strong> cơ sở đào tạo đại học
       </div>
 
       {filteredUniversities.length === 0 ? (
@@ -228,7 +228,8 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
             {filteredUniversities.slice(0, visibleCount).map(({ institution: uni, provinceAliasNote }) => {
             const isSaved = savedCodes.includes(uni.code);
             const cat = resolveInstitutionCategoryBadge(uni);
@@ -237,12 +238,12 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
             return (
               <article
                 key={uni.code}
-                className="rounded-lg border border-[#D8DDE2] bg-white hover:border-[#0B66B2] p-4 flex flex-col justify-between gap-3 transition-colors"
+                className="p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-extrabold text-xs">
+                      <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-xs">
                         {uni.code}
                       </span>
                       <PortalBadge tone={cat.categoryKey === 'MILITARY_POLICE' ? 'danger' : 'blue'}>
@@ -254,10 +255,10 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                       onClick={() => onToggleSave(uni.code)}
                       aria-label={isSaved ? `Bỏ lưu ${uni.official_name}` : `Lưu ${uni.official_name}`}
                       aria-pressed={isSaved}
-                      className={`p-1.5 rounded border cursor-pointer ${
+                      className={`p-1.5 rounded-[2px] border cursor-pointer ${
                         isSaved
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-white text-[#475569] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                          ? 'bg-brand text-white border-brand'
+                          : 'bg-white text-[#475569] border-[#CBD5E1] hover:bg-surface-tint'
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
@@ -269,21 +270,21 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                   </h2>
 
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#475569]">
-                    <MapPin className="w-3.5 h-3.5 text-[#0B66B2] shrink-0" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-brand shrink-0" aria-hidden="true" />
                     <span>{uni.verified_province_city}</span>
                     {provinceAliasNote && (
-                      <span className="px-1.5 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold">
+                      <span className="px-1.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
                         {provinceAliasNote}
                       </span>
                     )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${tuition.color}`}>
+                    <span className={`px-2 py-0.5 rounded-[2px] border text-[11px] font-semibold ${tuition.color}`}>
                       {tuition.text}
                     </span>
                     {progStats && (
-                      <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#D8DDE2] text-[#475569] text-[11px] font-medium">
+                      <span className="px-2 py-0.5 rounded-[2px] bg-[#F8FAFC] border border-hairline text-[#475569] text-[11px] font-medium">
                         {progStats.cardBadgeLabel}
                       </span>
                     )}
@@ -299,30 +300,33 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectSchool(uni.code)}
-                  className="w-full py-2 px-3 rounded bg-[#EFF6FF] hover:bg-[#0B66B2] border border-[#0B66B2] text-[#004A99] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Xem hồ sơ 8 mục &amp; CTĐT</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                <div className="pt-2 border-t border-hairline flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => onSelectSchool(uni.code)}
+                    className="inline-flex items-center gap-1.5 text-brand-deep hover:underline font-bold text-xs cursor-pointer"
+                  >
+                    <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Xem hồ sơ 8 mục &amp; CTĐT</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </article>
             );
           })}
-        </div>
-        {filteredUniversities.length > visibleCount && (
-          <div className="flex justify-center pt-2">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((prev) => prev + 48)}
-              className="px-5 py-2.5 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
-            >
-              Xem thêm trường đại học ({visibleCount}/{filteredUniversities.length})
-            </button>
           </div>
-        )}
+          </div>
+          {filteredUniversities.length > visibleCount && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 48)}
+                className="px-5 py-2.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
+              >
+                Xem thêm trường đại học ({visibleCount}/{filteredUniversities.length})
+              </button>
+            </div>
+          )}
       </>
       )}
     </div>

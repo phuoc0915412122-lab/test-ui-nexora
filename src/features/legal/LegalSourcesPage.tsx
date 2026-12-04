@@ -63,7 +63,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
             <button
               type="button"
               onClick={onOpenModal}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#0B66B2] text-white font-bold cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand text-white font-bold cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Xem Quy chuẩn</span>
@@ -88,7 +88,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
         <tbody>
           {primarySources.slice(0, visibleSourceCount).map((s) => (
             <tr key={s.source_id}>
-              <td className="font-mono font-bold text-[#004A99] whitespace-nowrap">{s.source_id}</td>
+              <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
               <td>{s.issuing_organization}</td>
               <td className="font-bold text-[#0F172A]">{s.document_title}</td>
               <td className="font-mono whitespace-nowrap">{s.publication_date}</td>
@@ -98,7 +98,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                   href={s.direct_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#0B66B2] font-bold hover:underline"
+                  className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                 >
                   <span>Mở link</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -114,7 +114,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
           <button
             type="button"
             onClick={() => setVisibleSourceCount((prev) => prev + 12)}
-            className="px-4 py-2 rounded border border-[#0B66B2] bg-[#EFF6FF] text-[#004A99] font-bold cursor-pointer"
+            className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
           >
             Xem thêm nguồn ({visibleSourceCount}/{primarySources.length})
           </button>
@@ -135,7 +135,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
           <tbody>
             {secondarySources.map((s) => (
               <tr key={s.source_id}>
-                <td className="font-mono font-bold text-[#004A99] whitespace-nowrap">{s.source_id}</td>
+                <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
                 <td>{s.issuing_organization}</td>
                 <td>{s.document_title} — {s.exact_evidence_supported}</td>
                 <td className="font-mono whitespace-nowrap">{s.publication_date}</td>
@@ -144,7 +144,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                     href={s.direct_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#0B66B2] font-bold hover:underline"
+                    className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                   >
                     <span>Mở link</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />

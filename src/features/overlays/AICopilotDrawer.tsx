@@ -314,15 +314,18 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
         aria-modal="true"
         aria-labelledby="ai-copilot-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl h-full bg-white border-l border-[#B8C4D0] shadow-2xl flex flex-col text-xs text-[#0F172A]"
+        className="w-full max-w-2xl h-full bg-white border-l border-[#B8C4D0] flex flex-col text-xs text-[#0F172A]"
       >
-        {/* Institutional Blue Header */}
-        <div className="px-4 py-3 bg-[#003B7A] text-white flex items-center justify-between gap-3 shrink-0">
+        {/* Institutional Header */}
+        <div
+          className="px-4 py-3 text-white flex items-center justify-between gap-3 shrink-0"
+          style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+        >
           <div>
             <h2 id="ai-copilot-title" className="text-sm sm:text-base font-extrabold">
               Cố Vấn AI Tuyển Sinh NEXORA ({ACTIVE_SEASON_YEAR})
             </h2>
-            <p className="text-[11px] text-[#D8EBFC]">
+            <p className="text-[11px] text-white/85">
               Đối soát 300 trường · 350 tổ hợp · Khóa ngưỡng sàn Thông tư 06/2026/TT-BGDĐT
             </p>
           </div>
@@ -357,8 +360,8 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
         </div>
 
         {/* Live 4-Step Profile Strip */}
-        <div className="px-4 py-2 bg-[#EFF6FF] border-b border-[#93C5FD] flex flex-wrap items-center gap-2 text-[11px] shrink-0">
-          <span className="px-2 py-0.5 rounded bg-white border border-[#93C5FD] font-semibold text-[#004A99]">
+        <div className="px-4 py-2 bg-surface-tint border-b border-brand-tint flex flex-wrap items-center gap-2 text-[11px] shrink-0">
+          <span className="px-2 py-0.5 rounded-[2px] bg-white border border-brand-tint font-semibold text-brand-deep">
             Bước {profile.currentStep}/4
           </span>
           <span>
@@ -371,7 +374,7 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
           {profile.score && (
             <>
               <span>·</span>
-              <span className="font-mono font-bold text-[#004A99]">Điểm: {profile.score}đ</span>
+              <span className="font-mono font-bold text-brand-deep">Điểm: {profile.score}đ</span>
             </>
           )}
         </div>
@@ -380,7 +383,7 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
         {!currentMoetStatus.eligibleForUniversity && (
           <div
             role="alert"
-            className="mx-4 mt-3 p-3 rounded-md bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] space-y-1 shrink-0"
+            className="mx-4 mt-3 p-3 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] space-y-1 shrink-0"
           >
             <div className="font-bold flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -395,7 +398,7 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
         {showKeyConfig && (
           <div className="p-4 bg-[#F8FAFC] border-b border-[#D8DDE2] space-y-3 shrink-0">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-[#004A99] flex items-center gap-1.5">
+              <span className="font-bold text-brand-deep flex items-center gap-1.5">
                 <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Chọn nhà cung cấp AI (tùy chọn, mặc định chạy kiểm toán cục bộ)</span>
               </span>
@@ -472,9 +475,9 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
                 className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] rounded-lg px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line border ${
+                  className={`max-w-[88%] rounded-[2px] px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line border ${
                     isUser
-                      ? 'bg-[#0B66B2] text-white border-[#004A99]'
+                      ? 'bg-brand text-white border-brand-deep'
                       : 'bg-[#F8FAFC] text-[#0F172A] border-[#D8DDE2]'
                   }`}
                 >
@@ -485,7 +488,7 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
             );
           })}
           {isSending && (
-            <div className="text-xs text-[#004A99] font-semibold">
+            <div className="text-xs text-brand-deep font-semibold">
               Đang đối chiếu dữ liệu 300 trường &amp; Thông tư 06/2026...
             </div>
           )}
@@ -500,7 +503,7 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
                 key={q}
                 type="button"
                 onClick={() => handleSend(q)}
-                className="px-2.5 py-1 rounded bg-white border border-[#CBD5E1] hover:border-[#0B66B2] hover:bg-[#EFF6FF] text-[11px] font-semibold text-[#004A99] whitespace-nowrap cursor-pointer shrink-0"
+                className="px-2.5 py-1 rounded-[2px] bg-white border border-[#CBD5E1] hover:border-brand hover:bg-surface-tint text-[11px] font-semibold text-brand-deep whitespace-nowrap cursor-pointer shrink-0"
               >
                 {q}
               </button>
@@ -519,13 +522,12 @@ Bạn đang quan tâm ngành học, tổ hợp hoặc mức điểm nào?`;
               value={inputPrompt}
               onChange={(e) => setInputPrompt(e.target.value)}
               placeholder="Nhập ngành, tổ hợp, điểm số hoặc câu hỏi tuyển sinh..."
-              className="flex-1 px-3 py-2.5 rounded-md bg-white border border-[#B8C4D0] text-xs text-[#0F172A] placeholder:text-[#64748B]"
+              className="flex-1 px-3 py-2.5 rounded-[2px] bg-white border border-[#B8C4D0] text-xs text-[#0F172A] placeholder:text-[#64748B]"
             />
             <button
               type="submit"
               disabled={isSending || !inputPrompt.trim()}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md text-xs font-bold text-white disabled:opacity-50 cursor-pointer shrink-0"
-              style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-brand text-xs font-bold text-white disabled:opacity-50 cursor-pointer shrink-0"
             >
               <Send className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Gửi</span>

@@ -94,7 +94,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#004A99] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-deep hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Quay lại 350 tổ hợp môn</span>
@@ -105,9 +105,12 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
       </div>
 
       {/* Institutional Blue Header Card */}
-      <div className="rounded-lg bg-[#004A99] text-white p-5 space-y-2">
+      <div
+        className="rounded-[2px] text-white p-5 space-y-2"
+        style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+      >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3 py-1 rounded bg-white text-[#004A99] font-mono font-extrabold text-base">
+          <span className="px-3 py-1 rounded-[2px] bg-white text-brand-deep font-mono font-extrabold text-base">
             {combo.code}
           </span>
           {combo.isLegacy2006 && <PortalBadge tone="warning">CT GDPT 2006 cũ</PortalBadge>}
@@ -115,13 +118,13 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
         <h1 className="text-xl sm:text-2xl font-extrabold">
           Tổ hợp {combo.code}: {combo.subjects.join(' – ')}
         </h1>
-        <p className="text-xs sm:text-sm text-[#D8EBFC] max-w-3xl">
+        <p className="text-xs sm:text-sm text-white/85 max-w-3xl">
           {combo.description || `Tổ hợp xét tuyển chuẩn gồm 3 môn ${combo.subjects.join(', ')}.`}
         </p>
       </div>
 
-      {/* 4 Detail Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#D8DDE2] pb-3">
+      {/* 4 Detail Tabs: Flat Underlined Institutional Navigation */}
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar border-b-2 border-hairline">
         {[
           { id: 'schools', label: `1. Ngành & Trường tuyển (${matchingRecords.length})` },
           { id: 'overview', label: '2. Cấu trúc môn thi' },
@@ -134,10 +137,10 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3.5 py-2 rounded-md font-bold text-xs border cursor-pointer transition-colors ${
+              className={`px-4 py-2.5 font-bold text-xs whitespace-nowrap shrink-0 cursor-pointer border-b-[3px] -mb-[2px] transition-colors ${
                 active
-                  ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                  : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                  ? 'border-brand text-brand-deep bg-surface-tint'
+                  : 'border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
               }`}
             >
               {tab.label}
@@ -202,28 +205,28 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectSchool(r.institution_code, r.audited_major_name)}
-                          className="font-bold text-[#004A99] hover:underline text-left cursor-pointer"
+                          className="font-bold text-brand-deep hover:underline text-left cursor-pointer"
                         >
                           [{r.institution_code}] {inst?.official_name || r.institution_code}
                         </button>
                       </td>
                       <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                       <td>{formatAdmissionMethod(r.method_id)}</td>
-                      <td className="text-right font-mono font-bold text-[#004A99] tabular-nums whitespace-nowrap">
+                      <td className="text-right font-mono font-bold text-brand-deep tabular-nums whitespace-nowrap">
                         {formatCutoffScore(r.audited_official_cutoff, r.audited_official_scale)}
                       </td>
                       <td className="text-right whitespace-nowrap space-x-2">
                         <button
                           type="button"
                           onClick={() => setModalRecord(r)}
-                          className="text-[#0B66B2] font-bold hover:underline cursor-pointer"
+                          className="text-brand font-bold hover:underline cursor-pointer"
                         >
                           Chi tiết
                         </button>
                         <button
                           type="button"
                           onClick={() => onCalculateScore(r.record_id)}
-                          className="px-2 py-1 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+                          className="px-2 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
                         >
                           Tính điểm
                         </button>
@@ -238,7 +241,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setVisibleCount((prev) => prev + 60)}
-                  className="px-4 py-2 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
                 >
                   Xem thêm bản ghi ({visibleCount}/{filteredRecords.length})
                 </button>
@@ -250,15 +253,15 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
       )}
 
       {activeTab === 'overview' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-4">
-          <h2 className="text-sm font-extrabold text-[#004A99] uppercase flex items-center gap-2">
+        <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-4">
+          <h2 className="text-sm font-extrabold text-brand-deep uppercase flex items-center gap-2">
             <Layers className="w-4 h-4" aria-hidden="true" />
             <span>3 Môn thành phần trong tổ hợp {combo.code}</span>
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border border-brand-tint rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-brand-tint bg-surface-tint">
             {combo.subjects.map((s, idx) => (
-              <div key={s} className="p-4 rounded-md bg-[#EFF6FF] border border-[#93C5FD]">
-                <div className="text-[11px] font-bold text-[#004A99] uppercase">Môn thứ {idx + 1}</div>
+              <div key={s} className="p-4">
+                <div className="text-[11px] font-bold text-brand-deep uppercase">Môn thứ {idx + 1}</div>
                 <div className="text-base font-extrabold text-[#0F172A] mt-1">{s}</div>
               </div>
             ))}
@@ -267,14 +270,14 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
       )}
 
       {activeTab === 'equiv' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
-          <h2 className="text-sm font-extrabold text-[#004A99] uppercase">
+        <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-3">
+          <h2 className="text-sm font-extrabold text-brand-deep uppercase">
             Chuyển đổi tương đương GDPT 2018 (GDCD ⇄ GDKT&amp;PL)
           </h2>
           {equivCombo ? (
-            <div className="p-4 rounded-md bg-[#EFF6FF] border border-[#93C5FD] flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-[2px] bg-surface-tint border border-brand-tint flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-[#004A99]">
+                <div className="font-bold text-brand-deep">
                   Tổ hợp tương đương: {equivCombo.code} ({equivCombo.subjects.join(' – ')})
                 </div>
                 <p className="text-[#334155] mt-1">
@@ -284,7 +287,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectCombo(equivCombo.code)}
-                className="px-4 py-2 rounded bg-[#0B66B2] text-white font-bold cursor-pointer"
+                className="px-4 py-2 rounded-[2px] bg-brand text-white font-bold cursor-pointer"
               >
                 Mở tổ hợp {equivCombo.code} →
               </button>
@@ -298,8 +301,8 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
       )}
 
       {activeTab === 'calculator' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-4">
-          <h2 className="text-sm font-extrabold text-[#004A99] uppercase flex items-center gap-2">
+        <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-4">
+          <h2 className="text-sm font-extrabold text-brand-deep uppercase flex items-center gap-2">
             <Calculator className="w-4 h-4" aria-hidden="true" />
             <span>Ước tính nhanh tổng điểm 3 môn tổ hợp {combo.code}</span>
           </h2>
@@ -319,15 +322,15 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
                       return next;
                     });
                   }}
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] font-mono text-sm"
+                  className="w-full px-3 py-2 rounded-[2px] border border-[#CBD5E1] font-mono text-sm"
                 />
               </div>
             ))}
           </div>
-          <div className="p-4 rounded-md bg-[#EFF6FF] border border-[#93C5FD] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-[2px] bg-surface-tint border border-brand-tint flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-[#475569] font-semibold">Tổng điểm thô 3 môn:</span>{' '}
-              <span className="text-xl font-extrabold font-mono text-[#004A99] tabular-nums">
+              <span className="text-xl font-extrabold font-mono text-brand-deep tabular-nums">
                 {quickTotal !== null ? `${quickTotal.toFixed(2)} / 30,00` : 'Nhập hợp lệ 0–10'}
               </span>
             </div>
@@ -335,7 +338,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => onCalculateScore(matchingRecords[0].record_id)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0B66B2] text-white font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-brand text-white font-bold cursor-pointer"
               >
                 <Building2 className="w-4 h-4" aria-hidden="true" />
                 <span>Mở Máy tính 36 công thức đầy đủ</span>

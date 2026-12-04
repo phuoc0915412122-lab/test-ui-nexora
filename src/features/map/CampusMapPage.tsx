@@ -468,7 +468,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
       />
 
       {/* Search & Sample Prompts */}
-      <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-2.5">
+      <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-2.5">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -516,7 +516,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
 
       {/* Map + Results Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <div className="lg:col-span-8 rounded-lg border border-[#B8C4D0] overflow-hidden bg-white flex flex-col">
+        <div className="lg:col-span-8 rounded-[2px] border border-[#B8C4D0] overflow-hidden bg-white flex flex-col">
           <div
             ref={mapContainerRef}
             className="nx-leaflet-container w-full h-[460px] lg:h-[560px]"
@@ -539,8 +539,8 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
           </div>
         </div>
 
-        <div className="lg:col-span-4 rounded-lg border border-[#D8DDE2] bg-white flex flex-col max-h-[600px]">
-          <div className="px-3.5 py-2.5 bg-[#004A99] text-white font-bold uppercase flex items-center justify-between">
+        <div className="lg:col-span-4 rounded-[2px] border border-hairline bg-white flex flex-col max-h-[600px]">
+          <div className="px-3.5 py-2.5 bg-brand-deep text-white font-bold uppercase flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <Compass className="w-4 h-4" aria-hidden="true" />
               <span>Danh sách Cơ sở ({displayedItems.length})</span>

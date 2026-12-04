@@ -66,7 +66,7 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
       ...item,
       tier: 'target' as const,
       tierBadge: 'Vừa sức',
-      badgeClass: 'bg-[#EFF6FF] text-[#004A99] border-[#93C5FD]',
+      badgeClass: 'bg-surface-tint text-brand-deep border-brand-tint',
     }));
     const reach = report.universityTiers.reachGroup.map((item) => ({
       ...item,
@@ -99,16 +99,19 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
   return (
     <div className="space-y-6 text-xs text-[#0F172A]">
       {/* Report Banner Header */}
-      <div className="rounded-lg border border-[#004A99] bg-[#003B7A] text-white p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div
+        className="rounded-[2px] border border-brand-deep text-white p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3"
+        style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+      >
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#D8EBFC] flex items-center gap-1.5">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-white/85 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Báo Cáo Toàn Cảnh Tương Lai 360° · {report.reportDate}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-extrabold mt-0.5">
             Hồ sơ: {report.studentName} — {displayMajor}
           </h3>
-          <p className="text-[11px] text-[#D8EBFC] mt-0.5">
+          <p className="text-[11px] text-white/85 mt-0.5">
             Nguồn phân tích: {report.generatedBy}
           </p>
         </div>
@@ -119,7 +122,7 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
               type="button"
               onClick={onRefreshWithDeepSeek}
               disabled={isRefreshingAI}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-white text-[#003B7A] hover:bg-[#EFF6FF] font-bold text-xs cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] bg-white text-brand-deep hover:bg-[#F8FAFC] font-bold text-xs cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingAI ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>{isRefreshingAI ? 'Đang làm mới AI...' : 'Tổng hợp lại bằng DeepSeek'}</span>
@@ -128,7 +131,7 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-white/40 text-white hover:bg-white/15 font-bold text-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] border border-white/40 text-white hover:bg-white/15 font-bold text-xs cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" aria-hidden="true" />
             <span>In hồ sơ (PDF)</span>
@@ -138,23 +141,23 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
 
       {/* Section 1: Identity & Holland Hexagon */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-3">
-          <div className="text-xs font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+        <div className="lg:col-span-5 rounded-[2px] border border-hairline bg-white p-4 space-y-3">
+          <div className="text-xs font-extrabold uppercase text-brand-deep border-b border-hairline pb-2">
             1. Chân dung Năng lực &amp; Giao thoa Tâm lý
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="p-2.5 rounded bg-[#EFF6FF] border border-[#93C5FD]">
+          <div className="grid grid-cols-2 border border-brand-tint rounded-[2px] divide-x divide-brand-tint bg-surface-tint">
+            <div className="p-2.5">
               <span className="text-[11px] text-[#475569] block">MBTI</span>
-              <span className="font-mono font-extrabold text-sm text-[#004A99]">
+              <span className="font-mono font-extrabold text-sm text-brand-deep">
                 {report.identitySection.mbtiCode}
               </span>
               <div className="text-[11px] text-[#0F172A] font-semibold mt-0.5">
                 {report.identitySection.mbtiTitle}
               </div>
             </div>
-            <div className="p-2.5 rounded bg-[#EFF6FF] border border-[#93C5FD]">
+            <div className="p-2.5">
               <span className="text-[11px] text-[#475569] block">Mã Holland</span>
-              <span className="font-mono font-extrabold text-sm text-[#004A99]">
+              <span className="font-mono font-extrabold text-sm text-brand-deep">
                 {canonicalHollandCode}
               </span>
               <div className="text-[11px] text-[#0F172A] font-semibold mt-0.5">
@@ -163,12 +166,12 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
             </div>
           </div>
           <p className="text-[#334155] leading-relaxed">{report.identitySection.synthesisInsight}</p>
-          <div className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
+          <div className="p-3 rounded-[2px] bg-[#F8FAFC] border border-hairline space-y-1">
             <div><strong>Điểm mạnh:</strong> {report.identitySection.selfAssessment.strength}</div>
             <div><strong>Rào cản cần hóa giải:</strong> {report.identitySection.selfAssessment.barrier}</div>
             <div>
               <strong>Dự báo điểm tổ hợp {report.academicSection.comboCode}:</strong>{' '}
-              <span className="font-mono font-bold text-[#004A99] tabular-nums">
+              <span className="font-mono font-bold text-brand-deep tabular-nums">
                 {report.academicSection.grade12ComboScore}đ (Thi THPT ước đạt {report.academicSection.estimatedExamRange[0]}–{report.academicSection.estimatedExamRange[1]}đ)
               </span>
             </div>
@@ -185,21 +188,21 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
       </div>
 
       {/* Section 2: Recommended Major Groups & Roles */}
-      <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-4">
-        <div className="text-xs font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+      <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+        <div className="px-4 sm:px-5 py-3 bg-[#F8FAFC] border-b border-hairline text-xs font-extrabold uppercase text-brand-deep">
           2. Nhóm ngành đề xuất &amp; Vai trò nghề nghiệp ({selectedTargetJob || report.recommendedCareerRoles[0]?.roleTitle || 'Định hướng chính'})
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline">
           {report.majorGroups.map((g) => (
-            <div key={g.priorityLabel} className="p-3.5 rounded-md border border-[#D8DDE2] bg-[#F8FAFC] space-y-2">
-              <div className="font-bold text-[#004A99]">{g.priorityLabel}</div>
+            <div key={g.priorityLabel} className="p-4 space-y-2">
+              <div className="font-bold text-brand-deep">{g.priorityLabel}</div>
               <div className="flex flex-wrap gap-1.5">
                 {g.majors.map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => onSelectMajorByName?.(m)}
-                    className="px-2 py-0.5 rounded bg-white border border-[#93C5FD] hover:bg-[#EFF6FF] text-[#004A99] font-semibold text-[11px] cursor-pointer"
+                    className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint hover:bg-surface-subhead text-brand-deep font-semibold text-[11px] cursor-pointer"
                   >
                     {m}
                   </button>
@@ -210,20 +213,22 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
           ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
           {report.recommendedCareerRoles.slice(0, 4).map((role) => (
-            <div key={role.roleTitle} className="p-3 rounded-md border border-[#D8DDE2] bg-white space-y-1">
+            <div key={role.roleTitle} className="p-3.5 border-r border-b border-hairline space-y-1">
               <div className="font-bold text-[#0F172A]">{role.roleTitle}</div>
               <div className="text-[11px] font-semibold text-[#166534]">{role.salaryProgression}</div>
               <p className="text-[11px] text-[#475569] leading-relaxed">{role.dailyWorkSnapshot}</p>
             </div>
           ))}
+          </div>
         </div>
       </div>
 
       {/* Section 3: University Tiers Table */}
-      <div className="border border-[#B8C4D0] rounded-lg overflow-hidden bg-white">
-        <div className="px-4 py-2.5 bg-[#0B66B2] text-white flex flex-wrap items-center justify-between gap-2">
+      <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white">
+        <div className="px-4 py-2.5 bg-brand text-white flex flex-wrap items-center justify-between gap-2">
           <span className="font-extrabold uppercase tracking-wide flex items-center gap-1.5">
             <Target className="w-4 h-4" aria-hidden="true" />
             <span>3. Phân tầng Trường Đại học &amp; Chiến lược Nguyện vọng</span>
@@ -239,8 +244,8 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
                 key={f.id}
                 type="button"
                 onClick={() => setTierFilter(f.id as any)}
-                className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
-                  tierFilter === f.id ? 'bg-white text-[#004A99]' : 'bg-white/15 text-white hover:bg-white/25'
+                className={`px-2 py-0.5 rounded-[2px] text-[11px] font-bold cursor-pointer ${
+                  tierFilter === f.id ? 'bg-white text-brand-deep' : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
               >
                 {f.label}
@@ -291,43 +296,47 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
 
       {/* Section 4: Preference Roadmap & 4-Stage Curricula Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-2.5">
-          <div className="text-xs font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline text-xs font-extrabold uppercase text-brand-deep">
             4. Thứ tự Nguyện vọng Đề xuất (NV1 – NV4)
           </div>
-          {report.preferenceRoadmap.map((nv) => (
-            <div key={nv.order} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-bold text-[#004A99]">
-                  NV{nv.order}: {nv.targetProgram}
-                </span>
-                <span className="px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] text-[10px] font-bold">
-                  {nv.tierLabel}
-                </span>
+          <div className="divide-y divide-hairline">
+            {report.preferenceRoadmap.map((nv) => (
+              <div key={nv.order} className="p-3.5 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-brand-deep">
+                    NV{nv.order}: {nv.targetProgram}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-[#93C5FD] text-brand-deep text-[10px] font-bold">
+                    {nv.tierLabel}
+                  </span>
+                </div>
+                <p className="text-[11px] text-[#334155] leading-relaxed">{nv.rationale}</p>
               </div>
-              <p className="text-[11px] text-[#334155] leading-relaxed">{nv.rationale}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-2.5">
-          <div className="text-xs font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline text-xs font-extrabold uppercase text-brand-deep">
             5. Lộ trình Học tập &amp; Sự nghiệp (4 Giai đoạn)
           </div>
-          {report.futureTimeline.map((stage) => (
-            <div key={stage.phase} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-              <div className="font-bold text-[#004A99]">
-                {stage.phase} — {stage.title}
+          <div className="divide-y divide-hairline">
+            {report.futureTimeline.map((stage) => (
+              <div key={stage.phase} className="p-3.5 space-y-1">
+                <div className="font-bold text-brand-deep">
+                  {stage.phase} — {stage.title}
+                </div>
+                <p className="text-[11px] text-[#334155]">{stage.expectedOutcome}</p>
               </div>
-              <p className="text-[11px] text-[#334155]">{stage.expectedOutcome}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Section 5: Immediate Actions */}
-      <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-4 space-y-2">
-        <div className="font-extrabold text-[#004A99] uppercase flex items-center gap-1.5">
+      <div className="rounded-[2px] border border-[#93C5FD] bg-surface-tint p-4 space-y-2">
+        <div className="font-extrabold text-brand-deep uppercase flex items-center gap-1.5">
           <Sparkles className="w-4 h-4" aria-hidden="true" />
           <span>Việc cần làm ngay tuần này</span>
         </div>

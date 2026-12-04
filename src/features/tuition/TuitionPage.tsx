@@ -34,12 +34,12 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
         subtitle="Tách bạch học phí chính thức theo Nghị định 238/2025/NĐ-CP, chính sách miễn học phí Sư phạm (NĐ 116) và sinh hoạt phí địa phương."
       />
 
-      <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-5 space-y-3">
+      <div className="rounded-[2px] border border-brand-tint bg-surface-tint p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-extrabold text-sm text-[#004A99]">
+          <span className="font-extrabold text-sm text-brand-deep">
             Ngân sách học phí tối đa gia đình dự kiến:
           </span>
-          <span className="px-3 py-1 rounded bg-[#004A99] text-white font-mono font-extrabold text-sm tabular-nums">
+          <span className="px-3 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-sm tabular-nums">
             {budgetMax} Triệu VNĐ / năm
           </span>
         </div>
@@ -51,7 +51,7 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
           value={budgetMax}
           aria-label="Ngân sách học phí tối đa"
           onChange={(e) => setBudgetMax(parseInt(e.target.value, 10))}
-          className="w-full accent-[#0B66B2]"
+          className="w-full accent-brand"
         />
         <div className="flex justify-between text-[11px] text-[#475569] font-semibold">
           <span>0 tr (Miễn phí / Bao cấp)</span>
@@ -79,7 +79,7 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
                 <button
                   type="button"
                   onClick={() => onSelectSchool(item.schoolCode)}
-                  className="font-mono font-extrabold text-[#004A99] hover:underline cursor-pointer"
+                  className="font-mono font-extrabold text-brand-deep hover:underline cursor-pointer"
                 >
                   {item.schoolCode}
                 </button>
@@ -89,7 +89,7 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
                 <div className="text-[11px] text-[#475569]">{item.major}</div>
               </td>
               <td>{item.program}</td>
-              <td className="text-right font-mono font-extrabold text-[#004A99] tabular-nums whitespace-nowrap">
+              <td className="text-right font-mono font-extrabold text-brand-deep tabular-nums whitespace-nowrap">
                 {item.tuitionYearMln === 0 ? 'MIỄN 100%' : `${item.tuitionYearMln} tr/năm`}
               </td>
               <td className="text-right font-mono tabular-nums whitespace-nowrap">
@@ -114,7 +114,7 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
           {ND238_2025_TUITION_CEILINGS_2026_2027.map((c: any, idx: number) => (
             <tr key={c.sector_code || idx}>
               <td className="font-semibold text-[#0F172A]">{c.sector_name_vi || c.sectorName || c.sector_code}</td>
-              <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+              <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
                 {c.non_autonomous_ceiling_mln ?? c.nonAutonomousMln ?? '—'} tr
               </td>
               <td className="text-right font-mono tabular-nums">

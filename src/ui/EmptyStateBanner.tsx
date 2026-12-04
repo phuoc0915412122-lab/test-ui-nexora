@@ -20,13 +20,13 @@ export const EmptyStateBanner: React.FC<EmptyStateBannerProps> = ({
     variant === 'error'
       ? 'bg-[#FEE2E2] border-[#FCA5A5] text-[#991B1B]'
       : variant === 'loading'
-        ? 'bg-[#EFF6FF] border-[#93C5FD] text-[#004A99]'
+        ? 'bg-surface-tint border-brand-tint text-brand-deep'
         : 'bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A]';
 
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={`rounded-lg border p-6 text-center space-y-3 ${styles}`}
+      className={`rounded-[2px] border p-6 text-center space-y-3 ${styles}`}
     >
       <div className="flex justify-center">
         {variant === 'loading' ? (
@@ -34,7 +34,7 @@ export const EmptyStateBanner: React.FC<EmptyStateBannerProps> = ({
         ) : variant === 'error' ? (
           <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         ) : (
-          <Info className="w-6 h-6 text-[#0B66B2]" aria-hidden="true" />
+          <Info className="w-6 h-6 text-brand" aria-hidden="true" />
         )}
       </div>
       <div className="space-y-1 max-w-lg mx-auto">
@@ -46,7 +46,7 @@ export const EmptyStateBanner: React.FC<EmptyStateBannerProps> = ({
           <button
             type="button"
             onClick={onAction}
-            className="px-4 py-2 rounded-md text-xs font-bold text-white cursor-pointer transition-colors"
+            className="px-4 py-2 rounded-[2px] text-xs font-bold text-white cursor-pointer transition-colors"
             style={{ backgroundColor: variant === 'error' ? '#991B1B' : 'var(--nx-accent, #0B66B2)' }}
           >
             {actionLabel}

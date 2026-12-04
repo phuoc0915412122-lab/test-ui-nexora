@@ -646,40 +646,34 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         }
       />
 
-      {/* Horizontal 4-Step Wizard Bar */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      {/* Flat 01 / 02 / 03 / 04 Numbered Underline Stepper */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 border border-hairline rounded-[2px] bg-white divide-y lg:divide-y-0 sm:divide-x divide-hairline">
         {[
-          { id: 'tab-major', step: 'BƯỚC 1', label: 'Chẩn đoán & Chọn Ngành', icon: Compass },
-          { id: 'tab-combo', step: 'BƯỚC 2', label: 'Chọn Tổ hợp & Điểm', icon: Layers },
-          { id: 'tab-university', step: 'BƯỚC 3', label: 'Gợi ý 300 Trường ĐH', icon: Building2 },
-          { id: 'tab-domino', step: 'BƯỚC 4', label: 'Báo cáo 360° & E-Portfolio', icon: Target },
+          { id: 'tab-major', num: '01', label: 'Chẩn đoán & Chọn Ngành' },
+          { id: 'tab-combo', num: '02', label: 'Chọn Tổ hợp & Điểm' },
+          { id: 'tab-university', num: '03', label: 'Gợi ý 300 Trường ĐH' },
+          { id: 'tab-domino', num: '04', label: 'Báo cáo 360° & E-Portfolio' },
         ].map((tab) => {
           const active = activeTab === tab.id;
-          const Icon = tab.icon;
           return (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as GuidanceStepKey)}
-              className={`p-3 rounded-lg border text-left transition-colors cursor-pointer flex items-center gap-2.5 ${
+              className={`px-3.5 py-3 text-left transition-colors cursor-pointer flex items-center gap-2.5 border-b-[3px] ${
                 active
-                  ? 'bg-[#0B66B2] text-white border-[#004A99] shadow-xs'
-                  : 'bg-white text-[#0F172A] border-[#D8DDE2] hover:bg-[#EFF6FF] hover:border-[#93C5FD]'
+                  ? 'bg-surface-tint text-brand-deep border-brand'
+                  : 'bg-white text-[#0F172A] border-transparent hover:bg-[#F8FAFC]'
               }`}
             >
-              <div
-                className={`w-8 h-8 rounded flex items-center justify-center shrink-0 ${
-                  active ? 'bg-white/20 text-white' : 'bg-[#EFF6FF] text-[#004A99]'
+              <span
+                className={`font-mono text-sm font-extrabold tabular-nums shrink-0 ${
+                  active ? 'text-brand' : 'text-[#64748B]'
                 }`}
               >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <div className={`text-[10px] font-bold uppercase ${active ? 'text-[#D8EBFC]' : 'text-[#0B66B2]'}`}>
-                  {tab.step}
-                </div>
-                <div className="text-xs font-bold truncate">{tab.label}</div>
-              </div>
+                {tab.num}
+              </span>
+              <span className="text-xs font-bold truncate">{tab.label}</span>
             </button>
           );
         })}
@@ -689,7 +683,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {!moetEligibility.eligibleForUniversity && (
         <div
           role="alert"
-          className="rounded-lg border-2 border-[#FCA5A5] bg-[#FEE2E2] p-4 sm:p-5 text-[#991B1B] space-y-2"
+          className="rounded-[2px] border-2 border-[#FCA5A5] bg-[#FEE2E2] p-4 sm:p-5 text-[#991B1B] space-y-2"
         >
           <div className="flex items-start gap-2.5">
             <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
@@ -702,7 +696,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateToPathways}
-                    className="px-3.5 py-1.5 rounded bg-[#991B1B] text-white font-bold text-xs cursor-pointer hover:opacity-90"
+                    className="px-3.5 py-1.5 rounded-[2px] bg-[#991B1B] text-white font-bold text-xs cursor-pointer hover:opacity-90"
                   >
                     Xem Lộ trình Cao đẳng Thực hành &amp; Nghề →
                   </button>
@@ -713,7 +707,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     onClick={() =>
                       onOpenAIChat('Điểm của em đang dưới ngưỡng 15,0 hoặc có môn liệt, hãy tư vấn lộ trình ôn thi hoặc Cao đẳng thực hành phù hợp.')
                     }
-                    className="px-3.5 py-1.5 rounded border border-[#991B1B] bg-white text-[#991B1B] font-bold text-xs cursor-pointer hover:bg-[#FEF2F2]"
+                    className="px-3.5 py-1.5 rounded-[2px] border border-[#991B1B] bg-white text-[#991B1B] font-bold text-xs cursor-pointer hover:bg-[#FEF2F2]"
                   >
                     Hỏi Cố vấn AI phương án dự phòng
                   </button>
@@ -728,8 +722,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {activeTab === 'tab-major' && (
         <div className="space-y-6">
           {/* Student Profile & Career Values */}
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-4 text-xs">
-            <h3 className="text-sm font-extrabold text-[#004A99] uppercase">
+          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs">
+            <h3 className="text-sm font-extrabold text-brand-deep uppercase border-b border-hairline pb-2">
               1.1. Thông tin học sinh, Sở thích &amp; Giá trị nghề nghiệp
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -821,10 +815,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                           prev.includes(val.id) ? prev.filter((x) => x !== val.id) : [...prev, val.id]
                         )
                       }
-                      className={`px-2.5 py-1 rounded border text-[11px] font-semibold cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-semibold cursor-pointer ${
                         selected
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                          ? 'bg-brand text-white border-brand'
+                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                       }`}
                     >
                       {val.label}
@@ -838,13 +832,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           {/* 1.2 Holland RIASEC Interactive Radar + Optional 60-Question Test */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-extrabold text-[#004A99] uppercase">
+              <h3 className="text-sm font-extrabold text-brand-deep uppercase">
                 1.2. Định vị Sở thích Holland (RIASEC)
               </h3>
               <button
                 type="button"
                 onClick={() => setShowFullRiasecQuiz((prev) => !prev)}
-                className="px-3 py-1.5 rounded border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold text-xs cursor-pointer"
+                className="px-3 py-1.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold text-xs cursor-pointer"
               >
                 {showFullRiasecQuiz ? 'Ẩn bài trắc nghiệm 60 câu' : 'Làm bài trắc nghiệm chuẩn 60 câu O*NET'}
               </button>
@@ -871,42 +865,45 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           </div>
 
           {/* 1.3 MBTI 12-Question Assessment (Titles Only) */}
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-3 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-2">
-              <h3 className="text-sm font-extrabold text-[#004A99] uppercase">
+          <div className="rounded-[2px] border border-hairline bg-white overflow-hidden text-xs">
+            <div className="px-4 sm:px-5 py-3 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 border-b border-hairline">
+              <h3 className="text-sm font-extrabold text-brand-deep uppercase">
                 1.3. Trắc nghiệm Xu hướng Tính cách MBTI (12 câu ngắn)
               </h3>
-              <span className="px-2.5 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-mono font-bold">
+              <span className="px-2.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold">
                 {mbtiEval.isComplete ? `Kết quả: ${mbtiCode} (${mbtiMeta?.title || ''})` : `Đã chọn ${Object.keys(mbtiAnswers).length}/12 câu`}
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="border-b border-hairline overflow-hidden bg-[#F8FAFC]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 -mr-[1px] -mb-[1px]">
               {MBTI_DICHOTOMY_AXES.map((axis) => (
-                <div key={axis.axisId} className="p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
-                  <div className="font-bold text-[#004A99]">{axis.axisTitle}</div>
+                <div key={axis.axisId} className="px-3 py-2 border-r border-b border-hairline">
+                  <div className="font-bold text-brand-deep">{axis.axisTitle}</div>
                   <div className="flex justify-between gap-1 text-[11px] text-[#475569] mt-0.5">
                     <span>{axis.poleA.name}</span>
                     <span>{axis.poleB.name}</span>
                   </div>
                 </div>
               ))}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div className="overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
               {MBTI_ASSESSMENT_QUESTIONS_12.map((q) => {
                 const chosen = mbtiAnswers[q.id];
                 return (
-                  <div key={q.id} className="p-3 rounded border border-[#D8DDE2] bg-[#F8FAFC] space-y-1.5">
+                  <div key={q.id} className="p-3.5 border-r border-b border-hairline space-y-2">
                     <div className="font-semibold text-[#0F172A]">{q.scenario}</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                       <button
                         type="button"
                         onClick={() => setMbtiAnswers((prev) => ({ ...prev, [q.id]: 'A' }))}
-                        className={`p-2 rounded border text-left text-[11px] font-medium cursor-pointer ${
+                        className={`p-2 rounded-[2px] border text-left text-[11px] font-medium cursor-pointer ${
                           chosen === 'A'
-                            ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                            : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                            ? 'bg-brand text-white border-brand'
+                            : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                         }`}
                       >
                         A. {q.optionA.text}
@@ -914,10 +911,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                       <button
                         type="button"
                         onClick={() => setMbtiAnswers((prev) => ({ ...prev, [q.id]: 'B' }))}
-                        className={`p-2 rounded border text-left text-[11px] font-medium cursor-pointer ${
+                        className={`p-2 rounded-[2px] border text-left text-[11px] font-medium cursor-pointer ${
                           chosen === 'B'
-                            ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                            : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                            ? 'bg-brand text-white border-brand'
+                            : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                         }`}
                       >
                         B. {q.optionB.text}
@@ -926,16 +923,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   </div>
                 );
               })}
+              </div>
             </div>
           </div>
 
           {/* 1.4 6-Semester Gradebook (Dynamic Subject Count) + Aptitude */}
-          <div className="border border-[#B8C4D0] rounded-lg overflow-hidden bg-white text-xs">
-            <div className="px-4 py-2.5 bg-[#0B66B2] text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white text-xs">
+            <div className="px-4 py-2.5 bg-brand text-white flex flex-wrap items-center justify-between gap-2">
               <span className="font-extrabold uppercase tracking-wide">
                 1.4. Bảng điểm {CULTURAL_SUBJECTS_META.length} môn qua 6 học kỳ (THPT) &amp; Môn Năng khiếu
               </span>
-              <span className="font-mono text-[11px] bg-white/15 px-2 py-0.5 rounded">
+              <span className="font-mono text-[11px] bg-white/15 px-2 py-0.5 rounded-[2px]">
                 Tổ hợp mạnh nhất từ học bạ: {gradebookSummary.primaryComboCode} ({gradebookSummary.grade12ComboScore}đ)
               </span>
             </div>
@@ -977,11 +975,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               </table>
             </div>
 
-            <div className="p-4 bg-[#F8FAFC] border-t border-[#D8DDE2] space-y-2">
-              <div className="font-bold text-[#004A99]">Điểm môn Năng khiếu (nếu thi Khối H, V, N, M, T, R, S):</div>
+            <div className="p-4 bg-[#F8FAFC] border-t border-hairline space-y-2">
+              <div className="font-bold text-brand-deep">Điểm môn Năng khiếu (nếu thi Khối H, V, N, M, T, R, S):</div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {APTITUDE_SUBJECTS_METADATA.map((subject) => (
-                  <div key={subject.key} className="p-2 rounded bg-white border border-[#D8DDE2]">
+                  <div key={subject.key} className="p-2 rounded-[2px] bg-white border border-hairline">
                     <label className="block text-[10px] font-semibold text-[#475569] truncate" title={subject.label}>
                       {subject.label}
                     </label>
@@ -1003,7 +1001,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         }));
                       }}
                       placeholder="0–10"
-                      className="w-full mt-1 px-2 py-1 rounded border border-[#CBD5E1] font-mono text-xs tabular-nums"
+                      className="w-full mt-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] font-mono text-xs tabular-nums"
                     />
                   </div>
                 ))}
@@ -1017,8 +1015,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               type="button"
               onClick={handleRunDiagnosis}
               disabled={isDiagnosing}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-white font-bold text-xs cursor-pointer disabled:opacity-60"
-              style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold text-xs cursor-pointer disabled:opacity-60"
             >
               {isDiagnosing ? (
                 <>
@@ -1037,7 +1034,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveTab('tab-combo')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#004A99] text-white font-bold text-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-brand-deep hover:opacity-95 text-white font-bold text-xs cursor-pointer"
               >
                 <span>Sang Bước 2: Chọn Tổ hợp cho {currentMajor.name}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1046,42 +1043,46 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           </div>
 
           {diagnosisSummary && (
-            <div className="p-4 rounded-lg border border-[#93C5FD] bg-[#EFF6FF] space-y-3 text-xs">
-              <div className="font-bold text-[#004A99]">{diagnosisSummary}</div>
+            <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint space-y-3 text-xs">
+              <div className="font-bold text-brand-deep">{diagnosisSummary}</div>
               {recommendedMajors.length > 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+                  <div className="grid grid-cols-1 md:grid-cols-3 -mr-[1px] -mb-[1px]">
                   {recommendedMajors.map((maj) => {
                     const isPicked = currentMajor?.name === maj.name;
                     return (
                       <div
                         key={maj.key}
-                        className={`p-3.5 rounded-md border bg-white space-y-2 ${
-                          isPicked ? 'border-[#0B66B2] ring-2 ring-[#0B66B2]/25' : 'border-[#D8DDE2]'
+                        className={`p-3.5 border-r border-b border-hairline space-y-2 flex flex-col justify-between ${
+                          isPicked ? 'bg-surface-tint' : 'bg-white'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="font-bold text-[#0F172A]">{maj.name}</div>
-                          <span className="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#004A99] font-mono font-bold text-[10px] shrink-0">
-                            {maj.matchScore}%
-                          </span>
+                        <div className="space-y-1.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="font-bold text-[#0F172A]">{maj.name}</div>
+                            <span className="px-1.5 py-0.5 rounded-[2px] bg-surface-tint text-brand-deep font-mono font-bold text-[10px] shrink-0">
+                              {maj.matchScore}%
+                            </span>
+                          </div>
+                          <div className="text-[11px] font-mono text-[#475569]">
+                            Mã TT 09: {maj.codeTT09} · Tổ hợp: {maj.combos.slice(0, 4).join(', ')}
+                          </div>
+                          <p className="text-[11px] text-[#334155] line-clamp-2">{maj.reason}</p>
                         </div>
-                        <div className="text-[11px] font-mono text-[#475569]">
-                          Mã TT 09: {maj.codeTT09} · Tổ hợp: {maj.combos.slice(0, 4).join(', ')}
-                        </div>
-                        <p className="text-[11px] text-[#334155] line-clamp-2">{maj.reason}</p>
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedMajorKey(maj.key);
                             setActiveTab('tab-combo');
                           }}
-                          className="w-full py-1.5 rounded bg-[#0B66B2] hover:bg-[#004A99] text-white font-bold text-[11px] cursor-pointer"
+                          className="text-left text-brand-deep hover:underline font-bold text-[11px] cursor-pointer"
                         >
                           Chọn ngành này → Bước 2
                         </button>
                       </div>
                     );
                   })}
+                  </div>
                 </div>
               )}
             </div>
@@ -1091,10 +1092,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
       {/* ==================== STEP 2: COMBINATION & SCORE ==================== */}
       {activeTab === 'tab-combo' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-4 text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-3">
+        <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
             <div>
-              <h3 className="text-sm font-extrabold text-[#004A99] uppercase">
+              <h3 className="text-sm font-extrabold text-brand-deep uppercase">
                 Bước 2 · Chọn Tổ hợp môn &amp; Mức điểm dự kiến
               </h3>
               <p className="text-[#475569] mt-0.5">
@@ -1105,7 +1106,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               <button
                 type="button"
                 onClick={onNavigateToCombos}
-                className="text-xs font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                className="text-xs font-bold text-brand hover:underline cursor-pointer"
               >
                 Mở danh mục 350 tổ hợp →
               </button>
@@ -1158,15 +1159,15 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     type="button"
                     onClick={() => setActiveTab('tab-university')}
                     disabled={!moetEligibility.eligibleForUniversity}
-                    className="w-full py-2.5 px-4 rounded-md text-white font-bold cursor-pointer disabled:opacity-50"
-                    style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+                    className="w-full py-2.5 px-4 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold cursor-pointer disabled:opacity-50"
                   >
                     Sang Bước 3: Lọc 300 Trường →
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
                 {evaluatedCombos.map((c) => {
                   const isSelected = selectedComboCode === c.code;
                   return (
@@ -1174,17 +1175,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                       key={c.code}
                       type="button"
                       onClick={() => setSelectedComboCode(c.code)}
-                      className={`p-3.5 rounded-md border text-left cursor-pointer transition-colors ${
+                      className={`p-3.5 border-r border-b border-hairline text-left cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-[#EFF6FF] border-[#0B66B2] ring-2 ring-[#0B66B2]/25'
-                          : 'bg-white border-[#D8DDE2] hover:bg-[#F8FAFC]'
+                          ? 'bg-surface-tint border-l-[3px] border-l-brand'
+                          : 'bg-white hover:bg-[#F8FAFC]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-bold">
+                        <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-bold">
                           {c.code}
                         </span>
-                        <span className="font-mono font-extrabold text-[#004A99] tabular-nums">
+                        <span className="font-mono font-extrabold text-brand-deep tabular-nums">
                           {c.total !== null ? `${c.total}đ` : 'Chờ nhập điểm'}
                         </span>
                       </div>
@@ -1197,6 +1198,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     </button>
                   );
                 })}
+                </div>
               </div>
             </>
           )}
@@ -1206,10 +1208,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {/* ==================== STEP 3: UNIVERSITY RECOMMENDATIONS ==================== */}
       {activeTab === 'tab-university' && (
         <div className="space-y-4 text-xs">
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-3">
+          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
               <div>
-                <h3 className="text-sm font-extrabold text-[#004A99] uppercase">
+                <h3 className="text-sm font-extrabold text-brand-deep uppercase">
                   Bước 3 · Đề xuất Trường Đại học Phù hợp (An toàn · Vừa sức · Mơ ước)
                 </h3>
                 <p className="text-[#475569] mt-0.5">
@@ -1221,8 +1223,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 type="button"
                 onClick={handleFetchUniversityRecs}
                 disabled={isLoadingSchools || !currentMajor || !moetEligibility.eligibleForUniversity}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-white font-bold cursor-pointer disabled:opacity-50"
-                style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold cursor-pointer disabled:opacity-50"
               >
                 {isLoadingSchools ? (
                   <>
@@ -1250,7 +1251,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   step={5}
                   value={maxTuitionMln}
                   onChange={(e) => setMaxTuitionMln(Number(e.target.value))}
-                  className="w-full accent-[#0B66B2]"
+                  className="w-full accent-brand"
                 />
               </div>
               <div>
@@ -1278,9 +1279,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                               : [...prev, reg.id]
                           )
                         }
-                        className={`px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
                           active
-                            ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
+                            ? 'bg-brand text-white border-brand'
                             : 'bg-white text-[#0F172A] border-[#CBD5E1]'
                         }`}
                       >
@@ -1324,8 +1325,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
             {schoolRecs.length > 0 && (
               <div className="space-y-3">
-                <div className="font-bold text-[#004A99]">{schoolRecsHeadline}</div>
-                <div className="border border-[#B8C4D0] rounded-lg overflow-hidden">
+                <div className="font-bold text-brand-deep">{schoolRecsHeadline}</div>
+                <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="nx-portal-table">
                       <thead>
@@ -1343,17 +1344,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                             sch.tier === 'An toàn'
                               ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
                               : sch.tier === 'Vừa sức'
-                                ? 'bg-[#EFF6FF] text-[#004A99] border-[#93C5FD]'
+                                ? 'bg-surface-tint text-brand-deep border-brand-tint'
                                 : 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]';
                           return (
                             <tr key={`${sch.code}-${sch.campusId || ''}`}>
                               <td>
-                                <span className={`px-2 py-0.5 rounded border text-[11px] font-bold ${tierCls}`}>
+                                <span className={`px-2 py-0.5 rounded-[2px] border text-[11px] font-bold ${tierCls}`}>
                                   {sch.tier}
                                 </span>
                               </td>
                               <td>
-                                <div className="font-bold text-[#004A99]">
+                                <div className="font-bold text-brand-deep">
                                   [{sch.code}] {sch.name}
                                 </div>
                                 <div className="text-[11px] text-[#475569]">{sch.city} · {sch.fitReason}</div>
@@ -1372,7 +1373,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                     setSelectedSchoolName(sch.name);
                                     setActiveTab('tab-domino');
                                   }}
-                                  className="px-2.5 py-1 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+                                  className="px-2.5 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
                                 >
                                   Chọn → Bước 4
                                 </button>
@@ -1380,7 +1381,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                   type="button"
                                   onClick={() => handleLiveSchoolResearch(sch.code)}
                                   disabled={liveResearchingCode === sch.code}
-                                  className="px-2 py-1 rounded border border-[#CBD5E1] bg-white hover:bg-[#EFF6FF] text-[#004A99] font-semibold text-[11px] cursor-pointer"
+                                  className="px-2 py-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-surface-tint text-brand-deep font-semibold text-[11px] cursor-pointer"
                                 >
                                   {liveResearchingCode === sch.code ? 'Đang tra...' : 'Tra cứu trực tuyến'}
                                 </button>
@@ -1388,7 +1389,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onSelectSchool(sch.code)}
-                                    className="text-[#004A99] font-semibold hover:underline text-[11px] cursor-pointer"
+                                    className="text-brand-deep font-semibold hover:underline text-[11px] cursor-pointer"
                                   >
                                     Hồ sơ trường
                                   </button>
@@ -1405,8 +1406,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             )}
 
             {liveResearchResult && (
-              <div className="p-4 rounded-md border border-[#93C5FD] bg-[#EFF6FF] space-y-2">
-                <div className="font-bold text-[#004A99] flex items-center gap-1.5">
+              <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint space-y-2">
+                <div className="font-bold text-brand-deep flex items-center gap-1.5">
                   <Globe className="w-4 h-4" aria-hidden="true" />
                   <span>
                     Kết quả đối soát trực tuyến: {liveResearchResult.institutionName} ({liveResearchResult.admissionsYear})

@@ -171,8 +171,8 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       isSpecial: false,
       isPrivateOrIntl,
       color: isPrivateOrIntl
-        ? 'text-[#5B21B6] bg-[#F3E8FF] border-[#D8B4FE]'
-        : 'text-[#004A99] bg-[#EFF6FF] border-[#93C5FD]',
+        ? 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]'
+        : 'text-brand-deep bg-surface-tint border-brand-tint',
     };
   }
 
@@ -202,7 +202,7 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       livingCostDesc: 'Sinh hoạt nội trú tập trung tại đơn vị đào tạo theo điều lệnh.',
       isSpecial: true,
       isPrivateOrIntl: false,
-      color: 'text-[#0F4C81] bg-[#E0F2FE] border-[#7DD3FC]',
+      color: 'text-brand-navy bg-surface-subhead border-brand-tint',
     };
   }
   if (sector === 'Y_DUOC_SUC_KHOE' || name.includes('y dược') || name.includes('y khoa')) {
@@ -224,7 +224,7 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       livingCostDesc,
       isSpecial: false,
       isPrivateOrIntl: true,
-      color: 'text-[#5B21B6] bg-[#F3E8FF] border-[#D8B4FE]',
+      color: 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]',
     };
   }
   if (sector === 'CNTT_BAN_DAN_AI' || sector === 'KY_THUAT_CONG_NGHE') {
@@ -235,7 +235,7 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       livingCostDesc,
       isSpecial: false,
       isPrivateOrIntl: false,
-      color: 'text-[#004A99] bg-[#EFF6FF] border-[#93C5FD]',
+      color: 'text-brand-deep bg-surface-tint border-brand-tint',
     };
   }
   if (sector === 'KINH_TE_QUAN_TRI') {
@@ -246,7 +246,7 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       livingCostDesc,
       isSpecial: false,
       isPrivateOrIntl: false,
-      color: 'text-[#0369A1] bg-[#F0F9FF] border-[#BAE6FD]',
+      color: 'text-brand-deep bg-surface-tint border-brand-tint',
     };
   }
 

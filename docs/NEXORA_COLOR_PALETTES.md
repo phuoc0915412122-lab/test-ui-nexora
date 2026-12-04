@@ -1,28 +1,38 @@
-# NEXORA Design System — Hệ Token Xanh – Trắng Cổng Đại Học Việt Nam (Build #87)
+# NEXORA Design System — Hệ Token 3 Lớp Xanh – Trắng Cổng Đại Học Việt Nam (Build #88)
 
-Hệ thống giao diện mới xây dựng từ đầu theo chuẩn mực các cổng thông tin đại học chính quy Việt Nam (`ctu.edu.vn`, `hust.edu.vn`, `hcmut.edu.vn`, `ctump.edu.vn`, `ftu.edu.vn`): **Chữ trắng trên nền xanh** và **Chữ đen/than trên nền trắng**.
+Hệ thống giao diện cổng thông tin đại học chính quy Việt Nam (tham chiếu cấu trúc biên tập của `ctu.edu.vn`, `hust.edu.vn`, `hcmut.edu.vn`, `ctump.edu.vn`, `ftu.edu.vn`): **Chữ trắng trên nền xanh chính thống** và **Chữ than sắc nét trên nền trắng/băng**.
 
 ---
 
-## 1. Kiến trúc Token 3 Tầng (`src/index.css`)
+## 1. Kiến trúc Token 3 Lớp Thực thụ (`src/index.css` + `@theme inline` + `ThemeContext.tsx`)
 
-| Tầng | CSS Variable | Giá trị mặc định | Vai trò & Độ tương phản |
+| Lớp | Token / Biến | Giá trị mặc định (`Xanh CTU`) | Vai trò & Quy chuẩn |
 |---|---|---|---|
-| **Primitive** | `--nx-blue-900` | `#003B7A` | Nền thanh tiện ích trên cùng (Topbar) & Footer 4 cột |
-| **Primitive** | `--nx-blue-800` | `#004A99` | Xanh dương chính thống (Tiêu đề mục, Hero Banner, Hover nút) |
-| **Primitive** | `--nx-blue-700` | `#0B66B2` | Xanh hành động chính (Nút CTA, tiêu đề bảng, vạch đứng tiêu đề) |
-| **Primitive** | `--nx-blue-150` | `#D8EBFC` | Hàng tiêu đề cột bảng dữ liệu (`thead th`) |
-| **Primitive** | `--nx-blue-50` | `#EFF6FF` | Dải băng truy cập nhanh & hover dòng bảng |
-| **Semantic** | `--nx-surface-page` | `#FFFFFF` | Nền trang chính thuần trắng |
-| **Semantic** | `--nx-surface-alt` | `#F8FAFC` | Nền xen kẽ bảng dữ liệu & khối phụ |
-| **Semantic** | `--nx-ink-primary` | `#0F172A` | Chữ chính trên nền trắng (**17.7:1** AAA) |
-| **Semantic** | `--nx-ink-secondary` | `#475569` | Chữ phụ, mô tả, metadata (**7.5:1** AAA) |
-| **Semantic** | `--nx-ink-on-blue` | `#FFFFFF` | Chữ trắng trên `#003B7A` (**10.7:1** AAA), `#004A99` (**8.5:1** AAA), `#0B66B2` (**5.7:1** AA+) |
-| **Semantic** | `--nx-border-hairline` | `#D8DDE2` | Đường viền mảnh 1px sắc nét |
+| **Tailwind `@theme inline`** | `--color-brand`, `--color-brand-deep`, `--color-brand-navy` | Ánh xạ `--nx-accent`, `--nx-accent-deep`, `--nx-topbar-bg` | Cho phép lớp utility (`bg-brand`, `text-brand-deep`, `bg-brand-navy`, `bg-surface-tint`, `rounded-panel`) tự đổi theo preset |
+| **Tailwind `@theme inline`** | `--radius-panel`, `--radius-control` | `2px` | Bo góc kiến trúc sắc nét, khử hoàn toàn thẻ bo tròn kiểu dashboard đại trà |
+| **Semantic** | `--nx-topbar-bg` / `--nx-footer-bg` | `#003B7A` | Thanh tiện ích trên cùng, Hero fallback & Footer 4 cột |
+| **Semantic** | `--nx-accent-deep` | `#004A99` | Tiêu đề mục lớn, viền nhấn & liên kết chính |
+| **Semantic** | `--nx-accent` | `#0B66B2` | Nút CTA chính, thanh tiêu đề bảng, gạch chân tab |
+| **Semantic** | `--nx-surface-strip` | `#EFF6FF` | Dải tiện ích tràn viền & nền hover dòng bảng |
+| **Semantic** | `--nx-surface-page` / `--nx-surface-alt` | `#FFFFFF` / `#F8FAFC` | Nền trang chính & hàng xen kẽ bảng dữ liệu |
+| **Semantic** | `--nx-ink-primary` / `--nx-ink-secondary` | `#0F172A` / `#475569` | Độ tương phản đạt chuẩn WCAG AAA (`17.7:1` và `7.5:1`) |
+| **Semantic** | `--nx-border-hairline` / `--nx-border-strong` | `#D8DDE2` / `#B8C4D0` | Kẻ mảnh `1px` phân tách vùng nội dung thay cho hộp bọc hộp |
 
 ---
 
-## 2. Màu Trạng Thái Nghiệp Vụ (WCAG AA >= 4.5:1)
+## 2. Năm Bộ Màu Học Thuật Đồng Bộ (`ThemeContext.tsx`)
+
+| Bộ màu | `--nx-accent` | `--nx-accent-deep` | `--nx-topbar-bg` / Footer | Dải tiện ích |
+|---|---|---|---|---|
+| **Xanh CTU** (Mặc định) | `#0B66B2` | `#004A99` | `#003B7A` | `#EFF6FF` |
+| **Xanh CTUMP** | `#005AAB` | `#004484` | `#00356B` | `#EFF6FF` |
+| **Xanh Navy** | `#004A99` | `#003B7A` | `#002B5C` | `#EFF6FF` |
+| **Xanh Bách Khoa** | `#0E4DA4` | `#0A397D` | `#072B61` | `#EFF6FF` |
+| **Đỏ HUST/FTU** | `#991B1B` | `#7F1D1D` | `#6B1414` | `#FEF2F2` |
+
+---
+
+## 3. Màu Trạng Thái Nghiệp Vụ (WCAG AA >= 4.5:1)
 
 | Trạng thái | Nền | Chữ | Viền | Mục đích |
 |---|---|---|---|---|
@@ -33,8 +43,8 @@ Hệ thống giao diện mới xây dựng từ đầu theo chuẩn mực các c
 
 ---
 
-## 3. Quy chuẩn Thành phần & Bố cục
+## 4. Quy Chuẩn Chống Slop Build #88
 
-- **Header 2 tầng ngang (bỏ hoàn toàn sidebar trái):** Tầng 1 `#003B7A` chữ trắng + Tầng 2 `#FFFFFF` chữ đen có thanh tìm kiếm nhanh `Ctrl+K` và dropdown `Công cụ & Tra cứu`.
-- **ZERO `!important` vá đè**, **ZERO dark-mode CSS**, **ZERO `backdrop-blur`**, **ZERO `dangerouslySetInnerHTML`**.
-- **Bảng dữ liệu cổng đại học:** Thanh tiêu đề xanh `#0B66B2` chữ trắng + cột `#D8EBFC` chữ đen đậm + dòng xen kẽ `#FFFFFF` / `#F8FAFC` + `tabular-nums`.
+- **Hero tràn viền ảnh khuôn viên ĐH Việt Nam thực tế:** 100% chiều ngang sát Header (`0px` khe hở), xóa hoàn toàn icon lặp lại (`CrestGlyph`).
+- **Nhịp biên tập `65% / 35%`:** Dải tiện ích tràn viền kẻ dọc `divide-x` + Thanh chỉ số kiểm toán phẳng + Tiêu điểm Tuyển sinh 65% & Bảng Thông báo Ngày/Tháng 35%.
+- **ZERO `!important`**, **ZERO dark-mode CSS**, **ZERO `backdrop-blur`**, **ZERO `dangerouslySetInnerHTML`**, **ZERO màu tím/giấy kem lệch hệ**.

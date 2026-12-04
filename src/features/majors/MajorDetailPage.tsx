@@ -54,7 +54,7 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 font-bold text-[#004A99] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-bold text-brand-deep hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Quay lại Danh mục ngành</span>
@@ -62,24 +62,27 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
         <span className="font-mono text-[#475569]">Mã TT 09: {major.codeTT09}</span>
       </div>
 
-      <div className="rounded-lg bg-[#004A99] text-white p-5 space-y-2">
+      <div
+        className="rounded-[2px] text-white p-5 space-y-2"
+        style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+      >
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded bg-white text-[#004A99] font-mono font-extrabold">
+          <span className="px-2.5 py-0.5 rounded-[2px] bg-white text-brand-deep font-mono font-extrabold">
             {major.codeTT09}
           </span>
           {major.codeTT74 && (
-            <span className="px-2.5 py-0.5 rounded bg-white/15 border border-white/30 font-mono font-semibold">
+            <span className="px-2.5 py-0.5 rounded-[2px] bg-white/15 border border-white/30 font-mono font-semibold">
               TT 74: {major.codeTT74}
             </span>
           )}
         </div>
         <h1 className="text-xl sm:text-2xl font-extrabold">{major.name}</h1>
-        <p className="text-[#D8EBFC] max-w-3xl">{prospects.prospectSummary}</p>
+        <p className="text-white/85 max-w-3xl">{prospects.prospectSummary}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-lg border border-[#D8DDE2] bg-white space-y-1">
-          <div className="font-bold text-[#004A99] flex items-center gap-1.5">
+      <div className="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-[2px] bg-white divide-y md:divide-y-0 md:divide-x divide-hairline">
+        <div className="p-4 space-y-1">
+          <div className="font-bold text-brand-deep flex items-center gap-1.5">
             <DollarSign className="w-4 h-4" aria-hidden="true" />
             <span>Mức lương khởi điểm tham khảo</span>
           </div>
@@ -87,22 +90,22 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
           <p className="text-[11px] text-[#475569]">{prospects.sectorTitle}</p>
         </div>
 
-        <div className="p-4 rounded-lg border border-[#D8DDE2] bg-white space-y-1">
-          <div className="font-bold text-[#004A99] flex items-center gap-1.5">
+        <div className="p-4 space-y-1">
+          <div className="font-bold text-brand-deep flex items-center gap-1.5">
             <TrendingUp className="w-4 h-4" aria-hidden="true" />
             <span>Vị trí việc làm tiêu biểu</span>
           </div>
           <div className="flex flex-wrap gap-1 pt-1">
             {prospects.directlyRelatedJobs.slice(0, 4).map((j) => (
-              <span key={j} className="px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold">
+              <span key={j} className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
                 {j}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="p-4 rounded-lg border border-[#D8DDE2] bg-white space-y-1">
-          <div className="font-bold text-[#004A99] flex items-center gap-1.5">
+        <div className="p-4 space-y-1">
+          <div className="font-bold text-brand-deep flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Điều kiện môi trường &amp; thể chất</span>
           </div>
@@ -130,24 +133,24 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectSchool(r.institution_code, r.audited_major_name)}
-                    className="font-bold text-[#004A99] hover:underline text-left cursor-pointer"
+                    className="font-bold text-brand-deep hover:underline text-left cursor-pointer"
                   >
                     [{r.institution_code}] {inst?.official_name || r.institution_code}
                   </button>
                 </td>
                 <td>{r.audited_major_name}</td>
                 <td>{formatAdmissionMethod(r.method_id)}</td>
-                <td className="font-mono text-[#004A99] font-semibold">
+                <td className="font-mono text-brand-deep font-semibold">
                   {(r.subject_combinations || []).join(', ')}
                 </td>
-                <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+                <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
                   {formatCutoffScore(r.audited_official_cutoff, r.audited_official_scale)}
                 </td>
                 <td className="text-right">
                   <button
                     type="button"
                     onClick={() => onCalculateScore(r.record_id)}
-                    className="px-2.5 py-1 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+                    className="px-2.5 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
                   >
                     Tính điểm
                   </button>
@@ -163,7 +166,7 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + 50)}
-            className="px-4 py-2 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+            className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
           >
             Xem thêm trường tuyển sinh ({visibleCount}/{records.length})
           </button>

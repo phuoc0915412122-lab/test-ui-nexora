@@ -55,7 +55,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
         subtitle="Phân tách rõ hệ thang điểm 30, 40, 100 và 1200 để tránh sai lệch khi đối chiếu giữa các phương thức."
       />
 
-      <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'ALL', label: `Tất cả (${scaleCounts.ALL.toLocaleString('vi-VN')})` },
@@ -71,10 +71,10 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                 setScaleFilter(tab.id as any);
                 setLimit(30);
               }}
-              className={`px-3 py-1.5 rounded border font-bold text-xs cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[2px] border font-bold text-xs cursor-pointer ${
                 scaleFilter === tab.id
-                  ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                  : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                  ? 'bg-brand text-white border-brand'
+                  : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
               }`}
             >
               {tab.label}
@@ -92,7 +92,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
               setLimit(30);
             }}
             placeholder="Lọc mã trường hoặc tên ngành..."
-            className="w-full pl-8 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+            className="w-full pl-8 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
           />
         </div>
       </div>
@@ -128,7 +128,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                     <button
                       type="button"
                       onClick={() => onSelectSchool(r.institution_code)}
-                      className="font-mono font-extrabold text-[#004A99] hover:underline cursor-pointer"
+                      className="font-mono font-extrabold text-brand-deep hover:underline cursor-pointer"
                     >
                       {r.institution_code}
                     </button>
@@ -144,7 +144,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                           ? '1200 điểm'
                           : '30 điểm'}
                   </td>
-                  <td className="text-right font-mono font-extrabold text-[#004A99] tabular-nums">
+                  <td className="text-right font-mono font-extrabold text-brand-deep tabular-nums">
                     {r.audited_official_cutoff}
                   </td>
                   <td className="text-right whitespace-nowrap">
@@ -152,7 +152,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                       href={r.source_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#0B66B2] font-bold hover:underline"
+                      className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                     >
                       <span>Đề án</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -168,7 +168,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
               <button
                 type="button"
                 onClick={() => setLimit((prev) => prev + 30)}
-                className="px-4 py-2 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+                className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
               >
                 Xem thêm điểm chuẩn ({limit}/{records.length})
               </button>

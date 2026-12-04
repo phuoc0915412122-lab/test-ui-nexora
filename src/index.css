@@ -1,10 +1,27 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   NEXORA BUILD #87 — VIETNAMESE UNIVERSITY EDUCATIONAL PORTAL TOKEN SPINE
-   Palette Grammar: Pure White Text on Official Blue + Pure Charcoal on White
-   Zero CSS override hacks · Zero dark-mode overrides · Zero backdrop-blur
+   NEXORA BUILD #88 — VIETNAMESE UNIVERSITY EDUCATIONAL PORTAL TOKEN SPINE
+   Palette Grammar: Pure White Text on Institutional Navy/Brand + Charcoal on White
+   True 3-Layer Tokens (@theme inline -> --nx-* semantic -> component rules)
+   Zero CSS override hacks · Zero dark-mode overrides
    ========================================================================== */
+
+@theme inline {
+  --color-brand: var(--nx-accent);
+  --color-brand-deep: var(--nx-accent-deep);
+  --color-brand-navy: var(--nx-topbar-bg);
+  --color-brand-tint: var(--nx-border-tint);
+  --color-surface: var(--nx-surface-page);
+  --color-surface-alt: var(--nx-surface-alt);
+  --color-surface-tint: var(--nx-surface-strip);
+  --color-surface-subhead: var(--nx-table-subhead-bg);
+  --color-ink: var(--nx-ink-primary);
+  --color-ink-muted: var(--nx-ink-secondary);
+  --color-hairline: var(--nx-border-hairline);
+  --radius-panel: 2px;
+  --radius-control: 2px;
+}
 
 :root {
   /* Layer 1: Primitive Blue & White Tokens */
@@ -32,15 +49,18 @@
   --nx-red-800: #991B1B;
   --nx-red-50: #FEE2E2;
 
-  /* Layer 2: Semantic Surface, Ink & Brand Accent Tokens */
+  /* Layer 2: Semantic Surface, Ink & Brand Accent Tokens (dynamically updated by ThemeContext) */
   --nx-accent: var(--nx-blue-700);
   --nx-accent-deep: var(--nx-blue-800);
   --nx-accent-soft: rgba(11, 102, 178, 0.1);
 
   --nx-topbar-bg: var(--nx-blue-900);
   --nx-footer-bg: var(--nx-blue-900);
-  --nx-hero-start: #003366;
+  --nx-hero-start: #002855;
   --nx-hero-end: var(--nx-blue-800);
+  --nx-hero-scrim-start: rgba(0, 32, 72, 0.92);
+  --nx-hero-scrim-mid: rgba(0, 59, 122, 0.74);
+  --nx-hero-scrim-end: rgba(0, 74, 153, 0.32);
 
   --nx-surface-page: var(--nx-white);
   --nx-surface-alt: var(--nx-slate-50);
@@ -53,14 +73,15 @@
 
   --nx-border-hairline: var(--nx-slate-200);
   --nx-border-strong: #B8C4D0;
+  --nx-border-tint: #93C5FD;
 
   /* Layer 3: Component Tokens */
   --nx-table-head-bg: var(--nx-accent);
   --nx-table-subhead-bg: var(--nx-blue-150);
   --nx-table-row-even: var(--nx-slate-50);
-  --nx-table-row-hover: var(--nx-blue-50);
-  --nx-radius-card: 0.5rem;
-  --nx-radius-control: 0.375rem;
+  --nx-table-row-hover: var(--nx-surface-strip);
+  --nx-radius-card: 2px;
+  --nx-radius-control: 2px;
 }
 
 @layer base {
@@ -116,30 +137,9 @@
   display: none;
 }
 
-/* Official Hero Banner & GPU Crest Strip */
+/* Official Hero Banner Scrim */
 .nx-official-hero {
-  background: linear-gradient(135deg, var(--nx-hero-start) 0%, var(--nx-hero-end) 100%);
-}
-
-@keyframes nxCrestScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.nx-crest-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: nxCrestScroll 42s linear infinite;
-}
-
-.nx-crest-track--slow {
-  animation-duration: 58s;
-  animation-direction: reverse;
+  background-color: var(--nx-topbar-bg);
 }
 
 /* University Portal Table Standard */
@@ -187,8 +187,8 @@
   background-color: #FFFFFF;
   color: #0F172A;
   border: 1px solid #B8C4D0;
-  border-radius: 0.5rem;
-  box-shadow: 0 8px 20px rgba(0, 40, 85, 0.16);
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 40, 85, 0.14);
 }
 
 .nx-map-popup .leaflet-popup-tip {
@@ -202,22 +202,22 @@
   width: 30px;
   height: 30px;
   border-radius: 9999px;
-  background-color: #004A99;
+  background-color: var(--nx-accent-deep);
   color: #FFFFFF;
   border: 2px solid #FFFFFF;
   font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 6px rgba(0, 40, 85, 0.32);
+  box-shadow: 0 2px 6px rgba(0, 40, 85, 0.28);
 }
 
 .nx-sovereignty-label {
   display: inline-block;
   padding: 2px 7px;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.94);
-  border: 1px solid #004A99;
-  color: #003B7A;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--nx-accent-deep);
+  color: var(--nx-topbar-bg);
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
@@ -227,8 +227,8 @@
 .nx-island-label {
   display: inline-block;
   padding: 1px 5px;
-  border-radius: 3px;
-  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid #64748B;
   color: #0F172A;
   font-size: 9.5px;
@@ -252,7 +252,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9999px;
-  border: 3px solid #0B66B2;
+  border: 3px solid var(--nx-accent);
   animation: nxMapPulseRing 0.78s ease-out forwards;
 }
 
@@ -260,8 +260,6 @@
   html {
     scroll-behavior: auto;
   }
-  .nx-crest-track,
-  .nx-crest-track--slow,
   .nx-map-arrival-ring {
     animation: none;
   }

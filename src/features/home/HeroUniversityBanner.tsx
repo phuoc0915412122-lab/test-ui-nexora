@@ -1,170 +1,172 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 
-interface UniversityCrestSpec {
+interface CampusHeroSlide {
   code: string;
   label: string;
-  motif: 'gear' | 'torch' | 'lotus' | 'caduceus' | 'compass' | 'book' | 'scales' | 'hex' | 'shield' | 'bridge';
+  location: string;
+  url: string;
 }
 
-const FLAGSHIP_UNIVERSITY_CRESTS: UniversityCrestSpec[] = [
-  { code: 'BKA', label: 'ĐH Bách khoa HN', motif: 'gear' },
-  { code: 'QHI', label: 'ĐHQG Hà Nội', motif: 'torch' },
-  { code: 'TCT', label: 'ĐH Cần Thơ', motif: 'lotus' },
-  { code: 'KHA', label: 'ĐH Kinh tế QD', motif: 'compass' },
-  { code: 'NTH', label: 'ĐH Ngoại thương', motif: 'bridge' },
-  { code: 'YHB', label: 'ĐH Y Hà Nội', motif: 'caduceus' },
-  { code: 'YDS', label: 'ĐH Y Dược TP.HCM', motif: 'caduceus' },
-  { code: 'FPT', label: 'ĐH FPT', motif: 'hex' },
-  { code: 'QSB', label: 'ĐH Bách khoa TP.HCM', motif: 'gear' },
-  { code: 'QST', label: 'ĐH KHTN TP.HCM', motif: 'compass' },
-  { code: 'SPH', label: 'ĐH Sư phạm HN', motif: 'book' },
-  { code: 'LPH', label: 'ĐH Luật Hà Nội', motif: 'scales' },
-  { code: 'BVH', label: 'HV CNBCVT', motif: 'hex' },
-  { code: 'KSA', label: 'ĐH Kinh tế TP.HCM', motif: 'torch' },
-  { code: 'DDK', label: 'ĐH Bách khoa ĐN', motif: 'bridge' },
-  { code: 'DHY', label: 'ĐH Y Dược Huế', motif: 'caduceus' },
-  { code: 'ANH', label: 'HV An ninh ND', motif: 'shield' },
-  { code: 'KQH', label: 'HV KT Quân sự', motif: 'shield' },
-  { code: 'HTC', label: 'HV Tài chính', motif: 'book' },
-  { code: 'QSA', label: 'ĐH An Giang', motif: 'lotus' },
+const VERIFIED_HERO_CAMPUS_SLIDES: readonly CampusHeroSlide[] = [
+  {
+    code: 'DHI',
+    label: 'Đại học Huế',
+    location: 'TP. Huế',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hu%E1%BA%BF_University_%28cropped%29.jpg/1280px-Hu%E1%BA%BF_University_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  },
+  {
+    code: 'NHH',
+    label: 'Học viện Ngân hàng',
+    location: 'TP. Hà Nội',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/To%C3%A0n_c%E1%BA%A3nh_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.jpg/1280px-To%C3%A0n_c%E1%BA%A3nh_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  },
+  {
+    code: 'KSA',
+    label: 'ĐH Kinh tế TP.HCM — UEH Smart Library',
+    location: 'TP. Hồ Chí Minh',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/UEH_University_Smart_Library.jpg/1280px-UEH_University_Smart_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  },
+  {
+    code: 'BKA',
+    label: 'ĐH Bách khoa Hà Nội — Giảng đường D5',
+    location: 'TP. Hà Nội',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/D5_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_b%C3%A1ch_khoa_H%C3%A0_N%E1%BB%99i.jpg/1280px-D5_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_b%C3%A1ch_khoa_H%C3%A0_N%E1%BB%99i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+  },
 ];
 
-const CrestGlyph: React.FC<{ motif: UniversityCrestSpec['motif']; code: string }> = ({ motif, code }) => {
-  return (
-    <div className="shrink-0 flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-xl border border-white/20 bg-white/5 px-2 py-2 select-none">
-      <svg
-        viewBox="0 0 64 64"
-        className="w-11 h-11 sm:w-12 sm:h-12 text-white"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M32 6 L52 14 V31 C52 44 43 53 32 58 C21 53 12 44 12 31 V14 Z" />
-        {motif === 'gear' && (
-          <>
-            <circle cx="32" cy="31" r="8" />
-            <path d="M32 19 V23 M32 39 V43 M20 31 H24 M40 31 H44 M23.5 22.5 L26.5 25.5 M37.5 36.5 L40.5 39.5 M40.5 22.5 L37.5 25.5 M26.5 36.5 L23.5 39.5" />
-          </>
-        )}
-        {motif === 'torch' && (
-          <>
-            <path d="M32 16 C36 20 37 24 32 28 C27 24 28 20 32 16 Z" />
-            <path d="M27 30 H37 L34 45 H30 Z" />
-          </>
-        )}
-        {motif === 'lotus' && (
-          <>
-            <path d="M32 18 C36 24 36 33 32 39 C28 33 28 24 32 18 Z" />
-            <path d="M22 25 C26 26 29 31 30 39 C24 38 20 32 22 25 Z" />
-            <path d="M42 25 C38 26 35 31 34 39 C40 38 44 32 42 25 Z" />
-          </>
-        )}
-        {motif === 'caduceus' && (
-          <>
-            <path d="M32 17 V46" />
-            <path d="M23 23 C28 20 36 20 41 23" />
-            <path d="M26 28 C30 31 34 31 38 28 C34 35 30 35 26 38" />
-          </>
-        )}
-        {motif === 'compass' && (
-          <>
-            <circle cx="32" cy="32" r="10" />
-            <polygon points="32,22 35,32 32,42 29,32" />
-          </>
-        )}
-        {motif === 'book' && (
-          <>
-            <path d="M20 23 H31 V42 H20 Z" />
-            <path d="M33 23 H44 V42 H33 Z" />
-          </>
-        )}
-        {motif === 'scales' && (
-          <>
-            <path d="M32 19 V44 M24 44 H40 M21 25 H43" />
-            <path d="M21 25 L18 34 H24 Z M43 25 L40 34 H46 Z" />
-          </>
-        )}
-        {motif === 'hex' && (
-          <>
-            <polygon points="32,18 43,24.5 43,37.5 32,44 21,37.5 21,24.5" />
-            <circle cx="32" cy="31" r="4" />
-          </>
-        )}
-        {motif === 'shield' && (
-          <polygon points="32,19 35,27 43,27 36.5,32 39,40 32,35 25,40 27.5,32 21,27 29,27" />
-        )}
-        {motif === 'bridge' && (
-          <>
-            <circle cx="32" cy="31" r="10" />
-            <ellipse cx="32" cy="31" rx="4.5" ry="10" />
-            <path d="M22 31 H42" />
-          </>
-        )}
-      </svg>
-      <span className="mt-1 text-[10px] font-mono font-bold tracking-widest text-white/90">
-        {code}
-      </span>
-    </div>
-  );
-};
+interface HeroUniversityBannerProps {
+  onStartWizard?: () => void;
+  onOpenSchools?: () => void;
+}
 
-export const HeroUniversityBanner: React.FC = () => {
+export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
+  onStartWizard,
+  onOpenSchools,
+}) => {
   const { accentColor } = useTheme();
-  const topRow = FLAGSHIP_UNIVERSITY_CRESTS.slice(0, 10);
-  const bottomRow = FLAGSHIP_UNIVERSITY_CRESTS.slice(10, 20);
+  const prefersReducedMotion = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    if (prefersReducedMotion || VERIFIED_HERO_CAMPUS_SLIDES.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % VERIFIED_HERO_CAMPUS_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  const currentSlide = VERIFIED_HERO_CAMPUS_SLIDES[activeIdx] || VERIFIED_HERO_CAMPUS_SLIDES[0];
+  const slideNumber = String(activeIdx + 1).padStart(2, '0');
+  const totalSlides = String(VERIFIED_HERO_CAMPUS_SLIDES.length).padStart(2, '0');
 
   return (
     <section
       aria-label="NEXORA - Cổng tra cứu tuyển sinh đại học Việt Nam"
-      className="nx-official-hero relative w-full overflow-hidden rounded-lg border border-[#002855] shadow-sm"
+      className="nx-official-hero relative w-full rounded-none border-0 border-b-[3px] overflow-hidden"
       style={{
+        backgroundColor: 'var(--nx-topbar-bg, #003B7A)',
         borderBottomColor: accentColor,
-        borderBottomWidth: '4px',
       }}
     >
-      {/* Subtle drifting university crest mosaic backdrop (GPU translate3d only) */}
-      <div
-        className="pointer-events-none select-none overflow-hidden py-4 sm:py-5 space-y-3 opacity-[0.18]"
-        aria-hidden="true"
-      >
-        <div className="nx-crest-track gap-3 sm:gap-4">
-          {[...topRow, ...topRow].map((item, idx) => (
-            <CrestGlyph key={`row1-${item.code}-${idx}`} motif={item.motif} code={item.code} />
-          ))}
-        </div>
-        <div className="nx-crest-track nx-crest-track--slow gap-3 sm:gap-4">
-          {[...bottomRow, ...bottomRow].map((item, idx) => (
-            <CrestGlyph key={`row2-${item.code}-${idx}`} motif={item.motif} code={item.code} />
-          ))}
-        </div>
-      </div>
+      {/* Active Real Campus Photograph (eager-loaded with solid navy fallback on network failure) */}
+      <div className="relative w-full min-h-[270px] sm:min-h-[330px] lg:min-h-[360px] flex items-center">
+        {!failedSlides[activeIdx] && (
+          <img
+            src={currentSlide.url}
+            alt={`Khuôn viên ${currentSlide.label}`}
+            loading="eager"
+            decoding="async"
+            onError={() => setFailedSlides((prev) => ({ ...prev, [activeIdx]: true }))}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        )}
 
-      {/* Focused radial navy scrim behind central hero lockup */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 68% 78% at 50% 50%, rgba(0, 40, 85, 0.92) 0%, rgba(0, 59, 122, 0.72) 55%, rgba(0, 74, 153, 0.42) 100%)',
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Centered Bold Brand Lockup + Crisp Horizontal White Line */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-        <h1 className="font-extrabold text-3xl sm:text-5xl md:text-[3.25rem] tracking-[0.14em] text-white leading-none">
-          NEXORA
-        </h1>
+        {/* Directional Institutional Scrim (re-themes dynamically with --nx-hero-scrim-*) */}
         <div
-          className="mt-3 sm:mt-3.5 h-[3.5px] w-[68%] max-w-4xl rounded-full bg-white"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(95deg, var(--nx-hero-scrim-start, rgba(0,32,72,0.92)) 0%, var(--nx-hero-scrim-mid, rgba(0,59,122,0.74)) 48%, var(--nx-hero-scrim-end, rgba(0,74,153,0.32)) 100%)',
+          }}
           aria-hidden="true"
         />
-        <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm font-semibold text-white tracking-wide max-w-xl">
-          Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam
-        </p>
+
+        {/* Left-Aligned Editorial Lockup aligned to 1280px max-w-7xl grid */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/85">
+              Hệ thống dữ liệu đối soát tuyển sinh đại học {ACTIVE_SEASON_YEAR}
+            </div>
+            <h1 className="font-extrabold text-3xl sm:text-5xl tracking-[0.12em] text-white leading-none">
+              NEXORA
+            </h1>
+            <div className="h-[3px] w-24 bg-white" aria-hidden="true" />
+            <p className="text-sm sm:text-base font-medium text-white/95 leading-relaxed max-w-xl">
+              Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam — 300 trường ĐH, 350 tổ hợp GDPT 2018 và 36 công thức chuẩn Bộ GD&amp;ĐT.
+            </p>
+
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+              {onStartWizard && (
+                <button
+                  type="button"
+                  onClick={onStartWizard}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] text-xs font-bold text-white bg-brand hover:opacity-95 cursor-pointer transition-opacity"
+                  style={{ backgroundColor: accentColor }}
+                >
+                  <span>Bắt đầu Chẩn đoán 4 bước</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              )}
+              {onOpenSchools && (
+                <button
+                  type="button"
+                  onClick={onOpenSchools}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-white/80 bg-black/25 hover:bg-white hover:text-brand-navy text-white text-xs font-bold cursor-pointer transition-colors"
+                >
+                  <span>Danh bạ 300 Trường ĐH</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Minimal Slide Indicator & Manual Switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/20 text-[11px] text-white/90">
+            <div className="font-mono font-semibold tabular-nums">
+              {slideNumber}/{totalSlides} · {currentSlide.label} ({currentSlide.location})
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIdx(
+                    (prev) =>
+                      (prev - 1 + VERIFIED_HERO_CAMPUS_SLIDES.length) %
+                      VERIFIED_HERO_CAMPUS_SLIDES.length
+                  )
+                }
+                aria-label="Ảnh khuôn viên trước"
+                className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 text-white cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIdx((prev) => (prev + 1) % VERIFIED_HERO_CAMPUS_SLIDES.length)
+                }
+                aria-label="Ảnh khuôn viên tiếp theo"
+                className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 text-white cursor-pointer"
+              >
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

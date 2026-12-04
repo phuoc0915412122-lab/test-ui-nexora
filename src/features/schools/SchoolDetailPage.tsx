@@ -185,7 +185,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 font-bold text-[#004A99] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-bold text-brand-deep hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Quay lại danh sách 300 trường</span>
@@ -229,12 +229,12 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         statusLabel={`${formatInstitutionStatus(school.institution_status)} · Mã cơ sở ${resolvedSchoolCode}`}
       />
 
-      {/* Alerts & 8-Tab Navigation Bar */}
-      <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-4">
+      {/* Alerts & Flat 8-Tab Underline Bar */}
+      <div className="space-y-3">
         {(school.institution_status === 'MERGED_HISTORICAL' ||
           school.institution_status === 'DUPLICATE_BRANCH_ROW' ||
           school.institution_status === 'BRANCH_CAMPUS') && (
-          <div className="p-3 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] flex items-start gap-2">
+          <div className="p-3 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <strong>Lưu ý trạng thái cơ sở ({formatInstitutionStatus(school.institution_status)}):</strong>{' '}
@@ -244,7 +244,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         )}
 
         {matchingCampusFocus && (
-          <div className="p-3 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] flex flex-wrap items-center justify-between gap-2">
+          <div className="p-3 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-bold flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -257,14 +257,14 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             <button
               type="button"
               onClick={() => setProfileTab('campuses')}
-              className="px-3 py-1.5 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+              className="px-3 py-1.5 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
             >
               Xem tất cả phân hiệu →
             </button>
           </div>
         )}
 
-        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar border-b-2 border-hairline">
           {tabs.map((tab) => {
             const active = profileTab === tab.id;
             return (
@@ -272,10 +272,10 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setProfileTab(tab.id)}
-                className={`px-3 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 border cursor-pointer transition-colors ${
+                className={`px-3.5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 border-b-[3px] -mb-[2px] cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                    : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF] hover:text-[#004A99]'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
                 {tab.label}
@@ -288,15 +288,15 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
       {/* TAB 1: OVERVIEW */}
       {profileTab === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
-            <h2 className="text-sm font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+          <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-2.5">
+            <h2 className="text-sm font-extrabold uppercase text-brand-deep border-b border-hairline pb-2">
               Thông Tin Tuyển Sinh &amp; Quy Chế
             </h2>
             <div>• <strong>Cơ chế quản lý:</strong> {formatInstitutionStatus(school.institution_status)}</div>
             <div>• <strong>Lĩnh vực thế mạnh:</strong> {formatSectorName(school.primary_sector)}</div>
             <div>• <strong>Quy mô dữ liệu:</strong> {schoolProgramSummary.overviewScaleText}</div>
             {CAND_INSTITUTION_CODES.has(normalizeCandInstitutionCode(school.code)) && (
-              <div className="p-3 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] space-y-1">
+              <div className="p-3 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] space-y-1">
                 <div className="font-bold">Điều kiện bắt buộc khối Công an nhân dân (CAND):</div>
                 <div>• Đạt Sơ tuyển CAND tại Công an địa phương trước kỳ thi &amp; đặt NV1 vào trường CAND.</div>
                 <div>• Phân vùng tuyển sinh Phía Bắc / Phía Nam; điểm chuẩn tách riêng Nam / Nữ.</div>
@@ -309,7 +309,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                   href={school.official_scheme_or_cutoff_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0B66B2] font-bold hover:underline inline-flex items-center gap-1"
+                  className="text-brand font-bold hover:underline inline-flex items-center gap-1"
                 >
                   <span>{school.official_scheme_or_cutoff_url}</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -318,8 +318,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             )}
           </div>
 
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
-            <h2 className="text-sm font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+          <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-2.5">
+            <h2 className="text-sm font-extrabold uppercase text-brand-deep border-b border-hairline pb-2">
               Chính Sách Điểm Ưu Tiên (TT 06/2026)
             </h2>
             <p className="text-[#334155] leading-relaxed">
@@ -330,7 +330,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 {school.latest_admission_methods.map((m) => (
                   <span
                     key={m}
-                    className="px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold text-[11px]"
+                    className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold text-[11px]"
                   >
                     {m}
                   </span>
@@ -339,36 +339,42 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             )}
           </div>
 
-          {/* Application Guide or Police Screening */}
-          <div className="md:col-span-2 rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
+          {/* Application Guide or Police Screening (Flattened 1-border hairline grid) */}
+          <div className="md:col-span-2 rounded-[2px] border border-hairline bg-white overflow-hidden">
             {POLICE_INSTITUTION_CODES.has(school.code) ? (
               <>
-                <h3 className="text-sm font-extrabold uppercase text-[#991B1B] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                  <span>Các vòng Sơ tuyển Công an Nhân dân ({school.code})</span>
-                </h3>
-                {getPoliceScreeningGuidesFor(school.code).map((guide) => (
-                  <div key={guide.id} className="p-3.5 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-2">
-                    <div className="font-bold text-[#004A99]">{guide.majorGroupTitle}</div>
-                    <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
-                      {guide.rounds.map((r) => (
-                        <div key={r.stepNumber} className="p-2.5 rounded bg-white border border-[#D8DDE2]">
-                          <div className="font-bold text-[#004A99]">{r.title}</div>
-                          <div className="text-[10px] text-[#92400E] font-semibold">{r.timing}</div>
-                          <div className="text-[11px] text-[#475569] mt-1">{r.requirements[0]}</div>
-                        </div>
-                      ))}
+                <div className="px-5 py-3 bg-[#FEE2E2] border-b border-[#FCA5A5]">
+                  <h3 className="text-sm font-extrabold uppercase text-[#991B1B] flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                    <span>Các vòng Sơ tuyển Công an Nhân dân ({school.code})</span>
+                  </h3>
+                </div>
+                <div className="divide-y divide-hairline">
+                  {getPoliceScreeningGuidesFor(school.code).map((guide) => (
+                    <div key={guide.id}>
+                      <div className="px-5 py-2.5 bg-[#F8FAFC] border-b border-hairline font-bold text-brand-deep">
+                        {guide.majorGroupTitle}
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-hairline">
+                        {guide.rounds.map((r) => (
+                          <div key={r.stepNumber} className="p-3.5 space-y-1">
+                            <div className="font-bold text-brand-deep">{r.title}</div>
+                            <div className="text-[10px] text-[#92400E] font-semibold">{r.timing}</div>
+                            <div className="text-[11px] text-[#475569]">{r.requirements[0]}</div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </>
             ) : (
               (() => {
                 const appGuide = buildSchoolApplicationGuide(school, schoolRecords, enrichedPolicy);
                 return (
                   <>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-extrabold uppercase text-[#004A99] flex items-center gap-1.5">
+                    <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-sm font-extrabold uppercase text-brand-deep flex items-center gap-1.5">
                         <FileText className="w-4 h-4" aria-hidden="true" />
                         <span>Hướng dẫn nộp hồ sơ tuyển sinh {ACTIVE_SEASON_YEAR}</span>
                       </h3>
@@ -376,16 +382,16 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                         href={appGuide.officialPortalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-bold text-[#0B66B2] hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-bold text-brand hover:underline inline-flex items-center gap-1"
                       >
                         <span>{appGuide.portalTypeLabel}</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
                       </a>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
                       {appGuide.steps.map((st) => (
-                        <div key={st.order} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-                          <div className="font-bold text-[#004A99]">{st.title}</div>
+                        <div key={st.order} className="p-4 space-y-1">
+                          <div className="font-bold text-brand-deep">{st.title}</div>
                           <div className="text-[10px] font-mono text-[#166534] break-all">{st.channel}</div>
                           <p className="text-[11px] text-[#334155]">{st.details}</p>
                         </div>
@@ -411,7 +417,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             onSelectSchoolWithMajor={(_, majorName) => setMajorSearchQuery(majorName)}
           />
 
-          <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-3">
+          <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-3">
             <div className="relative">
               <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
@@ -419,7 +425,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 value={majorSearchQuery}
                 onChange={(e) => setMajorSearchQuery(e.target.value)}
                 placeholder="Tìm ngành, mã CT, tổ hợp (A00, D01...) tại trường này..."
-                className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+                className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -428,10 +434,10 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                   key={combo}
                   type="button"
                   onClick={() => setSelectedComboFilter(combo)}
-                  className={`px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
                     selectedComboFilter === combo
-                      ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                      ? 'bg-brand text-white border-brand'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                   }`}
                 >
                   {combo === 'ALL' ? 'Tất cả tổ hợp' : formatComboBadgeLabel(combo)}
@@ -455,24 +461,24 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 <tr key={r.record_id}>
                   <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                   <td>{formatAdmissionMethod(r.method_id)}</td>
-                  <td className="font-mono text-[#004A99] font-semibold">
+                  <td className="font-mono text-brand-deep font-semibold">
                     {(r.subject_combinations || []).join(', ')}
                   </td>
-                  <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+                  <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
                     {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
                   </td>
                   <td className="text-right whitespace-nowrap space-x-2">
                     <button
                       type="button"
                       onClick={() => setModalRecord(r)}
-                      className="text-[#0B66B2] font-bold hover:underline cursor-pointer"
+                      className="text-brand font-bold hover:underline cursor-pointer"
                     >
                       Chi tiết
                     </button>
                     <button
                       type="button"
                       onClick={() => onCalculateScore(r.record_id)}
-                      className="px-2.5 py-1 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+                      className="px-2.5 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
                     >
                       Tính điểm
                     </button>
@@ -510,7 +516,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 {enrichedPolicy.language_cert_policy.ielts_table.map((row, idx) => (
                   <tr key={`${row.band}-${idx}`}>
                     <td className="font-bold">{row.band}</td>
-                    <td className="font-mono font-bold text-[#004A99] tabular-nums">
+                    <td className="font-mono font-bold text-brand-deep tabular-nums">
                       {row.score10 && row.score10 > 0 ? `${row.score10} / 10` : '—'}
                     </td>
                     <td className="font-mono font-bold text-[#166534] tabular-nums">
@@ -551,7 +557,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                   <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                   <td>{formatAdmissionMethod(r.method_id)}</td>
                   <td>Thang {r.scale_max || 30}</td>
-                  <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+                  <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
                     {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
                   </td>
                   <td className="text-right font-mono text-[11px] text-[#475569]">
@@ -568,7 +574,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
               <button
                 type="button"
                 onClick={() => setCutoffsVisibleCount((c) => c + 24)}
-                className="px-4 py-2 rounded border border-[#0B66B2] bg-[#EFF6FF] text-[#004A99] font-bold cursor-pointer"
+                className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
               >
                 Xem thêm điểm chuẩn ({cutoffsVisibleCount}/{schoolRecords.length})
               </button>
@@ -580,12 +586,12 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
       {/* TAB 6: TUITION */}
       {profileTab === 'tuition' && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
+          <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
+              <h3 className="text-sm font-extrabold uppercase text-brand-deep">
                 Mức học phí công bố — {school.official_name}
               </h3>
-              <span className={`px-2.5 py-1 rounded border font-bold ${tuitionProfile.color}`}>
+              <span className={`px-2.5 py-1 rounded-[2px] border font-bold ${tuitionProfile.color}`}>
                 {tuitionProfile.shortRange}
               </span>
             </div>
@@ -602,19 +608,23 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
           />
 
           {enrichedPolicy && enrichedPolicy.scholarships.length > 0 && (
-            <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
-              <h4 className="font-extrabold text-sm text-[#004A99] flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
-                <span>Chính sách Học bổng &amp; Hỗ trợ tài chính</span>
-              </h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+              <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline">
+                <h4 className="font-extrabold text-sm text-brand-deep flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  <span>Chính sách Học bổng &amp; Hỗ trợ tài chính</span>
+                </h4>
+              </div>
+              <div className="overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
                 {enrichedPolicy.scholarships.map((s, idx) => (
-                  <div key={`${s.name}-${idx}`} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
-                    <div className="font-bold text-[#004A99]">{s.name}</div>
+                  <div key={`${s.name}-${idx}`} className="p-4 border-r border-b border-hairline space-y-1">
+                    <div className="font-bold text-brand-deep">{s.name}</div>
                     <div className="font-mono font-bold text-[#166534]">{s.value_summary}</div>
                     <p className="text-[11px] text-[#334155]">{s.eligibility}</p>
                   </div>
                 ))}
+                </div>
               </div>
             </div>
           )}
@@ -623,36 +633,40 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
 
       {/* TAB 7: CAMPUSES */}
       {profileTab === 'campuses' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
-          <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
-            Trụ sở chính &amp; Phân hiệu đào tạo
-          </h3>
-          <div className="p-4 rounded bg-[#EFF6FF] border border-[#93C5FD] space-y-1">
-            <div className="font-bold text-[#004A99]">1. Trụ sở chính đăng ký Bộ GD&amp;ĐT:</div>
-            <div>{school.detailed_address_and_history}</div>
-            <div className="font-semibold text-[#0F172A]">Tỉnh/Thành phố: {school.verified_province_city}</div>
+        <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
+          <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline">
+            <h3 className="text-sm font-extrabold uppercase text-brand-deep">
+              Trụ sở chính &amp; Phân hiệu đào tạo
+            </h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {getCampusesForInstitution(resolvedSchoolCode).map((c, idx) => (
-              <div
-                key={c.campusId}
-                className={`p-3.5 rounded border ${
-                  focusedCampusId === c.campusId
-                    ? 'bg-[#EFF6FF] border-[#0B66B2]'
-                    : 'bg-[#F8FAFC] border-[#D8DDE2]'
-                }`}
-              >
-                <div className="font-bold text-[#004A99]">
-                  {idx + 2}. {c.shortBranchLabel} [{c.branchBadge}]
-                </div>
-                <div className="text-[#334155] mt-1">{c.address}</div>
-                {c.tuitionText && (
-                  <div className="text-[11px] font-semibold text-[#166534] mt-1">
-                    Học phí cơ sở: {c.tuitionText}
+          <div className="divide-y divide-hairline">
+            <div className="p-4 bg-surface-tint space-y-1">
+              <div className="font-bold text-brand-deep">1. Trụ sở chính đăng ký Bộ GD&amp;ĐT:</div>
+              <div>{school.detailed_address_and_history}</div>
+              <div className="font-semibold text-[#0F172A]">Tỉnh/Thành phố: {school.verified_province_city}</div>
+            </div>
+            <div className="overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
+              {getCampusesForInstitution(resolvedSchoolCode).map((c, idx) => (
+                <div
+                  key={c.campusId}
+                  className={`p-4 border-r border-b border-hairline ${
+                    focusedCampusId === c.campusId ? 'bg-surface-tint' : 'bg-white'
+                  }`}
+                >
+                  <div className="font-bold text-brand-deep">
+                    {idx + 2}. {c.shortBranchLabel} [{c.branchBadge}]
                   </div>
-                )}
+                  <div className="text-[#334155] mt-1">{c.address}</div>
+                  {c.tuitionText && (
+                    <div className="text-[11px] font-semibold text-[#166534] mt-1">
+                      Học phí cơ sở: {c.tuitionText}
+                    </div>
+                  )}
+                </div>
+              ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       )}

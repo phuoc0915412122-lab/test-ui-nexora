@@ -349,12 +349,14 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
         subtitle="Hỗ trợ THPT, Học bạ, ĐGNL HSA/V-ACT, ĐGTD TSA, Bài thi Bộ Công an, 6 ngoại ngữ và giảm trừ ưu tiên Thông tư 06/2026/TT-BGDĐT."
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-md border border-[#B8C4D0] bg-white overflow-hidden">
+            <div className="flex border-b border-hairline bg-white">
               <button
                 type="button"
                 onClick={() => setCalculatorTab('quick')}
-                className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
-                  calculatorTab === 'quick' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                  calculatorTab === 'quick'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Máy tính nhanh
@@ -362,8 +364,10 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
               <button
                 type="button"
                 onClick={() => setCalculatorTab('audited')}
-                className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
-                  calculatorTab === 'audited' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                  calculatorTab === 'audited'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 Bộ Kiểm Toán 36 Công Thức &amp; NV
@@ -373,7 +377,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
               <button
                 type="button"
                 onClick={handleClearCalculatorScores}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] font-bold text-xs cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] font-bold text-xs cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Xóa điểm</span>
@@ -388,7 +392,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
       ) : (
         <>
           {hasCalcErrors && (
-            <div role="alert" className="p-3.5 rounded-lg bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] space-y-1">
+            <div role="alert" className="p-3.5 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] space-y-1">
               <div className="font-bold">Có lỗi nhập điểm vượt biên — vui lòng sửa để hệ thống tính toán:</div>
               <ul className="list-disc pl-5">
                 {Object.entries(calcErrors)
@@ -404,19 +408,19 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
             {/* Left 8 Columns: Controls & Inputs */}
             <div className="lg:col-span-8 space-y-4">
               {/* 1. School & Major Selector */}
-              <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-2">
-                  <span className="font-extrabold uppercase text-[#004A99]">
+              <div className="rounded-[2px] border border-hairline bg-white p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span className="font-extrabold uppercase text-brand-deep">
                     1. Chọn Trường &amp; Ngành Xét Tuyển
                   </span>
-                  <div className="flex gap-1">
+                  <div className="flex rounded-[2px] border border-[#CBD5E1] overflow-hidden divide-x divide-[#CBD5E1]">
                     <button
                       type="button"
                       onClick={() => setSelectionMode('bySchool')}
-                      className={`px-2.5 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
                         selectionMode === 'bySchool'
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1]'
+                          ? 'bg-brand text-white'
+                          : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
                       }`}
                     >
                       Theo Trường
@@ -424,10 +428,10 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectionMode('byMajorSearch')}
-                      className={`px-2.5 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
                         selectionMode === 'byMajorSearch'
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1]'
+                          ? 'bg-brand text-white'
+                          : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
                       }`}
                     >
                       Tìm Tên Ngành
@@ -509,9 +513,9 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                 )}
 
                 {selectedRecord && (
-                  <div className="p-3 rounded bg-[#EFF6FF] border border-[#93C5FD] flex flex-wrap items-center justify-between gap-2">
+                  <div className="p-3 rounded-[2px] bg-surface-tint border border-brand-tint flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="font-bold text-[#004A99]">Công thức ({selectedRecord.formula_id}): </span>
+                      <span className="font-bold text-brand-deep">Công thức ({selectedRecord.formula_id}): </span>
                       <span className="font-mono text-[#0F172A]">
                         {formatFormulaDisplay(selectedRecord.formula_expression)}
                       </span>
@@ -519,7 +523,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectSchool(selectedRecord.institution_code)}
-                      className="text-xs font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-brand hover:underline cursor-pointer"
                     >
                       Xem hồ sơ {selectedRecord.institution_code} →
                     </button>
@@ -528,22 +532,22 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
               </div>
 
               {/* 2. Combination & Subject Scores */}
-              <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-2">
-                  <span className="font-extrabold uppercase text-[#004A99]">
+              <div className="rounded-[2px] border border-hairline bg-white p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+                  <span className="font-extrabold uppercase text-brand-deep">
                     2. Nhập Điểm Môn Thi / Học Bạ &amp; Tổ Hợp ({selectedComboCode})
                   </span>
-                  <div className="flex gap-1">
+                  <div className="flex rounded-[2px] border border-[#CBD5E1] overflow-hidden divide-x divide-[#CBD5E1]">
                     <button
                       type="button"
                       onClick={() => {
                         syncComboSlotsFromInput(selectedComboCode, candidateInput);
                         setSubjectInputMode('combo');
                       }}
-                      className={`px-2.5 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
                         subjectInputMode === 'combo'
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1]'
+                          ? 'bg-brand text-white'
+                          : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
                       }`}
                     >
                       3 môn theo tổ hợp
@@ -551,10 +555,10 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setSubjectInputMode('all')}
-                      className={`px-2.5 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
                         subjectInputMode === 'all'
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1]'
+                          ? 'bg-brand text-white'
+                          : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
                       }`}
                     >
                       Nhập nhiều môn (Tìm Top 3)
@@ -569,10 +573,10 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       key={c}
                       type="button"
                       onClick={() => setSelectedComboCode(c)}
-                      className={`px-2.5 py-1 rounded font-mono font-bold text-[11px] border cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-[2px] font-mono font-bold text-[11px] border cursor-pointer ${
                         selectedComboCode === c
-                          ? 'bg-[#004A99] text-white border-[#004A99]'
-                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                          ? 'bg-brand-deep text-white border-brand-deep'
+                          : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                       }`}
                     >
                       {c}
@@ -581,13 +585,13 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                 </div>
 
                 {subjectInputMode === 'combo' ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 border border-hairline rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-[#F8FAFC]">
                     {resolvedSubjects.map((sub, idx) => {
                       const slotKey = `slot:${idx}`;
                       const curVal = comboSlotScores[idx];
                       return (
-                        <div key={`${sub.field}-${idx}`} className="p-3 rounded border border-[#D8DDE2] bg-[#F8FAFC]">
-                          <label className="block font-bold text-[#004A99] mb-1">
+                        <div key={`${sub.field}-${idx}`} className="p-3">
+                          <label className="block font-bold text-brand-deep mb-1">
                             {sub.name} (0–{sub.maxScale}):
                           </label>
                           <input
@@ -614,7 +618,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 });
                               })
                             }
-                            className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-sm"
+                            className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm"
                           />
                           {calcErrors[slotKey] && (
                             <span className="text-[10px] text-[#991B1B] block mt-1">{calcErrors[slotKey]}</span>
@@ -658,14 +662,14 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowOtherLanguagesCalc((p) => !p)}
-                      className="text-xs font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-brand hover:underline cursor-pointer"
                     >
                       {showOtherLanguagesCalc ? 'Ẩn 6 ngoại ngữ khác' : '+ Hiện thêm 6 ngoại ngữ (Nga, Pháp, Trung, Đức, Nhật, Hàn)'}
                     </button>
 
                     {top3OptimalCombos.length > 0 && (
-                      <div className="p-3 rounded bg-[#EFF6FF] border border-[#93C5FD] space-y-2">
-                        <div className="font-bold text-[#004A99] flex items-center gap-1.5">
+                      <div className="p-3 rounded-[2px] bg-surface-tint border border-brand-tint space-y-2">
+                        <div className="font-bold text-brand-deep flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Top 3 tổ hợp tối ưu từ các môn đã nhập (bấm để chọn):</span>
                         </div>
@@ -679,9 +683,9 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 syncComboSlotsFromInput(item.code, candidateInput);
                                 setSubjectInputMode('combo');
                               }}
-                              className="p-2 rounded border border-[#93C5FD] bg-white hover:bg-[#D8EBFC] text-left cursor-pointer"
+                              className="p-2 rounded-[2px] border border-brand-tint bg-white hover:bg-surface-subhead text-left cursor-pointer"
                             >
-                              <div className="flex justify-between font-mono font-bold text-[#004A99]">
+                              <div className="flex justify-between font-mono font-bold text-brand-deep">
                                 <span>#{idx + 1} · {item.codes.join(' / ')}</span>
                                 <span className="tabular-nums">{item.total.toFixed(2)}đ</span>
                               </div>
@@ -698,9 +702,9 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
 
                 {/* Separate Assessment Exams (HSA / V-ACT / TSA / BCA / SAT) */}
                 {(needsSeparateExamInput || showSeparateExamsCalc) ? (
-                  <div className="p-3 rounded-md border border-[#93C5FD] bg-[#EFF6FF] space-y-2.5">
+                  <div className="p-3 rounded-[2px] border border-brand-tint bg-surface-tint space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-bold text-[#004A99] text-[11px] uppercase">
+                      <span className="font-bold text-brand-deep text-[11px] uppercase">
                         Điểm Kỳ thi ĐGNL / ĐGTD / Bộ Công an / Chứng chỉ Quốc tế
                       </span>
                       {!needsSeparateExamInput && (
@@ -715,7 +719,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#004A99] mb-1">HSA (0–150):</label>
+                        <label className="block text-[11px] font-semibold text-brand-deep mb-1">HSA (0–150):</label>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -726,11 +730,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, dgnlHsa150: val }))
                             )
                           }
-                          className="w-full px-2 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                          className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#004A99] mb-1">V-ACT (0–1200):</label>
+                        <label className="block text-[11px] font-semibold text-brand-deep mb-1">V-ACT (0–1200):</label>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -741,11 +745,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, dgnlVact1200: val }))
                             )
                           }
-                          className="w-full px-2 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                          className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#004A99] mb-1">TSA (0–100):</label>
+                        <label className="block text-[11px] font-semibold text-brand-deep mb-1">TSA (0–100):</label>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -756,11 +760,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, tsaBka100: val }))
                             )
                           }
-                          className="w-full px-2 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                          className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#004A99] mb-1">Bài thi BCA (0–100):</label>
+                        <label className="block text-[11px] font-semibold text-brand-deep mb-1">Bài thi BCA (0–100):</label>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -771,11 +775,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, btbca100: val }))
                             )
                           }
-                          className="w-full px-2 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                          className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#004A99] mb-1">SAT (400–1600):</label>
+                        <label className="block text-[11px] font-semibold text-brand-deep mb-1">SAT (400–1600):</label>
                         <input
                           type="text"
                           inputMode="decimal"
@@ -786,7 +790,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, satScore1600: val }))
                             )
                           }
-                          className="w-full px-2 py-1.5 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                          className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
                     </div>
@@ -796,7 +800,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowSeparateExamsCalc(true)}
-                      className="text-xs font-bold text-[#0B66B2] hover:underline cursor-pointer"
+                      className="text-xs font-bold text-brand hover:underline cursor-pointer"
                     >
                       + Nhập điểm ĐGNL (HSA, V-ACT), ĐGTD (TSA), Bài thi Bộ Công an hoặc SAT
                     </button>
@@ -868,18 +872,18 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
               </div>
             </div>
 
-            {/* Right 4 Columns: Result Panel */}
-            <div className="lg:col-span-4 rounded-lg border-2 border-[#0B66B2] bg-white overflow-hidden shadow-sm">
-              <div className="px-4 py-3 bg-[#004A99] text-white flex items-center justify-between">
+            {/* Right 4 Columns: Result Panel (Flattened Ledger) */}
+            <div className="lg:col-span-4 rounded-[2px] border-2 border-brand bg-white overflow-hidden">
+              <div className="px-4 py-3 bg-brand-deep text-white flex items-center justify-between">
                 <span className="font-extrabold uppercase">KẾT QUẢ TÍNH TOÁN</span>
-                <span className="px-2 py-0.5 rounded bg-white text-[#004A99] font-mono font-bold text-[11px]">
+                <span className="px-2 py-0.5 rounded-[2px] bg-white text-brand-deep font-mono font-bold text-[11px]">
                   THANG {isScale100Record ? 100 : selectedRecord?.scale_max || 30}
                 </span>
               </div>
 
               <div className="p-4 space-y-3">
                 {!selectedRecord || !result ? (
-                  <div className="p-4 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-center font-semibold">
+                  <div className="p-4 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-center font-semibold">
                     Chưa có bản ghi hoặc có lỗi nhập điểm cần sửa.
                   </div>
                 ) : (() => {
@@ -898,42 +902,42 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                   return (
                     <>
                       {!isCalculated && (
-                        <div className="p-2.5 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-[11px]">
+                        <div className="p-2.5 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-[11px]">
                           Chưa nhập đủ điểm: {result.missingInputs.join(', ') || 'điểm thành phần'}.
                         </div>
                       )}
 
-                      <div className="text-center py-3 rounded-md bg-[#EFF6FF] border border-[#93C5FD]">
+                      <div className="text-center py-3 rounded-[2px] bg-surface-tint border border-brand-tint">
                         <div className="text-[11px] font-bold uppercase text-[#475569]">
                           Điểm Xét Tuyển Chính Thức
                         </div>
-                        <div className="text-4xl font-extrabold font-mono text-[#004A99] mt-1 tabular-nums">
+                        <div className="text-4xl font-extrabold font-mono text-brand-deep mt-1 tabular-nums">
                           {isCalculated ? finalScore.toFixed(2) : '--'}
                         </div>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                      <div className="border border-hairline rounded-[2px] bg-[#F8FAFC] divide-y divide-hairline">
+                        <div className="flex justify-between px-3 py-2">
                           <span>Điểm nền ({selectedComboCode}):</span>
                           <span className="font-mono font-bold tabular-nums">
                             {isCalculated ? result.rawScore.toFixed(2) : '--'}
                           </span>
                         </div>
-                        <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                        <div className="flex justify-between px-3 py-2">
                           <span>Điểm thưởng / CCNN:</span>
                           <span className="font-mono font-bold text-[#166534] tabular-nums">
                             {isCalculated ? `+${result.bonusEffective.toFixed(2)}` : '--'}
                           </span>
                         </div>
-                        <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                        <div className="flex justify-between px-3 py-2">
                           <span>Ưu tiên thực nhận (TT 06):</span>
-                          <span className="font-mono font-bold text-[#004A99] tabular-nums">
+                          <span className="font-mono font-bold text-brand-deep tabular-nums">
                             {isCalculated ? `+${result.effectivePriority.toFixed(3)}` : '--'}
                           </span>
                         </div>
                       </div>
 
-                      <div className="p-3 rounded-md border border-[#D8DDE2] bg-[#F8FAFC] space-y-1.5">
+                      <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC] space-y-1.5">
                         <div className="flex justify-between">
                           <span className="font-semibold">Điểm chuẩn tham chiếu:</span>
                           <span className="font-mono font-bold tabular-nums">
@@ -943,7 +947,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         {isCandSelected &&
                           (typeof selectedRecord.cutoff_male === 'number' ||
                             typeof selectedRecord.cutoff_female === 'number') && (
-                            <div className="flex justify-between text-[11px] text-[#004A99] font-semibold">
+                            <div className="flex justify-between text-[11px] text-brand-deep font-semibold">
                               <span>Nam: {selectedRecord.cutoff_male ?? '--'}đ</span>
                               <span>Nữ: {selectedRecord.cutoff_female ?? '--'}đ</span>
                             </div>
@@ -960,7 +964,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         </div>
                         {diff !== null && (
                           <div
-                            className={`mt-1 p-2 rounded text-center font-bold flex items-center justify-center gap-1 ${
+                            className={`mt-1 p-2 rounded-[2px] text-center font-bold flex items-center justify-center gap-1 ${
                               diff >= 0
                                 ? 'bg-[#DCFCE7] text-[#166534]'
                                 : 'bg-[#FEE2E2] text-[#991B1B]'

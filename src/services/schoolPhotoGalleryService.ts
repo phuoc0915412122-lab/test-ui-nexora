@@ -73,11 +73,11 @@ export function buildCampusFallbackSvgDataUri(
   const safeProvince = escapeXml(province || 'Việt Nam');
   const safeCaption = escapeXml((caption || FALLBACK_ASPECTS[slideIndex % FALLBACK_ASPECTS.length]).slice(0, 54));
 
-  const bg1 = isLight ? '#EFE5D4' : '#0E1525';
-  const bg2 = isLight ? '#E2D0B6' : '#16233D';
-  const stroke = isLight ? '#8C5220' : '#38BDF8';
-  const ink = isLight ? '#2B2118' : '#F8FAFC';
-  const muted = isLight ? '#5C4F42' : '#94A3B8';
+  const bg1 = isLight ? '#EFF6FF' : '#002855';
+  const bg2 = isLight ? '#DBEAFE' : '#003B7A';
+  const stroke = isLight ? '#004A99' : '#93C5FD';
+  const ink = isLight ? '#0F172A' : '#FFFFFF';
+  const muted = isLight ? '#475569' : '#D8EBFC';
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540">
   <defs>

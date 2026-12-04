@@ -114,12 +114,12 @@ const PriorityDecayCurveSvg: React.FC<{
   const dotY = toY(effectiveNorm);
 
   return (
-    <div className="bg-[#F8FAFC] p-3.5 rounded-lg border border-[#D8DDE2] space-y-1.5">
+    <div className="bg-[#F8FAFC] p-3.5 rounded-[2px] border border-hairline space-y-1.5">
       <div className="flex items-center justify-between text-[11px] font-mono">
-        <span className="text-[#004A99] font-bold">
+        <span className="text-brand-deep font-bold">
           Đường cong suy giảm ưu tiên TT 06 ({threshold.toFixed(1)} → {scaleMax})
         </span>
-        <span className="text-[#0B66B2] font-bold">
+        <span className="text-brand font-bold">
           {isCalculated ? `S = ${rawScore.toFixed(2)} → +${effectivePriority.toFixed(2)}đ` : 'Chờ nhập điểm'}
         </span>
       </div>
@@ -142,12 +142,12 @@ const PriorityDecayCurveSvg: React.FC<{
         />
         <path
           d={`M ${xStart} ${yBot} L ${xStart} ${yTop} L ${xKnee} ${yTop} L ${xEnd} ${yBot} Z`}
-          fill="rgba(11, 102, 178, 0.14)"
+          fill="var(--nx-accent-soft, rgba(11, 102, 178, 0.14))"
         />
         <path
           d={`M ${xStart} ${yTop} L ${xKnee} ${yTop} L ${xEnd} ${yBot}`}
           fill="none"
-          stroke="#004A99"
+          stroke="var(--nx-accent-deep, #004A99)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -390,9 +390,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
 
   return (
     <div className="space-y-5 text-xs text-[#0F172A]">
-      {/* 4-Module Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-2.5">
-        <div className="flex flex-wrap gap-1.5">
+      {/* 4-Module Flat Underlined Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-hairline">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar">
           {[
             { id: 'profile', label: '1. Hồ sơ năng lực', icon: UserCheck },
             { id: 'calculator', label: '2. Tính điểm F01–F36 & 6 ngoại ngữ', icon: Calculator },
@@ -406,10 +406,10 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 key={m.id}
                 type="button"
                 onClick={() => setActiveModule(m.id as AuditedSuiteModule)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-bold border cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 font-bold whitespace-nowrap shrink-0 border-b-[3px] -mb-[2px] cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -422,7 +422,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
         <button
           type="button"
           onClick={handleClearProfile}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#FCA5A5] bg-[#FEE2E2] text-[#991B1B] font-bold cursor-pointer"
+          className="mb-1.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] border border-[#FCA5A5] bg-[#FEE2E2] text-[#991B1B] font-bold cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Xóa toàn bộ điểm</span>
@@ -431,16 +431,16 @@ export const AuditedAdmissionsSuite: React.FC = () => {
 
       {/* MODULE 1: PROFILE INPUTS */}
       {activeModule === 'profile' && (
-        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-2">
-            <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
+        <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+            <h3 className="text-sm font-extrabold uppercase text-brand-deep">
               Hồ sơ Điểm thi THPT, Học bạ, ĐGNL / ĐGTD &amp; Chứng chỉ
             </h3>
             <select
               value={selectedSector}
               onChange={(e) => setSelectedSector(e.target.value as SectorGroup)}
               aria-label="Nhóm ngành quan tâm"
-              className="px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white text-xs font-semibold"
+              className="px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs font-semibold"
             >
               <option value="CNTT_BAN_DAN_AI">CNTT, AI &amp; Bán dẫn</option>
               <option value="KINH_TE_QUAN_TRI">Kinh tế &amp; Quản trị</option>
@@ -450,12 +450,12 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             </select>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 border border-hairline rounded-[2px] divide-x divide-y divide-hairline bg-[#F8FAFC]">
             {thptCoreFields.map((f) => {
               const k = `thpt:${f.key}`;
               const val = profile.thptScores[f.key];
               return (
-                <div key={f.key} className="p-2 rounded border border-[#D8DDE2] bg-[#F8FAFC]">
+                <div key={f.key} className="p-2.5">
                   <label className="block text-[11px] font-semibold text-[#475569]">{f.label}</label>
                   <input
                     type="text"
@@ -471,7 +471,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       )
                     }
                     placeholder="0–10"
-                    className="w-full mt-1 px-2 py-1 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                    className="w-full mt-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                   />
                   {errors[k] && <span className="text-[10px] text-[#991B1B]">{errors[k]}</span>}
                 </div>
@@ -646,8 +646,8 @@ export const AuditedAdmissionsSuite: React.FC = () => {
       {/* MODULE 2: REAL-TIME FORMULA CALCULATOR */}
       {activeModule === 'calculator' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-4">
-            <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
+          <div className="lg:col-span-7 rounded-[2px] border border-hairline bg-white p-5 space-y-4">
+            <h3 className="text-sm font-extrabold uppercase text-brand-deep">
               Kiểm toán Công thức Chính thức ({AUDITED_FORMULAS_LIBRARY.length} họ công thức F01–F36)
             </h3>
 
@@ -664,7 +664,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     );
                     if (first) setSelectedRecordId(first.record_id);
                   }}
-                  className="w-full px-3 py-2 rounded border border-[#B8C4D0] bg-white font-semibold"
+                  className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white font-semibold"
                 >
                   {AUDITED_INSTITUTIONS_300.map((u) => (
                     <option key={u.code} value={u.code}>
@@ -679,7 +679,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   value={selectedRecord?.record_id || ''}
                   onChange={(e) => setSelectedRecordId(e.target.value)}
                   disabled={recordsForUni.length === 0}
-                  className="w-full px-3 py-2 rounded border border-[#B8C4D0] bg-white"
+                  className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white"
                 >
                   {recordsForUni.length === 0 ? (
                     <option value="">Chưa có điểm chuẩn xác thực</option>
@@ -695,9 +695,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             </div>
 
             {selectedRecord && (
-              <div className="p-3.5 rounded bg-[#EFF6FF] border border-[#93C5FD] space-y-2">
+              <div className="p-3.5 rounded-[2px] bg-surface-tint border border-[#93C5FD] space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-bold text-[#004A99]">
+                  <span className="font-bold text-brand-deep">
                     Công thức áp dụng: {selectedRecord.formula_id}
                   </span>
                   <div className="flex flex-wrap gap-1">
@@ -706,10 +706,10 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                         key={c}
                         type="button"
                         onClick={() => setSelectedComboCode(c)}
-                        className={`px-2 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-[2px] font-mono font-bold text-[11px] cursor-pointer ${
                           selectedComboCode === c
-                            ? 'bg-[#004A99] text-white'
-                            : 'bg-white border border-[#93C5FD] text-[#004A99]'
+                            ? 'bg-brand-deep text-white'
+                            : 'bg-white border border-[#93C5FD] text-brand-deep'
                         }`}
                       >
                         {c}
@@ -727,7 +727,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveModule('profile')}
-                className="px-3.5 py-2 rounded border border-[#0B66B2] bg-[#EFF6FF] text-[#004A99] font-bold cursor-pointer"
+                className="px-3.5 py-2 rounded-[2px] border border-brand bg-surface-tint text-brand-deep font-bold cursor-pointer"
               >
                 Cập nhật bảng điểm ở Bước 1
               </button>
@@ -735,8 +735,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 type="button"
                 onClick={addCurrentRecordToAspirations}
                 disabled={!selectedRecord || aspirations.length >= MAX_ASPIRATIONS_TT06}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded text-white font-bold cursor-pointer disabled:opacity-50"
-                style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-brand text-white font-bold cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>Thêm vào danh sách Nguyện vọng</span>
@@ -745,12 +744,12 @@ export const AuditedAdmissionsSuite: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-lg border-2 border-[#0B66B2] bg-white p-5 space-y-3">
-              <div className="text-center pb-3 border-b border-[#D8DDE2]">
+            <div className="rounded-[2px] border-2 border-brand bg-white p-5 space-y-3">
+              <div className="text-center pb-3 border-b border-hairline">
                 <div className="text-[11px] font-bold uppercase text-[#475569]">
                   Điểm xét tuyển chính thức
                 </div>
-                <div className="text-4xl font-extrabold font-mono text-[#004A99] mt-1 tabular-nums">
+                <div className="text-4xl font-extrabold font-mono text-brand-deep mt-1 tabular-nums">
                   {calcResult?.isCalculated ? calcResult.officialAdmissionsScore.toFixed(2) : '--'}
                 </div>
                 <div className="text-[11px] text-[#475569] mt-1">
@@ -759,36 +758,36 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               </div>
 
               {calcResult && !calcResult.isCalculated && (
-                <div className="p-2.5 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-[11px]">
+                <div className="p-2.5 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] text-[11px]">
                   Chưa nhập đủ điểm thành phần ở Tab 1: {calcResult.missingInputs.join(', ') || 'điểm đầu vào'}.
                 </div>
               )}
 
               {calcResult && (
                 <>
-                  <div className="space-y-1 text-xs">
-                    <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                  <div className="border border-hairline rounded-[2px] bg-[#F8FAFC] divide-y divide-hairline text-xs">
+                    <div className="flex justify-between px-3 py-2">
                       <span>Điểm nền ({selectedComboCode}):</span>
                       <span className="font-mono font-bold tabular-nums">
                         {calcResult.isCalculated ? calcResult.rawScore.toFixed(2) : '--'}
                       </span>
                     </div>
-                    <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                    <div className="flex justify-between px-3 py-2">
                       <span>Điểm thưởng / CCNN:</span>
                       <span className="font-mono font-bold text-[#166534] tabular-nums">
                         {calcResult.isCalculated ? `+${calcResult.bonusEffective.toFixed(2)}` : '--'}
                       </span>
                     </div>
-                    <div className="flex justify-between p-2 rounded bg-[#F8FAFC] border border-[#D8DDE2]">
+                    <div className="flex justify-between px-3 py-2">
                       <span>Ưu tiên thực nhận (TT 06):</span>
-                      <span className="font-mono font-bold text-[#004A99] tabular-nums">
+                      <span className="font-mono font-bold text-brand-deep tabular-nums">
                         {calcResult.isCalculated ? `+${calcResult.effectivePriority.toFixed(3)}` : '--'}
                       </span>
                     </div>
                     {selectedRecord && selectedRecord.audited_official_cutoff > 0 && (
-                      <div className="flex justify-between p-2 rounded bg-[#EFF6FF] border border-[#93C5FD]">
-                        <span className="font-semibold text-[#004A99]">Điểm chuẩn tham chiếu:</span>
-                        <span className="font-mono font-bold text-[#004A99] tabular-nums">
+                      <div className="flex justify-between px-3 py-2 bg-surface-tint">
+                        <span className="font-semibold text-brand-deep">Điểm chuẩn tham chiếu:</span>
+                        <span className="font-mono font-bold text-brand-deep tabular-nums">
                           {selectedRecord.audited_official_cutoff}đ
                         </span>
                       </div>
@@ -811,9 +810,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
       {/* MODULE 3: ASPIRATIONS OPTIMIZER NV1-NV15 */}
       {activeModule === 'aspirations' && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="rounded-[2px] border border-[#93C5FD] bg-surface-tint p-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-extrabold text-[#004A99] uppercase">
+              <h3 className="font-extrabold text-brand-deep uppercase">
                 Sắp xếp &amp; Kiểm tra Thứ tự Nguyện vọng (Tối đa {MAX_ASPIRATIONS_TT06} NV theo TT 06/2026)
               </h3>
               <p className="text-[11px] text-[#334155]">
@@ -823,7 +822,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
           </div>
 
           {evaluatedAspirations.length === 0 ? (
-            <div className="p-6 rounded-lg border border-[#D8DDE2] bg-white text-center space-y-2">
+            <div className="p-6 rounded-[2px] border border-hairline bg-white text-center space-y-2">
               <div className="font-bold text-[#0F172A]">Chưa có nguyện vọng nào trong danh sách</div>
               <p className="text-[#475569]">
                 Chọn trường và ngành ở Tab &ldquo;2. Tính điểm F01–F36&rdquo; rồi nhấn &ldquo;Thêm vào danh sách Nguyện vọng&rdquo;.
@@ -931,7 +930,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
       {/* MODULE 4: TRANSPARENCY & 36 FORMULAS */}
       {activeModule === 'sources' && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-[#93C5FD] bg-[#EFF6FF] p-4 flex items-center gap-2 text-[#004A99] font-bold">
+          <div className="rounded-[2px] border border-[#93C5FD] bg-surface-tint p-4 flex items-center gap-2 text-brand-deep font-bold">
             <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>
               Thư viện {AUDITED_FORMULAS_LIBRARY.length} Công thức (F01–F36), {AUDITED_SCORE_CONVERSIONS.length} Quy tắc quy đổi &amp; {AUDITED_SOURCE_REGISTRY.length} Văn bản pháp lý {ACTIVE_SEASON_YEAR}

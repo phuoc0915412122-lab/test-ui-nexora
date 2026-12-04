@@ -9,8 +9,8 @@ interface PortalBadgeProps {
 }
 
 const TONE_CLASSES: Record<PortalBadgeTone, string> = {
-  blue: 'bg-[#EFF6FF] text-[#004A99] border-[#93C5FD]',
-  navy: 'bg-[#004A99] text-[#FFFFFF] border-[#003B7A]',
+  blue: 'bg-surface-tint text-brand-deep border-brand-tint',
+  navy: 'bg-brand-deep text-[#FFFFFF] border-brand-navy',
   neutral: 'bg-[#F1F5F9] text-[#0F172A] border-[#CBD5E1]',
   success: 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]',
   warning: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
@@ -24,7 +24,7 @@ export const PortalBadge: React.FC<PortalBadgeProps> = ({
 }) => {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold border whitespace-nowrap ${TONE_CLASSES[tone]} ${className}`.trim()}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] text-[11px] font-semibold border whitespace-nowrap ${TONE_CLASSES[tone]} ${className}`.trim()}
     >
       {children}
     </span>

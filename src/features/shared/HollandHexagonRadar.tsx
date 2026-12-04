@@ -77,14 +77,14 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
   );
 
   return (
-    <div className={`rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-3 text-[#0F172A] ${className}`.trim()}>
+    <div className={`rounded-[2px] border border-hairline bg-white p-4 space-y-3 text-[#0F172A] ${className}`.trim()}>
       {(title || subtitle) && (
-        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#D8DDE2] pb-2.5">
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-hairline pb-2.5">
           <div>
-            {title && <h3 className="text-sm font-bold text-[#004A99]">{title}</h3>}
+            {title && <h3 className="text-sm font-bold text-brand-deep">{title}</h3>}
             {subtitle && <p className="text-xs text-[#475569] mt-0.5">{subtitle}</p>}
           </div>
-          <span className="px-2.5 py-1 rounded bg-[#004A99] text-white font-mono font-bold text-xs">
+          <span className="px-2.5 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-bold text-xs">
             Mã Holland: {topCode}
           </span>
         </div>
@@ -158,18 +158,18 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
             {/* User RIASEC Polygon */}
             <polygon
               points={polygonPoints}
-              fill="rgba(11, 102, 178, 0.18)"
-              stroke="#004A99"
+              fill="var(--nx-accent-soft, rgba(11, 102, 178, 0.18))"
+              stroke="var(--nx-accent-deep, #004A99)"
               strokeWidth="2.5"
               strokeLinejoin="round"
             />
 
             {/* Center Badge */}
-            <circle cx={cx} cy={cy} r="28" fill="#FFFFFF" stroke="#0B66B2" strokeWidth="1.5" />
+            <circle cx={cx} cy={cy} r="28" fill="#FFFFFF" stroke="var(--nx-accent, #0B66B2)" strokeWidth="1.5" />
             <text x={cx} y={cy - 4} textAnchor="middle" fontSize="9" fontWeight="700" fill="#475569">
               HOLLAND
             </text>
-            <text x={cx} y={cy + 12} textAnchor="middle" fontSize="13" fontWeight="800" fill="#004A99" className="font-mono">
+            <text x={cx} y={cy + 12} textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--nx-accent-deep, #004A99)" className="font-mono">
               {topCode}
             </text>
 
@@ -211,7 +211,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                     textAnchor="middle"
                     fontSize="10"
                     fontWeight="700"
-                    fill="#004A99"
+                    fill="var(--nx-accent-deep, #004A99)"
                     className="font-mono"
                   >
                     {val}đ
@@ -227,13 +227,13 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
           {ranked.map((item, idx) => (
             <div
               key={item.code}
-              className={`p-2 rounded border ${
-                idx < 3 ? 'bg-[#EFF6FF] border-[#93C5FD]' : 'bg-[#F8FAFC] border-[#D8DDE2]'
+              className={`p-2 rounded-[2px] border ${
+                idx < 3 ? 'bg-surface-tint border-brand-tint' : 'bg-[#F8FAFC] border-hairline'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-[#0F172A]">{item.meta.fullLabel}</span>
-                <span className="font-mono font-bold text-[#004A99] tabular-nums">{item.score}/100</span>
+                <span className="font-mono font-bold text-brand-deep tabular-nums">{item.score}/100</span>
               </div>
               {interactive && onChangeScore ? (
                 <input
@@ -243,7 +243,7 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
                   value={item.score}
                   aria-label={`Điều chỉnh điểm ${item.meta.fullLabel}`}
                   onChange={(e) => onChangeScore(item.code, Number(e.target.value))}
-                  className="w-full mt-1 accent-[#0B66B2]"
+                  className="w-full mt-1 accent-brand"
                 />
               ) : (
                 <p className="text-[11px] text-[#475569] mt-0.5 leading-snug">{item.meta.desc}</p>

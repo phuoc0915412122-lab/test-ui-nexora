@@ -47,7 +47,7 @@ export function getMilestoneRealtimeBadge(milestone: AdmissionsMilestone): {
   const diffDays = Math.max(1, Math.round((startMs - todayMs) / 86_400_000));
   return {
     label: `Còn ${diffDays} ngày`,
-    badgeClass: 'bg-[#EFF6FF] text-[#004A99] border-[#93C5FD]',
+    badgeClass: 'bg-surface-tint text-brand-deep border-brand-tint',
     tone: 'upcoming',
   };
 }

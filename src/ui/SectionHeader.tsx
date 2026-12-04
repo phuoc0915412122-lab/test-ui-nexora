@@ -20,17 +20,15 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   const HeadingTag = as;
   return (
-    <div className="pb-3 border-b border-[#D8DDE2] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-      <div className="flex items-start gap-3">
+    <div className="border-b-2 border-[#D8DDE2] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div className="flex items-stretch gap-3 pb-3 border-b-[3px] border-brand -mb-[2px]">
         <span
-          className="w-1 self-stretch rounded-full shrink-0 mt-0.5"
-          style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+          className="w-[3px] shrink-0 rounded-none bg-brand"
           aria-hidden="true"
         />
         <div>
           <HeadingTag
-            className="text-base sm:text-xl font-extrabold uppercase tracking-wide leading-snug"
-            style={{ color: 'var(--nx-accent-deep, #004A99)' }}
+            className="text-base sm:text-xl font-extrabold uppercase tracking-wide leading-snug text-brand-deep"
           >
             {title}
           </HeadingTag>
@@ -41,14 +39,13 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       </div>
 
       {(rightSlot || (actionLabel && onAction)) && (
-        <div className="flex items-center gap-2 shrink-0 pl-4 sm:pl-0">
+        <div className="flex items-center gap-2 shrink-0 pl-4 sm:pl-0 pb-2.5 sm:pb-3">
           {rightSlot}
           {actionLabel && onAction && (
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex items-center gap-1 text-xs font-bold hover:underline cursor-pointer"
-              style={{ color: 'var(--nx-accent, #0B66B2)' }}
+              className="inline-flex items-center gap-1 text-xs font-bold hover:underline cursor-pointer text-brand"
             >
               <span>{actionLabel}</span>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />

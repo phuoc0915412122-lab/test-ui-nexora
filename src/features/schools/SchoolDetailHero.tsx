@@ -228,26 +228,29 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   return (
     <section
       aria-label={`Hồ sơ ${fullName}`}
-      className="rounded-lg border border-[#B8C4D0] bg-white overflow-hidden shadow-xs text-xs text-[#0F172A]"
+      className="rounded-[2px] border border-[#B8C4D0] bg-white overflow-hidden text-xs text-[#0F172A]"
     >
       {/* Top Institutional Blue Identity Strip */}
-      <div className="px-4 sm:px-6 py-4 bg-[#004A99] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div
+        className="px-4 sm:px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+      >
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded bg-white text-[#004A99] font-mono font-extrabold text-xs">
+            <span className="px-2.5 py-0.5 rounded-[2px] bg-white text-brand-deep font-mono font-extrabold text-xs">
               {ribbonCode}
             </span>
             {sectorLabel && (
-              <span className="px-2 py-0.5 rounded bg-white/15 border border-white/30 text-[11px] font-semibold">
+              <span className="px-2 py-0.5 rounded-[2px] bg-white/15 border border-white/30 text-[11px] font-semibold">
                 {sectorLabel}
               </span>
             )}
             {statusLabel && (
-              <span className="text-[11px] text-[#D8EBFC] font-medium">{statusLabel}</span>
+              <span className="text-[11px] text-white/85 font-medium">{statusLabel}</span>
             )}
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold leading-snug">{fullName}</h1>
-          <div className="flex items-start gap-1.5 text-[11px] text-[#D8EBFC]">
+          <div className="flex items-start gap-1.5 text-[11px] text-white/85">
             <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               {displayProvince}
@@ -261,9 +264,9 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             type="button"
             onClick={onToggleSave}
             aria-pressed={isSaved}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded font-bold text-xs cursor-pointer border ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] font-bold text-xs cursor-pointer border ${
               isSaved
-                ? 'bg-white text-[#004A99] border-white'
+                ? 'bg-white text-brand-deep border-white'
                 : 'bg-white/15 text-white border-white/35 hover:bg-white/25'
             }`}
           >
@@ -273,7 +276,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-xs cursor-pointer"
           >
             {copiedShare ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copiedShare ? 'Đã chép link' : 'Chia sẻ'}</span>
@@ -291,7 +294,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           onFocus={() => setIsFocusPaused(true)}
           onBlur={() => setIsFocusPaused(false)}
         >
-          <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden border border-[#B8C4D0] bg-[#EFF6FF]">
+          <div className="relative aspect-[16/10] w-full rounded-[2px] overflow-hidden border border-[#B8C4D0] bg-surface-tint">
             <img
               src={fallbackSvgUri}
               alt={currentSlide?.caption || fullName}
@@ -310,7 +313,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             )}
 
             {/* Controls Overlay */}
-            <div className="absolute inset-x-0 bottom-0 p-2 bg-[#002855]/85 text-white flex items-center justify-between gap-2 text-[11px]">
+            <div className="absolute inset-x-0 bottom-0 p-2 bg-brand-navy/90 text-white flex items-center justify-between gap-2 text-[11px]">
               <div className="truncate font-medium">
                 {activeIndex + 1}/{slides.length} · {currentSlide?.caption || fullName}
               </div>
@@ -353,7 +356,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
                   onClick={() => goToSlide(idx)}
                   aria-label={`Xem ảnh ${idx + 1}`}
                   className={`w-2 h-2 rounded-full cursor-pointer ${
-                    idx === activeIndex ? 'bg-[#0B66B2]' : 'bg-[#CBD5E1]'
+                    idx === activeIndex ? 'bg-brand' : 'bg-[#CBD5E1]'
                   }`}
                 />
               ))}
@@ -363,30 +366,30 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
 
         {/* Right: 4 KPIs + Summaries + 3 Primary Actions */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3 rounded-md bg-[#EFF6FF] border border-[#93C5FD]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 border border-hairline rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-white">
+            <div className="p-3 bg-surface-tint">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Ngành &amp; CTĐT</div>
-              <div className="text-base font-extrabold text-[#004A99] font-mono mt-0.5 tabular-nums">
+              <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
                 {majorCount > 0 ? `${majorCount} ngành` : 'Đề án 2027'}
               </div>
               {quotaSummary && <div className="text-[10px] text-[#475569] mt-0.5">{quotaSummary}</div>}
             </div>
-            <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#D8DDE2]">
+            <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Tổ hợp xét</div>
-              <div className="text-base font-extrabold text-[#004A99] font-mono mt-0.5 tabular-nums">
+              <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
                 {uniqueCombinations.length || 4} tổ hợp
               </div>
               <div className="text-[10px] text-[#475569] truncate mt-0.5">
                 {uniqueCombinations.slice(0, 4).join(', ') || 'A00, A01, D01'}
               </div>
             </div>
-            <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#D8DDE2]">
+            <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Học phí năm</div>
               <div className="text-xs font-extrabold text-[#0F172A] mt-0.5 leading-snug">
                 {tuitionSummary}
               </div>
             </div>
-            <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#D8DDE2]">
+            <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Ký túc xá / HB</div>
               <div className="text-[11px] font-bold text-[#0F172A] mt-0.5 line-clamp-2">
                 {dormSummary || scholarshipSummary || 'Theo quy định trường'}
@@ -394,8 +397,8 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#D8DDE2] space-y-1.5">
-            <div className="text-[11px] font-bold uppercase text-[#004A99]">
+          <div className="p-3.5 rounded-[2px] bg-[#F8FAFC] border border-hairline space-y-1.5">
+            <div className="text-[11px] font-bold uppercase text-brand-deep">
               Điểm chuẩn &amp; Ngưỡng tham chiếu công bố
             </div>
             <ExpandableText
@@ -410,8 +413,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             <button
               type="button"
               onClick={onOpenCalculator}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md text-white font-bold text-xs cursor-pointer"
-              style={{ backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-brand text-white font-bold text-xs cursor-pointer"
             >
               <Calculator className="w-4 h-4" aria-hidden="true" />
               <span>Tính điểm vào {ribbonCode}</span>
@@ -419,7 +421,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             <button
               type="button"
               onClick={onCompareSchool}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold text-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold text-xs cursor-pointer"
             >
               <GitCompare className="w-4 h-4" aria-hidden="true" />
               <span>So sánh trường</span>
@@ -429,9 +431,9 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
                 href={school.official_scheme_or_cutoff_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-semibold text-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-semibold text-xs"
               >
-                <Building2 className="w-4 h-4 text-[#0B66B2]" aria-hidden="true" />
+                <Building2 className="w-4 h-4 text-brand" aria-hidden="true" />
                 <span>Cổng trường chính thức</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>

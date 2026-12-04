@@ -116,16 +116,16 @@ export const RiasecAssessment: React.FC<RiasecAssessmentProps> = ({
   };
 
   return (
-    <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 sm:p-5 space-y-4 text-xs text-[#0F172A]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DDE2] pb-3">
+    <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs text-[#0F172A]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <div>
-          <h3 className="text-sm font-bold text-[#004A99]">
+          <h3 className="text-sm font-bold text-brand-deep">
             Trắc nghiệm Sở thích Nghề nghiệp Holland RIASEC (60 câu O*NET IPSF)
           </h3>
           <p className="text-[11px] text-[#475569] mt-0.5">{RIASEC_PROFILE_NOTICE}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-mono font-bold tabular-nums">
+          <span className="px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold tabular-nums">
             {profile.answeredCount}/{RIASEC_QUESTIONS.length} câu ({progressPercent}%)
           </span>
           {profile.answeredCount > 0 && (
@@ -142,29 +142,29 @@ export const RiasecAssessment: React.FC<RiasecAssessmentProps> = ({
       </div>
 
       {/* Progress Bar */}
-      <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
+      <div className="w-full h-2 rounded-none bg-[#E2E8F0] overflow-hidden">
         <div
-          className="h-full transition-all duration-200"
-          style={{ width: `${progressPercent}%`, backgroundColor: 'var(--nx-accent, #0B66B2)' }}
+          className="h-full bg-brand transition-all duration-200"
+          style={{ width: `${progressPercent}%` }}
         />
       </div>
 
       {/* Questions List */}
-      <div className="space-y-3">
+      <div className="border border-hairline rounded-[2px] bg-[#F8FAFC] divide-y divide-hairline">
         {visibleQuestions.map((q, idx) => {
           const globalNum = safePageIndex * QUESTIONS_PER_PAGE + idx + 1;
           const currentVal = answers[q.id];
           return (
             <div
               key={q.id}
-              className="p-3 rounded-md border border-[#D8DDE2] bg-[#F8FAFC] space-y-2"
+              className="p-3 space-y-2"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="font-semibold text-[#0F172A] leading-snug">
-                  <span className="font-mono text-[#004A99] mr-1.5">Câu {globalNum}.</span>
+                  <span className="font-mono text-brand-deep mr-1.5">Câu {globalNum}.</span>
                   <span>{q.text}</span>
                 </div>
-                <span className="px-1.5 py-0.5 rounded bg-white border border-[#CBD5E1] font-mono text-[10px] font-bold text-[#475569] shrink-0">
+                <span className="px-1.5 py-0.5 rounded-[2px] bg-white border border-[#CBD5E1] font-mono text-[10px] font-bold text-[#475569] shrink-0">
                   {q.dimension}
                 </span>
               </div>
@@ -177,10 +177,10 @@ export const RiasecAssessment: React.FC<RiasecAssessmentProps> = ({
                       type="button"
                       onClick={() => setResponse(q.id, opt.value)}
                       aria-pressed={selected}
-                      className={`px-2 py-2 rounded border text-[11px] font-semibold transition-colors cursor-pointer ${
+                      className={`px-2 py-2 rounded-[2px] border text-[11px] font-semibold transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                          : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF] hover:border-[#93C5FD]'
+                          ? 'bg-brand text-white border-brand'
+                          : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint hover:border-brand-tint'
                       }`}
                     >
                       {opt.label}

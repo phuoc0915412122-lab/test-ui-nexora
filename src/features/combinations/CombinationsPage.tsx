@@ -55,7 +55,7 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
       />
 
       {/* Filter Box */}
-      <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-3">
+      <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-3">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -64,14 +64,14 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm mã tổ hợp (A00, D01, X06, H00...) hoặc tên môn (Toán, Địa lý, Hóa học...)"
-              className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs text-[#0F172A]"
+              className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs text-[#0F172A]"
             />
           </div>
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as ComboSortOption)}
             aria-label="Sắp xếp danh sách tổ hợp"
-            className="px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold text-[#0F172A]"
+            className="px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold text-[#0F172A]"
           >
             <option value="popular">Phổ biến nhất</option>
             <option value="schools_desc">Nhiều trường xét tuyển nhất</option>
@@ -79,18 +79,18 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
             <option value="code_asc">Mã A → Z</option>
             <option value="code_desc">Mã Z → A</option>
           </select>
-          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-[#CBD5E1] bg-white cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-[2px] border border-[#CBD5E1] bg-white cursor-pointer">
             <input
               type="checkbox"
               checked={hideLegacy2006}
               onChange={(e) => setHideLegacy2006(e.target.checked)}
-              className="w-4 h-4 accent-[#0B66B2]"
+              className="w-4 h-4 accent-brand"
             />
             <span className="font-semibold">Ẩn 43 tổ hợp KHTN/KHXH 2006</span>
           </label>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap border-b border-hairline">
           {CATEGORY_TABS.map((tab) => {
             const active = category === tab.id;
             return (
@@ -98,10 +98,10 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
                 key={tab.id}
                 type="button"
                 onClick={() => setCategory(tab.id)}
-                className={`px-3 py-1.5 rounded text-xs font-bold border cursor-pointer transition-colors ${
+                className={`px-3 py-2 text-xs font-bold border-b-2 -mb-[1px] cursor-pointer transition-colors ${
                   active
-                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
-                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {tab.label}
@@ -110,7 +110,7 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
           })}
         </div>
 
-        <div className="pt-2 border-t border-[#D8DDE2]">
+        <div className="pt-1">
           <div className="text-[11px] font-bold text-[#475569] mb-1.5">
             Lọc theo môn học cụ thể (chọn tối đa 3 môn):
           </div>
@@ -122,10 +122,10 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
                   key={sub}
                   type="button"
                   onClick={() => toggleSubject(sub)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border cursor-pointer ${
                     active
-                      ? 'bg-[#004A99] text-white border-[#004A99]'
-                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                      ? 'bg-brand-deep text-white border-brand-deep'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
                   }`}
                 >
                   {sub}
@@ -136,7 +136,7 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
               <button
                 type="button"
                 onClick={() => setSelectedSubjects([])}
-                className="px-2.5 py-1 rounded text-[11px] font-bold text-[#991B1B] bg-[#FEE2E2] border border-[#FCA5A5] cursor-pointer"
+                className="px-2.5 py-1 rounded-[2px] text-[11px] font-bold text-[#991B1B] bg-[#FEE2E2] border border-[#FCA5A5] cursor-pointer"
               >
                 Xóa môn lọc
               </button>
@@ -148,7 +148,7 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
       {/* Results Header */}
       <div className="flex items-center justify-between text-xs text-[#475569]">
         <span>
-          Hiển thị <strong className="text-[#004A99] tabular-nums">{results.length}</strong> tổ hợp phù hợp
+          Hiển thị <strong className="text-brand-deep tabular-nums">{results.length}</strong> tổ hợp phù hợp
         </span>
       </div>
 
@@ -166,16 +166,17 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
           }}
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
           {results.map(({ combo, matchingSchoolsCount, matchingMajorsCount }) => (
             <div
               key={combo.code}
-              className="rounded-lg border border-[#D8DDE2] bg-white hover:border-[#0B66B2] p-4 flex flex-col justify-between gap-3 transition-colors"
+              className="p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded bg-[#004A99] text-white font-mono font-extrabold text-sm">
+                    <span className="px-2.5 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-sm">
                       {combo.code}
                     </span>
                     {combo.isLegacy2006 && <PortalBadge tone="warning">CT 2006 cũ</PortalBadge>}
@@ -190,23 +191,26 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
                 </div>
 
                 {combo.gdpt2018Transition?.equivalentCode && (
-                  <div className="text-[11px] text-[#004A99] bg-[#EFF6FF] border border-[#93C5FD] rounded px-2 py-1 font-semibold">
+                  <div className="text-[11px] text-brand-deep bg-surface-tint border border-brand-tint rounded-[2px] px-2 py-1 font-semibold">
                     Tương đương GDPT 2018: {combo.gdpt2018Transition.equivalentCode}
                   </div>
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectCombo(combo.code)}
-                className="w-full py-2 px-3 rounded border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#0B66B2] text-[#004A99] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Xem chi tiết &amp; Trường xét {combo.code}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+              <div className="pt-2 border-t border-hairline">
+                <button
+                  type="button"
+                  onClick={() => onSelectCombo(combo.code)}
+                  className="inline-flex items-center gap-1.5 text-brand-deep hover:underline font-bold text-xs cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Xem chi tiết &amp; Trường xét {combo.code}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           ))}
+          </div>
         </div>
       )}
     </div>

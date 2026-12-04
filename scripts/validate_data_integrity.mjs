@@ -1475,11 +1475,11 @@ try {
       f01MedFloor.eligibilityStatus.moetSpecialFloorValue !== 22.0 ||
       f01MedFloor.eligibilityStatus.passedMoetSpecialFloor !== false ||
       !f36A00.isCalculated || Math.abs(f36A00.rawScore - 26.0) > 0.02 ||
-      blurCount > 2
+      blurCount !== 0
     ) {
       fail(`#83 adversarial guard failed: f07C01=${f07C01.rawScore}, f07Tuple=${f07Tuple.isCalculated}/${f07Tuple.rawScore}, x74=${x74Res.allSubjects.map(s=>s.field).join(',')}, f22Single=${f22Single.isCalculated}, f01Med=${f01MedFloor.eligibilityStatus.moetSpecialFloorValue}/${f01MedFloor.eligibilityStatus.passedMoetSpecialFloor}, f36A00=${f36A00.rawScore}, blurCount=${blurCount}`);
     } else {
-      ok(`#83 adversarial edge-case guards pass: F07 C01/tuple, X74 (literature,geography,civics), F22 single-SPT guard, F01 Y khoa 22.0 floor, F36 A00, backdrop-blur=${blurCount} <= 2`);
+      ok(`#83 adversarial edge-case guards pass: F07 C01/tuple, X74 (literature,geography,civics), F22 single-SPT guard, F01 Y khoa 22.0 floor, F36 A00, backdrop-blur=${blurCount} === 0`);
     }
 
     // =========================================================================
@@ -1706,11 +1706,64 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 87')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 88')
     ) {
-      fail('#87 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
+      fail('#87/#88 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#87 Build #87 features pass: Clean Blue–White UI, CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #87');
+      ok('#87/#88 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #88');
+    }
+
+    // #88 Anti-Slop & Editorial University Portal Guards
+    const heroBannerSrc88 = fs.readFileSync(path.join(nxRoot, 'src/features/home/HeroUniversityBanner.tsx'), 'utf8');
+    const schedulePageSrc88 = fs.readFileSync(path.join(nxRoot, 'src/features/schedule/AdmissionsSchedulePage.tsx'), 'utf8');
+    const offPaletteLeaks = srcFiles.filter((f) =>
+      /#5B21B6|#6D28D9|#EFE5D4|CrestGlyph/i.test(fs.readFileSync(f, 'utf8'))
+    );
+    const hasCrestTrackCss = indexCssSrc.includes('nx-crest-track');
+    const hasAtThemeInline = indexCssSrc.includes('@theme inline');
+    const hasAll5Presets = ['#0B66B2', '#005AAB', '#004A99', '#0E4DA4', '#991B1B'].every((hex) =>
+      themeCtxSrc.includes(hex)
+    );
+    const hasFixedSchedulePhases =
+      schedulePageSrc88.includes("'TRUOC_THI'") &&
+      schedulePageSrc88.includes("'THI_VA_CHO_DIEM'") &&
+      schedulePageSrc88.includes("'SAU_CO_DIEM'") &&
+      schedulePageSrc88.includes("'NHAP_HOC'") &&
+      !/CHUAN_BI|THI_THPT|XET_TUYEN/.test(schedulePageSrc88);
+    const hasDynamicFooterCount =
+      footerSrc87.includes('AUDITED_MAJOR_METHOD_SCORING_DB.length') &&
+      !footerSrc87.includes('4.260');
+    const hasVerifiedHeroCampusPhotos =
+      heroBannerSrc88.includes('thumb.wikimedia.org') &&
+      !heroBannerSrc88.includes('CrestGlyph') &&
+      !heroBannerSrc88.includes('nx-crest-track');
+    const hasCleanOgImage = !indexHtmlSrc.includes('guide_roamie_hero.png');
+    const hasHeroScrimVars =
+      heroBannerSrc88.includes('--nx-hero-scrim-start') &&
+      themeCtxSrc.includes('--nx-hero-scrim-start');
+    const strayRoundLgOrShadow = srcFiles.filter((f) => {
+      const txt = fs.readFileSync(f, 'utf8');
+      return /\brounded-(lg|xl|2xl|3xl)\b/.test(txt) || /\bshadow-(xs|sm|md|lg|xl|2xl)\b/.test(txt);
+    });
+
+    if (
+      !hasAtThemeInline ||
+      blurCount !== 0 ||
+      offPaletteLeaks.length > 0 ||
+      hasCrestTrackCss ||
+      !hasAll5Presets ||
+      !hasFixedSchedulePhases ||
+      !hasDynamicFooterCount ||
+      !hasVerifiedHeroCampusPhotos ||
+      !hasCleanOgImage ||
+      !hasHeroScrimVars ||
+      strayRoundLgOrShadow.length > 0
+    ) {
+      fail(
+        `#88 anti-slop guard failed: themeInline=${hasAtThemeInline}, blur=${blurCount}, leaks=${offPaletteLeaks.map((f) => path.relative(nxRoot, f)).join(',')}, crestCss=${hasCrestTrackCss}, presets=${hasAll5Presets}, schedPhases=${hasFixedSchedulePhases}, dynFooter=${hasDynamicFooterCount}, heroPhotos=${hasVerifiedHeroCampusPhotos}, cleanOg=${hasCleanOgImage}, heroScrimVars=${hasHeroScrimVars}, strayRoundShadow=${strayRoundLgOrShadow.map((f) => path.relative(nxRoot, f)).join(',')}`
+      );
+    } else {
+      ok('#88 anti-slop guards pass: @theme inline active, backdrop-blur=0, zero CrestGlyph/#5B21B6/#6D28D9/#EFE5D4, zero rounded-lg+/shadow-*, 5 academic presets + hero scrim synced, TRUOC_THI schedule filter fixed, real Wikimedia campus Hero & dynamic footer counts');
     }
   }
 } catch (err) {

@@ -33,7 +33,7 @@ export const RIASEC_HEXAGON_META: Record<RiasecCode, RiasecAxisMeta> = {
     fullLabel: 'I · Nghiên cứu (Investigative)',
     desc: 'Toán học, công nghệ, phân tích dữ liệu, khoa học tự nhiên, y sinh',
     accentHex: '#004A99',
-    badgeClass: 'bg-[#EFF6FF] border-[#93C5FD] text-[#004A99]',
+    badgeClass: 'bg-surface-tint border-brand-tint text-brand-deep',
     angleDeg: -30,
   },
   A: {
@@ -41,8 +41,8 @@ export const RIASEC_HEXAGON_META: Record<RiasecCode, RiasecAxisMeta> = {
     shortLabel: 'Nghệ thuật',
     fullLabel: 'A · Nghệ thuật (Artistic)',
     desc: 'Thiết kế, âm nhạc, ngôn ngữ, kiến trúc, sáng tạo nội dung & thẩm mỹ',
-    accentHex: '#6D28D9',
-    badgeClass: 'bg-[#F3E8FF] border-[#D8B4FE] text-[#5B21B6]',
+    accentHex: '#1D74C0',
+    badgeClass: 'bg-[#D8EBFC] border-[#93C5FD] text-[#003B7A]',
     angleDeg: 30,
   },
   S: {
@@ -68,8 +68,8 @@ export const RIASEC_HEXAGON_META: Record<RiasecCode, RiasecAxisMeta> = {
     shortLabel: 'Nghiệp vụ',
     fullLabel: 'C · Nghiệp vụ (Conventional)',
     desc: 'Tài chính, kế toán, kiểm toán, pháp chế, dữ liệu quy chuẩn & vận hành',
-    accentHex: '#0E7490',
-    badgeClass: 'bg-[#E0F2FE] border-[#7DD3FC] text-[#075985]',
+    accentHex: '#334155',
+    badgeClass: 'bg-[#F1F5F9] border-[#CBD5E1] text-[#0F172A]',
     angleDeg: -150,
   },
 };
