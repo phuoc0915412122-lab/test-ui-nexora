@@ -1,0 +1,203 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, GraduationCap, Search } from 'lucide-react';
+import { CAREER_CATALOG, getSelectableMajorKey } from '../../services/careerCatalog';
+import { removeVietnameseTones } from '../../services/unifiedSearchEngine';
+import { SectionHeader } from '../../ui/SectionHeader';
+import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { CurriculumPortalModule } from '../shared/CurriculumPortalModule';
+
+interface MajorsPageProps {
+  initialMode?: 'catalog' | 'curriculum';
+  onSelectMajor: (majorKey: string) => void;
+}
+
+export const MajorsPage: React.FC<MajorsPageProps> = ({
+  initialMode = 'catalog',
+  onSelectMajor,
+}) => {
+  const [mode, setMode] = useState<'catalog' | 'curriculum'>(initialMode);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sectorFilter, setSectorFilter] = useState('ALL');
+  const [visibleCount, setVisibleCount] = useState(60);
+  const [curriculumSchool, setCurriculumSchool] = useState('TCT');
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
+
+  const sectors = useMemo(() => {
+    const set = new Set(CAREER_CATALOG.map((m) => m.sector).filter(Boolean));
+    return ['ALL', ...Array.from(set).sort()];
+  }, []);
+
+  const filteredMajors = useMemo(() => {
+    const q = removeVietnameseTones(searchQuery.trim());
+    return CAREER_CATALOG.filter((m) => {
+      const matchSector = sectorFilter === 'ALL' || m.sector === sectorFilter;
+      const matchSearch =
+        !q ||
+        removeVietnameseTones(m.name).includes(q) ||
+        m.codeTT09.toLowerCase().includes(q) ||
+        (m.codeTT74 || '').toLowerCase().includes(q);
+      return matchSector && matchSearch;
+    });
+  }, [searchQuery, sectorFilter]);
+
+  return (
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
+      <SectionHeader
+        as="h1"
+        title="DANH MỤC NGÀNH ĐÀO TẠO (TT 09 & TT 74) VÀ CHƯƠNG TRÌNH ĐÀO TẠO"
+        subtitle="Tra cứu mã ngành cấp IV, tổ hợp xét tuyển, triển vọng việc làm hoặc chuyển sang tra cứu Học phần & Tín chỉ theo trường."
+        rightSlot={
+          <div className="flex rounded-md border border-[#B8C4D0] bg-white overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setMode('catalog')}
+              className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
+                mode === 'catalog' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+              }`}
+            >
+              Danh mục {CAREER_CATALOG.length} Ngành
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('curriculum')}
+              className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
+                mode === 'curriculum' ? 'bg-[#0B66B2] text-white' : 'text-[#0F172A] hover:bg-[#EFF6FF]'
+              }`}
+            >
+              Học phần &amp; CTĐT (Kiểu CTU)
+            </button>
+          </div>
+        }
+      />
+
+      {mode === 'curriculum' ? (
+        <CurriculumPortalModule
+          schoolCode={curriculumSchool}
+          allowSchoolSwitch
+          onSchoolChange={setCurriculumSchool}
+        />
+      ) : (
+        <>
+          <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(60);
+                }}
+                placeholder="Tìm tên ngành hoặc mã 7 chữ số TT 09 (VD: 7480201, Y khoa, Luật, Sư phạm...)"
+                className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+              />
+            </div>
+            <select
+              value={sectorFilter}
+              onChange={(e) => {
+                setSectorFilter(e.target.value);
+                setVisibleCount(60);
+              }}
+              aria-label="Lọc theo nhóm ngành"
+              className="px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+            >
+              {sectors.map((s) => (
+                <option key={s} value={s}>
+                  {s === 'ALL' ? 'Tất cả nhóm ngành' : s}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="text-xs text-[#475569]">
+            Hiển thị <strong className="text-[#004A99] tabular-nums">{Math.min(visibleCount, filteredMajors.length)}</strong> /{' '}
+            <strong className="text-[#004A99] tabular-nums">{filteredMajors.length}</strong> ngành đào tạo
+          </div>
+
+          {filteredMajors.length === 0 ? (
+            <EmptyStateBanner
+              variant="empty"
+              title="Không tìm thấy ngành đào tạo phù hợp"
+              description="Thử xóa từ khóa hoặc chuyển sang nhóm ngành khác."
+              actionLabel="Xem tất cả ngành"
+              onAction={() => {
+                setSearchQuery('');
+                setSectorFilter('ALL');
+                setVisibleCount(60);
+              }}
+            />
+          ) : (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {filteredMajors.slice(0, visibleCount).map((m) => {
+                  const key = getSelectableMajorKey(m);
+                  return (
+                    <div
+                      key={key}
+                      className="rounded-lg border border-[#D8DDE2] bg-white hover:border-[#0B66B2] p-4 flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-bold text-[11px]">
+                            {m.codeTT09}
+                          </span>
+                          <span className="text-[11px] font-semibold text-[#475569] tabular-nums">
+                            {m.institutionCodes?.length || 0} trường
+                          </span>
+                        </div>
+                        <h2 className="font-bold text-sm text-[#0F172A] leading-snug flex items-start gap-1.5">
+                          <GraduationCap className="w-4 h-4 text-[#0B66B2] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{m.name}</span>
+                        </h2>
+                        <div className="text-[11px] text-[#475569]">
+                          Tổ hợp phổ biến: <strong className="text-[#004A99]">{(m.admissionsCombos || []).slice(0, 5).join(', ')}</strong>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => onSelectMajor(key)}
+                          className="flex-1 py-2 px-3 rounded bg-[#EFF6FF] hover:bg-[#0B66B2] border border-[#0B66B2] text-[#004A99] hover:text-white font-bold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <span>Xem chi tiết ngành</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (m.institutionCodes?.[0]) setCurriculumSchool(m.institutionCodes[0]);
+                            setMode('curriculum');
+                          }}
+                          title="Xem học phần CTĐT"
+                          className="p-2 rounded border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#004A99] cursor-pointer"
+                        >
+                          <BookOpen className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {filteredMajors.length > visibleCount && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 60)}
+                    className="px-5 py-2.5 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+                  >
+                    Xem thêm ngành ({visibleCount}/{filteredMajors.length})
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </>
+      )}
+    </div>
+  );
+};

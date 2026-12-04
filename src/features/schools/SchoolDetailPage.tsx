@@ -1,0 +1,679 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ExternalLink,
+  FileText,
+  MapPin,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import { getAuditedInstitution } from '../../data/auditedInstitutionsData';
+import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
+import {
+  findCampusProfileById,
+  getCampusesForInstitution,
+} from '../../data/campusNetworkCatalog';
+import { getEnrichedPolicyByCode } from '../../data/institutionPolicies300';
+import {
+  POLICE_INSTITUTION_CODES,
+  buildSchoolApplicationGuide,
+  getPoliceScreeningGuidesFor,
+} from '../../data/admissionsApplicationGuides';
+import {
+  buildPerMajorSemesterTuitionRows,
+  buildSchoolCampusLifeProfile,
+} from '../../data/schoolCampusLifeProfiles';
+import {
+  CAND_INSTITUTION_CODES,
+  normalizeCandInstitutionCode,
+} from '../../services/admissionsCalculationEngine';
+import { summarizeSchoolPrograms } from '../../utils/schoolProgramStats';
+import {
+  formatAdmissionMethod,
+  formatComboBadgeLabel,
+  formatInstitutionStatus,
+  formatSectorName,
+} from '../../utils/admissionsFormatters';
+import { getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
+import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { PortalTable } from '../../ui/PortalTable';
+import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { AIMajorSchoolAssistant } from '../shared/AIMajorSchoolAssistant';
+import { MajorQuickDetailModal } from '../shared/MajorQuickDetailModal';
+import { CurriculumPortalModule } from '../shared/CurriculumPortalModule';
+import { SchoolDetailHero } from './SchoolDetailHero';
+import {
+  PerMajorSemesterTuitionTable,
+  SchoolCampusLifeAndTuitionTab,
+} from './SchoolCampusLifeAndTuitionTab';
+
+interface SchoolDetailPageProps {
+  schoolCode: string;
+  initialMajorSearch?: string;
+  focusedCampusId?: string;
+  isSaved: boolean;
+  onToggleSave: () => void;
+  onBack: () => void;
+  onCalculateScore: (recordId: string) => void;
+  onCompareSchool: () => void;
+  onOpenAIChat: (prompt?: string) => void;
+}
+
+type SchoolTabId =
+  | 'overview'
+  | 'majors'
+  | 'curriculum'
+  | 'scoring'
+  | 'cutoffs'
+  | 'tuition'
+  | 'campuses'
+  | 'campus_life';
+
+export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
+  schoolCode,
+  initialMajorSearch = '',
+  focusedCampusId,
+  isSaved,
+  onToggleSave,
+  onBack,
+  onCalculateScore,
+  onCompareSchool,
+  onOpenAIChat,
+}) => {
+  const [profileTab, setProfileTab] = useState<SchoolTabId>(
+    initialMajorSearch ? 'majors' : 'overview'
+  );
+  const [majorSearchQuery, setMajorSearchQuery] = useState(initialMajorSearch);
+  const [selectedComboFilter, setSelectedComboFilter] = useState('ALL');
+  const [cutoffsVisibleCount, setCutoffsVisibleCount] = useState(24);
+  const [modalRecord, setModalRecord] = useState<any | null>(null);
+
+  useEffect(() => {
+    setSelectedComboFilter('ALL');
+    setCutoffsVisibleCount(24);
+    setModalRecord(null);
+    if (initialMajorSearch) {
+      setMajorSearchQuery(initialMajorSearch);
+      setProfileTab('majors');
+    } else {
+      setMajorSearchQuery('');
+      setProfileTab('overview');
+    }
+  }, [schoolCode, initialMajorSearch]);
+
+  const school = useMemo(() => getAuditedInstitution(schoolCode), [schoolCode]);
+  const resolvedSchoolCode = school?.code || schoolCode.toUpperCase();
+
+  const schoolRecords = useMemo(
+    () =>
+      AUDITED_MAJOR_METHOD_SCORING_DB.filter(
+        (r) => r.institution_code === resolvedSchoolCode
+      ),
+    [resolvedSchoolCode]
+  );
+
+  const schoolProgramSummary = useMemo(
+    () => summarizeSchoolPrograms(schoolRecords),
+    [schoolRecords]
+  );
+
+  const enrichedPolicy = useMemo(
+    () => getEnrichedPolicyByCode(resolvedSchoolCode),
+    [resolvedSchoolCode]
+  );
+
+  const uniqueCombos = useMemo(
+    () =>
+      Array.from(new Set(schoolRecords.flatMap((r) => r.subject_combinations || []))).sort(),
+    [schoolRecords]
+  );
+
+  const filteredSchoolRecords = useMemo(() => {
+    const q = majorSearchQuery.toLowerCase().trim();
+    return schoolRecords.filter((r) => {
+      const matchQuery =
+        !q ||
+        r.audited_major_name.toLowerCase().includes(q) ||
+        r.method_id.toLowerCase().includes(q) ||
+        r.formula_id.toLowerCase().includes(q) ||
+        (r.subject_combinations || []).some((c) => c.toLowerCase().includes(q));
+      const matchCombo =
+        selectedComboFilter === 'ALL' ||
+        (r.subject_combinations || []).includes(selectedComboFilter);
+      return matchQuery && matchCombo;
+    });
+  }, [schoolRecords, majorSearchQuery, selectedComboFilter]);
+
+  if (!school) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <EmptyStateBanner
+          variant="error"
+          title={`Không tìm thấy hồ sơ trường mã "${schoolCode}"`}
+          description="Mã trường này chưa có trong danh bạ 300 cơ sở đào tạo chính quy."
+          actionLabel="Quay lại danh sách 300 trường"
+          onAction={onBack}
+        />
+      </div>
+    );
+  }
+
+  const campusFocus = findCampusProfileById(focusedCampusId);
+  const matchingCampusFocus =
+    campusFocus && campusFocus.institutionCode === resolvedSchoolCode ? campusFocus : null;
+  const tuitionProfile = getVerifiedSchoolTuitionProfile(school);
+  const campusLifeMeta = buildSchoolCampusLifeProfile(school, enrichedPolicy);
+  const firstScholarship =
+    enrichedPolicy?.scholarships?.[0]?.name || 'Học bổng khuyến học & tài năng';
+
+  const tabs: Array<{ id: SchoolTabId; label: string }> = [
+    { id: 'overview', label: '1. Tổng quan' },
+    { id: 'majors', label: schoolProgramSummary.tabProgramsLabel },
+    { id: 'curriculum', label: 'Học phần & CTĐT' },
+    { id: 'scoring', label: '3. Cách tính điểm' },
+    { id: 'cutoffs', label: '4. Điểm chuẩn' },
+    { id: 'tuition', label: '5. Học phí' },
+    { id: 'campuses', label: '6. Cơ sở đào tạo' },
+    { id: 'campus_life', label: '7. Đời sống & Video' },
+  ];
+
+  return (
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-5 text-xs text-[#0F172A]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#D8DDE2]">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 font-bold text-[#004A99] hover:underline cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Quay lại danh sách 300 trường</span>
+        </button>
+        <span className="font-mono text-[11px] text-[#475569]">
+          Hồ sơ trường chính quy · Mã {resolvedSchoolCode}
+        </span>
+      </div>
+
+      {/* 2-Col Hero with 3000ms 10-photo Carousel */}
+      <SchoolDetailHero
+        school={school}
+        campusFocus={matchingCampusFocus}
+        majorCount={schoolProgramSummary.baseMajorCount || schoolRecords.length}
+        uniqueCombinations={uniqueCombos}
+        cutoffSummary={school.cutoff_2026_summary || school.cutoff_2025_summary}
+        tuitionSummary={
+          matchingCampusFocus ? matchingCampusFocus.tuitionText : tuitionProfile.shortRange
+        }
+        quotaSummary={
+          schoolProgramSummary.baseMajorCount > 0
+            ? `${schoolProgramSummary.baseMajorCount} ngành (${schoolProgramSummary.programCount} CT)`
+            : `Theo đề án ${ACTIVE_SEASON_YEAR}`
+        }
+        scholarshipSummary={firstScholarship}
+        dormSummary={
+          campusLifeMeta?.campusLifeHighlights?.find((h) =>
+            /ký túc|ktx|nội trú/i.test(`${h.title} ${h.detail}`)
+          )?.title ||
+          campusLifeMeta?.livingCostHint ||
+          'Ký túc xá & nội trú'
+        }
+        isSaved={isSaved}
+        onToggleSave={onToggleSave}
+        onOpenCalculator={() =>
+          onCalculateScore(schoolRecords[0]?.record_id || '')
+        }
+        onCompareSchool={onCompareSchool}
+        isLight
+        sectorLabel={formatSectorName(school.primary_sector)}
+        statusLabel={`${formatInstitutionStatus(school.institution_status)} · Mã cơ sở ${resolvedSchoolCode}`}
+      />
+
+      {/* Alerts & 8-Tab Navigation Bar */}
+      <div className="rounded-lg border border-[#D8DDE2] bg-white p-4 space-y-4">
+        {(school.institution_status === 'MERGED_HISTORICAL' ||
+          school.institution_status === 'DUPLICATE_BRANCH_ROW' ||
+          school.institution_status === 'BRANCH_CAMPUS') && (
+          <div className="p-3 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <strong>Lưu ý trạng thái cơ sở ({formatInstitutionStatus(school.institution_status)}):</strong>{' '}
+              Dữ liệu ngành và chỉ tiêu tuyển sinh của đơn vị này được công bố tập trung tại trường chủ quản.
+            </div>
+          </div>
+        )}
+
+        {matchingCampusFocus && (
+          <div className="p-3 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="font-bold flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Đang xem phân hiệu: {matchingCampusFocus.displayName} [{matchingCampusFocus.branchBadge}]</span>
+              </div>
+              <div className="text-[#334155]">
+                Địa chỉ: {matchingCampusFocus.address} · Học phí: <strong>{matchingCampusFocus.tuitionText}</strong>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setProfileTab('campuses')}
+              className="px-3 py-1.5 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+            >
+              Xem tất cả phân hiệu →
+            </button>
+          </div>
+        )}
+
+        <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          {tabs.map((tab) => {
+            const active = profileTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setProfileTab(tab.id)}
+                className={`px-3 py-2 rounded-md text-xs font-bold whitespace-nowrap shrink-0 border cursor-pointer transition-colors ${
+                  active
+                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
+                    : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF] hover:text-[#004A99]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* TAB 1: OVERVIEW */}
+      {profileTab === 'overview' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
+            <h2 className="text-sm font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+              Thông Tin Tuyển Sinh &amp; Quy Chế
+            </h2>
+            <div>• <strong>Cơ chế quản lý:</strong> {formatInstitutionStatus(school.institution_status)}</div>
+            <div>• <strong>Lĩnh vực thế mạnh:</strong> {formatSectorName(school.primary_sector)}</div>
+            <div>• <strong>Quy mô dữ liệu:</strong> {schoolProgramSummary.overviewScaleText}</div>
+            {CAND_INSTITUTION_CODES.has(normalizeCandInstitutionCode(school.code)) && (
+              <div className="p-3 rounded bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] space-y-1">
+                <div className="font-bold">Điều kiện bắt buộc khối Công an nhân dân (CAND):</div>
+                <div>• Đạt Sơ tuyển CAND tại Công an địa phương trước kỳ thi &amp; đặt NV1 vào trường CAND.</div>
+                <div>• Phân vùng tuyển sinh Phía Bắc / Phía Nam; điểm chuẩn tách riêng Nam / Nữ.</div>
+              </div>
+            )}
+            {school.official_scheme_or_cutoff_url && (
+              <div>
+                • <strong>Cổng thông tin chính thức:</strong>{' '}
+                <a
+                  href={school.official_scheme_or_cutoff_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0B66B2] font-bold hover:underline inline-flex items-center gap-1"
+                >
+                  <span>{school.official_scheme_or_cutoff_url}</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
+            <h2 className="text-sm font-extrabold uppercase text-[#004A99] border-b border-[#D8DDE2] pb-2">
+              Chính Sách Điểm Ưu Tiên (TT 06/2026)
+            </h2>
+            <p className="text-[#334155] leading-relaxed">
+              Áp dụng Thông tư 06/2026/TT-BGDĐT: tổng điểm cộng ưu tiên khu vực và đối tượng tối đa 3,0 điểm, giảm dần tuyến tính từ mức 22,5/30 điểm trở lên; điểm thưởng khuyến khích tối đa 3,0đ.
+            </p>
+            {Array.isArray(school.latest_admission_methods) && school.latest_admission_methods.length > 0 && (
+              <div className="pt-1 flex flex-wrap gap-1.5">
+                {school.latest_admission_methods.map((m) => (
+                  <span
+                    key={m}
+                    className="px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold text-[11px]"
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Application Guide or Police Screening */}
+          <div className="md:col-span-2 rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
+            {POLICE_INSTITUTION_CODES.has(school.code) ? (
+              <>
+                <h3 className="text-sm font-extrabold uppercase text-[#991B1B] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                  <span>Các vòng Sơ tuyển Công an Nhân dân ({school.code})</span>
+                </h3>
+                {getPoliceScreeningGuidesFor(school.code).map((guide) => (
+                  <div key={guide.id} className="p-3.5 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-2">
+                    <div className="font-bold text-[#004A99]">{guide.majorGroupTitle}</div>
+                    <div className="grid grid-cols-1 md:grid-cols-5 gap-2">
+                      {guide.rounds.map((r) => (
+                        <div key={r.stepNumber} className="p-2.5 rounded bg-white border border-[#D8DDE2]">
+                          <div className="font-bold text-[#004A99]">{r.title}</div>
+                          <div className="text-[10px] text-[#92400E] font-semibold">{r.timing}</div>
+                          <div className="text-[11px] text-[#475569] mt-1">{r.requirements[0]}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </>
+            ) : (
+              (() => {
+                const appGuide = buildSchoolApplicationGuide(school, schoolRecords, enrichedPolicy);
+                return (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-sm font-extrabold uppercase text-[#004A99] flex items-center gap-1.5">
+                        <FileText className="w-4 h-4" aria-hidden="true" />
+                        <span>Hướng dẫn nộp hồ sơ tuyển sinh {ACTIVE_SEASON_YEAR}</span>
+                      </h3>
+                      <a
+                        href={appGuide.officialPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-[#0B66B2] hover:underline inline-flex items-center gap-1"
+                      >
+                        <span>{appGuide.portalTypeLabel}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      {appGuide.steps.map((st) => (
+                        <div key={st.order} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
+                          <div className="font-bold text-[#004A99]">{st.title}</div>
+                          <div className="text-[10px] font-mono text-[#166534] break-all">{st.channel}</div>
+                          <p className="text-[11px] text-[#334155]">{st.details}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                );
+              })()
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: MAJORS & COMBINATIONS */}
+      {profileTab === 'majors' && (
+        <div className="space-y-4">
+          <AIMajorSchoolAssistant
+            mode="school"
+            contextId={school.code}
+            contextName={school.official_name}
+            records={schoolRecords}
+            onSelectRecord={(rec) => setModalRecord(rec)}
+            onSelectSchoolWithMajor={(_, majorName) => setMajorSearchQuery(majorName)}
+          />
+
+          <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-3">
+            <div className="relative">
+              <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="text"
+                value={majorSearchQuery}
+                onChange={(e) => setMajorSearchQuery(e.target.value)}
+                placeholder="Tìm ngành, mã CT, tổ hợp (A00, D01...) tại trường này..."
+                className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+              />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {['ALL', ...uniqueCombos.slice(0, 16)].map((combo) => (
+                <button
+                  key={combo}
+                  type="button"
+                  onClick={() => setSelectedComboFilter(combo)}
+                  className={`px-2.5 py-1 rounded border text-[11px] font-bold cursor-pointer ${
+                    selectedComboFilter === combo
+                      ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                  }`}
+                >
+                  {combo === 'ALL' ? 'Tất cả tổ hợp' : formatComboBadgeLabel(combo)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <PortalTable title={`NGÀNH & CHƯƠNG TRÌNH TUYỂN SINH (${filteredSchoolRecords.length} BẢN GHI)`}>
+            <thead>
+              <tr>
+                <th>Ngành / Chương trình</th>
+                <th>Phương thức</th>
+                <th>Tổ hợp</th>
+                <th className="text-right">Điểm chuẩn</th>
+                <th className="text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredSchoolRecords.map((r) => (
+                <tr key={r.record_id}>
+                  <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
+                  <td>{formatAdmissionMethod(r.method_id)}</td>
+                  <td className="font-mono text-[#004A99] font-semibold">
+                    {(r.subject_combinations || []).join(', ')}
+                  </td>
+                  <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+                    {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
+                  </td>
+                  <td className="text-right whitespace-nowrap space-x-2">
+                    <button
+                      type="button"
+                      onClick={() => setModalRecord(r)}
+                      className="text-[#0B66B2] font-bold hover:underline cursor-pointer"
+                    >
+                      Chi tiết
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onCalculateScore(r.record_id)}
+                      className="px-2.5 py-1 rounded bg-[#0B66B2] text-white font-bold text-[11px] cursor-pointer"
+                    >
+                      Tính điểm
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </PortalTable>
+        </div>
+      )}
+
+      {/* TAB 3 (CTU-STYLE): CURRICULUM & COURSES */}
+      {profileTab === 'curriculum' && (
+        <CurriculumPortalModule
+          schoolCode={resolvedSchoolCode}
+          initialMajorHint={initialMajorSearch}
+        />
+      )}
+
+      {/* TAB 4: SCORING & IELTS CONVERSION */}
+      {profileTab === 'scoring' && (
+        <div className="space-y-4">
+          {enrichedPolicy?.language_cert_policy ? (
+            <PortalTable
+              title={`QUY ĐỔI CHỨNG CHỈ NGOẠI NGỮ (IELTS) — ${school.official_name.toUpperCase()}`}
+            >
+              <thead>
+                <tr>
+                  <th>Mức IELTS</th>
+                  <th>Quy đổi thang 10</th>
+                  <th>Điểm cộng thang 30</th>
+                </tr>
+              </thead>
+              <tbody>
+                {enrichedPolicy.language_cert_policy.ielts_table.map((row, idx) => (
+                  <tr key={`${row.band}-${idx}`}>
+                    <td className="font-bold">{row.band}</td>
+                    <td className="font-mono font-bold text-[#004A99] tabular-nums">
+                      {row.score10 && row.score10 > 0 ? `${row.score10} / 10` : '—'}
+                    </td>
+                    <td className="font-mono font-bold text-[#166534] tabular-nums">
+                      {row.bonus30 && row.bonus30 > 0 ? `+${row.bonus30}đ` : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </PortalTable>
+          ) : (
+            <EmptyStateBanner
+              variant="empty"
+              title="Áp dụng quy chế tính điểm chung Thông tư 06/2026/TT-BGDĐT"
+              description="Nhấn nút Tính điểm vào trường để mở Máy tính 36 công thức với đầy đủ quy đổi."
+              actionLabel="Mở Máy tính điểm"
+              onAction={() => onCalculateScore(schoolRecords[0]?.record_id || '')}
+            />
+          )}
+        </div>
+      )}
+
+      {/* TAB 5: HISTORICAL CUTOFFS */}
+      {profileTab === 'cutoffs' && (
+        <div className="space-y-4">
+          <PortalTable title={`ĐIỂM CHUẨN LỊCH SỬ (${schoolRecords.length} BẢN GHI)`}>
+            <thead>
+              <tr>
+                <th>Ngành / Chương trình</th>
+                <th>Phương thức</th>
+                <th>Thang điểm</th>
+                <th className="text-right">Điểm chuẩn</th>
+                <th className="text-right">Nam / Nữ (CAND)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {schoolRecords.slice(0, cutoffsVisibleCount).map((r) => (
+                <tr key={r.record_id}>
+                  <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
+                  <td>{formatAdmissionMethod(r.method_id)}</td>
+                  <td>Thang {r.scale_max || 30}</td>
+                  <td className="text-right font-mono font-bold text-[#004A99] tabular-nums">
+                    {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
+                  </td>
+                  <td className="text-right font-mono text-[11px] text-[#475569]">
+                    {typeof r.cutoff_male === 'number' || typeof r.cutoff_female === 'number'
+                      ? `Nam ${r.cutoff_male ?? '—'} / Nữ ${r.cutoff_female ?? '—'}`
+                      : 'Chung'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </PortalTable>
+          {schoolRecords.length > cutoffsVisibleCount && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setCutoffsVisibleCount((c) => c + 24)}
+                className="px-4 py-2 rounded border border-[#0B66B2] bg-[#EFF6FF] text-[#004A99] font-bold cursor-pointer"
+              >
+                Xem thêm điểm chuẩn ({cutoffsVisibleCount}/{schoolRecords.length})
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 6: TUITION */}
+      {profileTab === 'tuition' && (
+        <div className="space-y-4">
+          <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
+                Mức học phí công bố — {school.official_name}
+              </h3>
+              <span className={`px-2.5 py-1 rounded border font-bold ${tuitionProfile.color}`}>
+                {tuitionProfile.shortRange}
+              </span>
+            </div>
+            <div>• <strong>Chương trình chuẩn:</strong> {tuitionProfile.standardDesc}</div>
+            <div>• <strong>Chương trình tiên tiến / CLC:</strong> {tuitionProfile.clcDesc}</div>
+            <div>• <strong>Sinh hoạt phí ước tính:</strong> {tuitionProfile.livingCostDesc}</div>
+          </div>
+
+          <PerMajorSemesterTuitionTable
+            schoolName={school.official_name}
+            rows={buildPerMajorSemesterTuitionRows(school, schoolRecords)}
+            semesterBillingOverview={campusLifeMeta.semesterBillingOverview}
+            compact
+          />
+
+          {enrichedPolicy && enrichedPolicy.scholarships.length > 0 && (
+            <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
+              <h4 className="font-extrabold text-sm text-[#004A99] flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                <span>Chính sách Học bổng &amp; Hỗ trợ tài chính</span>
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {enrichedPolicy.scholarships.map((s, idx) => (
+                  <div key={`${s.name}-${idx}`} className="p-3 rounded bg-[#F8FAFC] border border-[#D8DDE2] space-y-1">
+                    <div className="font-bold text-[#004A99]">{s.name}</div>
+                    <div className="font-mono font-bold text-[#166534]">{s.value_summary}</div>
+                    <p className="text-[11px] text-[#334155]">{s.eligibility}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 7: CAMPUSES */}
+      {profileTab === 'campuses' && (
+        <div className="rounded-lg border border-[#D8DDE2] bg-white p-5 space-y-3">
+          <h3 className="text-sm font-extrabold uppercase text-[#004A99]">
+            Trụ sở chính &amp; Phân hiệu đào tạo
+          </h3>
+          <div className="p-4 rounded bg-[#EFF6FF] border border-[#93C5FD] space-y-1">
+            <div className="font-bold text-[#004A99]">1. Trụ sở chính đăng ký Bộ GD&amp;ĐT:</div>
+            <div>{school.detailed_address_and_history}</div>
+            <div className="font-semibold text-[#0F172A]">Tỉnh/Thành phố: {school.verified_province_city}</div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {getCampusesForInstitution(resolvedSchoolCode).map((c, idx) => (
+              <div
+                key={c.campusId}
+                className={`p-3.5 rounded border ${
+                  focusedCampusId === c.campusId
+                    ? 'bg-[#EFF6FF] border-[#0B66B2]'
+                    : 'bg-[#F8FAFC] border-[#D8DDE2]'
+                }`}
+              >
+                <div className="font-bold text-[#004A99]">
+                  {idx + 2}. {c.shortBranchLabel} [{c.branchBadge}]
+                </div>
+                <div className="text-[#334155] mt-1">{c.address}</div>
+                {c.tuitionText && (
+                  <div className="text-[11px] font-semibold text-[#166534] mt-1">
+                    Học phí cơ sở: {c.tuitionText}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 8: CAMPUS LIFE & LIVE RESEARCH */}
+      {profileTab === 'campus_life' && (
+        <SchoolCampusLifeAndTuitionTab
+          school={school}
+          enrichedPolicy={enrichedPolicy ?? undefined}
+          schoolRecords={schoolRecords}
+        />
+      )}
+
+      <MajorQuickDetailModal
+        isOpen={Boolean(modalRecord)}
+        onClose={() => setModalRecord(null)}
+        record={modalRecord}
+        schoolName={school.official_name}
+        onCalculateScore={onCalculateScore}
+        onOpenAIChat={onOpenAIChat}
+      />
+    </div>
+  );
+};

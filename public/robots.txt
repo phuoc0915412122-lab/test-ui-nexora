@@ -1,6 +1,6 @@
-# robots.txt for NX NEXORA Career Guidance Platform
+# robots.txt for NEXORA Vietnamese University Admissions Portal
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://test-nexora.vercel.app/sitemap.xml
+Sitemap: https://test-ui-nexora.vercel.app/sitemap.xml

@@ -298,7 +298,7 @@ const { fileURLToPath } = await import('node:url');
 const __testDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__testDir, '..');
 
-const heroSrc = fs.readFileSync(path.join(rootDir, 'src/components/SchoolDetailHero.tsx'), 'utf8');
+const heroSrc = fs.readFileSync(path.join(rootDir, 'src/features/schools/SchoolDetailHero.tsx'), 'utf8');
 assert.ok(heroSrc.includes('CAROUSEL_AUTO_ADVANCE_MS = 3000'), 'SchoolDetailHero must advance every 3000ms');
 
 const galleryPath = path.join(rootDir, 'src/data/schoolPhotoGalleries.json');

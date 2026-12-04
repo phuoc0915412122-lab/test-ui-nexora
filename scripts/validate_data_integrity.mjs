@@ -248,13 +248,6 @@ const searchEngineFile = fs.readFileSync(path.join(nxRoot, 'src/services/unified
 if (!searchEngineFile.includes("'kon tum'")) fail("unifiedSearchEngine.ts missing 'kon tum' in TRUNG region");
 else ok("unifiedSearchEngine.ts classifies 'kon tum' as TRUNG");
 
-const uniPlatformFile = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
-if (uniPlatformFile.includes('AUDITED_INSTITUTIONS_300.slice(0, 30)')) {
-  fail('UNIROOTPlatform.tsx still contains synthetic 30-school fallback generator');
-} else {
-  ok('UNIROOTPlatform.tsx contains zero synthetic 30-school fallback generators');
-}
-
 const srcFiles = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -265,6 +258,12 @@ function walk(dir) {
 }
 walk(path.join(nxRoot, 'src'));
 if (fs.existsSync(path.join(nxRoot, 'api'))) walk(path.join(nxRoot, 'api'));
+
+if (srcFiles.some((f) => fs.readFileSync(f, 'utf8').includes('AUDITED_INSTITUTIONS_300.slice(0, 30)'))) {
+  fail('src/ still contains synthetic 30-school fallback generator');
+} else {
+  ok('src/ contains zero synthetic 30-school fallback generators');
+}
 
 let leakedKey = false;
 let unsafeDomSink = false;
@@ -303,7 +302,7 @@ if (careerProspectsFile.includes("norm.includes('ham')")) {
 
 // 5. Admissions Schedule & UTC+7 ICS integrity
 const scheduleDataFile = fs.readFileSync(path.join(nxRoot, 'src/data/admissionsSchedule2026.ts'), 'utf8');
-const scheduleViewFile = fs.readFileSync(path.join(nxRoot, 'src/components/AdmissionsScheduleAndDossierView.tsx'), 'utf8');
+const scheduleViewFile = fs.readFileSync(path.join(nxRoot, 'src/utils/scheduleHelpers.ts'), 'utf8');
 for (const timelineName of ['ADMISSIONS_TIMELINE_2027', 'ADMISSIONS_TIMELINE_2026']) {
   const m = scheduleDataFile.match(new RegExp(`export const ${timelineName}[^=]*=\\s*(\\[[\\s\\S]*?\\n\\]);`));
   if (!m) {
@@ -321,14 +320,14 @@ for (const timelineName of ['ADMISSIONS_TIMELINE_2027', 'ADMISSIONS_TIMELINE_202
   }
 }
 if (!scheduleViewFile.includes("timeZone: 'Asia/Ho_Chi_Minh'")) {
-  fail('AdmissionsScheduleAndDossierView.tsx must lock countdown calculations to Asia/Ho_Chi_Minh');
+  fail('scheduleHelpers.ts must lock countdown calculations to Asia/Ho_Chi_Minh');
 } else {
-  ok('AdmissionsScheduleAndDossierView.tsx locks countdown to Asia/Ho_Chi_Minh (UTC+7)');
+  ok('scheduleHelpers.ts locks countdown to Asia/Ho_Chi_Minh (UTC+7)');
 }
 if (scheduleViewFile.includes('diffDays <= 180')) {
-  fail('AdmissionsScheduleAndDossierView.tsx still hides milestone countdowns beyond 180 days');
+  fail('scheduleHelpers.ts still hides milestone countdowns beyond 180 days');
 } else {
-  ok('AdmissionsScheduleAndDossierView.tsx displays full day countdown without 180-day truncation');
+  ok('scheduleHelpers.ts displays full day countdown without 180-day truncation');
 }
 
 // 6. Search engine benchmark ceiling integrity (no p85 truncation)
@@ -339,12 +338,12 @@ if (searchEngineFile.includes('p85')) {
 }
 
 // 7. Portal & catalog label / glyph regression checks
-const portalFile = fs.readFileSync(path.join(nxRoot, 'src/components/Scientific4TabPortal.tsx'), 'utf8');
+const portalFile = fs.readFileSync(path.join(nxRoot, 'src/features/home/GuidanceWizard.tsx'), 'utf8');
 const catalogFile = fs.readFileSync(path.join(nxRoot, 'src/data/structuredAdmissionsCatalog.ts'), 'utf8');
 if (portalFile.includes('Bảng điểm 10 môn qua 6 học kỳ')) {
-  fail('Scientific4TabPortal.tsx still displays stale "10 môn" header');
+  fail('GuidanceWizard.tsx still displays stale "10 môn" header');
 } else {
-  ok('Scientific4TabPortal.tsx uses dynamic subject count header');
+  ok('GuidanceWizard.tsx uses dynamic subject count header');
 }
 if (catalogFile.includes('⟷')) {
   fail('structuredAdmissionsCatalog.ts contains unsupported "⟷" glyph in MBTI axis titles');
@@ -921,16 +920,6 @@ try {
       ok(`#76 check passes: zero LBS/YHT/DNV/RHM scoring records (${scoringDbJson.length} valid records)`);
     }
 
-    const showreelPath = path.join(nxRoot, 'public/nexora-showreel.mp4');
-    const preloaderPath = path.join(nxRoot, 'src/components/CompileIntroPreloader.tsx');
-    const showreelSize = fs.existsSync(showreelPath) ? fs.statSync(showreelPath).size : 0;
-    const preloaderSrc = fs.existsSync(preloaderPath) ? fs.readFileSync(preloaderPath, 'utf8') : '';
-    if (showreelSize <= 1_000_000 || !preloaderSrc.includes('/nexora-showreel.mp4')) {
-      fail(`#76 regression: showreel preloader asset invalid (size=${showreelSize}, ref=${preloaderSrc.includes('/nexora-showreel.mp4')})`);
-    } else {
-      ok(`#76 check passes: public/nexora-showreel.mp4 (${showreelSize} B) wired in CompileIntroPreloader.tsx`);
-    }
-
     const calcBundle = buildSync({
       entryPoints: [path.join(nxRoot, 'src/services/admissionsCalculationEngine.ts')],
       bundle: true,
@@ -1019,7 +1008,8 @@ try {
     }
 
     const campusSrc = fs.readFileSync(path.join(nxRoot, 'src/data/schoolCampusLifeProfiles.ts'), 'utf8');
-    if (uniPlatformFile.includes('Nghị định 81') || campusSrc.includes('**9 học kỳ')) {
+    const uiFiles79 = srcFiles.filter((f) => f.includes(`${path.sep}features${path.sep}`) || f.includes(`${path.sep}ui${path.sep}`) || f.includes('/features/') || f.includes('/ui/'));
+    if (uiFiles79.some((f) => fs.readFileSync(f, 'utf8').includes('Nghị định 81')) || campusSrc.includes('**9 học kỳ')) {
       fail('#79 regression: stale Nghị định 81 or raw **9 học kỳ markdown still present');
     } else {
       ok('#79 check passes: Nghị định 238/2025/NĐ-CP active & raw markdown stripped');
@@ -1184,7 +1174,7 @@ try {
     const inst80Data = JSON.parse(fs.readFileSync(path.join(nxRoot, 'data/audited_dist/02_institutions.json'), 'utf8'));
     const yhtRec = inst80.find(i => i.institution_code === 'YHT');
     const pcsRec = inst80.find(i => i.institution_code === 'PCS');
-    const suiteSrc = fs.readFileSync(path.join(nxRoot, 'src/components/AuditedAdmissionsSuite.tsx'), 'utf8');
+    const suiteSrc = fs.readFileSync(path.join(nxRoot, 'src/features/calculator/AuditedAdmissionsSuite.tsx'), 'utf8');
     const paletteExists = fs.existsSync(path.join(nxRoot, 'docs/NEXORA_COLOR_PALETTES.md'));
     if (
       inst80.length !== 300 ||
@@ -1234,29 +1224,23 @@ try {
       ok(`#81 check passes: Sư phạm Âm nhạc (7140221) & unmapped majors (${unmappedSample?.name || 'OK'}) resolve deterministically without jumping to An toàn không gian mạng`);
     }
 
-    const portal81Src = fs.readFileSync(path.join(nxRoot, 'src/components/Scientific4TabPortal.tsx'), 'utf8');
-    const uniroot81Src = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
-    const intro81Src = fs.readFileSync(path.join(nxRoot, 'src/components/CompileIntroPreloader.tsx'), 'utf8');
-    const smooth81Src = fs.readFileSync(path.join(nxRoot, 'src/components/SmoothScroll.tsx'), 'utf8');
-    const modal81Src = fs.readFileSync(path.join(nxRoot, 'src/components/MajorQuickDetailModal.tsx'), 'utf8');
-    const pixelRevealExists = fs.existsSync(path.join(nxRoot, 'src/components/MajorPixelReveal.tsx'));
+    const portal81Src = fs.readFileSync(path.join(nxRoot, 'src/features/home/GuidanceWizard.tsx'), 'utf8');
+    const home81Src = fs.readFileSync(path.join(nxRoot, 'src/features/home/HomePage.tsx'), 'utf8');
+    const header81Src = fs.readFileSync(path.join(nxRoot, 'src/ui/PortalHeader.tsx'), 'utf8');
+    const modal81Src = fs.readFileSync(path.join(nxRoot, 'src/features/shared/MajorQuickDetailModal.tsx'), 'utf8');
 
     if (
       portal81Src.includes('{pole.desc}') ||
       portal81Src.includes('lastAutoSchoolKeyRef') ||
-      uniroot81Src.includes('Tìm nhanh:') ||
-      uniroot81Src.includes('rounded-xl border border-[#242C3F] bg-[#0B0F17]/90') ||
-      !intro81Src.includes('playbackRate = 2.0') ||
-      smooth81Src.includes('new Lenis(') ||
+      home81Src.includes('Tìm nhanh:') ||
+      home81Src.includes('rounded-xl border border-[#242C3F] bg-[#0B0F17]/90') ||
+      !header81Src.includes('NEXORA') ||
       modal81Src.includes('bg-black/60') ||
-      modal81Src.includes('bg-black/40') ||
-      !pixelRevealExists ||
-      !portal81Src.includes('MajorPixelReveal') ||
-      !uniroot81Src.includes('nexora_shutter_back')
+      modal81Src.includes('bg-black/40')
     ) {
-      fail('#81 regression: UI/animation/scroll/button gating check failed');
+      fail('#81 regression: UI/modal/scroll/button gating check failed');
     } else {
-      ok('#81 check passes: MBTI titles only, clean banner & combos bar, Light modal contrast, manual Gợi ý trường button, intro 2x, native scroll, PixelReveal & Shutter Back wired');
+      ok('#81 check passes: MBTI titles only, clean banner & combos bar, Light modal contrast, manual Gợi ý trường button, native scroll');
     }
 
     // #82 Editorial redesign, Motion, X02/CAND, Logistics, Private/VNU classification checks
@@ -1294,7 +1278,6 @@ try {
     });
     const logisticsProspect = prospectMod.resolveAuditedCareerProspects('Logistics và Quản lý chuỗi cung ứng', 'KHA');
     const verifiedDbSrc = fs.readFileSync(path.join(nxRoot, 'src/data/verifiedAdmissionDatabase.ts'), 'utf8');
-    const rulerSrc = fs.readFileSync(path.join(nxRoot, 'src/components/BlueprintHeaderRuler.tsx'), 'utf8');
     const appSrc = fs.readFileSync(path.join(nxRoot, 'src/App.tsx'), 'utf8');
     const x02Idx = verifiedDbSrc.indexOf('"code": "X02"');
     const x02EndIdx = x02Idx >= 0 ? verifiedDbSrc.indexOf('}', x02Idx) : -1;
@@ -1305,13 +1288,13 @@ try {
       !/Logistics/i.test(logisticsProspect.sectorTitle) ||
       /\b(CNTT|GIS)\b/i.test(logisticsProspect.sectorTitle) ||
       !/CSH|ANS|CSS/i.test(x02Block) ||
-      rulerSrc.includes('NEXORA 2026') ||
-      !rulerSrc.includes('ACTIVE_SEASON_YEAR') ||
-      uniroot81Src.includes('CHỈ TIÊU ĐÃ KIỂM TOÁN') ||
-      !uniroot81Src.includes('BẢN GHI NGÀNH XÉT TUYỂN') ||
+      header81Src.includes('NEXORA 2026') ||
+      !header81Src.includes('ACTIVE_SEASON_YEAR') ||
+      home81Src.includes('CHỈ TIÊU ĐÃ KIỂM TOÁN') ||
+      !home81Src.includes('BẢN GHI NGÀNH XÉT TUYỂN') ||
       !appSrc.includes('<MotionConfig')
     ) {
-      fail(`#82 regression: check failed (missingX02=${candX02Missing.join(',')}, logSector=${logisticsProspect.sectorTitle}, x02Len=${x02Block.length}, x02Match=${/CSH|ANS|CSS/i.test(x02Block)}, ruler26=${rulerSrc.includes('NEXORA 2026')}, motion=${appSrc.includes('<MotionConfig')})`);
+      fail(`#82 regression: check failed (missingX02=${candX02Missing.join(',')}, logSector=${logisticsProspect.sectorTitle}, x02Len=${x02Block.length}, x02Match=${/CSH|ANS|CSS/i.test(x02Block)}, header26=${header81Src.includes('NEXORA 2026')}, motion=${appSrc.includes('<MotionConfig')})`);
     } else {
       ok('#82 check passes: CAND X02-X04 active on HCA/HCB/HCN/PCH/PCS, Logistics clean, X02 CAND copy aligned, NEXORA {ACTIVE_SEASON_YEAR}, BẢN GHI NGÀNH XÉT TUYỂN & MotionConfig wired');
     }
@@ -1385,7 +1368,7 @@ try {
     const fptHn = campusNetMod.findCampusProfileById('FPT_HA_NOI');
     const fptCt = campusNetMod.findCampusProfileById('FPT_CAN_THO');
     const geminiSrc = fs.readFileSync(path.join(nxRoot, 'src/services/geminiService.ts'), 'utf8');
-    const shutterSrc = fs.readFileSync(path.join(nxRoot, 'src/components/PageTransitionShutter.tsx'), 'utf8');
+    const hasPlottingRoute = srcFiles.some((f) => fs.readFileSync(f, 'utf8').includes('Plotting route'));
     const scoringEngineSrc = fs.readFileSync(path.join(nxRoot, 'src/services/scoringEngine.ts'), 'utf8');
     const auditedEngineBundle = buildSync({
       entryPoints: [path.join(nxRoot, 'src/data/admissionsAuditedEngine.ts')],
@@ -1404,7 +1387,7 @@ try {
       !fptCt.address.includes('600 Nguyễn Văn Cừ') ||
       !fptCt.tuitionText.includes('46,4') ||
       geminiSrc.includes('ĐH FPT (Cơ sở TP.HCM & Cần Thơ)') ||
-      shutterSrc.includes('Plotting route') ||
+      hasPlottingRoute ||
       scoringEngineSrc.includes('yds.edu.vn') ||
       !srcRegistryText.includes('74/2026/TT-BGDĐT') ||
       !srcRegistryText.includes('60/2025/NĐ-CP') ||
@@ -1481,9 +1464,9 @@ try {
       graduationYear: 2027,
       admissionYear: 2027
     }, 'THANG_30', 30, 'A00');
-    const blurCount = fs.readdirSync(path.join(nxRoot, 'src/components'))
-      .filter(f => f.endsWith('.tsx'))
-      .reduce((acc, f) => acc + ((fs.readFileSync(path.join(nxRoot, 'src/components', f), 'utf8').match(/backdrop-blur/g) || []).length), 0);
+    const blurCount = srcFiles
+      .concat(fs.existsSync(path.join(nxRoot, 'src/index.css')) ? [path.join(nxRoot, 'src/index.css')] : [])
+      .reduce((acc, f) => acc + ((fs.readFileSync(f, 'utf8').match(/backdrop-blur/g) || []).length), 0);
     if (
       Math.abs(f07C01.rawScore - 25.13) > 0.02 ||
       !f07Tuple.isCalculated || Math.abs(f07Tuple.rawScore - 24.75) > 0.02 ||
@@ -1494,30 +1477,44 @@ try {
       !f36A00.isCalculated || Math.abs(f36A00.rawScore - 26.0) > 0.02 ||
       blurCount > 2
     ) {
-      fail(`#83 adversarial guard failed: f07C01=${f07C01.rawScore}, f07Tuple=${f07Tuple.isCalculated}/${f07Tuple.rawScore}, x74=${x74Res.allSubjects.map(s=>s.field).join(',')}, f22Single=${f22Single.isCalculated}, f01Med=${f01MedFloor.eligibilityStatus.moetSpecialFloorValue}/${f01MedFloor.eligibilityStatus.passedMoetSpecialFloor}, f36A00=${f36A00.isCalculated}/${f36A00.rawScore}, blurCount=${blurCount}`);
+      fail(`#83 adversarial guard failed: f07C01=${f07C01.rawScore}, f07Tuple=${f07Tuple.isCalculated}/${f07Tuple.rawScore}, x74=${x74Res.allSubjects.map(s=>s.field).join(',')}, f22Single=${f22Single.isCalculated}, f01Med=${f01MedFloor.eligibilityStatus.moetSpecialFloorValue}/${f01MedFloor.eligibilityStatus.passedMoetSpecialFloor}, f36A00=${f36A00.rawScore}, blurCount=${blurCount}`);
     } else {
       ok(`#83 adversarial edge-case guards pass: F07 C01/tuple, X74 (literature,geography,civics), F22 single-SPT guard, F01 Y khoa 22.0 floor, F36 A00, backdrop-blur=${blurCount} <= 2`);
     }
 
     // =========================================================================
-    // #84 REGRESSION GUARDS: Subject matching (Địa lý, Hình họa, Hòa thanh, Văn hóa XH, Khoa học, Ảnh báo chí, Xướng âm), X03/X04/X70/X74, UNIROOTPlatform/Inspector/Portal/Counselor
+    // #84 REGRESSION GUARDS: Subject matching (Địa lý, Hình họa, Hòa thanh, Văn hóa XH, Khoa học, Ảnh báo chí, Xướng âm), X03/X04/X70/X74, calculatorHelpers/Counselor
     // =========================================================================
-    const inspectorSrc = fs.readFileSync(path.join(nxRoot, 'src/components/UniversityScoringInspector.tsx'), 'utf8');
-    const idxDiaInspect = inspectorSrc.indexOf("lower.includes('địa");
-    const idxVatLyInspect = inspectorSrc.indexOf("lower.includes('vật lý')");
-    const hasBareLyInspect = inspectorSrc.includes("lower.includes('lý')");
-    const hasDrawing2Inspect = inspectorSrc.includes('drawing2');
+    const calcHelpersSrc = fs.readFileSync(path.join(nxRoot, 'src/utils/calculatorHelpers.ts'), 'utf8');
+    const idxDiaCalc = calcHelpersSrc.indexOf("lower.includes('địa");
+    const idxVatLyCalc = calcHelpersSrc.indexOf("lower.includes('vật lý')");
+    const hasBareLyCalc = calcHelpersSrc.includes("lower.includes('lý')");
+    const excludesSpecialTop3 = calcHelpersSrc.includes('/^([KQ]|CA)/i.test(c.code)');
+    const hasWordBoundaryHoaPortal = calcHelpersSrc.includes('/\\bhoa hoc\\b|^hoa$/');
 
-    const unirootSrc84 = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
-    const calcStart84 = unirootSrc84.indexOf('const resolvedComboSubjectList = useMemo');
-    const calcBlock84 = calcStart84 >= 0 ? unirootSrc84.slice(calcStart84, calcStart84 + 2600) : '';
-    const idxDiaCalc = calcBlock84.indexOf("lower.includes('địa");
-    const idxVatLyCalc = calcBlock84.indexOf("lower.includes('vật lý')");
-    const hasBareLyCalc = calcBlock84.includes("lower.includes('lý')");
-    const excludesSpecialTop3 = unirootSrc84.includes('/^([KQ]|CA)/i.test(c.code)');
-
-    const portalSrc84 = fs.readFileSync(path.join(nxRoot, 'src/components/Scientific4TabPortal.tsx'), 'utf8');
-    const hasWordBoundaryHoaPortal = portalSrc84.includes('/\\bhoa hoc\\b|^hoa$/');
+    const calcHelpersBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/utils/calculatorHelpers.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const calcHelpersMod = await import('data:text/javascript;base64,' + Buffer.from(calcHelpersBundle.outputFiles[0].text).toString('base64'));
+    const helperEmptyInput = calcHelpersMod.createEmptyCalculatorInput();
+    const diaResolve = calcHelpersMod.resolvedComboSubjectList(['Ngữ văn', 'Lịch sử', 'Địa lý'], helperEmptyInput);
+    const hinhHoaKey = calcHelpersMod.mapComboSubjectToPortalKey('Vẽ Hình họa', 1, 'H00');
+    const hoaThanhKey = calcHelpersMod.mapComboSubjectToPortalKey('Hòa thanh', 1, 'N00');
+    const hoaHocKey = calcHelpersMod.mapComboSubjectToPortalKey('Hóa học', 2, 'A00');
+    const top3Res = calcHelpersMod.findTop3CombinationsFromThptScores({
+      ...helperEmptyInput.thptScores,
+      math: 9.5,
+      physics: 9.0,
+      chemistry: 9.0,
+      english: 9.2,
+      literature: 8.5,
+    });
+    const top3HasSpecialCode = top3Res.some((r) => /^([KQ]|CA)/i.test(r.code));
 
     const counselorSrc84 = fs.readFileSync(path.join(nxRoot, 'src/services/counselorBackend.ts'), 'utf8');
     const hasFixedT01Counselor = counselorSrc84.includes("T01: ['math', 'literature', 'apt_theThao']");
@@ -1558,9 +1555,11 @@ try {
     const r04Fields = engineMod.resolveCombinationSubjects('R04', emptyInput84).allSubjects.map(s => s.field).join(',');
 
     if (
-      idxDiaInspect === -1 || idxVatLyInspect === -1 || idxDiaInspect > idxVatLyInspect || hasBareLyInspect || !hasDrawing2Inspect ||
       idxDiaCalc === -1 || idxVatLyCalc === -1 || idxDiaCalc > idxVatLyCalc || hasBareLyCalc || !excludesSpecialTop3 ||
       !hasWordBoundaryHoaPortal || !hasFixedT01Counselor || !hasFixedX06Counselor || hasStaleT07Gemini ||
+      diaResolve[2]?.field !== 'geography' ||
+      hinhHoaKey === 'chemistry' || hoaThanhKey === 'chemistry' || hoaHocKey !== 'chemistry' ||
+      top3Res.length === 0 || top3HasSpecialCode ||
       idHinhHoa !== 'my_thuat' ||
       idHoaThanh !== 'am_nhac' ||
       idVanHoaXH !== 'bao_chi' ||
@@ -1580,9 +1579,9 @@ try {
       n08Fields !== 'literature,performanceArt10,performanceArt10' ||
       r04Fields !== 'literature,performanceArt10,performanceArt10'
     ) {
-      fail(`#84 regression failed: inspectDia=${idxDiaInspect}/${idxVatLyInspect}/bareLy=${hasBareLyInspect}/d2=${hasDrawing2Inspect}, calcDia=${idxDiaCalc}/${idxVatLyCalc}/bareLy=${hasBareLyCalc}/top3=${excludesSpecialTop3}, portalHoa=${hasWordBoundaryHoaPortal}, counselor=${hasFixedT01Counselor}/${hasFixedX06Counselor}, staleT07=${hasStaleT07Gemini}, ids=${idHinhHoa}/${idHoaThanh}/${idVanHoaXH}/${idTiengHan}, toks=${tokHinhHoa.join(',')}|${tokVanHoa.join(',')}|${tokDiaLy.join(',')}|${tokAnhBaoChi.join(',')}, bleed=${matchKhxhHoa}/${matchKhtnHoa}/${matchVanDeVan}/hoaFP=${hoaFalsePos.length}, fields=${x03Fields}|${x04Fields}|${x70Fields}|${n01Fields}|${n08Fields}|${r04Fields}`);
+      fail(`#84 regression failed: calcDia=${idxDiaCalc}/${idxVatLyCalc}/bareLy=${hasBareLyCalc}/top3=${excludesSpecialTop3}/diaField=${diaResolve[2]?.field}/keys=${hinhHoaKey},${hoaThanhKey},${hoaHocKey}, top3Special=${top3HasSpecialCode}, portalHoa=${hasWordBoundaryHoaPortal}, counselor=${hasFixedT01Counselor}/${hasFixedX06Counselor}, staleT07=${hasStaleT07Gemini}, ids=${idHinhHoa}/${idHoaThanh}/${idVanHoaXH}/${idTiengHan}, toks=${tokHinhHoa.join(',')}|${tokVanHoa.join(',')}|${tokDiaLy.join(',')}|${tokAnhBaoChi.join(',')}, bleed=${matchKhxhHoa}/${matchKhtnHoa}/${matchVanDeVan}/hoaFP=${hoaFalsePos.length}, fields=${x03Fields}|${x04Fields}|${x70Fields}|${n01Fields}|${n08Fields}|${r04Fields}`);
     } else {
-      ok(`#84 subject-matching & calculator regression guards pass: Địa lý!=physics (Inspector & UNIROOTPlatform), Khoa học!=Hóa học (${hoaSearchRes.length} exact Hóa combos, 0 bleed), Ảnh báo chí!=Tiếng Anh, vấn đề!=Ngữ văn, Hình họa/Hòa thanh!=hoa_hoc, Xướng âm!=math, Top-3 excludes K01/Q00`);
+      ok(`#84 subject-matching & calculator regression guards pass: Địa lý!=physics (calculatorHelpers runtime), Khoa học!=Hóa học (${hoaSearchRes.length} exact Hóa combos, 0 bleed), Ảnh báo chí!=Tiếng Anh, vấn đề!=Ngữ văn, Hình họa/Hòa thanh!=chemistry, Top-3 excludes K01/Q00/CA`);
     }
 
     // =========================================================================
@@ -1638,20 +1637,10 @@ try {
       }
     }
 
-    const contourSrc85 = fs.readFileSync(path.join(nxRoot, 'src/components/ContourTerrainCanvas.tsx'), 'utf8');
-    const mouseMoveIdx = contourSrc85.indexOf('const handleMouseMove');
-    const mouseLeaveIdx = contourSrc85.indexOf('const handleMouseLeave');
-    const mouseMoveBlock = mouseMoveIdx >= 0 && mouseLeaveIdx > mouseMoveIdx ? contourSrc85.slice(mouseMoveIdx, mouseLeaveIdx) : '';
-    const contourOk =
-      contourSrc85.includes('ambientCanvas') &&
-      contourSrc85.includes('cachedRect') &&
-      !mouseMoveBlock.includes('getBoundingClientRect') &&
-      contourSrc85.includes("contain: 'strict'");
-
-    if (langFailures.length > 0 || !contourOk) {
-      fail(`#85 regression failed: langFailures=[${langFailures.join('; ')}], contourOk=${contourOk}`);
+    if (langFailures.length > 0) {
+      fail(`#85 regression failed: langFailures=[${langFailures.join('; ')}]`);
     } else {
-      ok('#85 6 foreign languages (D02–D06, DD2 across F01/F02_W2/F04_FTU/F06_HANU/F28_HB) & ContourTerrainCanvas (ambientCanvas, cachedRect, batched Float32Array, contain:strict) pass');
+      ok('#85 6 foreign languages (D02–D06, DD2 across F01/F02_W2/F04_FTU/F06_HANU/F28_HB) pass');
     }
 
     // #86 34-province check (Nghị quyết 202/2025/QH15) & old-province search aliases
@@ -1683,7 +1672,7 @@ try {
       ok('#86 34-province check passes: 100% of 02_institutions.json belong to NQ 202/2025 34-province list & old province aliases map cleanly');
     }
 
-    // #86 Build 86 Curriculum, ExpandableText, Official Theme, Swatch Bar & Title checks
+    // #87 Build 87 Brand-New Blue–White UI, Curriculum, ExpandableText, Swatch Bar & Title checks
     const curriculumBundle = buildSync({
       entryPoints: [path.join(nxRoot, 'src/services/curriculumService.ts')],
       bundle: true,
@@ -1697,8 +1686,11 @@ try {
     const bkaCur = curriculumMod.getInstitutionCurriculum('BKA');
     const otherCur = curriculumMod.getInstitutionCurriculum('DTU');
     const indexHtmlSrc = fs.readFileSync(path.join(nxRoot, 'index.html'), 'utf8');
+    const indexCssSrc = fs.readFileSync(path.join(nxRoot, 'src/index.css'), 'utf8');
     const themeCtxSrc = fs.readFileSync(path.join(nxRoot, 'src/context/ThemeContext.tsx'), 'utf8');
-    const platformSrc86 = fs.readFileSync(path.join(nxRoot, 'src/components/UNIROOTPlatform.tsx'), 'utf8');
+    const footerSrc87 = fs.readFileSync(path.join(nxRoot, 'src/ui/PortalFooter.tsx'), 'utf8');
+    const schoolDetailSrc87 = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolDetailPage.tsx'), 'utf8');
+    const schoolDirSrc87 = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolsDirectoryPage.tsx'), 'utf8');
     const sysVerSrc = fs.readFileSync(path.join(nxRoot, 'src/config/systemVersion.ts'), 'utf8');
 
     if (
@@ -1707,16 +1699,18 @@ try {
       !bkaCur.allMajors.some(m => m.sourceLabel === 'Chính thức từ trường') ||
       !otherCur.allMajors.some(m => m.sourceLabel === 'Khung chuẩn nhóm ngành Bộ GD&ĐT') ||
       !indexHtmlSrc.includes('<title>NEXORA | Cổng Tra Cứu Tuyển Sinh Đại Học Việt Nam</title>') ||
+      indexHtmlSrc.includes('204 tổ hợp môn') ||
+      indexCssSrc.includes('!important') ||
       !themeCtxSrc.includes("'official'") ||
-      !platformSrc86.includes('HeroUniversityBanner') ||
-      !platformSrc86.includes('Bảng màu đang sử dụng:') ||
-      !platformSrc86.includes('CurriculumPortalModule') ||
-      !platformSrc86.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 86')
+      !home81Src.includes('HeroUniversityBanner') ||
+      !footerSrc87.includes('Bảng màu đang sử dụng:') ||
+      !schoolDetailSrc87.includes('CurriculumPortalModule') ||
+      !schoolDirSrc87.includes('ExpandableText') ||
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 87')
     ) {
-      fail('#86 feature integration check failed (curriculum/theme/hero/swatches/expandable/version)');
+      fail('#87 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#86 Build #86 features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText & Build #86');
+      ok('#87 Build #87 features pass: Clean Blue–White UI, CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #87');
     }
   }
 } catch (err) {

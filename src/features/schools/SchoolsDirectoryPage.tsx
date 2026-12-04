@@ -1,0 +1,330 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Bookmark, Building2, MapPin, Search } from 'lucide-react';
+import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
+import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
+import { PROVINCES_34, searchInstitutions } from '../../services/unifiedSearchEngine';
+import { summarizeSchoolPrograms } from '../../utils/schoolProgramStats';
+import {
+  formatSectorName,
+  resolveInstitutionCategoryBadge,
+} from '../../utils/admissionsFormatters';
+import { getSchoolTuitionEstimate } from '../../utils/tuitionProfileResolver';
+import { SectionHeader } from '../../ui/SectionHeader';
+import { PortalBadge } from '../../ui/PortalBadge';
+import { ExpandableText } from '../../ui/ExpandableText';
+import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+
+interface SchoolsDirectoryPageProps {
+  savedCodes: string[];
+  onToggleSave: (code: string) => void;
+  onSelectSchool: (code: string) => void;
+}
+
+export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
+  savedCodes,
+  onToggleSave,
+  onSelectSchool,
+}) => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sectorFilter, setSectorFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState('All');
+  const [locationFilter, setLocationFilter] = useState('All');
+  const [tuitionBandFilter, setTuitionBandFilter] = useState<
+    'ALL' | 'FREE' | 'PUBLIC_AFFORDABLE' | 'AUTONOMOUS_INTL'
+  >('ALL');
+  const [showMergedOrDuplicate, setShowMergedOrDuplicate] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(48);
+
+  const sectorOptions = useMemo(() => {
+    const s = new Set(AUDITED_INSTITUTIONS_300.map((u) => u.primary_sector).filter(Boolean));
+    return ['All', ...Array.from(s).sort()];
+  }, []);
+
+  const searchMatches = useMemo(
+    () =>
+      searchInstitutions({
+        searchQuery: searchTerm,
+        location: locationFilter === 'All' ? undefined : locationFilter,
+        sector: sectorFilter === 'All' ? undefined : sectorFilter,
+      }),
+    [searchTerm, locationFilter, sectorFilter]
+  );
+
+  const programCountsMap = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof summarizeSchoolPrograms>>();
+    const grouped = new Map<string, typeof AUDITED_MAJOR_METHOD_SCORING_DB>();
+    for (const r of AUDITED_MAJOR_METHOD_SCORING_DB) {
+      if (!grouped.has(r.institution_code)) grouped.set(r.institution_code, []);
+      grouped.get(r.institution_code)!.push(r);
+    }
+    for (const u of AUDITED_INSTITUTIONS_300) {
+      map.set(u.code, summarizeSchoolPrograms(grouped.get(u.code) || []));
+    }
+    return map;
+  }, []);
+
+  const institutionMap = useMemo(() => {
+    const map = new Map<string, (typeof AUDITED_INSTITUTIONS_300)[number]>();
+    for (const u of AUDITED_INSTITUTIONS_300) {
+      map.set(u.code.toUpperCase(), u);
+    }
+    return map;
+  }, []);
+
+  const filteredUniversities = useMemo(() => {
+    return searchMatches
+      .flatMap((item) => {
+        const uni = institutionMap.get(item.code.toUpperCase());
+        return uni ? [{ institution: uni, provinceAliasNote: item.provinceAliasNote }] : [];
+      })
+      .filter(({ institution: u }) => {
+        if (
+          !showMergedOrDuplicate &&
+          (u.institution_status === 'MERGED_HISTORICAL' ||
+            u.institution_status === 'DUPLICATE_BRANCH_ROW')
+        ) {
+          return false;
+        }
+        if (statusFilter !== 'All') {
+          const badge = resolveInstitutionCategoryBadge(u);
+          if (badge.categoryKey !== statusFilter) return false;
+        }
+        if (tuitionBandFilter !== 'ALL') {
+          const tp = getSchoolTuitionEstimate(u);
+          if (tuitionBandFilter === 'FREE' && !tp.isSpecial) return false;
+          if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || tp.text.includes('280') || tp.text.includes('330') || tp.text.includes('350') || tp.text.includes('460'))) {
+            return false;
+          }
+          if (tuitionBandFilter === 'AUTONOMOUS_INTL' && !u.official_name.toLowerCase().includes('quốc tế') && u.institution_status !== 'PRIVATE') {
+            return false;
+          }
+        }
+        return true;
+      });
+  }, [searchMatches, institutionMap, showMergedOrDuplicate, statusFilter, tuitionBandFilter]);
+
+  return (
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
+      <SectionHeader
+        as="h1"
+        title="DANH BẠ 300 TRƯỜNG ĐẠI HỌC VIỆT NAM (34 TỈNH/THÀNH NQ 202/2025)"
+        subtitle="Tra cứu theo mã trường, tên trường, 34 tỉnh/thành mới hoặc tên tỉnh cũ (VD: Bình Định, Sóc Trăng, Thừa Thiên Huế), loại hình và học phí."
+      />
+
+      {/* Filter Bar */}
+      <div className="rounded-lg border border-[#D8DDE2] bg-[#F8FAFC] p-4 space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div className="md:col-span-5 relative">
+            <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Tìm mã trường (BKA, TCT, CTUMP), tên trường hoặc tỉnh cũ..."
+              className="w-full pl-9 pr-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <select
+              value={locationFilter}
+              onChange={(e) => setLocationFilter(e.target.value)}
+              aria-label="Lọc theo 34 tỉnh thành"
+              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+            >
+              <option value="All">Tất cả 34 Tỉnh/Thành</option>
+              {PROVINCES_34.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="md:col-span-2">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Lọc theo loại hình trường"
+              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+            >
+              <option value="All">Mọi loại hình</option>
+              <option value="PUBLIC">Công lập / ĐHQG</option>
+              <option value="PRIVATE">Tư thục / Quốc tế</option>
+              <option value="MILITARY_POLICE">Quân đội / Công an</option>
+              <option value="BRANCH_CAMPUS">Phân hiệu</option>
+            </select>
+          </div>
+          <div className="md:col-span-2">
+            <select
+              value={sectorFilter}
+              onChange={(e) => setSectorFilter(e.target.value)}
+              aria-label="Lọc theo lĩnh vực đào tạo"
+              className="w-full px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs font-semibold"
+            >
+              <option value="All">Mọi lĩnh vực</option>
+              {sectorOptions
+                .filter((s) => s !== 'All')
+                .map((s) => (
+                  <option key={s} value={s}>
+                    {formatSectorName(s)}
+                  </option>
+                ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { id: 'ALL', label: 'Mọi mức học phí' },
+              { id: 'FREE', label: 'Miễn học phí (NĐ 116 / CA-QĐ)' },
+              { id: 'PUBLIC_AFFORDABLE', label: 'Công lập chuẩn (15–45 tr)' },
+              { id: 'AUTONOMOUS_INTL', label: 'Tư thục / Quốc tế' },
+            ].map((band) => (
+              <button
+                key={band.id}
+                type="button"
+                onClick={() => setTuitionBandFilter(band.id as any)}
+                className={`px-2.5 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
+                  tuitionBandFilter === band.id
+                    ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
+                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                }`}
+              >
+                {band.label}
+              </button>
+            ))}
+          </div>
+          <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#475569] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={showMergedOrDuplicate}
+              onChange={(e) => setShowMergedOrDuplicate(e.target.checked)}
+              className="w-3.5 h-3.5 accent-[#0B66B2]"
+            />
+            <span>Hiện mã cũ đã sáp nhập</span>
+          </label>
+        </div>
+      </div>
+
+      <div className="text-xs text-[#475569]">
+        Hiển thị <strong className="text-[#004A99] tabular-nums">{Math.min(visibleCount, filteredUniversities.length)}</strong> /{' '}
+        <strong className="text-[#004A99] tabular-nums">{filteredUniversities.length}</strong> cơ sở đào tạo đại học
+      </div>
+
+      {filteredUniversities.length === 0 ? (
+        <EmptyStateBanner
+          variant="empty"
+          title="Không tìm thấy trường đại học phù hợp"
+          description="Thử xóa bộ lọc hoặc nhập tên tỉnh cũ/mới (VD: Cần Thơ, Bình Định, TP.HCM)."
+          actionLabel="Đặt lại bộ lọc"
+          onAction={() => {
+            setSearchTerm('');
+            setLocationFilter('All');
+            setStatusFilter('All');
+            setSectorFilter('All');
+            setTuitionBandFilter('ALL');
+            setVisibleCount(48);
+          }}
+        />
+      ) : (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredUniversities.slice(0, visibleCount).map(({ institution: uni, provinceAliasNote }) => {
+            const isSaved = savedCodes.includes(uni.code);
+            const cat = resolveInstitutionCategoryBadge(uni);
+            const tuition = getSchoolTuitionEstimate(uni);
+            const progStats = programCountsMap.get(uni.code);
+            return (
+              <article
+                key={uni.code}
+                className="rounded-lg border border-[#D8DDE2] bg-white hover:border-[#0B66B2] p-4 flex flex-col justify-between gap-3 transition-colors"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded bg-[#004A99] text-white font-mono font-extrabold text-xs">
+                        {uni.code}
+                      </span>
+                      <PortalBadge tone={cat.categoryKey === 'MILITARY_POLICE' ? 'danger' : 'blue'}>
+                        {cat.label}
+                      </PortalBadge>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onToggleSave(uni.code)}
+                      aria-label={isSaved ? `Bỏ lưu ${uni.official_name}` : `Lưu ${uni.official_name}`}
+                      aria-pressed={isSaved}
+                      className={`p-1.5 rounded border cursor-pointer ${
+                        isSaved
+                          ? 'bg-[#0B66B2] text-white border-[#0B66B2]'
+                          : 'bg-white text-[#475569] border-[#CBD5E1] hover:bg-[#EFF6FF]'
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <h2 className="font-bold text-sm text-[#0F172A] leading-snug">
+                    {uni.official_name}
+                  </h2>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#475569]">
+                    <MapPin className="w-3.5 h-3.5 text-[#0B66B2] shrink-0" aria-hidden="true" />
+                    <span>{uni.verified_province_city}</span>
+                    {provinceAliasNote && (
+                      <span className="px-1.5 py-0.5 rounded bg-[#EFF6FF] border border-[#93C5FD] text-[#004A99] font-semibold">
+                        {provinceAliasNote}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${tuition.color}`}>
+                      {tuition.text}
+                    </span>
+                    {progStats && (
+                      <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#D8DDE2] text-[#475569] text-[11px] font-medium">
+                        {progStats.cardBadgeLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {uni.cutoff_2026_summary && (
+                    <ExpandableText
+                      text={uni.cutoff_2026_summary}
+                      maxLines={2}
+                      charThreshold={110}
+                      className="text-[11px] text-[#334155] leading-relaxed"
+                    />
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectSchool(uni.code)}
+                  className="w-full py-2 px-3 rounded bg-[#EFF6FF] hover:bg-[#0B66B2] border border-[#0B66B2] text-[#004A99] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Xem hồ sơ 8 mục &amp; CTĐT</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        {filteredUniversities.length > visibleCount && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 48)}
+              className="px-5 py-2.5 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
+            >
+              Xem thêm trường đại học ({visibleCount}/{filteredUniversities.length})
+            </button>
+          </div>
+        )}
+      </>
+      )}
+    </div>
+  );
+};

@@ -210,7 +210,7 @@ const auditedMod = await loadTsModule('src/data/auditedInstitutionsData.ts');
   assert.ok(boundaryMod.isPointInsideVietnamBoundary(16.535, 111.61), 'Hoàng Sa hole must remain visible');
   assert.ok(boundaryMod.isPointInsideVietnamBoundary(8.645, 111.919), 'Trường Sa hole must remain visible');
 
-  const mapSrc = fs.readFileSync(path.join(nxRoot, 'src/components/CampusMapWorkspace.tsx'), 'utf8');
+  const mapSrc = fs.readFileSync(path.join(nxRoot, 'src/features/map/CampusMapPage.tsx'), 'utf8');
   assert.ok(mapSrc.includes('vietnamMaskPane') && mapSrc.includes('maxBounds'), 'CampusMapWorkspace must mount vietnamMaskPane and maxBounds');
   console.log(`PASS 10: Vietnam-only boundary mask verified (${allPins.length}/${allPins.length} campuses inside, 4 foreign cities masked, Hoàng Sa & Trường Sa visible)`);
 }

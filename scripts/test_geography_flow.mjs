@@ -4,7 +4,7 @@ import {
   mapCareerToMajors, 
   mapMajorToAdmissions 
 } from '../src/engine/careerDecisionEngine.ts';
-import { detectDomain } from '../src/components/CareerPathwayNavigator.tsx';
+import { detectDomain } from '../src/utils/domainDetector.ts';
 
 console.log('=== KIỂM THỬ KHẮC PHỤC TRIỆT ĐỂ: EM THÍCH ĐỊA LÝ & KHẢO SÁT 4 TRỤ CỘT ===');
 

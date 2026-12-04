@@ -1,0 +1,213 @@
+import React, { useState } from 'react';
+import { Check, Copy, GraduationCap, ShieldCheck } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
+import type { ViewRoute } from '../utils/router';
+
+interface PortalFooterProps {
+  onNavigate: (route: ViewRoute, param?: string) => void;
+  onOpenAIChat: (query?: string) => void;
+  onOpenDataModal: () => void;
+}
+
+export const PortalFooter: React.FC<PortalFooterProps> = ({
+  onNavigate,
+  onOpenAIChat,
+  onOpenDataModal,
+}) => {
+  const { activeSwatches } = useTheme();
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+
+  const handleCopyHex = async (hex: string) => {
+    try {
+      await navigator.clipboard?.writeText(hex);
+    } catch {
+      // ignore clipboard errors
+    }
+    setCopiedHex(hex);
+    window.setTimeout(() => setCopiedHex(null), 1500);
+  };
+
+  return (
+    <footer className="w-full bg-[#003B7A] text-white border-t-4 border-[#0B66B2] mt-12 no-print">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        {/* 4-Column Institutional Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+          {/* Column 1: Portal Info & Legal Basis */}
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded bg-white text-[#003B7A] flex items-center justify-center shrink-0">
+                <GraduationCap className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="font-extrabold text-sm tracking-wide">NEXORA VIỆT NAM</div>
+                <div className="text-[11px] text-[#D8EBFC]">Cổng Tra Cứu Tuyển Sinh ĐH</div>
+              </div>
+            </div>
+            <p className="text-[#E2E8F0] leading-relaxed">
+              Chuẩn hóa theo Thông tư 06/2026/TT-BGDĐT, Thông tư 74/2026/TT-BGDĐT, Nghị quyết 202/2025/QH15 (34 tỉnh/thành) và Nghị định 238/2025/NĐ-CP.
+            </p>
+          </div>
+
+          {/* Column 2: Admissions & Guidance */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+              Tuyển Sinh &amp; Cố Vấn
+            </h3>
+            <ul className="space-y-1.5 text-[#E2E8F0]">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('home')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Chẩn đoán 4 bước Holland &amp; MBTI
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('tinh-diem')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Máy tính điểm F01–F36 &amp; 6 ngoại ngữ
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('lich-thi')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Lịch tuyển sinh {ACTIVE_SEASON_YEAR} &amp; 14 kỳ thi riêng
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenAIChat()}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Trợ lý AI Copilot (Khóa sàn TT 06)
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Lookup & Tools */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+              Tra Cứu &amp; Công Cụ
+            </h3>
+            <ul className="space-y-1.5 text-[#E2E8F0]">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('to-hop')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Danh mục 350 Tổ hợp môn xét tuyển
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('truong')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Danh bạ 300 Trường Đại học &amp; CTĐT
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('ban-do')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Bản đồ 314 cơ sở tại 34 tỉnh/thành
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('diem-chuan')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Điểm chuẩn &amp; Học phí NĐ 238 / NĐ 116
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Data Scale & Governance */}
+          <div className="space-y-2">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white border-b border-white/20 pb-1.5">
+              Quy Mô &amp; Minh Bạch
+            </h3>
+            <ul className="space-y-1.5 text-[#E2E8F0] tabular-nums">
+              <li>• 300 Cơ sở Đại học · 314 Điểm cơ sở</li>
+              <li>• 350 Tổ hợp môn · 4.260 Bản ghi ngành</li>
+              <li>• 34 Tỉnh/Thành (NQ 202/2025/QH15)</li>
+              <li>• Cập nhật #{SYSTEM_UPDATE_COUNT} ({SYSTEM_LAST_UPDATED})</li>
+            </ul>
+            <div className="pt-1 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onOpenDataModal}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-white text-[#003B7A] hover:bg-[#EFF6FF] font-bold text-[11px] cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Quy chuẩn dữ liệu</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('nguon-du-lieu')}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-white/35 text-white hover:bg-white/10 font-semibold text-[11px] cursor-pointer"
+              >
+                <span>Nguồn pháp lý</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Dynamic Active Color Swatch Bar (Click-to-Copy HEX) */}
+        <div className="mt-7 pt-5 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-3 text-[11px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-white">Bảng màu đang sử dụng:</span>
+            {activeSwatches.map((sw) => {
+              const isCopied = copiedHex === sw.hex;
+              return (
+                <button
+                  key={sw.role}
+                  type="button"
+                  onClick={() => handleCopyHex(sw.hex)}
+                  title={`Sao chép mã màu ${sw.name}: ${sw.hex}`}
+                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#002855] border border-white/25 hover:border-white text-white cursor-pointer transition-colors"
+                >
+                  <span
+                    className="w-3 h-3 rounded-sm border border-white/60 shrink-0"
+                    style={{ backgroundColor: sw.hex }}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[#D8EBFC]">{sw.name}</span>
+                  <span className="font-mono font-bold text-white">{sw.hex}</span>
+                  {isCopied ? (
+                    <span className="inline-flex items-center gap-0.5 text-[#86EFAC] font-bold">
+                      <Check className="w-3 h-3" aria-hidden="true" />
+                      <span>Đã chép</span>
+                    </span>
+                  ) : (
+                    <Copy className="w-3 h-3 text-white/70" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          <div className="text-[#D8EBFC] shrink-0">
+            © {ACTIVE_SEASON_YEAR} NEXORA · Cổng Thông Tin Tuyển Sinh Đại Học Việt Nam
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

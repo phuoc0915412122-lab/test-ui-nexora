@@ -1,1269 +1,127 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Bodoni+Moda:ital,wght@0,700;1,700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-heading: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
-  --font-editorial: 'Newsreader', 'Bodoni Moda', Georgia, serif;
-  --font-condensed: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
-  --font-menu: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
+/* ==========================================================================
+   NEXORA BUILD #87 — VIETNAMESE UNIVERSITY EDUCATIONAL PORTAL TOKEN SPINE
+   Palette Grammar: Pure White Text on Official Blue + Pure Charcoal on White
+   Zero CSS override hacks · Zero dark-mode overrides · Zero backdrop-blur
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Primitive Blue & White Tokens */
+  --nx-blue-950: #002855;
+  --nx-blue-900: #003B7A;
+  --nx-blue-800: #004A99;
+  --nx-blue-700: #0B66B2;
+  --nx-blue-600: #1D74C0;
+  --nx-blue-200: #A8D1F7;
+  --nx-blue-150: #D8EBFC;
+  --nx-blue-50: #EFF6FF;
+
+  --nx-white: #FFFFFF;
+  --nx-slate-50: #F8FAFC;
+  --nx-slate-100: #F1F5F9;
+  --nx-slate-200: #D8DDE2;
+  --nx-slate-300: #CBD5E1;
+  --nx-slate-600: #475569;
+  --nx-slate-900: #0F172A;
+
+  --nx-emerald-700: #15803D;
+  --nx-emerald-50: #DCFCE7;
+  --nx-amber-800: #92400E;
+  --nx-amber-50: #FEF3C7;
+  --nx-red-800: #991B1B;
+  --nx-red-50: #FEE2E2;
+
+  /* Layer 2: Semantic Surface, Ink & Brand Accent Tokens */
+  --nx-accent: var(--nx-blue-700);
+  --nx-accent-deep: var(--nx-blue-800);
+  --nx-accent-soft: rgba(11, 102, 178, 0.1);
+
+  --nx-topbar-bg: var(--nx-blue-900);
+  --nx-footer-bg: var(--nx-blue-900);
+  --nx-hero-start: #003366;
+  --nx-hero-end: var(--nx-blue-800);
+
+  --nx-surface-page: var(--nx-white);
+  --nx-surface-alt: var(--nx-slate-50);
+  --nx-surface-strip: var(--nx-blue-50);
+  --nx-surface-card: var(--nx-white);
+
+  --nx-ink-primary: var(--nx-slate-900);
+  --nx-ink-secondary: var(--nx-slate-600);
+  --nx-ink-on-blue: var(--nx-white);
+
+  --nx-border-hairline: var(--nx-slate-200);
+  --nx-border-strong: #B8C4D0;
+
+  /* Layer 3: Component Tokens */
+  --nx-table-head-bg: var(--nx-accent);
+  --nx-table-subhead-bg: var(--nx-blue-150);
+  --nx-table-row-even: var(--nx-slate-50);
+  --nx-table-row-hover: var(--nx-blue-50);
+  --nx-radius-card: 0.5rem;
+  --nx-radius-control: 0.375rem;
 }
 
-/* Root font-size scaling is applied directly by ThemeContext.tsx (replacing CSS zoom) */
-
 @layer base {
-  :root,
-  html.dark {
-    /* =========================================================================
-       HUMAN EDITORIAL DARK PALETTE: WARM CHARCOAL & ACADEMIC COBALT + OCHRE
-       ========================================================================= */
-    --bg-primary: #101216;
-    --bg-secondary: #161920;
-    --bg-elevated: #1D212B;
-    --text-primary: #F2EFE9;
-    --text-secondary: #9BA3B4;
-    --accent-primary: #2563EB;
-    --accent-primary-text: #FFFFFF;
-    --accent-secondary: #3B82F6;
-    --accent-cyan: #60A5FA;
-    --accent-tag-bg: rgba(37, 99, 235, 0.16);
-    --accent-tag-text: #93C5FD;
-    --border-color: #2A303E;
-    --border-subtle: rgba(242, 239, 233, 0.08);
-    --glass-bg: rgba(22, 25, 32, 0.90);
-    --glass-elevated: rgba(29, 33, 43, 0.94);
-    --dot-grid-bg: #101216;
-    --dot-grid-dots: transparent;
-    --glow-primary: rgba(37, 99, 235, 0.14);
-    --glow-secondary: rgba(217, 138, 43, 0.10);
-    --header-bg: rgba(16, 18, 22, 0.94);
-    --dock-bg: rgba(16, 18, 22, 0.95);
-    --card-surface: #161920;
-    --card-border: #2A303E;
-    --card-inner-box: #12151C;
-    --accent: #D98A2B;
-    --accent-glow: rgba(217, 138, 43, 0.18);
-    --selection-bg: #2563EB;
-    --selection-text: #FFFFFF;
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  html {
+    font-family: 'Be Vietnam Pro', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--nx-surface-page);
+    color: var(--nx-ink-primary);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Warm Ivory Paper & Academic Navy + Warm Ochre Light Theme */
-  html.light {
-    --bg-primary: #F7F2E8;
-    --bg-secondary: #FFFEFB;
-    --bg-elevated: #EFE7D8;
-    --text-primary: #1F1A15;
-    --text-secondary: #5C4F42;
-    --accent-primary: #1E3A5F;
-    --accent-primary-text: #FFFFFF;
-    --accent-secondary: #9A551C;
-    --accent-cyan: #1E3A5F;
-    --accent-tag-bg: rgba(30, 58, 95, 0.10);
-    --accent-tag-text: #1E3A5F;
-    --border-color: #9E8B73;
-    --border-subtle: rgba(92, 79, 66, 0.18);
-    --glass-bg: rgba(255, 254, 251, 0.95);
-    --glass-elevated: rgba(247, 242, 232, 0.96);
-    --dot-grid-bg: #F7F2E8;
-    --dot-grid-dots: transparent;
-    --glow-primary: rgba(30, 58, 95, 0.08);
-    --glow-secondary: rgba(154, 85, 28, 0.08);
-    --header-bg: rgba(255, 254, 251, 0.96);
-    --dock-bg: rgba(255, 254, 251, 0.96);
-    --card-surface: #FFFEFB;
-    --card-border: #DDD0BC;
-    --card-inner-box: #F4EDE0;
-    --accent: #9A551C;
-    --accent-glow: rgba(154, 85, 28, 0.14);
-    --selection-bg: #1E3A5F;
-    --selection-text: #FFFFFF;
-    background-color: #F7F2E8 !important;
-    color: #1F1A15 !important;
-  }
-
-  html.light .blueprint-fixed-backdrop {
-    background-color: #F7F2E8;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 88% 8%, rgba(154, 85, 28, 0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 50% at 12% 85%, rgba(30, 58, 95, 0.05) 0%, transparent 55%);
-  }
-
-  /* Official Blue-White University Portal Theme (Default) */
-  html.official {
-    --bg-primary: #FFFFFF;
-    --bg-secondary: #F8FAFC;
-    --bg-elevated: #EFF6FF;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --accent-primary: var(--nx-accent, #0B66B2);
-    --accent-primary-text: #FFFFFF;
-    --accent-secondary: var(--nx-accent-deep, #004A99);
-    --accent-cyan: var(--nx-accent, #0B66B2);
-    --accent-tag-bg: var(--nx-accent-soft, rgba(11, 102, 178, 0.1));
-    --accent-tag-text: var(--nx-accent-deep, #004A99);
-    --border-color: #CBD5E1;
-    --border-subtle: rgba(15, 23, 42, 0.08);
-    --glass-bg: rgba(255, 255, 255, 0.96);
-    --glass-elevated: rgba(248, 250, 252, 0.97);
-    --dot-grid-bg: #FFFFFF;
-    --dot-grid-dots: transparent;
-    --glow-primary: rgba(11, 102, 178, 0.07);
-    --glow-secondary: rgba(0, 74, 153, 0.05);
-    --header-bg: rgba(255, 255, 255, 0.98);
-    --dock-bg: rgba(255, 255, 255, 0.98);
-    --card-surface: #FFFFFF;
-    --card-border: #CBD5E1;
-    --card-inner-box: #F8FAFC;
-    --accent: var(--nx-accent, #0B66B2);
-    --accent-glow: rgba(11, 102, 178, 0.14);
-    --selection-bg: var(--nx-accent, #0B66B2);
-    --selection-text: #FFFFFF;
-    background-color: #FFFFFF !important;
-    color: #0F172A !important;
-  }
-
-  html.official .blueprint-fixed-backdrop {
-    background-color: #FFFFFF;
-    background-image:
-      radial-gradient(ellipse 80% 42% at 50% 0%, rgba(11, 102, 178, 0.05) 0%, transparent 65%);
-  }
-
-  /* Native browser smooth scroll without overflow lock */
-  html,
   body {
-    max-width: 100%;
+    margin: 0;
+    background-color: var(--nx-surface-page);
+    color: var(--nx-ink-primary);
     overflow-x: clip;
   }
 
-  body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    font-weight: 400;
-    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .blueprint-fixed-backdrop {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-color: #101216;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 88% 8%, rgba(37, 99, 235, 0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 70% 50% at 12% 85%, rgba(217, 138, 43, 0.05) 0%, transparent 55%);
-    will-change: transform;
-    transform: translateZ(0);
-  }
-
-  /* Tactile button feedback (Emil Kowalski: press scale 0.975) & strict tabular numerals */
+  a,
   button:not(:disabled),
-  [role="button"] {
-    transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-  }
-  button:not(:disabled):active,
-  [role="button"]:active {
-    transform: scale(0.975);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    button:not(:disabled):active,
-    [role="button"]:active {
-      transform: none;
-    }
+  summary,
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
   }
 
-  .editorial-serif {
-    font-family: 'Newsreader', 'Bodoni Moda', 'Be Vietnam Pro', Georgia, serif !important;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
   }
 
-  .tabular-nums-strict {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Hardware-friendly GPU Accordion wrapper (0fr -> 1fr) */
-  .nx-accordion-grid {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity 180ms ease;
-  }
-  .nx-accordion-grid[data-open="true"] {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-  .nx-accordion-inner {
-    overflow: hidden;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--bg-primary);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-secondary);
+  :focus-visible {
+    outline: 2px solid var(--nx-accent);
+    outline-offset: 2px;
   }
 }
 
-/* =========================================================================
-   TWO-STATE CUSTOM CURSOR (State 1: Happy Star-Eyed | State 2: Shocked/Crying)
-   ========================================================================= */
-@media (pointer: fine) {
-  html.custom-cursor-enabled,
-  html.custom-cursor-enabled body,
-  html.custom-cursor-enabled a,
-  html.custom-cursor-enabled button,
-  html.custom-cursor-enabled [role="button"],
-  html.custom-cursor-enabled input,
-  html.custom-cursor-enabled select,
-  html.custom-cursor-enabled textarea {
-    cursor: none !important;
-  }
-}
-
-@keyframes wiggle {
-  0% { transform: scale(1.15) rotate(-3deg); }
-  100% { transform: scale(1.22) rotate(3deg); }
-}
-
-
-/* =========================================================================
-   DESIGN DIRECTION & TYPOGRAPHY (BE VIETNAM PRO + ROBOTO)
-   ========================================================================= */
-
-/* 1. Không dùng chữ chuyển sắc trên tiêu đề */
-h1:not(.nx-official-hero):not(.nx-official-hero *),
-h2:not(.nx-official-hero):not(.nx-official-hero *),
-h3:not(.nx-official-hero):not(.nx-official-hero *),
-h4:not(.nx-official-hero):not(.nx-official-hero *),
-h5:not(.nx-official-hero):not(.nx-official-hero *),
-h6:not(.nx-official-hero):not(.nx-official-hero *),
-.hero-title:not(.nx-official-hero):not(.nx-official-hero *),
-.vibrant-blend-text:not(.nx-official-hero):not(.nx-official-hero *) {
-  -webkit-text-fill-color: initial !important;
-  color: var(--text-primary);
-  background: none !important;
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-/* 1. TIÊU ĐỀ: Be Vietnam Pro 700–800 */
-h1 {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-h2, h3, h4, h5, h6, .hero-title {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-/* 2. NỘI DUNG: Be Vietnam Pro / Roboto 400–500 */
-p, li, label, input, textarea, select, blockquote, .font-content {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  font-weight: 400;
-}
-
-p.font-medium, span.font-medium, div.font-medium, .font-medium {
-  font-weight: 500;
-}
-
-/* 3. NÚT BẤM / MENU: Be Vietnam Pro 600–700 */
-button,
-[role="button"],
-.btn,
-nav,
-nav a,
-nav button,
-header nav,
-header button,
-.menu-link,
-.menu-item,
-.font-menu,
-.font-btn,
-header a {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-}
-
-button.font-bold,
-button[class*="font-bold"],
-button[class*="font-black"],
-button[class*="font-semibold"],
-[role="button"][class*="font-bold"],
-nav button[class*="font-bold"],
-nav a[class*="font-bold"] {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 700;
-}
-
-/* Focus-visible ring for keyboard navigation (WCAG AA >= 3:1 in both themes) */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
-  outline: 2px solid #60A5FA;
-  outline-offset: 2px;
-}
-
-html.light button:focus-visible,
-html.light a:focus-visible,
-html.light input:focus-visible,
-html.light select:focus-visible,
-html.light textarea:focus-visible,
-html.light [role="button"]:focus-visible {
-  outline: 2px solid #1E3A5F;
-  outline-offset: 2px;
-}
-
-/* Readability floor for micro labels (>= 11px) */
-[class*="text-[8px]"],
-[class*="text-[9px]"],
-[class*="text-[9.5px]"],
-[class*="text-[10px]"] {
-  font-size: 11px !important;
-  line-height: 1.4;
-}
-
-/* =========================================================================
-   TYPOGRAPHY (EDITORIAL STYLE)
-   ========================================================================= */
-.font-syne, .font-heading {
-  font-family: 'Be Vietnam Pro', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 700;
-}
-
-.font-editorial-italic {
-  font-family: 'Cormorant Garamond', 'Italiana', Georgia, serif;
-  font-style: italic;
-}
-
-.font-wordmark {
-  font-family: 'Bodoni Moda', Didot, 'Times New Roman', serif;
-  font-weight: 700;
-  font-style: italic;
-}
-
-.font-tabular {
-  font-family: 'Space Mono', monospace;
+.tabular-nums {
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
 }
 
-/* Dot Matrix Background */
-.awwwards-dot-grid {
-  background-color: var(--dot-grid-bg);
-  background-image: radial-gradient(var(--dot-grid-dots) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center center;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* =========================================================================
-   CHUYỂN ĐỘNG & HOVER INTERACTIONS (0.2s — không làm chậm tương tác)
-   ========================================================================= */
-.editorial-transition {
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-
-/* Unified Theme: Border light-up on hover */
-.interactive-theme-card {
-  background-color: var(--card-surface, #16161D);
-  border: 1px solid var(--card-border, #262630);
-  color: var(--text-primary, #F3F4F6);
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.interactive-theme-card:hover {
-  border-color: #2563EB !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* =========================================================================
-   UNIVERSAL THEME ADAPTATION FOR INNER COMPONENTS (85-12-3 RULE)
-   ========================================================================= */
-
-
-/* Dark Mode Overrides */
-html.dark [class*="bg-[#0A0E15]"],
-html.dark [class*="bg-[#0E131A]"],
-html.dark [class*="bg-[#090D13]"],
-html.dark [class*="bg-[#0F141C]"],
-html.dark [class*="bg-[#0B0F16]"],
-html.dark [class*="bg-[#0E131C]"],
-html.dark [class*="bg-[#0F141D]"],
-html.dark [class*="bg-[#192330]"] {
-  background-color: #16161D !important;
-  border-color: #262630 !important;
-}
-
-html.dark [class*="bg-[#141A24]"],
-html.dark [class*="bg-[#080B10]"],
-html.dark [class*="bg-[#090D14]"] {
-  background-color: #0E0E14 !important;
-  border-color: #262630 !important;
-}
-
-html.dark [class*="text-[#ECEEF2]"],
-html.dark [class*="text-[#F1F3F7]"],
-html.dark [class*="text-[#D8DFEB]"] {
-  color: #F3F4F6 !important;
-}
-
-html.dark [class*="text-[#8E9BAE]"],
-html.dark [class*="text-[#64748B]"],
-html.dark [class*="text-[#94A3B8]"],
-html.dark .text-slate-500 {
-  color: #94A3B8 !important;
-}
-
-html.dark [class*="border-white/"] {
-  border-color: #262630 !important;
-}
-
-/* =========================================================================
-   PIER GORELLI MOTION & MICRO-INTERACTIONS UTILITIES
-   ========================================================================= */
-
-/* 1. Blur Typewriter Token Stream */
-.token-stream-word {
-  display: inline-block;
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(6px);
-  animation: tokenStreamFade 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes tokenStreamFade {
-  to {
-    opacity: 1;
-    filter: blur(0px);
-    transform: translateY(0);
-  }
-}
-
-.neon-cursor {
-  display: inline-block;
-  color: var(--accent, #C6F135);
-  font-weight: 700;
-  animation: neonBlink 0.75s step-end infinite;
-}
-
-@keyframes neonBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* 2. Code Line Flash for Live Reactive BRIEF.JSON */
-@keyframes flashGreen {
-  0% {
-    background-color: var(--accent-glow, rgba(198, 241, 53, 0.35));
-    border-left: 2px solid var(--accent, #C6F135);
-  }
-  100% {
-    background-color: transparent;
-    border-left: 2px solid transparent;
-  }
-}
-
-.flash-active-line {
-  animation: flashGreen 0.55s ease-out;
-}
-
-/* 3. Node Flow pulse */
-@keyframes nodePulseDash {
-  to {
-    stroke-dashoffset: -200;
-  }
-}
-
-.node-flow-pulse {
-  animation: nodePulseDash 2.4s linear infinite;
-}
-
-/* =========================================================================
-   PIER GORELLI PRELOADER (.preloader — Compile Intro) & MONOGRAM SHEET (.pt)
-   ========================================================================= */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 99999999;
-  background: #EAEAE3;
-  color: #0C0D0E;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 1.5rem 2rem;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.9s cubic-bezier(0.77, 0, 0.175, 1);
-  pointer-events: auto;
-  will-change: clip-path;
-  transform: translateZ(0);
-}
-
-.preloader.is-lifting {
-  clip-path: inset(0 0 100% 0);
-  pointer-events: none;
-}
-
-.preloader__meta {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.monogram {
-  width: 96px;
-  height: auto;
-  overflow: visible;
-}
-
-.monogram__p,
-.monogram__g,
-.monogram__n,
-.monogram__x,
-.monogram__r {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3.8px;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: plotMonogram 0.85s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-}
-
-.monogram__x {
-  animation-delay: 0.14s;
-}
-
-.monogram__r {
-  animation-delay: 0.28s;
-}
-
-.monogram__g {
-  animation-delay: 0.15s;
-}
-
-.monogram__dot {
-  fill: var(--accent, #C6F135);
-  transform-origin: 93px 34px;
-  transform: scale(0);
-  animation: popMonogramDot 0.4s cubic-bezier(0.77, 0, 0.175, 1) 0.65s forwards;
-}
-
-@keyframes plotMonogram {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes popMonogramDot {
-  to { transform: scale(1); }
-}
-
-/* Page Transition (div.pt — Monogram Sheet & View Transitions) */
-.pt-shutter {
-  position: fixed;
-  inset: 0;
-  z-index: 9999999;
-  background: #101216;
-  color: #F2EFE9;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 1.5rem 2rem;
-  pointer-events: none;
-  transition: clip-path 0.2s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-  will-change: clip-path;
-  transform: translateZ(0);
-}
-
-html.light .pt-shutter {
-  background: #F4ECDF;
-  color: #2B2118;
-}
-
-html.light .pt-shutter .pt__cols span {
-  border-right-color: rgba(93, 76, 62, 0.12);
-}
-
-html.light .pt-shutter .pt__guide {
-  background: rgba(93, 76, 62, 0.14);
-}
-
-html.light .pt-shutter .pt__box {
-  background: rgba(250, 245, 236, 0.92);
-  border-color: #CBB69A;
-}
-
-html.light .pt-shutter .pt__to {
-  color: #2B2118;
-}
-
-html.light .pt-shutter .pt__count {
-  color: #8C5220;
-}
-
-html.light .pt-shutter .monogram__n,
-html.light .pt-shutter .monogram__x,
-html.light .pt-shutter .monogram__r {
-  stroke: #2B2118;
-}
-
-/* Pixel-Matrix Dissolve Reveal Animation for Major Recommendation Cards */
-@keyframes nxPixelDissolve {
-  0% {
-    opacity: 0.96;
-    transform: scale(1);
-  }
-  38% {
-    opacity: 0.92;
-    transform: scale(0.92);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.25);
-  }
-}
-
-.nx-pixel-cell {
-  width: 100%;
-  height: 100%;
-  border-radius: 2px;
-  animation: nxPixelDissolve 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: opacity, transform;
-}
-
-.nx-pixel-cell--base {
-  background: rgba(37, 99, 235, 0.85);
-}
-
-.nx-pixel-cell--mid {
-  background: rgba(56, 189, 248, 0.82);
-}
-
-.nx-pixel-cell--accent {
-  background: rgba(96, 165, 250, 0.95);
-}
-
-html.light .nx-pixel-cell--base {
-  background: rgba(37, 99, 235, 0.72);
-}
-
-html.light .nx-pixel-cell--mid {
-  background: rgba(140, 82, 32, 0.68);
-}
-
-html.light .nx-pixel-cell--accent {
-  background: rgba(59, 130, 246, 0.82);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pt-shutter {
-    transition: none !important;
-  }
-  .nx-pixel-cell {
-    animation: none !important;
-    opacity: 0 !important;
-  }
-}
-
-.pt-shutter.is-closed {
-  clip-path: inset(0% 0% 0% 0%);
-  pointer-events: auto;
-}
-
-.pt-shutter.is-open-top {
-  clip-path: inset(0% 0% 100% 0%);
-}
-
-.pt-shutter.is-open-bottom {
-  clip-path: inset(100% 0% 0% 0%);
-}
-
-.pt__cols {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  pointer-events: none;
-  padding: 0 2rem;
-}
-
-.pt__cols span {
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  height: 100%;
-  transform-origin: 50% 0%;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pt__stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.pt__guide {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.pt__guide--h1 {
-  top: 35%;
-}
-
-.pt__guide--h2 {
-  bottom: 35%;
-}
-
-.pt__box {
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 1.75rem 2.5rem;
-  background: rgba(12, 13, 14, 0.85);
-  backdrop-filter: blur(8px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.pt__to {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
-  color: #FFFFFF;
-  text-transform: uppercase;
-}
-
-.pt__count {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--accent, #C6F135);
-}
-
-
-/* =========================================================================
-   WARM CREAM – LIGHT BROWN LIGHT MODE SEMANTIC SURFACE & TEXT OVERRIDES
-   High-contrast warm linen (#F6EFE2 / #FDFBF7 / #EFE5D4) & espresso ink (#2B2118)
-   ========================================================================= */
-html.light [class*="bg-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-slate-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  background-color: #F6EFE2 !important;
-  color: #2B2118;
-  border-color: #D8C8B0;
-}
-
-html.light header,
-html.light [class*="bg-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-[#20"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-[#23"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-slate-900"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-slate-800"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light details,
-html.light details[open],
-html.light textarea,
-html.light input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
-html.light select {
-  background-color: #FDFBF7 !important;
-  color: #2B2118 !important;
-  border-color: #8C7A64 !important;
-}
-
-html.light [class*="bg-gradient-to-"][class*="from-[#0"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-[#1"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-slate-9"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-slate-8"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-blue-950"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-indigo-950"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-emerald-950"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-cyan-950"]:not(.nx-official-hero):not(.nx-official-hero *),
-html.light [class*="bg-gradient-to-"][class*="from-purple-950"]:not(.nx-official-hero):not(.nx-official-hero *) {
-  background-image: none !important;
-  background-color: #F2E9DA !important;
-  color: #2B2118 !important;
-  border-color: #CBB69A !important;
-}
-
-html.light [class*="bg-blue-950"]:not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="bg-blue-900"]:not(.nx-official-topbar):not(.nx-official-topbar *) {
-  background-color: #EFE5D4 !important;
-  color: #5E3A18 !important;
-  border-color: #CBB69A !important;
-}
-
-html.light [class*="bg-cyan-950"],
-html.light [class*="bg-cyan-900"],
-html.light [class*="bg-teal-950"] {
-  background-color: #ECF6F5 !important;
-  color: #0F5E62 !important;
-  border-color: #9ED0D3 !important;
-}
-
-html.light [class*="bg-emerald-950"],
-html.light [class*="bg-emerald-900"] {
-  background-color: #EDF6EF !important;
-  color: #165B33 !important;
-  border-color: #A6D4B6 !important;
-}
-
-html.light [class*="bg-amber-950"],
-html.light [class*="bg-amber-900"] {
-  background-color: #FBF1DF !important;
-  color: #7A4310 !important;
-  border-color: #DFC08E !important;
-}
-
-html.light [class*="bg-rose-950"],
-html.light [class*="bg-rose-900"],
-html.light [class*="bg-red-950"],
-html.light [class*="bg-red-900"] {
-  background-color: #FEE2E2 !important;
-  color: #991B1B !important;
-  border-color: #FCA5A5 !important;
-}
-
-html.light [class*="bg-indigo-950"],
-html.light [class*="bg-purple-950"],
-html.light [class*="bg-violet-950"] {
-  background-color: #F3EFFA !important;
-  color: #4D2C87 !important;
-  border-color: #CBC0E6 !important;
-}
-
-.theme-switching,
-.theme-switching * {
-  transition: none !important;
-  animation: none !important;
-}
-
-html.light [class*="bg-sky-950"],
-html.light [class*="bg-sky-900"] {
-  background-color: #EBF4FA !important;
-  color: #0C4A6E !important;
-  border-color: #9BC4DF !important;
-}
-
-html.light [class*="bg-[#C6F135]"]:not([class*="hover:bg-[#C6F135]"]) {
-  background-color: #8C5220 !important;
-  color: #FFFFFF !important;
-  border-color: #6F3F16 !important;
-}
-
-html.light [class*="text-[#C6F135]"] {
-  color: #6F3F16 !important;
-}
-
-html.light .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-rose-7"]):not([class*="bg-red-6"]):not([class*="bg-red-7"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]):not([class*="bg-[#0B66B2]"]):not([class*="bg-[#004A99]"]):not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-slate-100"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#EAEAE3]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#ECEEF2]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#F1F3F7]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#F3F4F6]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #2B2118 !important;
-}
-
-/* Preserve pure white text on children nested inside solid dark/accent buttons in Light Mode */
-html.light [class*="bg-blue-6"] .text-white,
-html.light [class*="bg-blue-7"] .text-white,
-html.light [class*="bg-[#2563EB]"] .text-white,
-html.light [class*="bg-emerald-6"] .text-white,
-html.light [class*="bg-emerald-7"] .text-white,
-html.light [class*="bg-cyan-6"] .text-white,
-html.light [class*="bg-rose-6"] .text-white,
-html.light [class*="bg-rose-7"] .text-white,
-html.light [class*="bg-red-6"] .text-white,
-html.light [class*="bg-red-7"] .text-white,
-html.light [class*="bg-indigo-6"] .text-white,
-html.light [class*="bg-purple-6"] .text-white,
-html.light [class*="bg-[#1E3A5F]"] .text-white {
-  color: #FFFFFF !important;
-}
-
-/* Override translucent accent tints (bg-*-600/15, /20, /25, /30) so Light Mode never puts #FFFFFF text on pale tints */
-html.light [class*="bg-blue-600/"].text-white,
-html.light [class*="bg-blue-600/"] .text-white,
-html.light [class*="bg-blue-700/"].text-white,
-html.light [class*="bg-blue-700/"] .text-white,
-html.light [class*="bg-emerald-600/"].text-white,
-html.light [class*="bg-emerald-600/"] .text-white,
-html.light [class*="bg-cyan-600/"].text-white,
-html.light [class*="bg-cyan-600/"] .text-white,
-html.light [class*="bg-rose-600/"].text-white,
-html.light [class*="bg-rose-600/"] .text-white,
-html.light [class*="bg-red-600/"].text-white,
-html.light [class*="bg-red-600/"] .text-white,
-html.light [class*="bg-amber-600/"].text-white,
-html.light [class*="bg-amber-600/"] .text-white,
-html.light [class*="bg-indigo-600/"].text-white,
-html.light [class*="bg-indigo-600/"] .text-white,
-html.light [class*="bg-purple-600/"].text-white,
-html.light [class*="bg-purple-600/"] .text-white {
-  color: #1E3A5F !important;
-}
-
-html.light [class*="text-slate-200"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-slate-300"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#D8DFEB]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#D1D5DB]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-zinc-200"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-zinc-300"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #3E2F23 !important;
-}
-
-html.light [class*="text-slate-400"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-slate-500"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-zinc-400"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-zinc-500"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#8E9BAE]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#94A3B8]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#888888]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#777777]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.light [class*="text-[#8892A4]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #5C4F42 !important;
-}
-
-html.light [class*="text-blue-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-blue-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-blue-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-blue-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-[#60A5FA]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #1E3A5F !important;
-}
-
-html.light [class*="text-cyan-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-cyan-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-cyan-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-cyan-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-sky-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-sky-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-sky-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-sky-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #0E666B !important;
-}
-
-html.light [class*="text-emerald-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-emerald-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-emerald-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-emerald-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #166534 !important;
-}
-
-html.light [class*="text-amber-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-amber-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-amber-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-amber-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #78350F !important;
-}
-
-html.light [class*="text-rose-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-rose-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-rose-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-rose-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-red-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-red-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-red-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-red-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #9F1239 !important;
-}
-
-html.light [class*="text-indigo-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-indigo-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-indigo-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-indigo-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-purple-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-purple-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-purple-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-purple-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-violet-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.light [class*="text-violet-300"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: #5B21B6 !important;
-}
-
-html.light [class*="border-slate-800"],
-html.light [class*="border-slate-700"],
-html.light [class*="border-[#262630]"],
-html.light [class*="border-[#1F2433]"],
-html.light [class*="border-[#1D2230]"] {
-  border-color: #8C7A64 !important;
-}
-
-html.light textarea::placeholder,
-html.light input::placeholder {
-  color: #5C4F42 !important;
-}
-
-html.light .nexora-gmail-sidebar {
-  background-color: #EFE5D4 !important;
-  border-color: #D8C8B0 !important;
-}
-
-html.light .nexora-gmail-sidebar nav button {
-  color: #3E2F23 !important;
-}
-
-html.light .nexora-gmail-sidebar nav button:hover {
-  background-color: #E6D8C2 !important;
-  color: #2B2118 !important;
-}
-
-html.light .nexora-gmail-sidebar nav button[aria-current="page"] {
-  background-color: #E2D0B6 !important;
-  color: #6F3F16 !important;
-  border-color: #C7AD8B !important;
-}
-
-html.light :not(.fixed)[class*="bg-black/30"],
-html.light :not(.fixed)[class*="bg-black/40"],
-html.light :not(.fixed)[class*="bg-black/50"],
-html.light :not(.fixed)[class*="bg-black/60"] {
-  background-color: #EFE5D4 !important;
-  color: #2B2118 !important;
-  border-color: #D8C8B0 !important;
-}
-
-/* =========================================================================
-   OFFICIAL BLUE-WHITE UNIVERSITY PORTAL THEME OVERRIDES (Cascades after .light)
-   ========================================================================= */
-html.official [class*="bg-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-slate-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  background-color: #F8FAFC !important;
-  color: #0F172A;
-  border-color: #CBD5E1;
-}
-
-html.official header,
-html.official [class*="bg-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-[#20"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-[#23"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-slate-900"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-slate-800"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official details,
-html.official details[open],
-html.official textarea,
-html.official input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
-html.official select {
-  background-color: #FFFFFF !important;
-  color: #0F172A !important;
-  border-color: #CBD5E1 !important;
-}
-
-html.official [class*="bg-gradient-to-"][class*="from-[#0"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-[#1"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-slate-9"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-slate-8"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-blue-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-indigo-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-emerald-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-cyan-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-gradient-to-"][class*="from-purple-950"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  background-image: none !important;
-  background-color: #F8FAFC !important;
-  color: #0F172A !important;
-  border-color: #CBD5E1 !important;
-}
-
-html.official [class*="bg-blue-950"]:not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="bg-blue-900"]:not(.nx-official-topbar):not(.nx-official-topbar *) {
-  background-color: #EFF6FF !important;
-  color: var(--nx-accent-deep, #004A99) !important;
-  border-color: #BFDBFE !important;
-}
-
-html.official [class*="bg-cyan-950"],
-html.official [class*="bg-cyan-900"],
-html.official [class*="bg-teal-950"],
-html.official [class*="bg-sky-950"],
-html.official [class*="bg-sky-900"] {
-  background-color: #EFF6FF !important;
-  color: var(--nx-accent-deep, #004A99) !important;
-  border-color: #BFDBFE !important;
-}
-
-html.official [class*="bg-rose-950"],
-html.official [class*="bg-rose-900"],
-html.official [class*="bg-red-950"],
-html.official [class*="bg-red-900"] {
-  background-color: #FEE2E2 !important;
-  color: #991B1B !important;
-  border-color: #FCA5A5 !important;
-}
-
-html.official.light [class*="bg-rose-950"] [class*="text-rose-"],
-html.official.light [class*="bg-rose-900"] [class*="text-rose-"],
-html.official.light [class*="bg-rose-950"] [class*="text-red-"],
-html.official.light [class*="bg-rose-900"] [class*="text-red-"],
-html.official.light [class*="bg-red-950"] [class*="text-red-"],
-html.official.light [class*="bg-red-900"] [class*="text-red-"],
-html.official.light [class*="bg-red-950"] [class*="text-rose-"],
-html.official.light [class*="bg-red-900"] [class*="text-rose-"],
-html.official.light [class*="bg-rose-900"][class*="text-rose-"],
-html.official.light [class*="bg-rose-950"][class*="text-rose-"],
-html.official.light [class*="bg-rose-900"][class*="text-red-"],
-html.official.light [class*="bg-rose-950"][class*="text-red-"],
-html.official.light [class*="bg-red-900"][class*="text-red-"],
-html.official.light [class*="bg-red-950"][class*="text-red-"],
-html.official.light [class*="bg-red-900"][class*="text-rose-"],
-html.official.light [class*="bg-red-950"][class*="text-rose-"],
-html.official.light [class*="bg-rose-900"].text-white,
-html.official.light [class*="bg-rose-950"].text-white,
-html.official.light [class*="bg-red-900"].text-white,
-html.official.light [class*="bg-red-950"].text-white {
-  color: #991B1B !important;
-}
-
-html.official [class*="bg-[#C6F135]"]:not([class*="hover:bg-[#C6F135]"]) {
-  background-color: var(--nx-accent-deep, #004A99) !important;
-  color: #FFFFFF !important;
-  border-color: var(--nx-accent, #0B66B2) !important;
-}
-
-html.official [class*="text-[#C6F135]"] {
-  color: var(--nx-accent-deep, #004A99) !important;
-}
-
-html.official .text-white:not([class*="bg-blue-6"]):not([class*="bg-blue-7"]):not([class*="bg-[#2563EB]"]):not([class*="bg-emerald-6"]):not([class*="bg-emerald-7"]):not([class*="bg-cyan-6"]):not([class*="bg-rose-6"]):not([class*="bg-rose-7"]):not([class*="bg-red-6"]):not([class*="bg-red-7"]):not([class*="bg-amber-6"]):not([class*="bg-amber-7"]):not([class*="bg-purple-6"]):not([class*="bg-indigo-6"]):not([class*="bg-[#C6F135]"]):not([class*="bg-[#8C5220]"]):not([class*="bg-[#1E3A5F]"]):not([class*="bg-[#0B66B2]"]):not([class*="bg-[#004A99]"]):not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-slate-100"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#EAEAE3]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#ECEEF2]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#F1F3F7]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#F3F4F6]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #0F172A !important;
-}
-
-html.official [class*="text-slate-200"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-slate-300"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#D8DFEB]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#D1D5DB]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-zinc-200"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-zinc-300"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #1E293B !important;
-}
-
-html.official [class*="text-slate-400"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-slate-500"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-zinc-400"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-zinc-500"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#8E9BAE]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#94A3B8]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#888888]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#777777]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *),
-html.official [class*="text-[#8892A4]"]:not(.nx-official-hero):not(.nx-official-hero *):not(.nx-official-topbar):not(.nx-official-topbar *) {
-  color: #475569 !important;
-}
-
-html.official [class*="text-blue-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-blue-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-blue-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-blue-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-[#60A5FA]"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: var(--nx-accent, #0B66B2) !important;
-}
-
-html.official [class*="text-cyan-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-cyan-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-cyan-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-cyan-400"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-sky-100"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-sky-200"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-sky-300"]:not(.nx-official-hero *):not(.nx-official-topbar *),
-html.official [class*="text-sky-400"]:not(.nx-official-hero *):not(.nx-official-topbar *) {
-  color: var(--nx-accent, #0B66B2) !important;
-}
-
-html.official [class*="border-slate-800"],
-html.official [class*="border-slate-700"],
-html.official [class*="border-[#262630]"],
-html.official [class*="border-[#1F2433]"],
-html.official [class*="border-[#1D2230]"] {
-  border-color: #CBD5E1 !important;
-}
-
-html.official textarea::placeholder,
-html.official input::placeholder {
-  color: #64748B !important;
-}
-
-html.official .nexora-gmail-sidebar {
-  background-color: #FFFFFF !important;
-  border-color: #CBD5E1 !important;
-}
-
-html.official .nexora-gmail-sidebar nav button {
-  color: #1E293B !important;
-}
-
-html.official .nexora-gmail-sidebar nav button:hover {
-  background-color: #EFF6FF !important;
-  color: var(--nx-accent-deep, #004A99) !important;
-}
-
-html.official .nexora-gmail-sidebar nav button[aria-current="page"] {
-  background-color: #E0EEFF !important;
-  color: var(--nx-accent-deep, #004A99) !important;
-  border-color: #93C5FD !important;
-}
-
-html.official :not(.fixed)[class*="bg-black/30"],
-html.official :not(.fixed)[class*="bg-black/40"],
-html.official :not(.fixed)[class*="bg-black/50"],
-html.official :not(.fixed)[class*="bg-black/60"] {
-  background-color: #F1F5F9 !important;
-  color: #0F172A !important;
-  border-color: #CBD5E1 !important;
-}
-
-/* Official Hero University Crest Marquee (GPU translate3d only) */
+/* Official Hero Banner & GPU Crest Strip */
 .nx-official-hero {
-  background: linear-gradient(135deg, #06182C 0%, #092442 52%, #0B2A4A 100%);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--nx-hero-start) 0%, var(--nx-hero-end) 100%);
 }
 
-.nx-official-hero h1,
-.nx-official-hero .nx-hero-title {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-}
-
-.nx-official-hero p {
-  color: rgba(255, 255, 255, 0.92) !important;
-}
-
-@keyframes nx-crest-stream {
+@keyframes nxCrestScroll {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -1276,250 +134,141 @@ html.official :not(.fixed)[class*="bg-black/60"] {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: nx-crest-stream 54s linear infinite;
+  animation: nxCrestScroll 42s linear infinite;
 }
 
 .nx-crest-track--slow {
-  animation-duration: 72s;
+  animation-duration: 58s;
   animation-direction: reverse;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .nx-crest-track,
-  .nx-crest-track--slow {
-    animation: none !important;
-    transform: translate3d(0, 0, 0) !important;
-  }
+/* University Portal Table Standard */
+.nx-portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  color: var(--nx-ink-primary);
+  background-color: var(--nx-surface-card);
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.nx-portal-table thead th {
+  background-color: var(--nx-table-subhead-bg);
+  color: var(--nx-ink-primary);
+  font-weight: 700;
+  border-bottom: 1px solid var(--nx-border-strong);
+  padding: 0.625rem 0.75rem;
+  text-align: left;
 }
 
-/* =========================================================================
-   CAMPUS MAP (LEAFLET) — LIGHT & DARK THEME PARITY
-   ========================================================================= */
+.nx-portal-table tbody tr {
+  border-bottom: 1px solid var(--nx-border-hairline);
+}
+
+.nx-portal-table tbody tr:nth-child(even) {
+  background-color: var(--nx-table-row-even);
+}
+
+.nx-portal-table tbody tr:hover {
+  background-color: var(--nx-table-row-hover);
+}
+
+.nx-portal-table tbody td {
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+}
+
+/* Leaflet Campus Map Styles */
 .nx-leaflet-container {
-  background-color: #0d1119 !important;
   font-family: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
+  background-color: #D8E6F0;
 }
 
-.nx-leaflet-dark-tiles .leaflet-tile-pane {
-  filter: invert(0.92) hue-rotate(188deg) brightness(0.88) contrast(0.92) saturate(0.75);
+.nx-map-popup .leaflet-popup-content-wrapper {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #B8C4D0;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 20px rgba(0, 40, 85, 0.16);
 }
 
-@keyframes nx-arrival-ripple {
+.nx-map-popup .leaflet-popup-tip {
+  background-color: #FFFFFF;
+}
+
+.nx-cluster-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background-color: #004A99;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 40, 85, 0.32);
+}
+
+.nx-sovereignty-label {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid #004A99;
+  color: #003B7A;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.nx-island-label {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #64748B;
+  color: #0F172A;
+  font-size: 9.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+
+@keyframes nxMapPulseRing {
   0% {
-    transform: translate(-50%, -50%) scale(0.5);
-    opacity: 0.85;
+    transform: scale(0.45);
+    opacity: 0.95;
   }
   100% {
-    transform: translate(-50%, -50%) scale(2.4);
+    transform: scale(1.9);
     opacity: 0;
   }
 }
 
 .nx-map-arrival-ring {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  pointer-events: none;
-}
-
-.nx-map-arrival-ring::before,
-.nx-map-arrival-ring::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
   width: 32px;
   height: 32px;
   border-radius: 9999px;
-  border: 2px solid #2563eb;
-  animation: nx-arrival-ripple 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.nx-map-arrival-ring::after {
-  animation-delay: 110ms;
-  border-color: #9a551c;
+  border: 3px solid #0B66B2;
+  animation: nxMapPulseRing 0.78s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-map-arrival-ring::before,
-  .nx-map-arrival-ring::after {
+  html {
+    scroll-behavior: auto;
+  }
+  .nx-crest-track,
+  .nx-crest-track--slow,
+  .nx-map-arrival-ring {
     animation: none;
-    opacity: 0;
   }
 }
 
-html.light .nx-leaflet-container {
-  background-color: #efe7d8 !important;
-}
-
-html.official .nx-leaflet-container {
-  background-color: #f1f5f9 !important;
-}
-
-.nx-map-popup .leaflet-popup-content-wrapper {
-  background-color: #141822;
-  color: #f3f4f6;
-  border: 1px solid #2b3448;
-  border-radius: 14px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-  padding: 2px;
-}
-
-.nx-map-popup .leaflet-popup-tip {
-  background-color: #141822;
-  border: 1px solid #2b3448;
-}
-
-.nx-map-popup .leaflet-popup-close-button {
-  color: #94a3b8 !important;
-  top: 8px !important;
-  right: 8px !important;
-}
-
-html.light .nx-map-popup .leaflet-popup-content-wrapper {
-  background-color: #fffefb;
-  color: #1f1a15;
-  border: 1px solid #d8c8b0;
-  box-shadow: 0 12px 30px rgba(43, 33, 24, 0.14);
-}
-
-html.light .nx-map-popup .leaflet-popup-tip {
-  background-color: #fffefb;
-  border: 1px solid #d8c8b0;
-}
-
-html.light .nx-map-popup .leaflet-popup-close-button {
-  color: #5c4f42 !important;
-}
-
-html.official .nx-map-popup .leaflet-popup-content-wrapper {
-  background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
-}
-
-html.official .nx-map-popup .leaflet-popup-tip {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-}
-
-html.official .nx-map-popup .leaflet-popup-close-button {
-  color: #475569 !important;
-}
-
-.nx-leaflet-container .leaflet-control-zoom a {
-  background-color: #141822 !important;
-  color: #e2e8f0 !important;
-  border-color: #2b3448 !important;
-}
-
-.nx-leaflet-container .leaflet-control-zoom a:hover {
-  background-color: #1e293b !important;
-}
-
-html.light .nx-leaflet-container .leaflet-control-zoom a {
-  background-color: #fffefb !important;
-  color: #1f1a15 !important;
-  border-color: #d8c8b0 !important;
-}
-
-html.light .nx-leaflet-container .leaflet-control-zoom a:hover {
-  background-color: #f4ede0 !important;
-}
-
-html.official .nx-leaflet-container .leaflet-control-zoom a {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-
-html.official .nx-leaflet-container .leaflet-control-zoom a:hover {
-  background-color: #eff6ff !important;
-}
-
-.nx-leaflet-container .leaflet-control-attribution {
-  background: rgba(16, 18, 22, 0.72) !important;
-  color: #94a3b8 !important;
-  font-size: 10px !important;
-}
-
-html.light .nx-leaflet-container .leaflet-control-attribution {
-  background: rgba(255, 254, 251, 0.85) !important;
-  color: #5c4f42 !important;
-}
-
-html.official .nx-leaflet-container .leaflet-control-attribution {
-  background: rgba(255, 255, 255, 0.9) !important;
-  color: #475569 !important;
-}
-
-.nx-cluster-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 12px;
-  color: #ffffff;
-  background: rgba(37, 99, 235, 0.92);
-  border: 2px solid rgba(255, 255, 255, 0.88);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.4);
-  transition: transform 0.16s var(--ease-out);
-}
-
-.nx-cluster-badge:hover {
-  transform: scale(1.08);
-}
-
-.nx-sovereignty-label {
-  background: rgba(15, 23, 42, 0.78);
-  color: #e2e8f0;
-  border: 1px solid rgba(96, 165, 250, 0.45);
-  border-radius: 9999px;
-  padding: 2px 8px;
-  font-size: 10px;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-}
-
-html.light .nx-sovereignty-label {
-  background: rgba(255, 254, 251, 0.92);
-  color: #1e3a5f;
-  border-color: rgba(30, 58, 95, 0.35);
-}
-
-html.official .nx-sovereignty-label {
-  background: rgba(255, 255, 255, 0.95);
-  color: #004A99;
-  border-color: rgba(11, 102, 178, 0.35);
-}
-
-.nx-island-label {
-  background: rgba(15, 23, 42, 0.72);
-  color: #cbd5e1;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 9999px;
-  padding: 1px 6px;
-  font-size: 9px;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-html.light .nx-island-label {
-  background: rgba(255, 254, 251, 0.88);
-  color: #1e3a5f;
-  border-color: rgba(30, 58, 95, 0.25);
+@media print {
+  .no-print {
+    display: none;
+  }
 }

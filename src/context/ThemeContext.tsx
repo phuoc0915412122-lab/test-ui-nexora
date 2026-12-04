@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
-export type ThemeMode = 'official' | 'light-classic' | 'dark-classic';
+export type ThemeMode = 'official';
 
 export interface ColorSwatchItem {
   name: string;
@@ -11,9 +11,9 @@ export interface ColorSwatchItem {
 export const PRESET_ACCENT_COLORS: ReadonlyArray<{ name: string; hex: string }> = [
   { name: 'Xanh CTU', hex: '#0B66B2' },
   { name: 'Xanh Navy', hex: '#004A99' },
+  { name: 'Xanh Bách Khoa', hex: '#0E4DA4' },
   { name: 'Xanh Ngọc', hex: '#0F766E' },
   { name: 'Đỏ Học Thuật', hex: '#991B1B' },
-  { name: 'Tím Chàm', hex: '#3730A3' },
 ];
 
 export const DEFAULT_ACCENT_COLOR = '#0B66B2';
@@ -25,22 +25,11 @@ interface ThemeContextType {
   accentColor: string;
   accentDeepColor: string;
   activeSwatches: ColorSwatchItem[];
-  toggleTheme: () => void;
-  setTheme: (mode: ThemeMode) => void;
   setAccentColor: (hex: string) => void;
   zoomLevel: number;
   zoomIn: () => void;
   zoomOut: () => void;
   setZoom: (level: number) => void;
-}
-
-function normalizeThemeMode(raw: string | null): ThemeMode {
-  if (raw === 'official' || raw === 'light-classic' || raw === 'dark-classic') {
-    return raw;
-  }
-  if (raw === 'light') return 'light-classic';
-  if (raw === 'dark') return 'dark-classic';
-  return 'official';
 }
 
 function normalizeHexColor(raw: string | null): string {
@@ -53,6 +42,7 @@ function normalizeHexColor(raw: string | null): string {
 function computeDeepAccentHex(hex: string): string {
   const norm = normalizeHexColor(hex);
   if (norm === '#0B66B2') return '#004A99';
+  if (norm === '#004A99') return '#003B7A';
   const r = Math.max(0, Math.round(parseInt(norm.slice(1, 3), 16) * 0.72));
   const g = Math.max(0, Math.round(parseInt(norm.slice(3, 5), 16) * 0.72));
   const b = Math.max(0, Math.round(parseInt(norm.slice(5, 7), 16) * 0.78));
@@ -67,42 +57,17 @@ function computeSoftAccentRgba(hex: string, alpha = 0.1): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-function buildSwatches(theme: ThemeMode, accentColor: string, accentDeepColor: string): ColorSwatchItem[] {
+function buildSwatches(accentColor: string, accentDeepColor: string): ColorSwatchItem[] {
   const presetMatch = PRESET_ACCENT_COLORS.find((p) => p.hex === accentColor);
-  const accentLabel = presetMatch ? presetMatch.name : 'Màu nhấn tùy chọn';
-  const primaryLabel =
-    accentColor === DEFAULT_ACCENT_COLOR || accentColor === '#004A99'
-      ? 'Xanh chính thống'
-      : presetMatch
-        ? `${presetMatch.name} đậm`
-        : 'Chủ đạo đậm';
-  if (theme === 'official') {
-    return [
-      { name: primaryLabel, hex: accentDeepColor, role: 'primary' },
-      { name: accentColor === DEFAULT_ACCENT_COLOR ? 'Xanh nhấn' : accentLabel, hex: accentColor, role: 'accent' },
-      { name: 'Nền chính', hex: '#FFFFFF', role: 'bg-primary' },
-      { name: 'Nền phụ', hex: '#F8FAFC', role: 'bg-secondary' },
-      { name: 'Chữ chính', hex: '#0F172A', role: 'text-primary' },
-      { name: 'Viền', hex: '#CBD5E1', role: 'border' },
-    ];
-  }
-  if (theme === 'light-classic') {
-    return [
-      { name: 'Xanh học thuật', hex: '#1E3A5F', role: 'primary' },
-      { name: accentLabel, hex: accentColor, role: 'accent' },
-      { name: 'Nền giấy ấm', hex: '#F7F2E8', role: 'bg-primary' },
-      { name: 'Nền thẻ', hex: '#FFFEFB', role: 'bg-secondary' },
-      { name: 'Chữ mực', hex: '#1F1A15', role: 'text-primary' },
-      { name: 'Viền ấm', hex: '#DDD0BC', role: 'border' },
-    ];
-  }
+  const accentLabel = presetMatch ? presetMatch.name : 'Xanh nhấn';
   return [
-    { name: 'Nền tối chính', hex: '#101216', role: 'bg-primary' },
-    { name: 'Nền thẻ', hex: '#161920', role: 'bg-secondary' },
+    { name: 'Thanh trên & Footer', hex: '#003B7A', role: 'topbar-footer' },
+    { name: 'Xanh chính thống', hex: accentDeepColor, role: 'primary' },
     { name: accentLabel, hex: accentColor, role: 'accent' },
-    { name: 'Hổ phách phụ', hex: '#D98A2B', role: 'secondary-accent' },
-    { name: 'Chữ sáng', hex: '#F2EFE9', role: 'text-primary' },
-    { name: 'Viền tối', hex: '#2A303E', role: 'border' },
+    { name: 'Nền trắng', hex: '#FFFFFF', role: 'bg-primary' },
+    { name: 'Dải xanh nhạt', hex: '#EFF6FF', role: 'bg-strip' },
+    { name: 'Chữ chính', hex: '#0F172A', role: 'text-primary' },
+    { name: 'Viền mảnh', hex: '#D8DDE2', role: 'border' },
   ];
 }
 
@@ -112,9 +77,7 @@ const ThemeContext = createContext<ThemeContextType>({
   isOfficialTheme: true,
   accentColor: DEFAULT_ACCENT_COLOR,
   accentDeepColor: '#004A99',
-  activeSwatches: buildSwatches('official', DEFAULT_ACCENT_COLOR, '#004A99'),
-  toggleTheme: () => {},
-  setTheme: () => {},
+  activeSwatches: buildSwatches(DEFAULT_ACCENT_COLOR, '#004A99'),
   setAccentColor: () => {},
   zoomLevel: 1.0,
   zoomIn: () => {},
@@ -123,14 +86,6 @@ const ThemeContext = createContext<ThemeContextType>({
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    try {
-      return normalizeThemeMode(localStorage.getItem('nexora_theme_mode_v2'));
-    } catch {
-      return 'official';
-    }
-  });
-
   const [accentColor, setAccentColorState] = useState<string>(() => {
     try {
       return normalizeHexColor(localStorage.getItem('nexora_accent_color'));
@@ -143,60 +98,32 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     try {
       const saved = localStorage.getItem('nexora_zoom_level');
       const parsed = saved ? parseFloat(saved) : 1.0;
-      if (!isNaN(parsed) && parsed >= 0.75 && parsed <= 1.35) {
+      if (!isNaN(parsed) && parsed >= 0.85 && parsed <= 1.25) {
         return Math.round(parsed * 100) / 100;
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return 1.0;
   });
 
   const accentDeepColor = useMemo(() => computeDeepAccentHex(accentColor), [accentColor]);
-  const isLightSurface = theme !== 'dark-classic';
-  const isOfficialTheme = theme === 'official';
   const activeSwatches = useMemo(
-    () => buildSwatches(theme, accentColor, accentDeepColor),
-    [theme, accentColor, accentDeepColor]
+    () => buildSwatches(accentColor, accentDeepColor),
+    [accentColor, accentDeepColor]
   );
 
-  const applyThemeToDOM = (mode: ThemeMode, accent: string, deepAccent: string) => {
+  useEffect(() => {
     const root = document.documentElement;
-    root.classList.add('theme-switching');
-
-    root.classList.remove('dark', 'light', 'official', 'light-classic', 'dark-classic');
-    if (mode === 'dark-classic') {
-      root.classList.add('dark', 'dark-classic');
-      root.style.colorScheme = 'dark';
-    } else if (mode === 'light-classic') {
-      root.classList.add('light', 'light-classic');
-      root.style.colorScheme = 'light';
-    } else {
-      root.classList.add('light', 'official');
-      root.style.colorScheme = 'light';
-    }
-
-    root.style.setProperty('--nx-accent', accent);
-    root.style.setProperty('--nx-accent-deep', deepAccent);
-    root.style.setProperty('--nx-accent-soft', computeSoftAccentRgba(accent, 0.1));
-
+    root.style.setProperty('--nx-accent', accentColor);
+    root.style.setProperty('--nx-accent-deep', accentDeepColor);
+    root.style.setProperty('--nx-accent-soft', computeSoftAccentRgba(accentColor, 0.1));
     try {
-      localStorage.setItem('nexora_theme_mode_v2', mode);
-      localStorage.setItem('nexora_accent_color', accent);
+      localStorage.setItem('nexora_accent_color', accentColor);
     } catch {
       // ignore
     }
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        root.classList.remove('theme-switching');
-      });
-    });
-  };
-
-  useEffect(() => {
-    applyThemeToDOM(theme, accentColor, accentDeepColor);
-  }, [theme, accentColor, accentDeepColor]);
+  }, [accentColor, accentDeepColor]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -208,38 +135,28 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [zoomLevel]);
 
-  const setTheme = (mode: ThemeMode) => setThemeState(mode);
-
-  const toggleTheme = () => {
-    setThemeState((prev) => {
-      if (prev === 'official') return 'light-classic';
-      if (prev === 'light-classic') return 'dark-classic';
-      return 'official';
-    });
-  };
-
   const setAccentColor = (hex: string) => {
     setAccentColorState(normalizeHexColor(hex));
   };
 
-  const zoomIn = () => setZoomLevelState((prev) => Math.min(1.35, Math.round((prev + 0.05) * 100) / 100));
-  const zoomOut = () => setZoomLevelState((prev) => Math.max(0.75, Math.round((prev - 0.05) * 100) / 100));
+  const zoomIn = () =>
+    setZoomLevelState((prev) => Math.min(1.25, Math.round((prev + 0.05) * 100) / 100));
+  const zoomOut = () =>
+    setZoomLevelState((prev) => Math.max(0.85, Math.round((prev - 0.05) * 100) / 100));
   const setZoom = (level: number) => {
-    const clamped = Math.max(0.75, Math.min(1.35, Math.round(level * 100) / 100));
+    const clamped = Math.max(0.85, Math.min(1.25, Math.round(level * 100) / 100));
     setZoomLevelState(clamped);
   };
 
   return (
     <ThemeContext.Provider
       value={{
-        theme,
-        isLightSurface,
-        isOfficialTheme,
+        theme: 'official',
+        isLightSurface: true,
+        isOfficialTheme: true,
         accentColor,
         accentDeepColor,
         activeSwatches,
-        toggleTheme,
-        setTheme,
         setAccentColor,
         zoomLevel,
         zoomIn,
