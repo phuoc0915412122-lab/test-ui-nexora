@@ -28,7 +28,7 @@ export const PortalCard: React.FC<PortalCardProps> = ({
 }) => {
   return (
     <div
-      className={`rounded-[2px] border ${TONE_CLASSES[tone]} ${PAD_CLASSES[padding]} ${className}`.trim()}
+      className={`nx-card rounded-[2px] border ${TONE_CLASSES[tone]} ${PAD_CLASSES[padding]} ${className}`.trim()}
     >
       {children}
     </div>

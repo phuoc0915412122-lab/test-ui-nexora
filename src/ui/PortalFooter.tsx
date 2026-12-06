@@ -70,10 +70,10 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('home')}
+                  onClick={() => onNavigate('co-van')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Chẩn đoán 4 bước Holland &amp; MBTI
+                  Cố vấn tuyển sinh &amp; Chẩn đoán 4 bước
                 </button>
               </li>
               <li>

@@ -1,19 +1,19 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
   Building2,
   CheckCircle2,
+  ClipboardList,
   Compass,
   Globe,
-  GraduationCap,
-  Layers,
   Loader2,
   RotateCcw,
+  Search,
   ShieldAlert,
   Sparkles,
-  Target,
+  Split,
 } from 'lucide-react';
 import {
   CULTURAL_SUBJECTS_META,
@@ -67,11 +67,91 @@ import { formatCanonicalHollandCode } from '../../utils/riasecHelpers';
 import { useStudentSession } from '../../context/StudentSessionContext';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { StepTransition } from '../../ui/StepTransition';
 import { HollandHexagonRadar } from '../shared/HollandHexagonRadar';
 import { RiasecAssessment } from '../shared/RiasecAssessment';
+import { DossierReviewPanel } from '../counselor/DossierReviewPanel';
 import { FuturePanoramaReportView } from './FuturePanoramaReportView';
 
-export type GuidanceStepKey = 'tab-major' | 'tab-combo' | 'tab-university' | 'tab-domino';
+export type GuidanceStepKey =
+  | 'step-holland'
+  | 'step-personality'
+  | 'step-interests'
+  | 'step-scores'
+  | 'step-review';
+
+type PersonalityMethod = 'axes' | 'quiz' | 'pick16';
+type MbtiAxisId = 'EI' | 'SN' | 'TF' | 'JP';
+type MbtiPolePick = Partial<Record<MbtiAxisId, 'A' | 'B'>>;
+
+const GUIDANCE_STEPS: Array<{ id: GuidanceStepKey; num: string; title: string; sub: string }> = [
+  { id: 'step-holland', num: '01', title: 'Holland', sub: 'RIASEC · lục giác 6 trục' },
+  { id: 'step-personality', num: '02', title: 'Tính cách', sub: 'MBTI · 4 trục / 12 câu / 16 nhóm' },
+  { id: 'step-interests', num: '03', title: 'Sở thích', sub: 'Định hướng · giá trị nghề' },
+  { id: 'step-scores', num: '04', title: 'Điểm', sub: 'Học bạ 6 HK · năng khiếu' },
+  { id: 'step-review', num: '05', title: 'Tổng hợp & cấp hồ sơ', sub: 'Xác nhận trước khi chẩn đoán' },
+];
+
+interface StepEntryOption {
+  key: string;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  cta: string;
+  icon: React.ComponentType<{ className?: string }>;
+  onSelect: () => void;
+}
+
+/** "Lá bài" chọn cách nhập dữ liệu cho mỗi bước — công cụ chỉ mở sau khi chọn. */
+const StepEntryPrompt: React.FC<{
+  title: string;
+  subtitle: string;
+  options: StepEntryOption[];
+  columns?: 2 | 3;
+  footnote?: React.ReactNode;
+}> = ({ title, subtitle, options, columns = 3, footnote }) => (
+  <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3">
+    <div>
+      <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#64748B]">
+        Chọn cách nhập dữ liệu
+      </div>
+      <h3 className="mt-0.5 text-sm font-extrabold text-brand-deep">{title}</h3>
+      <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">{subtitle}</p>
+    </div>
+    <div
+      className={`grid grid-cols-1 ${columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-[1px] bg-hairline border border-hairline`}
+    >
+      {options.map((option) => {
+        const Icon = option.icon;
+        return (
+          <button
+            key={option.key}
+            type="button"
+            onClick={option.onSelect}
+            className="nx-card group bg-white px-3.5 py-3 text-left hover:bg-surface-tint cursor-pointer flex flex-col gap-2 active:scale-[0.99]"
+          >
+            <span className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+                {option.eyebrow}
+              </span>
+              <Icon className="w-4 h-4 text-brand-deep" />
+            </span>
+            <span className="text-xs font-extrabold leading-snug text-brand-deep">{option.title}</span>
+            <span className="text-[11px] leading-relaxed text-[#475569]">{option.desc}</span>
+            <span className="mt-auto flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wide text-brand">
+              {option.cta}
+              <ArrowRight
+                className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
+                aria-hidden="true"
+              />
+            </span>
+          </button>
+        );
+      })}
+    </div>
+    {footnote ? <div className="pt-0.5">{footnote}</div> : null}
+  </div>
+);
 
 interface GuidanceWizardProps {
   onSelectSchool?: (schoolCode: string) => void;
@@ -100,7 +180,27 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
   const savedDossier = useMemo(() => loadSavedStudentDossier(), []);
 
-  const [activeTab, setActiveTab] = useState<GuidanceStepKey>('tab-major');
+  const [activeTab, setActiveTab] = useState<GuidanceStepKey>('step-holland');
+  const [stepDirection, setStepDirection] = useState<1 | -1>(1);
+  const activeStepRef = useRef<GuidanceStepKey>('step-holland');
+
+  /** Mọi thay đổi bước đi qua đây để biết hướng trượt (tới = +1, lùi = -1). */
+  const goToStep = useCallback((next: GuidanceStepKey) => {
+    if (next === activeStepRef.current) return;
+    const from = GUIDANCE_STEPS.findIndex((s) => s.id === activeStepRef.current);
+    const to = GUIDANCE_STEPS.findIndex((s) => s.id === next);
+    setStepDirection(to >= from ? 1 : -1);
+    activeStepRef.current = next;
+    setActiveTab(next);
+  }, []);
+  const [hollandMethod, setHollandMethod] = useState<'quiz' | 'manual' | null>(null);
+  const [personalityMethod, setPersonalityMethod] = useState<PersonalityMethod | null>(null);
+  const [mbtiPoles, setMbtiPoles] = useState<MbtiPolePick>(
+    savedDossier?.mbtiPoles && typeof savedDossier.mbtiPoles === 'object' ? savedDossier.mbtiPoles : {}
+  );
+  const [mbtiPickedCode, setMbtiPickedCode] = useState<string>(savedDossier?.mbtiPickedCode || '');
+  const [dossierCode, setDossierCode] = useState<string>(savedDossier?.dossierCode || '');
+  const [dossierIssuedAt, setDossierIssuedAt] = useState<string>(savedDossier?.dossierIssuedAt || '');
   const [studentName, setStudentName] = useState<string>(savedDossier?.studentName || 'Thí sinh THPT');
   const [gradeLevel, setGradeLevel] = useState<StudentGradeLevel>(savedDossier?.gradeLevel || 'GRADE_12');
   const [selectedWorkValues, setSelectedWorkValues] = useState<string[]>(
@@ -115,14 +215,43 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     savedDossier?.riasecScores || { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 }
   );
   const [riasecProfile, setRiasecProfile] = useState<RiasecProfile | null>(null);
-  const [showFullRiasecQuiz, setShowFullRiasecQuiz] = useState(false);
 
   const [mbtiAnswers, setMbtiAnswers] = useState<Record<number, 'A' | 'B'>>(
     savedDossier?.mbtiAnswers || {}
   );
   const mbtiEval = useMemo(() => evaluateMbtiAssessment(mbtiAnswers), [mbtiAnswers]);
-  const mbtiCode = mbtiEval.isComplete ? mbtiEval.code : '';
+  const mbtiQuizCode = mbtiEval.isComplete ? mbtiEval.code : '';
+  const mbtiPoleCode = useMemo(() => {
+    const complete = MBTI_DICHOTOMY_AXES.every((axis) => mbtiPoles[axis.axisId]);
+    if (!complete) return '';
+    return MBTI_DICHOTOMY_AXES.map((axis) =>
+      mbtiPoles[axis.axisId] === 'A' ? axis.poleA.code : axis.poleB.code
+    ).join('');
+  }, [mbtiPoles]);
+  const mbtiPickedValid = MBTI_PROFILES_CATALOG[mbtiPickedCode] ? mbtiPickedCode : '';
+  // Mã MBTI dùng chung cho chẩn đoán, báo cáo 360 và panel tổng hợp.
+  const mbtiCode =
+    personalityMethod === 'axes' && mbtiPoleCode
+      ? mbtiPoleCode
+      : personalityMethod === 'quiz' && mbtiQuizCode
+        ? mbtiQuizCode
+        : personalityMethod === 'pick16' && mbtiPickedValid
+          ? mbtiPickedValid
+          : mbtiPoleCode || mbtiQuizCode || mbtiPickedValid;
   const mbtiMeta = mbtiCode ? MBTI_PROFILES_CATALOG[mbtiCode] : undefined;
+  const mbtiPoleSummary = useMemo(
+    () =>
+      MBTI_DICHOTOMY_AXES.map((axis, index) => {
+        const pick = mbtiPoles[axis.axisId];
+        if (pick === 'A') return axis.poleA.name;
+        if (pick === 'B') return axis.poleB.name;
+        const letter = mbtiCode[index];
+        if (letter === axis.poleA.code) return axis.poleA.name;
+        if (letter === axis.poleB.code) return axis.poleB.name;
+        return '';
+      }).filter(Boolean),
+    [mbtiPoles, mbtiCode]
+  );
 
   // Gradebook & Aptitude Scores
   const [gradebook, setGradebook] = useState<SemesterGradebook>(() =>
@@ -260,6 +389,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       selectedRegions,
       selectedSchoolCode,
       selectedSchoolName,
+      mbtiPoles,
+      mbtiPickedCode,
+      dossierCode,
+      dossierIssuedAt,
     });
   }, [
     studentName,
@@ -282,6 +415,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     selectedRegions,
     selectedSchoolCode,
     selectedSchoolName,
+    mbtiPoles,
+    mbtiPickedCode,
+    dossierCode,
+    dossierIssuedAt,
   ]);
 
   // Sync Session Context
@@ -344,7 +481,33 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setRecommendedMajors([]);
     setSchoolRecs([]);
     setPanoramaReport(null);
-    setActiveTab('tab-major');
+    setHollandMethod(null);
+    setPersonalityMethod(null);
+    setMbtiPoles({});
+    setMbtiPickedCode('');
+    setDossierCode('');
+    setDossierIssuedAt('');
+    setStepDirection(-1);
+    activeStepRef.current = 'step-holland';
+    setActiveTab('step-holland');
+  };
+
+  const handleIssueDossier = () => {
+    if (dossierCode) return;
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const initials =
+      studentName
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z]/g, '')
+        .slice(0, 3)
+        .toUpperCase() || 'TS';
+    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+    setDossierIssuedAt(`${dd}/${mm}/${yyyy}`);
+    setDossierCode(`NX-${String(yyyy).slice(-2)}${mm}-${initials}-${suffix}`);
   };
 
   // Step 1: Run Diagnosis
@@ -619,10 +782,31 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   };
 
   useEffect(() => {
-    if (activeTab === 'tab-domino') {
+    if (activeTab === 'step-review' && dossierCode) {
       buildOrRefreshPanorama(false);
     }
   }, [activeTab]);
+
+  // Counselling page cross-link: jump back to the dossier block from step 1
+  useEffect(() => {
+    const onOpenDossier = () => {
+      goToStep('step-interests');
+      window.setTimeout(() => {
+        document
+          .getElementById('nx-interests')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    };
+    window.addEventListener('nx-open-dossier', onOpenDossier);
+    return () => window.removeEventListener('nx-open-dossier', onOpenDossier);
+  }, []);
+
+  const hollandLoaded = Object.values(riasecScores).some((v) => v > 0);
+  const personalityLoaded = Boolean(mbtiCode);
+  const interestsLoaded =
+    Boolean(careerInterests.trim() || careerStrengths.trim() || careerWeaknesses.trim()) ||
+    selectedWorkValues.length > 0;
+  const scoresLoaded = Object.keys(latestSubjectScores).length > 0;
 
   const targetJobsList = useMemo(
     () => (currentMajor ? getTargetJobsForMajor(currentMajor) : []),
@@ -632,51 +816,122 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   return (
     <section aria-label="Cổng Chẩn đoán 4 bước chọn ngành và trường" className="space-y-6">
       <SectionHeader
-        title="CỔNG CHẨN ĐOÁN HƯỚNG NGHIỆP & TUYỂN SINH 4 BƯỚC"
-        subtitle="Quy trình khoa học: Sở thích Holland & Học lực → Chọn Ngành → Chọn Tổ hợp → Lọc 300 Trường & Lập Báo cáo 360°."
+        title="CỔNG CỐ VẤN TUYỂN SINH · 4 PHẦN + TỔNG HỢP"
+        subtitle="Holland → Tính cách → Sở thích → Điểm, sau đó tổng hợp, xác nhận cấp hồ sơ rồi mới chẩn đoán ngành – tổ hợp – trường."
         rightSlot={
-          <button
-            type="button"
-            onClick={handleResetDossier}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#475569] text-xs font-semibold cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Làm mới hồ sơ</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] border border-brand-tint bg-surface-tint text-brand-deep text-[11px] font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>
+                Đã nạp:{' '}
+                <span className="font-mono tabular-nums">
+                  {[hollandLoaded, personalityLoaded, interestsLoaded, scoresLoaded].filter(Boolean).length}/4
+                </span>{' '}
+                bước
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={handleResetDossier}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#475569] text-xs font-semibold cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Làm mới hồ sơ</span>
+            </button>
+          </div>
         }
       />
 
-      {/* Flat 01 / 02 / 03 / 04 Numbered Underline Stepper */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-hairline rounded-[2px] bg-white divide-y lg:divide-y-0 sm:divide-x divide-hairline">
-        {[
-          { id: 'tab-major', num: '01', label: 'Chẩn đoán & Chọn Ngành' },
-          { id: 'tab-combo', num: '02', label: 'Chọn Tổ hợp & Điểm' },
-          { id: 'tab-university', num: '03', label: 'Gợi ý 300 Trường ĐH' },
-          { id: 'tab-domino', num: '04', label: 'Báo cáo 360° & E-Portfolio' },
-        ].map((tab) => {
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as GuidanceStepKey)}
-              className={`px-3.5 py-3 text-left transition-colors cursor-pointer flex items-center gap-2.5 border-b-[3px] ${
-                active
-                  ? 'bg-surface-tint text-brand-deep border-brand'
-                  : 'bg-white text-[#0F172A] border-transparent hover:bg-[#F8FAFC]'
-              }`}
-            >
-              <span
-                className={`font-mono text-sm font-extrabold tabular-nums shrink-0 ${
-                  active ? 'text-brand' : 'text-[#64748B]'
-                }`}
-              >
-                {tab.num}
-              </span>
-              <span className="text-xs font-bold truncate">{tab.label}</span>
-            </button>
-          );
-        })}
+      {/* Progress rail: Holland → Tính cách → Sở thích → Điểm → Tổng hợp */}
+      <div className="space-y-2">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2">
+          {GUIDANCE_STEPS.map((step, idx) => {
+            const active = activeTab === step.id;
+            const done =
+              step.id === 'step-holland'
+                ? hollandLoaded
+                : step.id === 'step-personality'
+                  ? personalityLoaded
+                  : step.id === 'step-interests'
+                    ? interestsLoaded
+                    : step.id === 'step-scores'
+                      ? scoresLoaded
+                      : Boolean(dossierCode);
+            return (
+              <li key={step.id}>
+                <button
+                  type="button"
+                  onClick={() => goToStep(step.id)}
+                  aria-current={active ? 'step' : undefined}
+                  className={`nx-card h-full w-full px-3 py-2.5 rounded-[2px] border text-left cursor-pointer flex items-start gap-2.5 transition-colors ${
+                    active
+                      ? 'border-brand bg-surface-tint'
+                      : 'border-[#D8DDE2] bg-white hover:bg-[#F8FAFC]'
+                  }`}
+                >
+                  <span
+                    className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center font-mono text-[11px] font-extrabold ${
+                      active
+                        ? 'bg-brand text-white'
+                        : done
+                          ? 'bg-[#DCFCE7] text-[#166534]'
+                          : 'bg-[#F1F5F9] text-[#64748B]'
+                    }`}
+                  >
+                    {done && !active ? (
+                      <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      step.num
+                    )}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#64748B]">
+                      Bước {idx + 1}/5
+                    </span>
+                    <span
+                      className={`mt-0.5 block text-xs font-extrabold leading-snug ${
+                        active ? 'text-brand-deep' : 'text-[#0F172A]'
+                      }`}
+                    >
+                      {step.title}
+                    </span>
+                    <span className="mt-0.5 block text-[10.5px] leading-snug text-[#64748B]">
+                      {step.sub}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            disabled={activeTab === 'step-holland'}
+            onClick={() => {
+              const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+              if (idx > 0) goToStep(GUIDANCE_STEPS[idx - 1].id);
+            }}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[11px] font-bold text-[#475569] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            ← Bước trước
+          </button>
+          <span className="text-[10.5px] text-[#64748B]">
+            {GUIDANCE_STEPS.findIndex((s) => s.id === activeTab) + 1}/5 bước · hồ sơ tự lưu trên máy
+          </span>
+          <button
+            type="button"
+            disabled={activeTab === 'step-review'}
+            onClick={() => {
+              const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+              if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
+            }}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-[11px] font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            Bước tiếp →
+          </button>
+        </div>
       </div>
 
       {/* Strict MOET TT 06/2026 Floor / Failing-Score Alert */}
@@ -718,54 +973,141 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 1: MAJOR DIAGNOSIS ==================== */}
-      {activeTab === 'tab-major' && (
+      <StepTransition stepId={activeTab} direction={stepDirection}>
+      {/* ==================== STEP 1 lobby: choose input method ==================== */}
+      {activeTab === 'step-holland' && hollandMethod === null && (
+        <StepEntryPrompt
+          title="Bước 1 · Mật mã Holland (RIASEC)"
+          subtitle="Chọn 1 trong 3 thẻ. Bạn có thể đổi cách nhập bất cứ lúc nào."
+          options={[
+            {
+              key: 'quiz',
+              eyebrow: 'Lá bài 01 · Chuẩn O*NET',
+              title: '60 câu hỏi Holland',
+              desc: 'Khảo sát 60 câu để đo 6 nhóm R-I-A-S-E-C.',
+              cta: 'Mở 60 câu hỏi',
+              icon: BookOpen,
+              onSelect: () => setHollandMethod('quiz'),
+            },
+            {
+              key: 'manual',
+              eyebrow: 'Lá bài 02 · Nhanh 15 giây',
+              title: 'Tự chỉnh trên lục giác',
+              desc: 'Kéo trực tiếp 6 đỉnh 0–100 trên biểu đồ theo cảm nhận.',
+              cta: 'Kéo lục giác',
+              icon: Compass,
+              onSelect: () => setHollandMethod('manual'),
+            },
+            {
+              key: 'skip',
+              eyebrow: 'Lá bài 03 · Tùy chọn',
+              title: 'Bỏ qua bước này',
+              desc: 'Chuyển thẳng sang bước 2 chọn nhóm tính cách MBTI.',
+              cta: 'Bỏ qua sang bước 2',
+              icon: ArrowRight,
+              onSelect: () => goToStep('step-personality'),
+            },
+          ]}
+        />
+      )}
+
+      {/* ==================== STEP 2 lobby: 3 cách xác định MBTI ==================== */}
+      {activeTab === 'step-personality' && personalityMethod === null && (
+        <StepEntryPrompt
+          title="Bước 2 · Xác định nhóm tính cách MBTI"
+          subtitle="Chọn 1 trong 3 thẻ. Sở thích và điểm số đã tách sang bước riêng."
+          options={[
+            {
+              key: 'axes',
+              eyebrow: 'Cách 1 · 4 trục',
+              title: 'Tự phân biệt 4 trục',
+              desc: 'Chọn nhanh từng cặp E/I · S/N · T/F · J/P có mô tả rõ ràng.',
+              cta: 'Chọn 4 trục',
+              icon: Split,
+              onSelect: () => setPersonalityMethod('axes'),
+            },
+            {
+              key: 'quiz',
+              eyebrow: 'Cách 2 · 12 câu',
+              title: 'Bài kiểm tra 12 câu',
+              desc: '12 tình huống thực tế, hệ thống chấm tự động ra mã MBTI.',
+              cta: 'Làm 12 câu',
+              icon: ClipboardList,
+              onSelect: () => setPersonalityMethod('quiz'),
+            },
+            {
+              key: 'pick16',
+              eyebrow: 'Cách 3 · Đã biết mã',
+              title: 'Chọn trong 16 nhóm',
+              desc: 'Chọn sẵn mã của bạn (ESTP, INTJ, ESFJ…) nếu đã từng làm trắc nghiệm.',
+              cta: 'Chọn mã MBTI',
+              icon: Search,
+              onSelect: () => setPersonalityMethod('pick16'),
+            },
+          ]}
+          footnote={
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10.5px] text-[#64748B]">
+                Bỏ qua được nếu bạn muốn chốt ngành bằng điểm số và sở thích.
+              </span>
+              <button
+                type="button"
+                onClick={() => goToStep('step-interests')}
+                className="inline-flex items-center gap-1 text-[10.5px] font-bold text-brand hover:underline cursor-pointer"
+              >
+                Bỏ qua bước này
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </button>
+            </div>
+          }
+        />
+      )}
+
+      {activeTab === 'step-personality' && personalityMethod !== null && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => setPersonalityMethod(null)}
+            className="px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[11px] font-bold text-[#475569] cursor-pointer"
+          >
+            Đổi cách nhập
+          </button>
+        </div>
+      )}
+
+      {/* ==================== STEP 3: INTERESTS (tách khỏi tính cách & điểm) ==================== */}
+      {activeTab === 'step-interests' && (
         <div className="space-y-6">
-          {/* Student Profile & Career Values */}
-          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs">
-            <h3 className="text-sm font-extrabold text-brand-deep uppercase border-b border-hairline pb-2">
-              1.1. Thông tin học sinh, Sở thích &amp; Giá trị nghề nghiệp
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block font-semibold text-[#475569] mb-1">Họ và tên (hiển thị trên hồ sơ):</label>
-                <input
-                  type="text"
-                  value={studentName}
-                  onChange={(e) => setStudentName(e.target.value)}
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-[#475569] mb-1">Khối lớp hiện tại:</label>
-                <select
-                  value={gradeLevel}
-                  onChange={(e) => setGradeLevel(e.target.value as StudentGradeLevel)}
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
-                >
-                  <option value="GRADE_10">Lớp 10 (Khám phá &amp; chọn môn)</option>
-                  <option value="GRADE_11">Lớp 11 (Ôn ĐGNL / Chứng chỉ)</option>
-                  <option value="GRADE_12">Lớp 12 (Chốt NV tuyển sinh)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block font-semibold text-[#475569] mb-1">Chọn trực tiếp ngành (nếu đã biết):</label>
-                <select
-                  value={selectedMajorKey}
-                  onChange={(e) => setSelectedMajorKey(e.target.value)}
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
-                >
-                  <option value="">-- Chưa chọn / để hệ thống gợi ý --</option>
-                  {CAREER_CATALOG.map((m) => {
-                    const key = getSelectableMajorKey(m);
-                    return (
-                      <option key={key} value={key}>
-                        {m.name} ({m.codeTT09})
-                      </option>
-                    );
-                  })}
-                </select>
-              </div>
+          <div
+            id="nx-interests"
+            className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs scroll-mt-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+              <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+                3.1. Sở thích, thế mạnh &amp; giá trị nghề nghiệp
+              </h3>
+              <span className="text-[10.5px] text-[#64748B]">
+                Họ tên &amp; khối lớp khai ở bước 5 · Tổng hợp
+              </span>
+            </div>
+
+            <div>
+              <label className="block font-semibold text-[#475569] mb-1">Ngành đang quan tâm (nếu đã biết):</label>
+              <select
+                value={selectedMajorKey}
+                onChange={(e) => setSelectedMajorKey(e.target.value)}
+                className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+              >
+                <option value="">-- Chưa chọn / để hệ thống gợi ý --</option>
+                {CAREER_CATALOG.map((m) => {
+                  const key = getSelectableMajorKey(m);
+                  return (
+                    <option key={key} value={key}>
+                      {m.name} ({m.codeTT09})
+                    </option>
+                  );
+                })}
+              </select>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -829,46 +1171,174 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             </div>
           </div>
 
-          {/* 1.2 Holland RIASEC Interactive Radar + Optional 60-Question Test */}
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        </div>
+      )}
+
+      {/* ==================== STEP 1: HOLLAND ==================== */}
+      {activeTab === 'step-holland' && hollandMethod !== null && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
               <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                1.2. Định vị Sở thích Holland (RIASEC)
+                1.1. Định vị Holland trên lục giác
               </h3>
-              <button
-                type="button"
-                onClick={() => setShowFullRiasecQuiz((prev) => !prev)}
-                className="px-3 py-1.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold text-xs cursor-pointer"
-              >
-                {showFullRiasecQuiz ? 'Ẩn bài trắc nghiệm 60 câu' : 'Làm bài trắc nghiệm chuẩn 60 câu O*NET'}
-              </button>
+              <p className="mt-0.5 text-[11px] text-[#475569]">
+                {hollandMethod === 'quiz'
+                  ? 'Trả lời 60 câu, hệ thống tự điền 6 trục. Bạn vẫn kéo chỉnh lại được.'
+                  : 'Kéo trực tiếp trên lục giác hoặc dùng nút − / + cho từng trục.'}
+              </p>
             </div>
-
-            {showFullRiasecQuiz && (
-              <RiasecAssessment
-                onProfileChange={(prof) => {
-                  setRiasecProfile(prof);
-                  if (prof) setRiasecScores(prof.scores);
-                }}
-              />
-            )}
-
-            <HollandHexagonRadar
-              scores={riasecScores}
-              interactive
-              onChangeScore={(code, score) =>
-                setRiasecScores((prev) => ({ ...prev, [code]: score }))
-              }
-              title="Biểu đồ Lục giác Holland (Kéo đỉnh hoặc thanh trượt để nhập điểm)"
-              subtitle="Có thể tự điều chỉnh nhanh 6 trục R-I-A-S-E-C hoặc làm đủ 60 câu để điền tự động."
-            />
+            <button
+              type="button"
+              onClick={() => setHollandMethod(null)}
+              className="px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[11px] font-bold text-[#475569] cursor-pointer"
+            >
+              Đổi cách nhập
+            </button>
           </div>
 
+          {hollandMethod === 'quiz' && (
+            <RiasecAssessment
+              onProfileChange={(prof) => {
+                setRiasecProfile(prof);
+                if (prof) setRiasecScores(prof.scores);
+              }}
+            />
+          )}
+
+          <HollandHexagonRadar
+            scores={riasecScores}
+            interactive
+            onChangeScore={(code, score) =>
+              setRiasecScores((prev) => ({ ...prev, [code]: score }))
+            }
+            title="Mật mã Holland của bạn"
+            subtitle="Kéo đỉnh hoặc chạm vào trục bất kỳ để chỉnh 0–100."
+          />
+        </div>
+      )}
+
+      {/* ==================== STEP 2a: 4 AXES ==================== */}
+      {activeTab === 'step-personality' && personalityMethod === 'axes' && (
+        <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
+            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+              2.1. Tự phân biệt 4 trục đối cực
+            </h3>
+            <span className="px-2.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold">
+              {mbtiPoleCode
+                ? `Kết quả: ${mbtiPoleCode}`
+                : `Đã chọn ${Object.values(mbtiPoles).filter(Boolean).length}/4 trục`}
+            </span>
+          </div>
+          <p className="text-[11px] text-[#475569]">
+            Chọn 1 trong 2 cực ở mỗi trục — bấm lại để bỏ chọn. Trục nào chưa chọn sẽ được coi là
+            chưa xác định.
+          </p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            {MBTI_DICHOTOMY_AXES.map((axis) => {
+              const pick = mbtiPoles[axis.axisId];
+              return (
+                <div
+                  key={axis.axisId}
+                  className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-3 space-y-2"
+                >
+                  <div className="font-bold text-brand-deep">{axis.axisTitle}</div>
+                  <p className="text-[11px] leading-snug text-[#475569]">{axis.questionFocus}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {(['A', 'B'] as const).map((poleKey) => {
+                      const pole = poleKey === 'A' ? axis.poleA : axis.poleB;
+                      const selected = pick === poleKey;
+                      return (
+                        <button
+                          key={poleKey}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() =>
+                            setMbtiPoles((prev) => ({
+                              ...prev,
+                              [axis.axisId]: selected ? undefined : poleKey,
+                            }))
+                          }
+                          className={`text-left p-2.5 rounded-[2px] border text-[11px] font-bold cursor-pointer transition-colors ${
+                            selected
+                              ? 'bg-brand text-white border-brand'
+                              : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
+                          }`}
+                        >
+                          {pole.name}
+                          <span
+                            className={`mt-1 block text-[10px] font-normal leading-snug ${
+                              selected ? 'text-white/85' : 'text-[#64748B]'
+                            }`}
+                          >
+                            {pole.desc}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {mbtiPoleCode && mbtiMeta && (
+            <div className="rounded-[2px] border border-brand bg-surface-tint px-3.5 py-2.5">
+              <span className="font-mono font-extrabold text-brand-deep">{mbtiPoleCode}</span>
+              <span className="ml-2 font-bold text-[#0F172A]">{mbtiMeta.title}</span>
+              <span className="ml-2 text-[#475569]">· {mbtiMeta.archetype}</span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ==================== STEP 2b: PICK 16 ==================== */}
+      {activeTab === 'step-personality' && personalityMethod === 'pick16' && (
+        <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3 text-xs">
+          <div className="border-b border-hairline pb-2">
+            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+              2.3. Chọn nhanh trong 16 nhóm MBTI
+            </h3>
+            <p className="mt-0.5 text-[11px] text-[#475569]">
+              Dành cho bạn đã biết mã tính cách của mình từ một bài trắc nghiệm trước đó.
+            </p>
+          </div>
+          <label className="block font-semibold text-[#475569]" htmlFor="nx-mbti-pick">
+            Nhóm tính cách của bạn
+          </label>
+          <select
+            id="nx-mbti-pick"
+            value={mbtiPickedCode}
+            onChange={(e) => setMbtiPickedCode(e.target.value)}
+            className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+          >
+            <option value="">-- Chọn 1 trong 16 nhóm --</option>
+            {Object.values(MBTI_PROFILES_CATALOG).map((profile) => (
+              <option key={profile.code} value={profile.code}>
+                {profile.code} — {profile.title}
+              </option>
+            ))}
+          </select>
+          {mbtiMeta && (
+            <div className="rounded-[2px] border border-brand bg-surface-tint px-3.5 py-2.5 space-y-1">
+              <div className="font-mono font-extrabold text-brand-deep text-sm">{mbtiMeta.code}</div>
+              <div className="font-bold text-[#0F172A]">{mbtiMeta.title}</div>
+              <div className="text-[11px] text-[#475569]">
+                {mbtiMeta.archetype} · {mbtiMeta.summary}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ==================== STEP 2c: 12-QUESTION QUIZ ==================== */}
+      {activeTab === 'step-personality' && personalityMethod === 'quiz' && (
+        <div className="space-y-6">
           {/* 1.3 MBTI 12-Question Assessment (Titles Only) */}
           <div className="rounded-[2px] border border-hairline bg-white overflow-hidden text-xs">
             <div className="px-4 sm:px-5 py-3 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 border-b border-hairline">
               <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                1.3. Trắc nghiệm Xu hướng Tính cách MBTI (12 câu ngắn)
+2.1. Trắc nghiệm xu hướng tính cách MBTI (12 câu ngắn)
               </h3>
               <span className="px-2.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold">
                 {mbtiEval.isComplete ? `Kết quả: ${mbtiCode} (${mbtiMeta?.title || ''})` : `Đã chọn ${Object.keys(mbtiAnswers).length}/12 câu`}
@@ -927,11 +1397,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             </div>
           </div>
 
+        </div>
+      )}
+
+      {/* ==================== STEP 4: SCORES (gradebook) ==================== */}
+      {activeTab === 'step-scores' && (
+        <div className="space-y-6">
           {/* 1.4 6-Semester Gradebook (Dynamic Subject Count) + Aptitude */}
           <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white text-xs">
             <div className="px-4 py-2.5 bg-brand text-white flex flex-wrap items-center justify-between gap-2">
               <span className="font-extrabold uppercase tracking-wide">
-                1.4. Bảng điểm {CULTURAL_SUBJECTS_META.length} môn qua 6 học kỳ (THPT) &amp; Môn Năng khiếu
+4.1. Bảng điểm {CULTURAL_SUBJECTS_META.length} môn qua 6 học kỳ (THPT) &amp; môn năng khiếu
               </span>
               <span className="font-mono text-[11px] bg-white/15 px-2 py-0.5 rounded-[2px]">
                 Tổ hợp mạnh nhất từ học bạ: {gradebookSummary.primaryComboCode} ({gradebookSummary.grade12ComboScore}đ)
@@ -1009,6 +1485,81 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             </div>
           </div>
 
+          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-2 text-xs">
+            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+              4.2. Điểm tổ hợp dự kiến (nếu đã biết)
+            </h3>
+            <div className="flex flex-wrap items-end gap-3">
+              <div className="w-full sm:w-64">
+                <label className="block font-semibold text-[#475569] mb-1">
+                  Tổng 3 môn dự kiến (thang 30):
+                </label>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={expectedScoreInput}
+                  onChange={(e) => setExpectedScoreInput(e.target.value)}
+                  placeholder="VD: 24,5"
+                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                />
+              </div>
+              <p className="text-[11px] leading-relaxed text-[#475569] max-w-md">
+                Bỏ trống để hệ thống dùng điểm học bạ. Tổ hợp chính thức được chọn ở bước 5 sau khi
+                cấp hồ sơ.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== STEP 5: REVIEW → ISSUE DOSSIER ==================== */}
+      {activeTab === 'step-review' && (
+        <DossierReviewPanel
+          studentName={studentName}
+          onNameChange={setStudentName}
+          gradeLevel={gradeLevel}
+          onGradeChange={setGradeLevel}
+          hollandCode={formatCanonicalHollandCode(riasecScores, 3)}
+          riasecScores={riasecScores}
+          mbtiCode={mbtiCode}
+          mbtiTitle={mbtiMeta?.title}
+          mbtiPoles={mbtiPoleSummary}
+          interests={careerInterests}
+          strengths={careerStrengths}
+          weaknesses={careerWeaknesses}
+          workValues={selectedWorkValues.map(
+            (id) => WORK_VALUES_6.find((value) => value.id === id)?.label || id
+          )}
+          subjectCount={Object.keys(latestSubjectScores).length}
+          primaryComboCode={gradebookSummary.primaryComboCode}
+          grade12ComboScore={gradebookSummary.grade12ComboScore}
+          expectedScoreInput={expectedScoreInput}
+          eligibleForUniversity={moetEligibility.eligibleForUniversity}
+          eligibilityNote={
+            moetEligibility.eligibleForUniversity
+              ? 'Đã đối soát ngưỡng 15,0 và điều kiện tốt nghiệp theo Thông tư 06/2026/TT-BGDĐT.'
+              : moetEligibility.warningMessage
+          }
+          dossierCode={dossierCode}
+          issuedAt={dossierIssuedAt}
+          onIssue={handleIssueDossier}
+          onJump={setActiveTab}
+        />
+      )}
+
+      {/* ==================== STEP 5b: DIAGNOSIS sau khi cấp hồ sơ ==================== */}
+      {activeTab === 'step-review' && Boolean(dossierCode) && (
+        <div className="space-y-6">
+          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5">
+            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+              5.1 · Chẩn đoán hồ sơ &amp; gợi ý ngành – tổ hợp – trường
+            </h3>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
+              Hồ sơ {dossierCode} đã được cấp. Bấm nút phân tích khi bạn sẵn sàng — kết quả chỉ được
+              tạo khi bạn bấm.
+            </p>
+          </div>
+
           {/* Step 1 Submit CTA */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
@@ -1033,10 +1584,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             {currentMajor && (
               <button
                 type="button"
-                onClick={() => setActiveTab('tab-combo')}
+                onClick={() => {
+                                                      goToStep('step-review');
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('nx-step-university')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 80);
+                }}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-brand-deep hover:opacity-95 text-white font-bold text-xs cursor-pointer"
               >
-                <span>Sang Bước 2: Chọn Tổ hợp cho {currentMajor.name}</span>
+                <span>Xem tổ hợp &amp; trường cho {currentMajor.name}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
@@ -1073,11 +1631,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                           type="button"
                           onClick={() => {
                             setSelectedMajorKey(maj.key);
-                            setActiveTab('tab-combo');
+                            goToStep('step-review');
                           }}
                           className="text-left text-brand-deep hover:underline font-bold text-[11px] cursor-pointer"
                         >
-                          Chọn ngành này → Bước 2
+                          Dùng ngành này →
                         </button>
                       </div>
                     );
@@ -1090,16 +1648,16 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 2: COMBINATION & SCORE ==================== */}
-      {activeTab === 'tab-combo' && (
+      {/* ==================== STEP 4b: COMBINATION & SCORE ==================== */}
+      {activeTab === 'step-review' && Boolean(dossierCode) && (
         <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
             <div>
               <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                Bước 2 · Chọn Tổ hợp môn &amp; Mức điểm dự kiến
+                4.2 · Chọn tổ hợp môn &amp; mức điểm dự kiến
               </h3>
               <p className="text-[#475569] mt-0.5">
-                Ngành đang chọn: <strong className="text-[#0F172A]">{currentMajor?.name || 'Chưa chọn ngành ở Bước 1'}</strong>
+                Ngành đang chọn: <strong className="text-[#0F172A]">{currentMajor?.name || 'Chưa chọn ngành ở bước Sở thích'}</strong>
               </p>
             </div>
             {onNavigateToCombos && (
@@ -1116,10 +1674,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           {!currentMajor ? (
             <EmptyStateBanner
               variant="empty"
-              title="Bạn chưa chọn ngành ở Bước 1"
-              description="Vui lòng chọn một ngành đào tạo ở Bước 1 để hệ thống lọc danh sách tổ hợp xét tuyển hợp lệ."
-              actionLabel="Quay lại Bước 1"
-              onAction={() => setActiveTab('tab-major')}
+              title="Bạn chưa chọn ngành ở bước Sở thích"
+              description="Vui lòng chọn một ngành đào tạo ở bước Sở thích để hệ thống lọc danh sách tổ hợp xét tuyển hợp lệ."
+              actionLabel="Quay lại bước Sở thích"
+              onAction={() => goToStep('step-interests')}
             />
           ) : (
             <>
@@ -1157,11 +1715,15 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 <div className="flex items-end">
                   <button
                     type="button"
-                    onClick={() => setActiveTab('tab-university')}
+                    onClick={() => {
+                      document
+                        .getElementById('nx-step-university')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
                     disabled={!moetEligibility.eligibleForUniversity}
                     className="w-full py-2.5 px-4 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold cursor-pointer disabled:opacity-50"
                   >
-                    Sang Bước 3: Lọc 300 Trường →
+                    Xuống danh sách 300 trường →
                   </button>
                 </div>
               </div>
@@ -1205,14 +1767,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 3: UNIVERSITY RECOMMENDATIONS ==================== */}
-      {activeTab === 'tab-university' && (
-        <div className="space-y-4 text-xs">
+      {/* ==================== STEP 4c: UNIVERSITY RECOMMENDATIONS ==================== */}
+      {activeTab === 'step-review' && Boolean(dossierCode) && (
+        <div id="nx-step-university" className="space-y-4 text-xs scroll-mt-4">
           <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
               <div>
                 <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                  Bước 3 · Đề xuất Trường Đại học Phù hợp (An toàn · Vừa sức · Mơ ước)
+                  4.3 · Đề xuất trường đại học phù hợp (an toàn · vừa sức · mơ ước)
                 </h3>
                 <p className="text-[#475569] mt-0.5">
                   Ngành: <strong>{currentMajor?.name || 'Chưa chọn'}</strong> · Tổ hợp:{' '}
@@ -1318,8 +1880,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 variant="empty"
                 title="Nhấn 'Gợi ý trường phù hợp' để lọc danh sách trường"
                 description="Hệ thống chỉ chạy đối chiếu khi bạn nhấn nút để tránh làm gián đoạn quá trình nhập điểm."
-                actionLabel={currentMajor ? 'Gợi ý trường ngay' : 'Chọn ngành ở Bước 1'}
-                onAction={currentMajor ? handleFetchUniversityRecs : () => setActiveTab('tab-major')}
+                actionLabel={currentMajor ? 'Gợi ý trường ngay' : 'Chọn ngành ở bước Sở thích'}
+                onAction={currentMajor ? handleFetchUniversityRecs : () => goToStep('step-interests')}
               />
             )}
 
@@ -1371,11 +1933,16 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                   onClick={() => {
                                     setSelectedSchoolCode(sch.code);
                                     setSelectedSchoolName(sch.name);
-                                    setActiveTab('tab-domino');
+                                    goToStep('step-review');
+                                    window.setTimeout(() => {
+                                      document
+                                        .getElementById('nx-step-panorama')
+                                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    }, 80);
                                   }}
                                   className="px-2.5 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
                                 >
-                                  Chọn → Bước 4
+                                  Chọn trường này
                                 </button>
                                 <button
                                   type="button"
@@ -1420,8 +1987,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 4: 360 FUTURE PANORAMA ==================== */}
-      {activeTab === 'tab-domino' && panoramaReport && (
+      {/* ==================== STEP 4d: 360 FUTURE PANORAMA ==================== */}
+      <div id="nx-step-panorama" className="scroll-mt-4" />
+      {activeTab === 'step-review' && Boolean(dossierCode) && panoramaReport && (
         <FuturePanoramaReportView
           report={panoramaReport}
           gradebookSummary={gradebookSummary}
@@ -1444,6 +2012,25 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           onSelectSchoolByCode={onSelectSchool}
         />
       )}
+
+      {activeTab !== 'step-review' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5">
+          <span className="text-[11px] text-[#475569]">
+            Chưa có dữ liệu ở bước này? Có thể bỏ qua và bổ sung sau — hồ sơ vẫn được lưu trên máy.
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+              if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
+            }}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-[11px] font-bold cursor-pointer"
+          >
+            Bỏ qua bước này →
+          </button>
+        </div>
+      )}
+      </StepTransition>
     </section>
   );
 };

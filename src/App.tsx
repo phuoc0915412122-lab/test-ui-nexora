@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
 import { ThemeProvider } from './context/ThemeContext';
 import { StudentSessionProvider, useStudentSession } from './context/StudentSessionContext';
 import {
@@ -7,12 +7,14 @@ import {
   parseHashRouteState,
   type ViewRoute,
 } from './utils/router';
-import { PortalHeader } from './ui/PortalHeader';
+import { PortalTopBar } from './ui/PortalTopBar';
+import { PortalSidebar } from './ui/PortalSidebar';
 import { PortalFooter } from './ui/PortalFooter';
 import { QuickSearchModal } from './ui/QuickSearchModal';
 import { AICopilotDrawer } from './features/overlays/AICopilotDrawer';
 import { DataIntegrityModal } from './features/overlays/DataIntegrityModal';
 import { HomePage } from './features/home/HomePage';
+import { CounselorPage } from './features/counselor/CounselorPage';
 import { CombinationsPage } from './features/combinations/CombinationsPage';
 import { CombinationDetailPage } from './features/combinations/CombinationDetailPage';
 import { MajorsPage } from './features/majors/MajorsPage';
@@ -50,6 +52,7 @@ const PortalShell: React.FC = () => {
   const [aiCopilotQuery, setAiCopilotQuery] = useState('');
   const [isDataModalOpen, setIsDataModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   const {
     savedSchoolCodes,
@@ -100,6 +103,7 @@ const PortalShell: React.FC = () => {
       }
 
       setRoute(nextRoute);
+      setIsMobileNavOpen(false);
       const nextHash = buildHashUrlForRoute(
         nextRoute,
         {
@@ -116,13 +120,7 @@ const PortalShell: React.FC = () => {
         window.location.hash = nextHash;
       }
       if (typeof window !== 'undefined') {
-        if (nextRoute === 'home' && explicitParam === 'wizard') {
-          window.setTimeout(() => {
-            document.getElementById('nx-guidance-wizard')?.scrollIntoView({ behavior: 'smooth' });
-          }, 60);
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
     [comboId, schoolCode, calcSchoolCode, majorCode]
@@ -180,125 +178,165 @@ const PortalShell: React.FC = () => {
     navigate('tinh-diem');
   };
 
+  const renderRoute = () => {
+    if (route === 'home') {
+      return (
+        <HomePage
+          onNavigate={navigate}
+          onSelectSchool={(code) => handleSelectSchool(code)}
+          onOpenAIChat={handleOpenAIChat}
+        />
+      );
+    }
+    if (route === 'co-van') {
+      return (
+        <CounselorPage
+          onNavigate={navigate}
+          onSelectSchool={(code) => handleSelectSchool(code)}
+          onOpenAIChat={handleOpenAIChat}
+        />
+      );
+    }
+    if (route === 'to-hop') {
+      return <CombinationsPage onSelectCombo={(c) => navigate('to-hop-detail', c)} />;
+    }
+    if (route === 'to-hop-detail') {
+      return (
+        <CombinationDetailPage
+          comboCode={comboId}
+          onBack={() => navigate('to-hop')}
+          onSelectCombo={(c) => navigate('to-hop-detail', c)}
+          onSelectSchool={(sc, mj) => handleSelectSchool(sc, mj)}
+          onCalculateScore={handleCalculateRecord}
+          onOpenAIChat={handleOpenAIChat}
+        />
+      );
+    }
+    if (route === 'nganh') {
+      return (
+        <MajorsPage
+          initialMode={nganhTab}
+          onSelectMajor={(m) => navigate('nganh-detail', m)}
+        />
+      );
+    }
+    if (route === 'nganh-detail') {
+      return (
+        <MajorDetailPage
+          majorCodeOrKey={majorCode}
+          onBack={() => navigate('nganh')}
+          onSelectSchool={(sc, mj) => handleSelectSchool(sc, mj)}
+          onCalculateScore={handleCalculateRecord}
+        />
+      );
+    }
+    if (route === 'truong') {
+      return (
+        <SchoolsDirectoryPage
+          savedCodes={savedSchoolCodes}
+          onToggleSave={toggleSavedSchool}
+          onSelectSchool={(sc) => handleSelectSchool(sc)}
+        />
+      );
+    }
+    if (route === 'truong-detail') {
+      return (
+        <SchoolDetailPage
+          schoolCode={schoolCode}
+          initialMajorSearch={focusedMajor}
+          focusedCampusId={focusedCampusId}
+          isSaved={savedSchoolCodes.includes(schoolCode)}
+          onToggleSave={() => toggleSavedSchool(schoolCode)}
+          onBack={() => navigate('truong')}
+          onCalculateScore={handleCalculateRecord}
+          onCompareSchool={() => navigate('so-sanh')}
+          onOpenAIChat={handleOpenAIChat}
+        />
+      );
+    }
+    if (route === 'tinh-diem') {
+      return (
+        <ScoreCalculatorPage
+          initialRecordId={calcRecordId}
+          initialSchoolCode={calcSchoolCode}
+          onSelectSchool={(sc) => handleSelectSchool(sc)}
+        />
+      );
+    }
+    if (route === 'diem-chuan') {
+      return <CutoffsPage onSelectSchool={(sc) => handleSelectSchool(sc)} />;
+    }
+    if (route === 'hoc-phi') {
+      return <TuitionPage onSelectSchool={(sc) => handleSelectSchool(sc)} />;
+    }
+    if (route === 'ban-do') {
+      return <CampusMapPage onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)} />;
+    }
+    if (route === 'so-sanh') {
+      return (
+        <CompareSchoolsPage
+          savedSchoolCodes={savedSchoolCodes}
+          onRemoveSavedSchool={removeSavedSchool}
+          onAddSavedSchool={addSavedSchool}
+          onSelectSchool={(sc) => handleSelectSchool(sc)}
+          onOpenCalculator={() => navigate('tinh-diem')}
+        />
+      );
+    }
+    if (route === 'lich-thi') {
+      return <AdmissionsSchedulePage />;
+    }
+    if (route === 'thi-truong') {
+      return <LaborPathwaysPage onOpenAIConsult={handleOpenAIChat} />;
+    }
+    if (route === 'nguon-du-lieu') {
+      return <LegalSourcesPage onOpenModal={() => setIsDataModalOpen(true)} />;
+    }
+    return null;
+  };
+
+  const routeKey = `${route}:${comboId}:${schoolCode}:${majorCode}:${nganhTab}`;
+
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col bg-white text-[#0F172A]">
-      <PortalHeader
+    <div className="min-h-[100dvh] w-full bg-white text-[#0F172A]">
+      <PortalSidebar
         currentRoute={route}
         savedCount={savedSchoolCodes.length}
+        mobileOpen={isMobileNavOpen}
         onNavigate={navigate}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenAIChat={handleOpenAIChat}
         onOpenDataModal={() => setIsDataModalOpen(true)}
+        onCloseMobile={() => setIsMobileNavOpen(false)}
       />
 
-      <main className="flex-1 min-w-0">
-        {route === 'home' && (
-          <HomePage
-            onNavigate={navigate}
-            onSelectSchool={(code) => handleSelectSchool(code)}
-            onOpenAIChat={handleOpenAIChat}
-          />
-        )}
+      <div className="lg:pl-[272px] min-h-[100dvh] flex flex-col">
+        <PortalTopBar
+          currentRoute={route}
+          savedCount={savedSchoolCodes.length}
+          onOpenMobile={() => setIsMobileNavOpen(true)}
+          onOpenSearch={() => setIsSearchOpen(true)}
+          onNavigate={navigate}
+          onOpenDataModal={() => setIsDataModalOpen(true)}
+        />
 
-        {route === 'to-hop' && (
-          <CombinationsPage onSelectCombo={(c) => navigate('to-hop-detail', c)} />
-        )}
+        <main id="nx-main" className="flex-1 min-w-0">
+          <motion.div
+            key={routeKey}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {renderRoute()}
+          </motion.div>
+        </main>
 
-        {route === 'to-hop-detail' && (
-          <CombinationDetailPage
-            comboCode={comboId}
-            onBack={() => navigate('to-hop')}
-            onSelectCombo={(c) => navigate('to-hop-detail', c)}
-            onSelectSchool={(sc, mj) => handleSelectSchool(sc, mj)}
-            onCalculateScore={handleCalculateRecord}
-            onOpenAIChat={handleOpenAIChat}
-          />
-        )}
-
-        {route === 'nganh' && (
-          <MajorsPage
-            initialMode={nganhTab}
-            onSelectMajor={(m) => navigate('nganh-detail', m)}
-          />
-        )}
-
-        {route === 'nganh-detail' && (
-          <MajorDetailPage
-            majorCodeOrKey={majorCode}
-            onBack={() => navigate('nganh')}
-            onSelectSchool={(sc, mj) => handleSelectSchool(sc, mj)}
-            onCalculateScore={handleCalculateRecord}
-          />
-        )}
-
-        {route === 'truong' && (
-          <SchoolsDirectoryPage
-            savedCodes={savedSchoolCodes}
-            onToggleSave={toggleSavedSchool}
-            onSelectSchool={(sc) => handleSelectSchool(sc)}
-          />
-        )}
-
-        {route === 'truong-detail' && (
-          <SchoolDetailPage
-            schoolCode={schoolCode}
-            initialMajorSearch={focusedMajor}
-            focusedCampusId={focusedCampusId}
-            isSaved={savedSchoolCodes.includes(schoolCode)}
-            onToggleSave={() => toggleSavedSchool(schoolCode)}
-            onBack={() => navigate('truong')}
-            onCalculateScore={handleCalculateRecord}
-            onCompareSchool={() => navigate('so-sanh')}
-            onOpenAIChat={handleOpenAIChat}
-          />
-        )}
-
-        {route === 'tinh-diem' && (
-          <ScoreCalculatorPage
-            initialRecordId={calcRecordId}
-            initialSchoolCode={calcSchoolCode}
-            onSelectSchool={(sc) => handleSelectSchool(sc)}
-          />
-        )}
-
-        {route === 'diem-chuan' && (
-          <CutoffsPage onSelectSchool={(sc) => handleSelectSchool(sc)} />
-        )}
-
-        {route === 'hoc-phi' && (
-          <TuitionPage onSelectSchool={(sc) => handleSelectSchool(sc)} />
-        )}
-
-        {route === 'ban-do' && (
-          <CampusMapPage onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)} />
-        )}
-
-        {route === 'so-sanh' && (
-          <CompareSchoolsPage
-            savedSchoolCodes={savedSchoolCodes}
-            onRemoveSavedSchool={removeSavedSchool}
-            onAddSavedSchool={addSavedSchool}
-            onSelectSchool={(sc) => handleSelectSchool(sc)}
-            onOpenCalculator={() => navigate('tinh-diem')}
-          />
-        )}
-
-        {route === 'lich-thi' && <AdmissionsSchedulePage />}
-
-        {route === 'thi-truong' && (
-          <LaborPathwaysPage onOpenAIConsult={handleOpenAIChat} />
-        )}
-
-        {route === 'nguon-du-lieu' && (
-          <LegalSourcesPage onOpenModal={() => setIsDataModalOpen(true)} />
-        )}
-      </main>
-
-      <PortalFooter
-        onNavigate={navigate}
-        onOpenAIChat={handleOpenAIChat}
-        onOpenDataModal={() => setIsDataModalOpen(true)}
-      />
+        <PortalFooter
+          onNavigate={navigate}
+          onOpenAIChat={handleOpenAIChat}
+          onOpenDataModal={() => setIsDataModalOpen(true)}
+        />
+      </div>
 
       <QuickSearchModal
         isOpen={isSearchOpen}

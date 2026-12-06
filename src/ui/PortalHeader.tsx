@@ -115,7 +115,6 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
       label: 'Lịch thi & Hồ sơ',
       shortLabel: 'Lịch thi',
     },
-    { key: 'labor', route: 'thi-truong', match: ['thi-truong'], label: 'Phân luồng' },
   ];
 
   const handleNavClick = (route: ViewRoute, param?: string) => {

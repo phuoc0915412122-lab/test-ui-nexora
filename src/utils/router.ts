@@ -5,6 +5,7 @@
 
 export type ViewRoute =
   | 'home'
+  | 'co-van'
   | 'to-hop'
   | 'to-hop-detail'
   | 'nganh'
@@ -22,6 +23,7 @@ export type ViewRoute =
 
 export const VALID_SPA_ROUTES: readonly ViewRoute[] = [
   'home',
+  'co-van',
   'to-hop',
   'to-hop-detail',
   'nganh',

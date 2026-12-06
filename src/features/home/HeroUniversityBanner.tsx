@@ -1,68 +1,82 @@
-import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { FEATURED_CAMPUSES, type FeaturedCampus } from '../../data/featuredCampuses';
 
-interface CampusHeroSlide {
-  code: string;
-  label: string;
-  location: string;
-  url: string;
-}
+/** Rotation order: top-tier Hà Nội schools interleaved with the Cần Thơ campuses. */
+const HERO_SLIDE_ORDER = ['BKA', 'TCT', 'KHA', 'DNC', 'NTH', 'YCT'];
 
-const VERIFIED_HERO_CAMPUS_SLIDES: readonly CampusHeroSlide[] = [
-  {
-    code: 'DHI',
-    label: 'Đại học Huế',
-    location: 'TP. Huế',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hu%E1%BA%BF_University_%28cropped%29.jpg/1280px-Hu%E1%BA%BF_University_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  },
-  {
-    code: 'NHH',
-    label: 'Học viện Ngân hàng',
-    location: 'TP. Hà Nội',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/To%C3%A0n_c%E1%BA%A3nh_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.jpg/1280px-To%C3%A0n_c%E1%BA%A3nh_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  },
-  {
-    code: 'KSA',
-    label: 'ĐH Kinh tế TP.HCM — UEH Smart Library',
-    location: 'TP. Hồ Chí Minh',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/UEH_University_Smart_Library.jpg/1280px-UEH_University_Smart_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  },
-  {
-    code: 'BKA',
-    label: 'ĐH Bách khoa Hà Nội — Giảng đường D5',
-    location: 'TP. Hà Nội',
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/D5_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_b%C3%A1ch_khoa_H%C3%A0_N%E1%BB%99i.jpg/1280px-D5_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_b%C3%A1ch_khoa_H%C3%A0_N%E1%BB%99i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  },
-];
+const HERO_SLIDES: FeaturedCampus[] = HERO_SLIDE_ORDER.map((code) =>
+  FEATURED_CAMPUSES.find((campus) => campus.code === code)
+).filter((campus): campus is FeaturedCampus => Boolean(campus));
+
+const SLIDE_INTERVAL_MS = 6500;
 
 interface HeroUniversityBannerProps {
   onStartWizard?: () => void;
   onOpenSchools?: () => void;
+  onSelectSchool?: (schoolCode: string) => void;
 }
 
 export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
   onStartWizard,
   onOpenSchools,
+  onSelectSchool,
 }) => {
   const { accentColor } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [failedSlides, setFailedSlides] = useState<Record<number, boolean>>({});
+  const [failedCodes, setFailedCodes] = useState<Record<string, boolean>>({});
+  const [paused, setPaused] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const [pageHidden, setPageHidden] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  // Do not rotate (and pile up exiting slides) while the tab is in the background.
+  useEffect(() => {
+    const onVisibility = () => setPageHidden(document.hidden);
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  const totalSlides = HERO_SLIDES.length;
+  const currentSlide = HERO_SLIDES[activeIdx] || HERO_SLIDES[0];
+
+  const slideNumber = String(activeIdx + 1).padStart(2, '0');
+  const totalLabel = String(totalSlides).padStart(2, '0');
+  const isCanTho = currentSlide.city === 'Cần Thơ';
+  const showPhoto = Boolean(currentSlide.image) && !failedCodes[currentSlide.code];
+
+  const zoomOrigin = useMemo(
+    () => (activeIdx % 2 === 0 ? 'object-center' : 'object-[60%_45%]'),
+    [activeIdx]
+  );
 
   useEffect(() => {
-    if (prefersReducedMotion || VERIFIED_HERO_CAMPUS_SLIDES.length <= 1) return;
+    if (prefersReducedMotion || paused || pageHidden || totalSlides <= 1) return;
     const timer = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % VERIFIED_HERO_CAMPUS_SLIDES.length);
-    }, 6000);
+      setActiveIdx((prev) => (prev + 1) % totalSlides);
+      setCycle((prev) => prev + 1);
+    }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, paused, pageHidden, totalSlides, cycle]);
 
-  const currentSlide = VERIFIED_HERO_CAMPUS_SLIDES[activeIdx] || VERIFIED_HERO_CAMPUS_SLIDES[0];
-  const slideNumber = String(activeIdx + 1).padStart(2, '0');
-  const totalSlides = String(VERIFIED_HERO_CAMPUS_SLIDES.length).padStart(2, '0');
+  const goTo = (idx: number) => {
+    setActiveIdx(((idx % totalSlides) + totalSlides) % totalSlides);
+    setCycle((prev) => prev + 1);
+  };
+
+  const setHover = (next: boolean) => {
+    setPaused(next);
+    if (!next) setCycle((prev) => prev + 1);
+  };
+
+  const entrance = prefersReducedMotion
+    ? {}
+    : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } };
 
   return (
     <section
@@ -72,21 +86,70 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
         backgroundColor: 'var(--nx-topbar-bg, #003B7A)',
         borderBottomColor: accentColor,
       }}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onFocusCapture={() => setHover(true)}
+      onBlurCapture={() => setHover(false)}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        const start = touchStartX.current;
+        touchStartX.current = null;
+        if (start == null) return;
+        const delta = (event.changedTouches[0]?.clientX ?? start) - start;
+        if (Math.abs(delta) < 48) return;
+        goTo(activeIdx + (delta < 0 ? 1 : -1));
+      }}
     >
-      {/* Active Real Campus Photograph (eager-loaded with solid navy fallback on network failure) */}
-      <div className="relative w-full min-h-[270px] sm:min-h-[330px] lg:min-h-[360px] flex items-center">
-        {!failedSlides[activeIdx] && (
-          <img
-            src={currentSlide.url}
-            alt={`Khuôn viên ${currentSlide.label}`}
-            loading="eager"
-            decoding="async"
-            onError={() => setFailedSlides((prev) => ({ ...prev, [activeIdx]: true }))}
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-        )}
+      <div className="relative w-full min-h-[288px] sm:min-h-[336px] lg:min-h-[368px] flex items-center">
+        {/* Campus photographs: crossfade between slides, slow zoom while held */}
+        <div className="absolute inset-0 overflow-hidden">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={currentSlide.code}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: 'easeInOut' }}
+            >
+              {showPhoto ? (
+                <motion.img
+                  src={currentSlide.image as string}
+                  alt={`Khuôn viên ${currentSlide.name}`}
+                  loading="eager"
+                  decoding="async"
+                  onError={() =>
+                    setFailedCodes((prev) => ({ ...prev, [currentSlide.code]: true }))
+                  }
+                  className={`absolute inset-0 w-full h-full object-cover ${zoomOrigin}`}
+                  initial={{ scale: prefersReducedMotion ? 1 : 1.02 }}
+                  animate={{ scale: prefersReducedMotion ? 1 : 1.1 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : SLIDE_INTERVAL_MS / 1000 + 0.9,
+                    ease: 'linear',
+                  }}
+                />
+              ) : (
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center px-6"
+                  style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
+                >
+                  <span className="font-mono text-4xl sm:text-5xl font-extrabold tracking-[0.18em] text-white/90">
+                    {currentSlide.code}
+                  </span>
+                  <span className="text-sm font-bold text-white">{currentSlide.name}</span>
+                  <span className="text-[11px] text-white/65">
+                    Ảnh khuôn viên đang cập nhật — không dùng ảnh của trường khác
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-        {/* Directional Institutional Scrim (re-themes dynamically with --nx-hero-scrim-*) */}
+        {/* Directional Institutional Scrim */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -96,19 +159,31 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
           aria-hidden="true"
         />
 
-        {/* Left-Aligned Editorial Lockup aligned to 1280px max-w-7xl grid */}
+        {/* Left-Aligned Editorial Lockup */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/85">
+            <motion.div
+              {...entrance}
+              transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/85"
+            >
               Hệ thống dữ liệu đối soát tuyển sinh đại học {ACTIVE_SEASON_YEAR}
-            </div>
-            <h1 className="font-extrabold text-3xl sm:text-5xl tracking-[0.12em] text-white leading-none">
+            </motion.div>
+            <motion.h1
+              {...entrance}
+              transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="font-extrabold text-3xl sm:text-5xl tracking-[0.12em] text-white leading-none"
+            >
               NEXORA
-            </h1>
+            </motion.h1>
             <div className="h-[3px] w-24 bg-white" aria-hidden="true" />
-            <p className="text-sm sm:text-base font-medium text-white/95 leading-relaxed max-w-xl">
+            <motion.p
+              {...entrance}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm sm:text-base font-medium text-white/95 leading-relaxed max-w-xl"
+            >
               Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam — 300 trường ĐH, 350 tổ hợp GDPT 2018 và 36 công thức chuẩn Bộ GD&amp;ĐT.
-            </p>
+            </motion.p>
 
             <div className="pt-1 flex flex-wrap items-center gap-2.5">
               {onStartWizard && (
@@ -134,36 +209,101 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
             </div>
           </div>
 
-          {/* Minimal Slide Indicator & Manual Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/20 text-[11px] text-white/90">
-            <div className="font-mono font-semibold tabular-nums">
-              {slideNumber}/{totalSlides} · {currentSlide.label} ({currentSlide.location})
+          {/* Slide progress + campus switcher */}
+          <div className="space-y-2 pt-1">
+            <div className="h-[2px] w-full bg-white/20 overflow-hidden" aria-hidden="true">
+              <div
+                key={`${currentSlide.code}-${cycle}`}
+                className={`nx-hero-progress h-full bg-white ${paused ? 'nx-hero-progress-paused' : ''}`}
+              />
             </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIdx(
-                    (prev) =>
-                      (prev - 1 + VERIFIED_HERO_CAMPUS_SLIDES.length) %
-                      VERIFIED_HERO_CAMPUS_SLIDES.length
-                  )
-                }
-                aria-label="Ảnh khuôn viên trước"
-                className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 text-white cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIdx((prev) => (prev + 1) % VERIFIED_HERO_CAMPUS_SLIDES.length)
-                }
-                aria-label="Ảnh khuôn viên tiếp theo"
-                className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 text-white cursor-pointer"
-              >
-                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/90">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+                <span className="nx-live-dot w-1.5 h-1.5 rounded-full bg-white shrink-0" aria-hidden="true" />
+                <span className="font-mono font-semibold tabular-nums shrink-0">
+                  {slideNumber}/{totalLabel}
+                </span>
+
+                <motion.button
+                  key={currentSlide.code}
+                  type="button"
+                  onClick={() => onSelectSchool?.(currentSlide.code)}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.35, ease: 'easeOut' }}
+                  className="group inline-flex items-center gap-1.5 min-w-0 font-semibold hover:text-white cursor-pointer"
+                  title={`Mở hồ sơ ${currentSlide.name}`}
+                >
+                  <span className="truncate">{currentSlide.shortName}</span>
+                  <span className="hidden sm:inline text-white/70 shrink-0">
+                    · {currentSlide.city}
+                  </span>
+                  <ArrowRight
+                    className="w-3 h-3 shrink-0 opacity-70 group-hover:translate-x-0.5 transition-transform"
+                    aria-hidden="true"
+                  />
+                </motion.button>
+
+                {isCanTho && (
+                  <span
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-extrabold uppercase tracking-wide text-white shrink-0"
+                    style={{ backgroundColor: accentColor }}
+                  >
+                    <MapPin className="w-3 h-3" aria-hidden="true" />
+                    Cần Thơ
+                  </span>
+                )}
+
+                {currentSlide.image && (
+                  <span className="hidden md:inline text-[10px] text-white/60 truncate">
+                    Ảnh: {currentSlide.imageCredit}
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1" role="tablist" aria-label="Chọn ảnh khuôn viên">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const active = idx === activeIdx;
+                    return (
+                      <button
+                        key={slide.code}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Xem ảnh ${slide.shortName}`}
+                        title={`${slide.shortName} · ${slide.city}`}
+                        onClick={() => goTo(idx)}
+                        className={`px-1.5 py-0.5 rounded-[2px] font-mono text-[10px] font-bold border cursor-pointer transition-all duration-300 ${
+                          active
+                            ? 'bg-white text-brand-navy border-white'
+                            : 'bg-black/25 text-white/70 border-white/35 hover:text-white hover:bg-white/20'
+                        }`}
+                      >
+                        {slide.code}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => goTo(activeIdx - 1)}
+                  aria-label="Ảnh khuôn viên trước"
+                  className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 active:scale-95 text-white cursor-pointer transition-transform"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goTo(activeIdx + 1)}
+                  aria-label="Ảnh khuôn viên tiếp theo"
+                  className="p-1.5 rounded-[2px] border border-white/35 bg-black/25 hover:bg-white/20 active:scale-95 text-white cursor-pointer transition-transform"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
