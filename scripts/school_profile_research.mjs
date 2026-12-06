@@ -1,11 +1,20 @@
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
-import { getGroqKeyEntries, markPreferredGroqKeyAlias, shouldRotateGroqKey } from './groq_key_pool.mjs';
+import {
+  DEFAULT_GROQ_MODEL as GROQ_DEFAULT_MODEL,
+  buildGroqChatPayload,
+  getGroqKeyEntries,
+  getGroqModelCandidates,
+  isGroqModelUnavailable,
+  markPreferredGroqKeyAlias,
+  markPreferredGroqModel,
+  shouldRotateGroqKey
+} from './groq_key_pool.mjs';
 
 const SEARCH_ENDPOINT = 'https://api.deepseek.com/v1/tools/search';
 const CHAT_ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const DEFAULT_MODEL = 'deepseek-chat';
 const GROQ_CHAT_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
+const DEFAULT_GROQ_MODEL = GROQ_DEFAULT_MODEL;
 const GOVERNMENT_ROOTS = new Set(['moet.gov.vn', 'chinhphu.vn']);
 
 const researchCache = new Map();
@@ -78,15 +87,34 @@ async function requestGroqJsonWithRotation(fetchImpl, env, body, timeoutMs) {
     err.provider = 'Groq';
     throw err;
   }
+  const modelCandidates = getGroqModelCandidates(body?.model || '');
+  let modelIndex = 0;
   let lastErr = null;
   for (let i = 0; i < entries.length; i += 1) {
     const entry = entries[i];
+    const activeModel = modelCandidates[modelIndex] || modelCandidates[modelCandidates.length - 1];
+    const reqBody = buildGroqChatPayload({
+      model: activeModel,
+      messages: body.messages,
+      temperature: body.temperature ?? 0.1,
+      maxTokens: body.max_tokens || 4000,
+      responseFormat: body.response_format || { type: 'json_object' }
+    });
     try {
-      const payload = await requestJson(fetchImpl, GROQ_CHAT_ENDPOINT, entry.key, body, timeoutMs);
+      const payload = await requestJson(fetchImpl, GROQ_CHAT_ENDPOINT, entry.key, reqBody, timeoutMs);
       markPreferredGroqKeyAlias(entry.alias);
+      markPreferredGroqModel(activeModel);
+      if (payload && typeof payload === 'object') {
+        Object.defineProperty(payload, '__usedModel', { value: activeModel, enumerable: false });
+      }
       return payload;
     } catch (err) {
       lastErr = err;
+      if (modelIndex < modelCandidates.length - 1 && isGroqModelUnavailable(err, `${err?.upstreamCode || ''} ${err?.upstreamMessage || ''}`)) {
+        modelIndex += 1;
+        i -= 1;
+        continue;
+      }
       if (i < entries.length - 1 && shouldRotateGroqKey(err)) {
         continue;
       }
@@ -98,7 +126,7 @@ async function requestGroqJsonWithRotation(fetchImpl, env, body, timeoutMs) {
 
 function isDeepSeekCreditsOrSearchUnavailable(error) {
   const status = Number(error?.status) || 0;
-  return status === 402 || status === 404 || status >= 500 || error?.name === 'AbortError' || /insufficient|balance|credit|quota/i.test(String(error?.message || ''));
+  return status === 400 || status === 402 || status === 404 || status >= 500 || error?.name === 'AbortError' || /insufficient|balance|credit|quota/i.test(String(error?.message || ''));
 }
 
 function stripHtmlToText(html) {
@@ -251,6 +279,8 @@ async function requestJson(fetchImpl, url, apiKey, body, timeoutMs) {
       const error = new Error(`${providerLabel} request failed with HTTP ${response.status}`);
       error.status = response.status;
       error.provider = providerLabel;
+      error.upstreamCode = payload?.error?.code || payload?.error?.type || '';
+      error.upstreamMessage = payload?.error?.message || '';
       error.retryAfter = response.headers?.get?.('retry-after') || '';
       throw error;
     }
@@ -652,7 +682,6 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
     }
 
     if (forceGroq) {
-      usedModel = groqModel;
       providerName = 'Groq';
       completion = await requestGroqJsonWithRotation(fetchImpl, env, {
         model: groqModel,
@@ -664,6 +693,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
         temperature: 0.1,
         max_tokens: 4000
       }, 25_000);
+      usedModel = completion?.__usedModel || groqModel;
     }
 
     const content = completion?.choices?.[0]?.message?.content;

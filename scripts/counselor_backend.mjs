@@ -8,7 +8,16 @@
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import { handleDeepSeekAnalysis, resolveAnalysisProvider } from './deepseek_analysis.mjs';
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
-import { getGroqKeyEntries, markPreferredGroqKeyAlias, shouldRotateGroqKey } from './groq_key_pool.mjs';
+import {
+  DEFAULT_GROQ_MODEL,
+  buildGroqChatPayload,
+  getGroqKeyEntries,
+  getGroqModelCandidates,
+  isGroqModelUnavailable,
+  markPreferredGroqKeyAlias,
+  markPreferredGroqModel,
+  shouldRotateGroqKey
+} from './groq_key_pool.mjs';
 import { evaluateMoetEligibility, parseSubjectScoresFromText } from '../src/utils/moetEligibility.js';
 
 const rateLimitMap = new Map();
@@ -351,19 +360,23 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 25000);
 
+      const requestBody = providerName === 'groq'
+        ? buildGroqChatPayload({ model, messages, temperature, maxTokens })
+        : {
+            model,
+            messages,
+            temperature,
+            max_tokens: maxTokens,
+            response_format: { type: 'json_object' }
+          };
+
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`
         },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature,
-          max_tokens: maxTokens,
-          response_format: { type: 'json_object' }
-        }),
+        body: JSON.stringify(requestBody),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
@@ -409,6 +422,8 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
 
       return {
         ok: false,
+        upstreamCode: errJson?.error?.code || errJson?.error?.type || '',
+        upstreamMessage: errJson?.error?.message || '',
         result: {
           status: status >= 400 && status < 600 ? status : 500,
           data: {
@@ -542,9 +557,12 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   for (const candidate of configuredProviders) {
     let attempt;
     if (candidate === 'groq') {
-      const groqModel = env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile';
+      const explicitGroqModel = env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || '';
+      const groqModels = getGroqModelCandidates(explicitGroqModel);
+      let modelIndex = 0;
       for (let i = 0; i < groqEntries.length; i += 1) {
         const entry = groqEntries[i];
+        const groqModel = groqModels[modelIndex] || groqModels[groqModels.length - 1];
         attempt = await tryOpenAICompatibleChat({
           providerName: 'groq',
           endpoint: 'https://api.groq.com/openai/v1/chat/completions',
@@ -556,11 +574,20 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
         });
         if (attempt.ok) {
           markPreferredGroqKeyAlias(entry.alias);
+          markPreferredGroqModel(groqModel);
           return attempt.result;
         }
         lastFailureResult = attempt.result;
         const failureStatus = attempt.result?.status;
         const failureCode = attempt.result?.data?.code;
+        if (
+          modelIndex < groqModels.length - 1 &&
+          isGroqModelUnavailable(failureStatus, `${attempt.upstreamCode || ''} ${attempt.upstreamMessage || ''}`)
+        ) {
+          modelIndex += 1;
+          i -= 1;
+          continue;
+        }
         if (!(shouldRotateGroqKey(failureStatus) || failureCode === 'TIMEOUT' || failureCode === 'NETWORK_ERROR')) {
           break;
         }
@@ -610,7 +637,7 @@ export function handleCounselorStatusRequest(env = process.env) {
   else if (hasDeepSeek) provider = 'deepseek';
 
   const model = provider === 'groq'
-    ? (env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile')
+    ? (env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || DEFAULT_GROQ_MODEL)
     : provider === 'gemini'
       ? 'gemini-2.5-flash-lite'
       : provider === 'deepseek'

@@ -967,13 +967,14 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
           Authorization: `Bearer ${groqKey}`
         },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'openai/gpt-oss-120b',
           messages: [
             { role: 'system', content: systemInstruction },
             { role: 'user', content: userPrompt }
           ],
           temperature: 0.6,
-          max_tokens: 2000,
+          max_completion_tokens: 4096,
+          reasoning_effort: 'low',
           response_format: { type: 'json_object' }
         }),
         signal: controller.signal
@@ -992,7 +993,7 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
             status: 200,
             data: {
               success: true,
-              modelUsed: 'llama-3.3-70b-versatile',
+              modelUsed: 'openai/gpt-oss-120b',
               provider: 'groq',
               analysis: parsed as AIDossierAnalysisResult
             }

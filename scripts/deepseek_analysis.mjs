@@ -3,9 +3,14 @@ import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import official2026ProgramEvidence from '../src/data/official2026ProgramEvidence.json' with { type: 'json' };
 import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
 import {
+  DEFAULT_GROQ_MODEL,
   GROQ_ENV_KEY_NAMES,
+  buildGroqChatPayload,
   getGroqKeyEntries,
+  getGroqModelCandidates,
+  isGroqModelUnavailable,
   markPreferredGroqKeyAlias,
+  markPreferredGroqModel,
   shouldRotateGroqKey
 } from './groq_key_pool.mjs';
 
@@ -23,7 +28,7 @@ const ANALYSIS_PROVIDERS = {
   groq: {
     label: 'GROQ',
     endpoint: 'https://api.groq.com/openai/v1/chat/completions',
-    defaultModel: 'llama-3.3-70b-versatile',
+    defaultModel: DEFAULT_GROQ_MODEL,
     keyEnv: [...GROQ_ENV_KEY_NAMES],
     modelEnv: 'GROQ_ADMISSIONS_MODEL'
   },
@@ -414,10 +419,14 @@ async function askProvider({ provider = 'deepseek', type, profile, year, env, ti
         return apiKey ? [{ alias: P, key: apiKey }] : [];
       })();
   if (!keyEntries.length) throw Object.assign(new Error(`${P}_NOT_CONFIGURED`), { status: 503, provider: P });
-  const model = text(env[conf.modelEnv], 100) || conf.defaultModel;
+  const explicitModel = text(env[conf.modelEnv], 100);
+  const modelCandidates = provider === 'groq'
+    ? getGroqModelCandidates(explicitModel)
+    : [explicitModel || conf.defaultModel];
   const deadline = Date.now() + Math.max(1, timeoutMs);
   const maxAttempts = 2;
   let lastError = null;
+  let modelIndex = 0;
 
   for (let keyIndex = 0; keyIndex < keyEntries.length; keyIndex += 1) {
     const entry = keyEntries[keyIndex];
@@ -425,6 +434,7 @@ async function askProvider({ provider = 'deepseek', type, profile, year, env, ti
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       const remainingMs = deadline - Date.now();
       if (remainingMs <= 100) break;
+      const activeModel = modelCandidates[modelIndex] || modelCandidates[modelCandidates.length - 1];
       const attemptsLeft = maxAttempts - attempt + 1;
       const attemptTimeoutMs = keyEntries.length === 1
         ? Math.max(100, Math.floor(remainingMs / attemptsLeft))
@@ -433,22 +443,27 @@ async function askProvider({ provider = 'deepseek', type, profile, year, env, ti
         ? '\nLƯU Ý: Đây là lần thử lại. Hoàn thành phân tích ngắn gọn và chỉ trả một object JSON hợp lệ theo các trường đã nêu; không trả lời rỗng.'
         : '';
       const protocol = attempt === 1 ? 'chat_json_mode' : 'chat_json_mode_retry';
+      const messages = [
+        { role: 'system', content: 'Bạn là chuyên gia tư vấn hướng nghiệp tại Việt Nam. Phân tích hồ sơ và chỉ trả về một object JSON hợp lệ theo đúng các trường trong yêu cầu; không bịa dữ kiện tuyển sinh.' },
+        { role: 'user', content: `${deepSeekPrompt(type, profile, year)}${retryInstruction}` }
+      ];
+      const maxTokens = type === 'schools' ? 2800 : 3800;
+      const reqBody = provider === 'groq'
+        ? buildGroqChatPayload({ model: activeModel, messages, temperature: 0.25, maxTokens })
+        : {
+            model: activeModel,
+            temperature: 0.25,
+            max_tokens: maxTokens,
+            messages,
+            response_format: { type: 'json_object' }
+          };
 
       try {
         const result = await requestJson(conf.endpoint, {
           apiKey: entry.key,
           timeoutMs: attemptTimeoutMs,
           provider: P,
-          body: {
-            model,
-            temperature: 0.25,
-            max_tokens: type === 'schools' ? 2800 : 3800,
-            messages: [
-              { role: 'system', content: 'Bạn là chuyên gia tư vấn hướng nghiệp tại Việt Nam. Phân tích hồ sơ và chỉ trả về một object JSON hợp lệ theo đúng các trường trong yêu cầu; không bịa dữ kiện tuyển sinh.' },
-              { role: 'user', content: `${deepSeekPrompt(type, profile, year)}${retryInstruction}` }
-            ],
-            response_format: { type: 'json_object' }
-          }
+          body: reqBody
         });
         if (result?.status === 'failed') {
           const rawCode = text(result?.error?.code, 80).toUpperCase();
@@ -495,11 +510,30 @@ async function askProvider({ provider = 'deepseek', type, profile, year, env, ti
         }
         if (provider === 'groq') {
           markPreferredGroqKeyAlias(entry.alias);
+          markPreferredGroqModel(activeModel);
         }
-        return { parsed, model, keyAlias: entry.alias };
+        return { parsed, model: activeModel, keyAlias: entry.alias };
       } catch (error) {
         if (error && typeof error === 'object' && !error.protocol) error.protocol = protocol;
         lastError = error;
+
+        if (provider === 'groq' && modelIndex < modelCandidates.length - 1 && deadline - Date.now() > 100 && isGroqModelUnavailable(error)) {
+          const nextModel = modelCandidates[modelIndex + 1];
+          console.info(JSON.stringify({
+            event: 'admissions_lookup',
+            timestamp: new Date().toISOString(),
+            type,
+            status: 'groq_model_fallback',
+            provider: P,
+            fromModel: activeModel,
+            toModel: nextModel,
+            reasonStatus: Number(error?.status) || 404,
+            code: error?.upstreamCode || error?.message || 'MODEL_UNAVAILABLE'
+          }));
+          modelIndex += 1;
+          attempt = 0;
+          continue;
+        }
 
         if (provider === 'groq' && keyIndex < keyEntries.length - 1 && deadline - Date.now() > 100 && shouldRotateGroqKey(error)) {
           console.info(JSON.stringify({

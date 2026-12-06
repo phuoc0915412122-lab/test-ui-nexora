@@ -324,12 +324,13 @@ try {
     APIDSK: 'sk-ds'
   });
   check(
-    'handleCounselorStatusRequest nhận diện đủ 3 key APIgroq1..3 (groqKeyCount=3)',
+    'handleCounselorStatusRequest nhận diện đủ 3 key APIgroq1..3 (groqKeyCount=3, model=openai/gpt-oss-120b)',
     statusPool3.status === 200 &&
       statusPool3.data.hasGroqKey === true &&
       statusPool3.data.groqKeyCount === 3 &&
       statusPool3.data.analysisProvider === 'groq' &&
-      statusPool3.data.provider === 'groq',
+      statusPool3.data.provider === 'groq' &&
+      statusPool3.data.model === 'openai/gpt-oss-120b',
     JSON.stringify(statusPool3.data)
   );
 
@@ -459,6 +460,50 @@ try {
       exhaustedCalls.filter((c) => c.u.includes('api.groq.com')).length === 3 &&
       exhaustedCalls.some((c) => c.u.includes('api.deepseek.com')),
     `status=${exhaustedRes.status} provider=${exhaustedRes.data.provider} calls=${exhaustedCalls.length}`
+  );
+
+  // 14. Groq MODEL_NOT_FOUND fallback (llama-3.3-70b-versatile 404 -> openai/gpt-oss-120b 200 with max_completion_tokens & reasoning_effort=low)
+  clearDeepSeekAnalysisCache();
+  resetGroqKeyPoolState();
+  const modelCalls = [];
+  globalThis.fetch = async (_url, options) => {
+    const reqBody = JSON.parse(options?.body || '{}');
+    modelCalls.push(reqBody);
+    if (reqBody.model === 'llama-3.3-70b-versatile') {
+      return new Response(JSON.stringify({ error: { code: 'model_not_found', message: 'Model does not exist' } }), {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            headline: 'Gợi ý từ openai/gpt-oss-120b',
+            directAnswer: 'Hợp công nghệ thông tin.',
+            strengthsEvaluation: 'Toán tốt.',
+            risksAndBottlenecks: 'Cần thêm tiếng Anh.',
+            recommendations: [{ majorIndex: 0, name: 'Công nghệ thông tin', category: 'CNTT', whyFit: 'Hợp logic', evidence: 'Toán 8.5', nextStep: 'Xem đề án' }]
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const modelFallbackRes = await handleDossierAnalysisRequest({
+    body: { ...sampleBody, aiProvider: 'groq', careerInterests: 'model-fallback-test' },
+    headers: { 'x-forwarded-for': 'test-model-fallback' },
+    env: { APIgroq1: 'gsk_ok', GROQ_ADMISSIONS_MODEL: 'llama-3.3-70b-versatile' }
+  });
+  const secondReq = modelCalls[1] || {};
+  check(
+    'Groq model_not_found tự fallback sang openai/gpt-oss-120b với max_completion_tokens >= 6144 và reasoning_effort=low',
+    modelFallbackRes.status === 200 &&
+      modelFallbackRes.data.modelUsed === 'openai/gpt-oss-120b' &&
+      modelCalls[0]?.model === 'llama-3.3-70b-versatile' &&
+      secondReq.model === 'openai/gpt-oss-120b' &&
+      Number(secondReq.max_completion_tokens) >= 6144 &&
+      secondReq.reasoning_effort === 'low',
+    JSON.stringify({ status: modelFallbackRes.status, modelUsed: modelFallbackRes.data.modelUsed, secondReq: { model: secondReq.model, max_completion_tokens: secondReq.max_completion_tokens, reasoning_effort: secondReq.reasoning_effort } })
   );
   resetGroqKeyPoolState();
 } finally {

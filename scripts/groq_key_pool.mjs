@@ -1,7 +1,7 @@
 /**
  * Shared Groq API key pool with deduplication, preferred-alias memory,
- * and automatic failover across GROQ_API_KEY and Vercel multi-key aliases
- * (APIgroq1, APIgroq2, APIgroq3, etc.).
+ * model fallback, and automatic failover across GROQ_API_KEY and Vercel multi-key
+ * aliases (APIgroq1, APIgroq2, APIgroq3, etc.).
  *
  * Security rule: NEVER log or expose raw key values; only use alias names.
  */
@@ -19,9 +19,13 @@ export const GROQ_ENV_KEY_NAMES = Object.freeze([
   'APIGROQ3'
 ]);
 
+export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
+export const GROQ_MODEL_FALLBACKS = Object.freeze(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+
 const ROTATABLE_STATUS_CODES = new Set([401, 402, 403, 408, 429, 500, 502, 503, 504]);
 
 let preferredGroqAlias = '';
+let preferredGroqModel = '';
 
 function cleanKeyValue(raw) {
   if (typeof raw !== 'string') return '';
@@ -70,8 +74,70 @@ export function markPreferredGroqKeyAlias(alias) {
   preferredGroqAlias = typeof alias === 'string' ? alias : '';
 }
 
+export function markPreferredGroqModel(model) {
+  if (typeof model === 'string' && model.trim()) {
+    preferredGroqModel = model.trim();
+  }
+}
+
+export function getGroqModelCandidates(explicitModel = '') {
+  const candidates = [];
+  const seen = new Set();
+  for (const model of [explicitModel, preferredGroqModel, ...GROQ_MODEL_FALLBACKS]) {
+    const cleaned = typeof model === 'string' ? model.trim() : '';
+    if (!cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    candidates.push(cleaned);
+  }
+  return candidates;
+}
+
+export function isGroqModelUnavailable(errorOrStatus, codeOrMessage = '') {
+  const status = typeof errorOrStatus === 'number'
+    ? errorOrStatus
+    : Number(errorOrStatus?.status);
+  if (status === 404) return true;
+  if (status !== 400) return false;
+  const combined = [
+    codeOrMessage,
+    typeof errorOrStatus === 'object' && errorOrStatus ? errorOrStatus.upstreamCode : '',
+    typeof errorOrStatus === 'object' && errorOrStatus ? errorOrStatus.code : '',
+    typeof errorOrStatus === 'object' && errorOrStatus ? errorOrStatus.message : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
+  return /model_not_found|model_decommissioned|decommissioned|does not exist|not found/i.test(combined);
+}
+
+export function buildGroqChatPayload({
+  model,
+  messages,
+  temperature = 0.25,
+  maxTokens = 2800,
+  responseFormat = { type: 'json_object' }
+}) {
+  const base = {
+    model,
+    messages,
+    temperature,
+    ...(responseFormat ? { response_format: responseFormat } : {})
+  };
+  if (String(model || '').startsWith('openai/gpt-oss')) {
+    return {
+      ...base,
+      max_completion_tokens: Math.max(maxTokens >= 2800 ? 6144 : 4096, Number(maxTokens) || 4096),
+      reasoning_effort: 'low'
+    };
+  }
+  return {
+    ...base,
+    max_tokens: maxTokens
+  };
+}
+
 export function resetGroqKeyPoolState() {
   preferredGroqAlias = '';
+  preferredGroqModel = '';
 }
 
 /**
