@@ -1693,6 +1693,8 @@ export async function requestGeminiDossierDiagnosis(params: {
   success: boolean;
   diagnosis?: GeminiDiagnosisResponse;
   error?: string;
+  errorCode?: string;
+  errorProvider?: string;
   modelUsed?: string;
 }> {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
@@ -2238,6 +2240,7 @@ USER_REQUEST:
   }
 
   // 2. Try the serverless admissions endpoint (uses APIKDS / DEEPSEEK_API_KEY on Vercel)
+  let serverFailure: { code?: string; message?: string; provider?: string } | null = null;
   try {
     const proxyController = new AbortController();
     const proxyTimeout = setTimeout(() => proxyController.abort(), 28000);
@@ -2335,8 +2338,25 @@ USER_REQUEST:
           };
         }
       }
+    } else if (ctype.includes('application/json')) {
+      const errorBody = await res.json().catch(() => null);
+      serverFailure = {
+        code: typeof errorBody?.code === 'string' ? errorBody.code : undefined,
+        message: typeof errorBody?.error === 'string' ? errorBody.error : undefined,
+        provider: typeof errorBody?.provider === 'string' ? errorBody.provider : undefined
+      };
+    } else {
+      serverFailure = {
+        code: `HTTP_${res.status}`,
+        message: `Máy chủ phân tích trả về lỗi HTTP ${res.status}. Đề xuất bên dưới do bộ phân tích cục bộ tạo.`
+      };
     }
-  } catch {}
+  } catch {
+    serverFailure = serverFailure || {
+      code: 'AI_NETWORK_ERROR',
+      message: 'Không kết nối được máy chủ phân tích. Đề xuất bên dưới do bộ phân tích cục bộ tạo.'
+    };
+  }
 
   // 3. Multi-Factor Balanced Deterministic Engine (40% Sở thích & Thế mạnh - Điểm yếu | 35% Điểm thi & Năng khiếu | 25% Holland RIASEC)
   const normVi = (v: string) => v
@@ -2628,6 +2648,13 @@ USER_REQUEST:
   return {
     success: true,
     modelUsed: 'Động cơ Cân bằng Đa chiều 40/35/25 (Quy chuẩn Bộ GD&ĐT)',
+    ...(serverFailure
+      ? {
+          error: serverFailure.message || 'Máy chủ phân tích chưa sẵn sàng.',
+          errorCode: serverFailure.code,
+          errorProvider: serverFailure.provider
+        }
+      : {}),
     diagnosis: {
       stage: 'profile_analysis',
       user_profile_summary: fallbackSummary,

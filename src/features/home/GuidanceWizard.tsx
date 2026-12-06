@@ -41,6 +41,7 @@ import {
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import {
+  checkServerAIStatus,
   getDiagnosisProvider,
   getStoredDeepSeekKey,
   requestDeepSeekFullPanoramaReport,
@@ -327,6 +328,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const [diagnosisSummary, setDiagnosisSummary] = useState<string>('');
   const [diagnosisSource, setDiagnosisSource] = useState<'ai' | 'local' | null>(null);
   const [diagnosisModelLabel, setDiagnosisModelLabel] = useState<string>('');
+  const [diagnosisError, setDiagnosisError] = useState<{
+    code: string;
+    message: string;
+    provider?: string;
+  } | null>(null);
+  const [setupBlocked, setSetupBlocked] = useState(false);
+  const [isRecheckingSetup, setIsRecheckingSetup] = useState(false);
+  const [setupRecheckNote, setSetupRecheckNote] = useState('');
   const [recommendedMajors, setRecommendedMajors] = useState<
     Array<{ key: string; name: string; codeTT09: string; reason: string; combos: string[]; matchScore: number }>
   >([]);
@@ -334,6 +343,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const changeDiagnosisProvider = (provider: DiagnosisProvider) => {
     setDiagnosisProvider(provider);
     setDiagnosisProviderState(provider);
+    setDiagnosisError(null);
+    setSetupBlocked(false);
+    setSetupRecheckNote('');
   };
 
   const [isLoadingSchools, setIsLoadingSchools] = useState(false);
@@ -538,11 +550,69 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setDossierCode(`NX-${String(yyyy).slice(-2)}${mm}-${initials}-${suffix}`);
   };
 
+  const providerLabelFor = (provider?: string) => {
+    const p = String(provider || '').toUpperCase();
+    if (p === 'GROQ') return 'Groq';
+    if (p === 'DEEPSEEK') return 'DeepSeek';
+    if (p === 'GEMINI') return 'Gemini';
+    return '';
+  };
+
+  const buildDiagnosisErrorNotice = (code: string, provider?: string) => {
+    const providerLabel = providerLabelFor(provider);
+    const providerSuffix = providerLabel ? ` (nhà cung cấp ${providerLabel})` : '';
+    if (code === 'AI_NOT_CONFIGURED') {
+      return `Chưa cấu hình API chẩn đoán${providerSuffix}: máy chủ chưa có khóa API hợp lệ. Các gợi ý bên dưới do bộ phân tích cục bộ tạo. Cần thêm khóa API rồi kiểm tra lại cấu hình trước khi chạy lại.`;
+    }
+    if (code === 'AI_CREDITS_REQUIRED') {
+      return `API chẩn đoán đã hết credit${providerSuffix}: nhà cung cấp từ chối vì không đủ số dư. Các gợi ý bên dưới do bộ phân tích cục bộ tạo. Cần nạp credit hoặc dùng khóa còn hạn mức rồi kiểm tra lại cấu hình.`;
+    }
+    return '';
+  };
+
+  const handleRecheckSetup = async () => {
+    setIsRecheckingSetup(true);
+    setSetupRecheckNote('');
+    try {
+      const status = await checkServerAIStatus();
+      const leftoverCreditCase = diagnosisError?.code === 'AI_CREDITS_REQUIRED';
+      const ready =
+        diagnosisProvider === 'groq'
+          ? Boolean(status.hasGroqKey)
+          : diagnosisProvider === 'deepseek'
+            ? Boolean(status.hasDeepSeekKey)
+            : Boolean(status.hasGroqKey || status.hasDeepSeekKey);
+      if (ready) {
+        setSetupBlocked(false);
+        setDiagnosisError(null);
+        setSetupRecheckNote(
+          leftoverCreditCase
+            ? `Máy chủ đã có khóa API (${status.analysisProvider || 'đã cấu hình'}). Số dư credit không kiểm tra được từ trình duyệt — chỉ chạy lại sau khi quản trị viên xác nhận đã nạp.`
+            : `Máy chủ đã có khóa API (${status.analysisProvider || 'đã cấu hình'}). Có thể chạy lại chẩn đoán.`
+        );
+      } else {
+        const expectedKey =
+          diagnosisProvider === 'groq'
+            ? 'GROQ_API_KEY'
+            : diagnosisProvider === 'deepseek'
+              ? 'DEEPSEEK_API_KEY'
+              : 'GROQ_API_KEY hoặc DEEPSEEK_API_KEY';
+        setSetupRecheckNote(
+          `Máy chủ vẫn chưa có khóa API (${expectedKey}). Cần thêm biến môi trường trên máy chủ rồi kiểm tra lại.`
+        );
+      }
+    } finally {
+      setIsRecheckingSetup(false);
+    }
+  };
+
   // Step 1: Run Diagnosis
   const handleRunDiagnosis = async () => {
     setIsDiagnosing(true);
     setDiagnosisSource(null);
     setDiagnosisModelLabel('');
+    setDiagnosisError(null);
+    setSetupRecheckNote('');
     try {
       const effectiveProfile =
         riasecProfile ||
@@ -606,6 +676,20 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
       const isDeterministicFallback =
         !aiRes.modelUsed || /Động cơ Cân bằng Đa chiều|deterministic|local/i.test(aiRes.modelUsed);
+
+      const aiErrorCode = String(aiRes.errorCode || '');
+      const isSetupBlock = aiErrorCode === 'AI_NOT_CONFIGURED' || aiErrorCode === 'AI_CREDITS_REQUIRED';
+      setSetupBlocked(isSetupBlock);
+      if (aiErrorCode || aiRes.error) {
+        setDiagnosisError({
+          code: aiErrorCode || 'AI_FALLBACK',
+          message:
+            buildDiagnosisErrorNotice(aiErrorCode, aiRes.errorProvider) ||
+            aiRes.error ||
+            'Máy chủ phân tích chưa phản hồi. Các gợi ý bên dưới do bộ phân tích cục bộ tạo.',
+          provider: aiRes.errorProvider,
+        });
+      }
 
       if (aiRes.success && Array.isArray(aiRes.diagnosis?.recommendations) && aiRes.diagnosis.recommendations.length > 0) {
         const mergedRecs = aiRes.diagnosis.recommendations.slice(0, 9).map((rec, idx) => {
@@ -1677,8 +1761,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             <button
               type="button"
               onClick={handleRunDiagnosis}
-              disabled={isDiagnosing}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold text-xs cursor-pointer disabled:opacity-60"
+              disabled={isDiagnosing || setupBlocked}
+              title={
+                setupBlocked
+                  ? 'Đang tạm khóa: cần cấu hình API hoặc nạp credit rồi kiểm tra lại cấu hình.'
+                  : undefined
+              }
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold text-xs cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isDiagnosing ? (
                 <>
@@ -1711,6 +1800,41 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               </button>
             )}
           </div>
+
+          {diagnosisError && (
+            <div
+              role="alert"
+              className="p-3.5 rounded-[2px] border border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B] space-y-2 text-xs"
+            >
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="font-semibold leading-relaxed">{diagnosisError.message}</div>
+              </div>
+              {setupBlocked && (
+                <div className="flex flex-wrap items-center gap-2 pl-6">
+                  <button
+                    type="button"
+                    onClick={handleRecheckSetup}
+                    disabled={isRecheckingSetup}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#FCA5A5] bg-white text-[#991B1B] font-bold text-[11px] cursor-pointer disabled:opacity-60"
+                  >
+                    {isRecheckingSetup ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                    ) : (
+                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                    <span>Kiểm tra lại cấu hình</span>
+                  </button>
+                  <span className="text-[11px] font-semibold">
+                    Nút chạy lại đang tạm khóa cho tới khi cấu hình xong.
+                  </span>
+                </div>
+              )}
+              {setupRecheckNote && (
+                <p className="pl-6 text-[11px] font-semibold">{setupRecheckNote}</p>
+              )}
+            </div>
+          )}
 
           {diagnosisSummary && (
             <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint space-y-3 text-xs">

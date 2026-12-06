@@ -616,11 +616,11 @@ function failure(error, type, elapsedMs) {
             : status === 401 || status === 403 ? 'AI_AUTH_ERROR'
               : 'AI_LOOKUP_FAILED';
   const message = code === 'AI_NOT_CONFIGURED'
-    ? 'Tính năng phân tích chưa được cấu hình trên máy chủ. Vui lòng thử lại sau.'
+    ? `Chưa cấu hình API chẩn đoán trên máy chủ (thiếu khóa ${provider === 'GROQ' ? 'GROQ_API_KEY' : provider === 'DEEPSEEK' ? 'DEEPSEEK_API_KEY' : 'API'}). Quản trị viên cần thêm khóa rồi chạy lại.`
     : code === 'AI_RATE_LIMIT'
       ? `Hệ thống đang xử lý quá nhiều yêu cầu. Hãy chờ rồi thử lại${error?.retryAfterSeconds ? ` sau ${error.retryAfterSeconds} giây` : ''}.`
       : code === 'AI_CREDITS_REQUIRED'
-        ? 'Tính năng phân tích hiện chưa khả dụng. Vui lòng liên hệ quản trị viên.'
+        ? 'API chẩn đoán đã hết credit: nhà cung cấp từ chối vì không đủ số dư. Cần nạp thêm credit hoặc dùng khóa còn hạn mức rồi chạy lại.'
         : code === 'AI_AUTH_ERROR'
           ? 'Tính năng phân tích chưa thể xác thực. Vui lòng liên hệ quản trị viên.'
           : code === 'AI_TIMEOUT'
@@ -647,7 +647,11 @@ function failure(error, type, elapsedMs) {
     ...(error?.responseReadErrorName ? { responseReadErrorName: error.responseReadErrorName } : {}),
     ...(error?.upstreamCode ? { upstreamCode: error.upstreamCode } : {})
   }));
-  return { status: [400, 401, 402, 403, 429, 502, 503, 504].includes(status) ? status : 502, data: { success: false, code, error: message } };
+  const setupRequired = code === 'AI_NOT_CONFIGURED' || code === 'AI_CREDITS_REQUIRED';
+  return {
+    status: [400, 401, 402, 403, 429, 502, 503, 504].includes(status) ? status : 502,
+    data: { success: false, code, error: message, provider, setupRequired, retryable: !setupRequired }
+  };
 }
 
 export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
