@@ -40,6 +40,7 @@ import {
 } from '../../services/careerCatalog';
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
+import { PROVINCES_34 } from '../../services/unifiedSearchEngine';
 import {
   checkServerAIStatus,
   getDiagnosisProvider,
@@ -159,7 +160,7 @@ const StepEntryPrompt: React.FC<{
 );
 
 interface GuidanceWizardProps {
-  onSelectSchool?: (schoolCode: string) => void;
+  onSelectSchool?: (schoolCode: string, campusId?: string) => void;
   onNavigateToCombos?: () => void;
   onNavigateToPathways?: () => void;
   onOpenAIChat?: (prompt?: string) => void;
@@ -314,7 +315,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       ? savedDossier.selectedRegions
       : ['BAC', 'TRUNG', 'NAM', 'DBSCL']
   );
-  const [selectedProvinceFilter, setSelectedProvinceFilter] = useState<string>('');
+  const [selectedProvinceFilter, setSelectedProvinceFilter] = useState<string>(
+    typeof savedDossier?.selectedProvinceFilter === 'string'
+      ? savedDossier.selectedProvinceFilter
+      : ''
+  );
   const [selectedSchoolCode, setSelectedSchoolCode] = useState<string>(
     savedDossier?.selectedSchoolCode || ''
   );
@@ -433,6 +438,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       selectedTargetJob,
       maxTuitionMln,
       selectedRegions,
+      selectedProvinceFilter,
       selectedSchoolCode,
       selectedSchoolName,
       mbtiPoles,
@@ -459,6 +465,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     selectedTargetJob,
     maxTuitionMln,
     selectedRegions,
+    selectedProvinceFilter,
     selectedSchoolCode,
     selectedSchoolName,
     mbtiPoles,
@@ -524,6 +531,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setSelectedTargetJob('');
     setSelectedSchoolCode('');
     setSelectedSchoolName('');
+    setSelectedProvinceFilter('');
+    setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
     setRecommendedMajors([]);
     setSchoolRecs([]);
     setPanoramaReport(null);
@@ -739,6 +748,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         gradebookSummary,
         maxTuition: maxTuitionMln,
         selectedRegions,
+        selectedProvince: selectedProvinceFilter || undefined,
       });
 
       const isDeterministicFallback =
@@ -1007,6 +1017,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       gradebookSummary,
       maxTuitionMln,
       selectedRegions,
+      selectedProvince: selectedProvinceFilter || undefined,
       chosenMajorName: currentMajor?.name || 'Công nghệ thông tin',
       chosenMajorCode: currentMajor?.codeTT09,
       chosenComboCode: selectedComboCode || validCombosForMajor[0] || 'A00',
@@ -2126,6 +2137,20 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               <div>
                 <label className="block font-semibold text-[#475569] mb-1">Khu vực ưu tiên:</label>
                 <div className="flex flex-wrap gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
+                      setSelectedProvinceFilter('');
+                    }}
+                    className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
+                      selectedRegions.length === 4 && !selectedProvinceFilter
+                        ? 'bg-brand text-white border-brand'
+                        : 'bg-white text-[#0F172A] border-[#CBD5E1]'
+                    }`}
+                  >
+                    Cả nước
+                  </button>
                   {(
                     [
                       { id: 'BAC', label: 'Bắc' },
@@ -2134,20 +2159,23 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                       { id: 'DBSCL', label: 'ĐBSCL' },
                     ] as const
                   ).map((reg) => {
-                    const active = selectedRegions.includes(reg.id);
+                    const isAllMode = selectedRegions.length === 4 && !selectedProvinceFilter;
+                    const active = !selectedProvinceFilter && selectedRegions.includes(reg.id);
                     return (
                       <button
                         key={reg.id}
                         type="button"
-                        onClick={() =>
-                          setSelectedRegions((prev) =>
-                            prev.includes(reg.id)
+                        onClick={() => {
+                          setSelectedProvinceFilter('');
+                          setSelectedRegions((prev) => {
+                            if (isAllMode) return [reg.id];
+                            return prev.includes(reg.id)
                               ? prev.length > 1
                                 ? prev.filter((x) => x !== reg.id)
                                 : prev
-                              : [...prev, reg.id]
-                          )
-                        }
+                              : [...prev, reg.id];
+                          });
+                        }}
                         className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
                           active
                             ? 'bg-brand text-white border-brand'
@@ -2161,14 +2189,28 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 </div>
               </div>
               <div>
-                <label className="block font-semibold text-[#475569] mb-1">Lọc theo tỉnh/thành (tùy chọn):</label>
-                <input
-                  type="text"
+                <label htmlFor="nx-wizard-province-select" className="block font-semibold text-[#475569] mb-1">
+                  Lọc theo tỉnh/thành (34 tỉnh mới):
+                </label>
+                <select
+                  id="nx-wizard-province-select"
                   value={selectedProvinceFilter}
-                  onChange={(e) => setSelectedProvinceFilter(e.target.value)}
-                  placeholder="VD: Hà Nội, Cần Thơ, TP.HCM..."
-                  className="w-full px-3 py-1.5 rounded border border-[#CBD5E1] bg-white text-xs"
-                />
+                  onChange={(e) => {
+                    const prov = e.target.value;
+                    setSelectedProvinceFilter(prov);
+                    if (prov) {
+                      setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
+                    }
+                  }}
+                  className="w-full px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs font-semibold"
+                >
+                  <option value="">Cả nước (34 Tỉnh/Thành mới)</option>
+                  {PROVINCES_34.map((prov) => (
+                    <option key={prov} value={prov}>
+                      {prov}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -2265,7 +2307,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                 {onSelectSchool && (
                                   <button
                                     type="button"
-                                    onClick={() => onSelectSchool(sch.code)}
+                                    onClick={() => onSelectSchool(sch.code, sch.campusId)}
                                     className="text-brand-deep font-semibold hover:underline text-[11px] cursor-pointer"
                                   >
                                     Hồ sơ trường

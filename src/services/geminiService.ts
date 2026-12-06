@@ -1708,6 +1708,7 @@ export async function requestGeminiDossierDiagnosis(params: {
   gradebookSummary?: GradebookAnalysisSummary;
   maxTuition?: number | null;
   selectedRegions?: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
+  selectedProvince?: string;
   careerGoalInterest?: string;
   personalQuestion?: string;
   customApiKey?: string;
@@ -2035,7 +2036,12 @@ Sử dụng cấu trúc sau:
   const gradebookContextLine = params.gradebookSummary
     ? `Tổ hợp mũi nhọn từ 2 môn tự chọn: ${params.gradebookSummary.primaryComboCode} (${params.gradebookSummary.primaryComboName}) | TB Lớp 12 tổ hợp: ${params.gradebookSummary.grade12ComboScore}/30 | Điểm thi THPT thực tế ước tính: ${params.gradebookSummary.estimatedExamRange[0]} – ${params.gradebookSummary.estimatedExamRange[1]}/30 | Môn mạnh nhất: ${params.gradebookSummary.strongestSubjects.join(', ')} | Đà tiến bộ: ${params.gradebookSummary.seniorGrowthNote}`
     : 'Nhập điểm đơn lẻ';
-  const budgetLocationLine = `Ngân sách: ${typeof params.maxTuition === 'number' ? (params.maxTuition === 0 ? '0 triệu VNĐ/năm (Miễn học phí)' : params.maxTuition + ' triệu VNĐ/năm') : 'Chưa giới hạn'} | Địa điểm dự kiến: ${(params.selectedRegions && params.selectedRegions.length > 0) ? params.selectedRegions.join(', ') : 'Toàn quốc'}`;
+  const regionDesc = params.selectedProvince
+    ? `${params.selectedProvince} (${(params.selectedRegions || []).join(', ') || '34 tỉnh/thành'})`
+    : params.selectedRegions && params.selectedRegions.length > 0 && params.selectedRegions.length < 4
+      ? params.selectedRegions.join(', ')
+      : 'Cả nước (Toàn quốc)';
+  const budgetLocationLine = `Ngân sách: ${typeof params.maxTuition === 'number' ? (params.maxTuition === 0 ? '0 triệu VNĐ/năm (Miễn học phí)' : params.maxTuition + ' triệu VNĐ/năm') : 'Chưa giới hạn'} | Địa điểm dự kiến: ${regionDesc}`;
 
   const userPrompt = `USER_PROFILE (BẢNG THÔNG TIN HỒ SƠ HỌC SINH TOÀN DIỆN):
 - Họ và tên học sinh: ${params.studentName || 'Học sinh'}

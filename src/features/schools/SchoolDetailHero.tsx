@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { ExpandableText } from '../../ui/ExpandableText';
 import type { CampusProfileEntry } from '../../data/campusNetworkCatalog';
+import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import {
   buildCampusFallbackSvgDataUri,
   buildFallbackSlides,
@@ -44,6 +45,7 @@ export interface SchoolDetailHeroProps {
     official_scheme_year?: number;
     official_thpt_combinations?: string[];
     official_scheme_or_cutoff_url?: string;
+    url_type?: string;
   };
   campusFocus?: CampusProfileEntry | null;
   majorCount: number;
@@ -441,18 +443,23 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
               <GitCompare className="w-4 h-4" aria-hidden="true" />
               <span>So sánh trường</span>
             </button>
-            {school.official_scheme_or_cutoff_url && (
-              <a
-                href={school.official_scheme_or_cutoff_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-semibold text-xs"
-              >
-                <Building2 className="w-4 h-4 text-brand" aria-hidden="true" />
-                <span>Cổng trường chính thức</span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            )}
+            {(() => {
+              const effectiveUrl = campusFocus?.officialUrl || school.official_scheme_or_cutoff_url;
+              if (!effectiveUrl) return null;
+              const linkMeta = classifyAdmissionsLink(effectiveUrl, school.url_type);
+              return (
+                <a
+                  href={effectiveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-semibold text-xs"
+                >
+                  <Building2 className="w-4 h-4 text-brand" aria-hidden="true" />
+                  <span>{linkMeta.label}</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              );
+            })()}
           </div>
         </div>
       </div>

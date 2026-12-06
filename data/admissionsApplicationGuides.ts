@@ -1,5 +1,6 @@
 import type { Institution, MajorMethodScoringRecord } from './admissionsAuditedEngine';
 import type { InstitutionEnrichedPolicy } from './institutionPolicies300';
+import { classifyAdmissionsLink } from '../utils/admissionsLinkHelper';
 
 export const POLICE_INSTITUTION_CODES = new Set([
   'ANH',
@@ -329,6 +330,7 @@ function detectSectorTag(school: Institution): string {
   const isVnuCivilianCampus = /^Q[A-Z]{2}$/.test(school.code) && school.primary_sector !== 'CONG_AN_QUAN_DOI';
   if (
     school.primary_sector === 'CONG_AN_QUAN_DOI' ||
+    school.ownership_type === 'Công an / Quân đội' ||
     (!isVnuCivilianCampus && MILITARY_BRANCH_HINTS.test(nameF))
   ) {
     return 'Trường Quân đội (Sơ tuyển)';
@@ -369,10 +371,10 @@ export function buildSchoolApplicationGuide(
     /ielts|sat|act|chung chi quoc te|ngoai ngu/.test(methodsJoined);
   const usesDirectAdmission = /tuyen thang|xet tuyen thang|giai quoc gia|hoc sinh gioi/.test(methodsJoined);
 
-  const portalTypeLabel =
-    school.url_type === 'SCHEME_DIRECT'
-      ? `Đề án tuyển sinh ${ACTIVE_ADMISSIONS_YEAR} chính thức`
-      : 'Cổng tuyển sinh chính thức của trường';
+  const linkMeta = classifyAdmissionsLink(school.official_scheme_or_cutoff_url, school.url_type);
+  const portalTypeLabel = linkMeta.isDirectScheme
+    ? `Đề án tuyển sinh ${ACTIVE_ADMISSIONS_YEAR} chính thức`
+    : `${linkMeta.label} chính thức của trường`;
 
   const steps: SchoolApplicationStep[] = [];
 

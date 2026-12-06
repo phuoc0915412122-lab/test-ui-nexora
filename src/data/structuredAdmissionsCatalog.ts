@@ -16,7 +16,8 @@ import {
   CAREER_CATALOG
 } from '../services/careerCatalog';
 import { resolveAuditedCareerProspects } from '../services/careerProspectsService';
-import { getRegionFromProvinceCity } from '../services/unifiedSearchEngine';
+import { getRegionFromProvinceCity, normalizeProvinceKey } from '../services/unifiedSearchEngine';
+import { doesCampusMatchLocationTokens, getCampusesForInstitution } from './campusNetworkCatalog';
 import { evaluateMoetEligibility } from '../utils/moetEligibility.js';
 
 export type SemesterKey = 'hk1_10' | 'hk2_10' | 'hk1_11' | 'hk2_11' | 'hk1_12' | 'hk2_12';
@@ -1465,6 +1466,7 @@ export function buildStructuredFuturePanorama(params: {
   gradebookSummary: GradebookAnalysisSummary;
   maxTuitionMln: number;
   selectedRegions: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
+  selectedProvince?: string;
   chosenMajorName?: string;
   chosenMajorCode?: string;
   chosenComboCode?: string;
@@ -1899,8 +1901,28 @@ export function buildStructuredFuturePanorama(params: {
     : (params.gradebookSummary.estimatedExamMidpoint > 0 ? params.gradebookSummary.estimatedExamMidpoint : 24.5);
   const budget = params.maxTuitionMln || 60;
 
-  const regionMatchedExact = exactPrograms.filter((p) => activeRegions.includes(p.region));
-  const regionMatchedSameMajor = sameMajorPrograms.filter((p) => activeRegions.includes(p.region));
+  const selectedProvinceClean = String(params.selectedProvince || '').trim();
+  const selectedProvinceKey = selectedProvinceClean ? normalizeProvinceKey(selectedProvinceClean) : '';
+  const matchesSelectedProvince = (schoolCode: string, city: string): boolean => {
+    if (!selectedProvinceKey) return true;
+    const pk = normalizeProvinceKey(city);
+    if (pk && (pk === selectedProvinceKey || pk.includes(selectedProvinceKey) || selectedProvinceKey.includes(pk))) {
+      return true;
+    }
+    const campuses = getCampusesForInstitution(schoolCode);
+    return campuses.some((c) => doesCampusMatchLocationTokens(c.province, [selectedProvinceClean]));
+  };
+
+  const regionMatchedExact = exactPrograms.filter((p) =>
+    selectedProvinceKey
+      ? matchesSelectedProvince(p.schoolCode, p.city)
+      : activeRegions.includes(p.region)
+  );
+  const regionMatchedSameMajor = sameMajorPrograms.filter((p) =>
+    selectedProvinceKey
+      ? matchesSelectedProvince(p.schoolCode, p.city)
+      : activeRegions.includes(p.region)
+  );
 
   // Keep same major strict: use exact-combo schools first; if < 4, supplement strictly from verified schools teaching the SAME major
   const combinedDbPrograms = (() => {
@@ -2029,8 +2051,9 @@ export function buildStructuredFuturePanorama(params: {
     safeGroup.push(targetGroup.pop()!);
   }
 
-  const locationNames =
-    activeRegions.length === 4
+  const locationNames = selectedProvinceKey
+    ? selectedProvinceClean
+    : activeRegions.length === 4
       ? 'Cả nước (Toàn quốc)'
       : activeRegions
           .map(r => (r === 'NAM' ? 'TP.HCM' : r === 'DBSCL' ? 'Cần Thơ' : r === 'BAC' ? 'Hà Nội' : 'Đà Nẵng / Huế'))
@@ -2043,8 +2066,9 @@ export function buildStructuredFuturePanorama(params: {
         ? `Ngân sách ${budget} tr/năm phù hợp hệ Chuẩn công lập (22–40 tr/năm) và một số hệ CLC.`
         : `Ngân sách ${budget} tr/năm nên ưu tiên hệ Chuẩn công lập hoặc Sư phạm miễn học phí.`;
 
-  const locationComparison =
-    activeRegions.length === 4
+  const locationComparison = selectedProvinceKey
+    ? `Lọc ưu tiên các cơ sở & phân hiệu đào tạo tại ${selectedProvinceClean} phù hợp ngành ${domainLabel}.`
+    : activeRegions.length === 4
       ? `Phạm vi toàn quốc giúp đối chiếu đầy đủ các trường top đầu và điểm chuẩn an toàn.`
       : activeRegions.includes('NAM') && activeRegions.includes('DBSCL')
         ? `TP.HCM nhiều cơ hội thực tập; Cần Thơ tối ưu sinh hoạt phí (~4 tr/tháng) và điểm chuẩn.`

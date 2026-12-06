@@ -16,7 +16,7 @@ import type { ViewRoute } from '../../utils/router';
 
 interface CounselorPageProps {
   onNavigate: (route: ViewRoute, param?: string) => void;
-  onSelectSchool: (schoolCode: string) => void;
+  onSelectSchool: (schoolCode: string, campusId?: string) => void;
   onOpenAIChat: (query?: string) => void;
 }
 

@@ -143,7 +143,7 @@ const CANONICAL_NAME_BY_CODE: Record<string, string> = {
   '7850101': 'Quản lý tài nguyên và môi trường',
 };
 
-function resolveStandard7DigitMajorCode(majorName: string, _sector?: string): string {
+export function resolveStandard7DigitMajorCode(majorName: string, _sector?: string): string {
   const n = normalizeName(majorName);
   if (!n) return '';
 

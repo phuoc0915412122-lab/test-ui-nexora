@@ -4,6 +4,7 @@ import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { formatInstitutionStatus, formatSectorName } from '../../utils/admissionsFormatters';
 import { getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
+import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalTable } from '../../ui/PortalTable';
@@ -190,7 +191,7 @@ export const CompareSchoolsPage: React.FC<CompareSchoolsPageProps> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                   >
-                    <span>Đề án</span>
+                    <span>{classifyAdmissionsLink(u.official_scheme_or_cutoff_url, u.url_type).label}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                   <button

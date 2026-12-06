@@ -102,7 +102,7 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
         goTo(activeIdx + (delta < 0 ? 1 : -1));
       }}
     >
-      <div className="relative w-full min-h-[288px] sm:min-h-[336px] lg:min-h-[368px] flex items-center">
+      <div className="relative w-full min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center">
         {/* Campus photographs: crossfade between slides, slow zoom while held */}
         <div className="absolute inset-0 overflow-hidden">
           <AnimatePresence initial={false}>
@@ -149,59 +149,59 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Directional Institutional Scrim */}
+        {/* Centered Institutional Scrim for High Contrast */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, var(--nx-hero-scrim-start, rgba(0,32,72,0.92)) 0%, var(--nx-hero-scrim-mid, rgba(0,59,122,0.74)) 48%, var(--nx-hero-scrim-end, rgba(0,74,153,0.32)) 100%)',
+              'linear-gradient(180deg, var(--nx-hero-scrim-start, rgba(0,32,72,0.88)) 0%, var(--nx-hero-scrim-mid, rgba(0,59,122,0.78)) 52%, rgba(15,23,42,0.88) 100%)',
           }}
           aria-hidden="true"
         />
 
-        {/* Left-Aligned Editorial Lockup */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-between gap-6">
-          <div className="max-w-2xl space-y-3">
+        {/* Spacious Centered Editorial Lockup */}
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-14 flex flex-col justify-between gap-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
             <motion.div
               {...entrance}
               transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/85"
+              className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90"
             >
               Hệ thống dữ liệu đối soát tuyển sinh đại học {ACTIVE_SEASON_YEAR}
             </motion.div>
             <motion.h1
               {...entrance}
               transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold text-3xl sm:text-5xl tracking-[0.12em] text-white leading-none"
+              className="font-extrabold text-4xl sm:text-6xl tracking-[0.14em] text-white leading-none"
             >
               NEXORA
             </motion.h1>
-            <div className="h-[3px] w-24 bg-white" aria-hidden="true" />
+            <div className="mx-auto h-[3px] w-24 bg-white" aria-hidden="true" />
             <motion.p
               {...entrance}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-base font-medium text-white/95 leading-relaxed max-w-xl"
+              className="text-sm sm:text-lg font-medium text-white/95 leading-relaxed max-w-2xl mx-auto"
             >
-              Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam — 300 trường ĐH, 350 tổ hợp GDPT 2018 và 36 công thức chuẩn Bộ GD&amp;ĐT.
+              Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam — 300 trường ĐH, 317+ cơ sở đào tạo tại 34 tỉnh/thành mới, 350 tổ hợp GDPT 2018 và 36 công thức chuẩn Bộ GD&amp;ĐT.
             </motion.p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               {onStartWizard && (
                 <button
                   type="button"
                   onClick={onStartWizard}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] text-xs font-bold text-white bg-brand hover:opacity-95 cursor-pointer transition-opacity"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[2px] text-xs sm:text-sm font-bold text-white bg-brand hover:opacity-95 cursor-pointer transition-opacity"
                   style={{ backgroundColor: accentColor }}
                 >
                   <span>Bắt đầu Chẩn đoán 4 bước</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
               {onOpenSchools && (
                 <button
                   type="button"
                   onClick={onOpenSchools}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[2px] border border-white/80 bg-black/25 hover:bg-white hover:text-brand-navy text-white text-xs font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[2px] border border-white/85 bg-black/30 hover:bg-white hover:text-brand-navy text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
                 >
                   <span>Danh bạ 300 Trường ĐH</span>
                 </button>

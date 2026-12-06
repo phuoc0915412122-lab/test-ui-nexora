@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Bookmark, Building2, MapPin, Search } from 'lucide-react';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
-import { PROVINCES_34, searchInstitutions } from '../../services/unifiedSearchEngine';
+import { PROVINCES_34 } from '../../services/unifiedSearchEngine';
+import { filterCampusDirectoryEntries } from '../../utils/campusDirectoryEntries';
 import { summarizeSchoolPrograms } from '../../utils/schoolProgramStats';
 import {
   formatSectorName,
@@ -17,7 +18,7 @@ import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
 interface SchoolsDirectoryPageProps {
   savedCodes: string[];
   onToggleSave: (code: string) => void;
-  onSelectSchool: (code: string) => void;
+  onSelectSchool: (code: string, campusId?: string) => void;
 }
 
 export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
@@ -40,16 +41,6 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
     return ['All', ...Array.from(s).sort()];
   }, []);
 
-  const searchMatches = useMemo(
-    () =>
-      searchInstitutions({
-        searchQuery: searchTerm,
-        location: locationFilter === 'All' ? undefined : locationFilter,
-        sector: sectorFilter === 'All' ? undefined : sectorFilter,
-      }),
-    [searchTerm, locationFilter, sectorFilter]
-  );
-
   const programCountsMap = useMemo(() => {
     const map = new Map<string, ReturnType<typeof summarizeSchoolPrograms>>();
     const grouped = new Map<string, typeof AUDITED_MAJOR_METHOD_SCORING_DB>();
@@ -63,57 +54,45 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
     return map;
   }, []);
 
-  const institutionMap = useMemo(() => {
-    const map = new Map<string, (typeof AUDITED_INSTITUTIONS_300)[number]>();
-    for (const u of AUDITED_INSTITUTIONS_300) {
-      map.set(u.code.toUpperCase(), u);
-    }
-    return map;
-  }, []);
-
   const filteredUniversities = useMemo(() => {
-    return searchMatches
-      .flatMap((item) => {
-        const uni = institutionMap.get(item.code.toUpperCase());
-        return uni ? [{ institution: uni, provinceAliasNote: item.provinceAliasNote }] : [];
-      })
-      .filter(({ institution: u }) => {
+    const entries = filterCampusDirectoryEntries({
+      searchQuery: searchTerm,
+      location: locationFilter === 'All' ? undefined : locationFilter,
+      sector: sectorFilter === 'All' ? undefined : sectorFilter,
+      statusCategory: statusFilter === 'All' ? undefined : statusFilter,
+      includeMergedOrDuplicate: showMergedOrDuplicate,
+    });
+    return entries.filter((entry) => {
+      const u = entry.institution;
+      if (tuitionBandFilter !== 'ALL') {
+        const tp = getSchoolTuitionEstimate(u);
+        const isPrivateSchool =
+          u.institution_status === 'PRIVATE' ||
+          u.ownership_type === 'Tư thục' ||
+          u.ownership_type === 'Quốc tế' ||
+          getVerifiedSchoolTuitionProfile(u).isPrivateOrIntl;
+        if (tuitionBandFilter === 'FREE' && !tp.isSpecial) return false;
+        if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || isPrivateSchool)) {
+          return false;
+        }
         if (
-          !showMergedOrDuplicate &&
-          (u.institution_status === 'MERGED_HISTORICAL' ||
-            u.institution_status === 'DUPLICATE_BRANCH_ROW')
+          tuitionBandFilter === 'AUTONOMOUS_INTL' &&
+          !isPrivateSchool &&
+          !u.official_name.toLowerCase().includes('quốc tế')
         ) {
           return false;
         }
-        if (statusFilter !== 'All') {
-          const badge = resolveInstitutionCategoryBadge(u);
-          if (badge.categoryKey !== statusFilter) return false;
-        }
-        if (tuitionBandFilter !== 'ALL') {
-          const tp = getSchoolTuitionEstimate(u);
-          const isPrivateSchool =
-            u.institution_status === 'PRIVATE' ||
-            u.ownership_type === 'Tư thục' ||
-            u.ownership_type === 'Quốc tế' ||
-            getVerifiedSchoolTuitionProfile(u).isPrivateOrIntl;
-          if (tuitionBandFilter === 'FREE' && !tp.isSpecial) return false;
-          if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || isPrivateSchool)) {
-            return false;
-          }
-          if (tuitionBandFilter === 'AUTONOMOUS_INTL' && !isPrivateSchool && !u.official_name.toLowerCase().includes('quốc tế')) {
-            return false;
-          }
-        }
-        return true;
-      });
-  }, [searchMatches, institutionMap, showMergedOrDuplicate, statusFilter, tuitionBandFilter]);
+      }
+      return true;
+    });
+  }, [searchTerm, locationFilter, sectorFilter, statusFilter, showMergedOrDuplicate, tuitionBandFilter]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
       <SectionHeader
         as="h1"
-        title="DANH BẠ 300 TRƯỜNG ĐẠI HỌC VIỆT NAM (34 TỈNH/THÀNH NQ 202/2025)"
-        subtitle="Tra cứu theo mã trường, tên trường, 34 tỉnh/thành mới hoặc tên tỉnh cũ (VD: Bình Định, Sóc Trăng, Thừa Thiên Huế), loại hình và học phí."
+        title="DANH BẠ 300 TRƯỜNG & PHÂN HIỆU ĐẠI HỌC (34 TỈNH/THÀNH NQ 202/2025)"
+        subtitle="Tra cứu theo mã trường, phân hiệu/cơ sở ngoài tỉnh (FPT 5 cơ sở, CMC, RMU, KTS, KMA...), 34 tỉnh/thành mới hoặc tên tỉnh cũ (VD: Bình Định, Sóc Trăng, Thừa Thiên Huế)."
       />
 
       {/* Filter Bar */}
@@ -235,22 +214,28 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
         <>
           <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
-            {filteredUniversities.slice(0, visibleCount).map(({ institution: uni, provinceAliasNote }) => {
+            {filteredUniversities.slice(0, visibleCount).map((entry) => {
+            const uni = entry.institution;
+            const provinceAliasNote = entry.provinceAliasNote;
             const isSaved = savedCodes.includes(uni.code);
             const cat = resolveInstitutionCategoryBadge(uni);
             const tuition = getSchoolTuitionEstimate(uni);
             const progStats = programCountsMap.get(uni.code);
+            const tuitionText = entry.tuitionTextOverride || tuition.text;
             return (
               <article
-                key={uni.code}
+                key={entry.entryKey}
                 className="p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-xs">
-                        {uni.code}
+                        {entry.branchBadge || uni.code}
                       </span>
+                      {entry.isBranchProjection && (
+                        <PortalBadge tone="warning">Cơ sở ngoài tỉnh</PortalBadge>
+                      )}
                       <PortalBadge tone={cat.categoryKey === 'MILITARY_POLICE' ? 'danger' : 'blue'}>
                         {cat.label}
                       </PortalBadge>
@@ -258,7 +243,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onToggleSave(uni.code)}
-                      aria-label={isSaved ? `Bỏ lưu ${uni.official_name}` : `Lưu ${uni.official_name}`}
+                      aria-label={isSaved ? `Bỏ lưu ${entry.displayName}` : `Lưu ${entry.displayName}`}
                       aria-pressed={isSaved}
                       className={`p-1.5 rounded-[2px] border cursor-pointer ${
                         isSaved
@@ -271,12 +256,12 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                   </div>
 
                   <h2 className="font-bold text-sm text-[#0F172A] leading-snug">
-                    {uni.official_name}
+                    {entry.displayName}
                   </h2>
 
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#475569]">
                     <MapPin className="w-3.5 h-3.5 text-brand shrink-0" aria-hidden="true" />
-                    <span>{uni.verified_province_city}</span>
+                    <span>{entry.province}</span>
                     {provinceAliasNote && (
                       <span className="px-1.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
                         {provinceAliasNote}
@@ -286,7 +271,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
 
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className={`px-2 py-0.5 rounded-[2px] border text-[11px] font-semibold ${tuition.color}`}>
-                      {tuition.text}
+                      {tuitionText}
                     </span>
                     {progStats && (
                       <span className="px-2 py-0.5 rounded-[2px] bg-[#F8FAFC] border border-hairline text-[#475569] text-[11px] font-medium">
@@ -308,11 +293,11 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                 <div className="pt-2 border-t border-hairline flex items-center justify-between">
                   <button
                     type="button"
-                    onClick={() => onSelectSchool(uni.code)}
+                    onClick={() => onSelectSchool(entry.institutionCode, entry.campusId)}
                     className="inline-flex items-center gap-1.5 text-brand-deep hover:underline font-bold text-xs cursor-pointer"
                   >
                     <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Xem hồ sơ 8 mục &amp; CTĐT</span>
+                    <span>{entry.isBranchProjection ? 'Xem hồ sơ cơ sở này' : 'Xem hồ sơ 8 mục & CTĐT'}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>

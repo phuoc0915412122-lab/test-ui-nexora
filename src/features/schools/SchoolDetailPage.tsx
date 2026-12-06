@@ -37,6 +37,7 @@ import {
   formatSectorName,
 } from '../../utils/admissionsFormatters';
 import { getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
+import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 import { PortalTable } from '../../ui/PortalTable';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
@@ -56,6 +57,7 @@ interface SchoolDetailPageProps {
   isSaved: boolean;
   onToggleSave: () => void;
   onBack: () => void;
+  onSelectCampus?: (campusId?: string) => void;
   onCalculateScore: (recordId: string) => void;
   onCompareSchool: () => void;
   onOpenAIChat: (prompt?: string) => void;
@@ -78,6 +80,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
   isSaved,
   onToggleSave,
   onBack,
+  onSelectCampus,
   onCalculateScore,
   onCompareSchool,
   onOpenAIChat,
@@ -182,6 +185,10 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
   const campusFocus = findCampusProfileById(focusedCampusId);
   const matchingCampusFocus =
     campusFocus && campusFocus.institutionCode === resolvedSchoolCode ? campusFocus : null;
+  const campusesList = useMemo(
+    () => getCampusesForInstitution(resolvedSchoolCode),
+    [resolvedSchoolCode]
+  );
   const tuitionProfile = getVerifiedSchoolTuitionProfile(school);
   const campusLifeMeta = buildSchoolCampusLifeProfile(school, enrichedPolicy);
   const firstScholarship = enrichedPolicy?.scholarships?.[0]?.name || '';
@@ -280,10 +287,24 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             <div>
               <div className="font-bold flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Đang xem phân hiệu: {matchingCampusFocus.displayName} [{matchingCampusFocus.branchBadge}]</span>
+                <span>Đang xem cơ sở: {matchingCampusFocus.displayName} [{matchingCampusFocus.branchBadge}]</span>
               </div>
               <div className="text-[#334155]">
                 Địa chỉ: {matchingCampusFocus.address} · Học phí: <strong>{matchingCampusFocus.tuitionText}</strong>
+                {matchingCampusFocus.officialUrl && (
+                  <>
+                    {' · '}
+                    <a
+                      href={matchingCampusFocus.officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-deep font-bold hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>{classifyAdmissionsLink(matchingCampusFocus.officialUrl).label} cơ sở</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </>
+                )}
               </div>
             </div>
             <button
@@ -293,6 +314,42 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             >
               Xem tất cả phân hiệu →
             </button>
+          </div>
+        )}
+
+        {campusesList.length > 1 && (
+          <div className="p-2.5 rounded-[2px] bg-[#F8FAFC] border border-hairline flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mr-1">
+              Chọn cơ sở ({campusesList.length}):
+            </span>
+            <button
+              type="button"
+              onClick={() => onSelectCampus?.(undefined)}
+              className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border cursor-pointer ${
+                !matchingCampusFocus
+                  ? 'bg-brand-deep text-white border-brand-deep'
+                  : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-surface-tint'
+              }`}
+            >
+              Toàn hệ thống ({resolvedSchoolCode})
+            </button>
+            {campusesList.map((c) => {
+              const active = matchingCampusFocus?.campusId === c.campusId;
+              return (
+                <button
+                  key={c.campusId}
+                  type="button"
+                  onClick={() => onSelectCampus?.(c.campusId)}
+                  className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border cursor-pointer ${
+                    active
+                      ? 'bg-brand text-white border-brand'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
+                  }`}
+                >
+                  {c.shortBranchLabel} · {c.province}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -334,20 +391,25 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 <div>• Phân vùng tuyển sinh Phía Bắc / Phía Nam; điểm chuẩn tách riêng Nam / Nữ.</div>
               </div>
             )}
-            {school.official_scheme_or_cutoff_url && (
-              <div>
-                • <strong>Cổng thông tin chính thức:</strong>{' '}
-                <a
-                  href={school.official_scheme_or_cutoff_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand font-bold hover:underline inline-flex items-center gap-1"
-                >
-                  <span>{school.official_scheme_or_cutoff_url}</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>
-              </div>
-            )}
+            {(() => {
+              const effectiveUrl = matchingCampusFocus?.officialUrl || school.official_scheme_or_cutoff_url;
+              if (!effectiveUrl) return null;
+              const linkMeta = classifyAdmissionsLink(effectiveUrl, school.url_type);
+              return (
+                <div>
+                  • <strong>{linkMeta.label}:</strong>{' '}
+                  <a
+                    href={effectiveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand font-bold hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>{effectiveUrl}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              );
+            })()}
           </div>
 
           <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-2.5">
@@ -370,6 +432,66 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
               </div>
             )}
           </div>
+
+          {/* Lý do nên chọn (1+4 Academic Bento Grid) */}
+          {campusLifeMeta.reasonsToChoose && campusLifeMeta.reasonsToChoose.length > 0 && (
+            <div className="md:col-span-2 rounded-[2px] border border-hairline bg-white overflow-hidden">
+              <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-extrabold uppercase text-brand-deep flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-brand" aria-hidden="true" />
+                  <span>Lý do nên chọn {matchingCampusFocus ? matchingCampusFocus.displayName : school.official_name}</span>
+                </h2>
+                <span className="text-[11px] font-semibold text-[#475569]">
+                  {campusLifeMeta.isFlagshipVerified ? 'Tổng hợp từ hồ sơ công bố & đề án' : 'Tổng hợp từ dữ liệu kiểm định 2026'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+                {/* Featured Lead Pillar (1) */}
+                <div className="lg:col-span-5 p-5 bg-surface-tint flex flex-col justify-between gap-3">
+                  <div className="space-y-2">
+                    <span className="inline-block px-2 py-0.5 rounded-[2px] bg-brand-deep text-white text-[10px] font-bold uppercase tracking-wider">
+                      {campusLifeMeta.reasonsToChoose[0].badge || 'Điểm nhấn cốt lõi'}
+                    </span>
+                    <h3 className="text-base font-extrabold text-[#0F172A] leading-snug">
+                      {campusLifeMeta.reasonsToChoose[0].title}
+                    </h3>
+                    <p className="text-xs text-[#334155] leading-relaxed">
+                      {campusLifeMeta.reasonsToChoose[0].detail}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-brand-tint text-[11px] font-semibold text-brand-deep">
+                    Mã cơ sở: {matchingCampusFocus ? matchingCampusFocus.branchBadge : resolvedSchoolCode} · {matchingCampusFocus ? matchingCampusFocus.province : school.verified_province_city}
+                  </div>
+                </div>
+                {/* 4 Supporting Pillars (2x2 Grid) */}
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 -mr-[1px] -mb-[1px]">
+                  {campusLifeMeta.reasonsToChoose.slice(1, 5).map((reason, idx) => (
+                    <div
+                      key={`${reason.title}-${idx}`}
+                      className="p-4 border-r border-b border-hairline bg-white space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-bold text-brand">
+                          0{idx + 2}
+                        </span>
+                        {reason.badge && (
+                          <span className="px-1.5 py-0.5 rounded-[2px] bg-[#F8FAFC] border border-hairline text-[10px] font-semibold text-[#475569]">
+                            {reason.badge}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-xs font-extrabold text-[#0F172A] leading-snug">
+                        {reason.title}
+                      </h3>
+                      <p className="text-[11px] text-[#334155] leading-relaxed">
+                        {reason.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Application Guide or Police Screening (Flattened 1-border hairline grid) */}
           <div className="md:col-span-2 rounded-[2px] border border-hairline bg-white overflow-hidden">
@@ -621,20 +743,25 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
           <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-extrabold uppercase text-brand-deep">
-                Mức học phí công bố — {school.official_name}
+                Mức học phí công bố — {matchingCampusFocus ? matchingCampusFocus.displayName : school.official_name}
               </h3>
               <span className={`px-2.5 py-1 rounded-[2px] border font-bold ${tuitionProfile.color}`}>
-                {tuitionProfile.shortRange}
+                {matchingCampusFocus ? matchingCampusFocus.tuitionText : tuitionProfile.shortRange}
               </span>
             </div>
+            {matchingCampusFocus?.tuitionNote && (
+              <div className="p-2.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
+                • <strong>Biểu phí cơ sở [{matchingCampusFocus.branchBadge}]:</strong> {matchingCampusFocus.tuitionNote}
+              </div>
+            )}
             <div>• <strong>Chương trình chuẩn:</strong> {tuitionProfile.standardDesc}</div>
             <div>• <strong>Chương trình tiên tiến / CLC:</strong> {tuitionProfile.clcDesc}</div>
             <div>• <strong>Sinh hoạt phí ước tính:</strong> {tuitionProfile.livingCostDesc}</div>
           </div>
 
           <PerMajorSemesterTuitionTable
-            schoolName={school.official_name}
-            rows={buildPerMajorSemesterTuitionRows(school, schoolRecords)}
+            schoolName={matchingCampusFocus ? matchingCampusFocus.displayName : school.official_name}
+            rows={buildPerMajorSemesterTuitionRows(school, schoolRecords, matchingCampusFocus)}
             semesterBillingOverview={campusLifeMeta.semesterBillingOverview}
             compact
           />
@@ -709,6 +836,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
           school={school}
           enrichedPolicy={enrichedPolicy ?? undefined}
           schoolRecords={schoolRecords}
+          campusFocus={matchingCampusFocus}
         />
       )}
 

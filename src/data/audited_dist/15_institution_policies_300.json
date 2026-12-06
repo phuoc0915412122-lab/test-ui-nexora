@@ -1251,7 +1251,7 @@
     "institution_code": "DKH",
     "official_name": "Trường Đại học Dược Hà Nội",
     "admissions_year": 2026,
-    "source_url": "https://hup.edu.vn",
+    "source_url": "https://tuyensinh.hup.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -1632,7 +1632,7 @@
     "institution_code": "DCT",
     "official_name": "Trường Đại học Công Thương TP. Hồ Chí Minh",
     "admissions_year": 2026,
-    "source_url": "https://huit.edu.vn",
+    "source_url": "https://ts.huit.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -2194,7 +2194,7 @@
     "institution_code": "KQH",
     "official_name": "Học viện Kỹ thuật Quân sự",
     "admissions_year": 2026,
-    "source_url": "https://mta.edu.vn",
+    "source_url": "https://tuyensinh.mta.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -2245,7 +2245,7 @@
     "institution_code": "YTC",
     "official_name": "Trường Đại học Y tế công cộng",
     "admissions_year": 2026,
-    "source_url": "https://huph.edu.vn",
+    "source_url": "https://tuyensinh.huph.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -2883,7 +2883,7 @@
     "institution_code": "HVN",
     "official_name": "Học Viện Nông Nghiệp Việt Nam",
     "admissions_year": 2026,
-    "source_url": "https://vnua.edu.vn",
+    "source_url": "https://tuyensinh.vnua.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -3317,7 +3317,7 @@
     "institution_code": "QSX",
     "official_name": "Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM",
     "admissions_year": 2026,
-    "source_url": "https://hcmussh.edu.vn",
+    "source_url": "https://hcmussh.edu.vn/tuyensinh",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -3830,7 +3830,7 @@
     "institution_code": "SGD",
     "official_name": "Trường Đại Học Sài Gòn",
     "admissions_year": 2026,
-    "source_url": "https://sgu.edu.vn",
+    "source_url": "https://tuyensinh.sgu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -4132,7 +4132,7 @@
     "institution_code": "SP2",
     "official_name": "Trường Đại học Sư phạm Hà Nội 2",
     "admissions_year": 2026,
-    "source_url": "https://hpu2.edu.vn",
+    "source_url": "https://tuyensinh.hpu2.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -4340,7 +4340,7 @@
     "institution_code": "HTN",
     "official_name": "Học viện Thanh thiếu niên Việt Nam",
     "admissions_year": 2026,
-    "source_url": "https://vya.edu.vn",
+    "source_url": "https://tuyensinh.vya.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -5017,7 +5017,7 @@
     "institution_code": "TSN",
     "official_name": "Trường Đại học Nha Trang",
     "admissions_year": 2026,
-    "source_url": "https://ntu.edu.vn",
+    "source_url": "https://tuyensinh.ntu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -5645,7 +5645,7 @@
     "institution_code": "QSQ",
     "official_name": "Trường Đại học Quốc tế - ĐHQG TP.HCM",
     "admissions_year": 2026,
-    "source_url": "https://hcmiu.edu.vn",
+    "source_url": "https://tuyensinh.hcmiu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT500_KET_HOP",
@@ -5855,7 +5855,7 @@
     "institution_code": "MHN",
     "official_name": "Trường Đại học Mở Hà Nội",
     "admissions_year": 2026,
-    "source_url": "https://hou.edu.vn",
+    "source_url": "https://tuyensinh.hou.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -5979,7 +5979,7 @@
     "institution_code": "HHA",
     "official_name": "Trường Đại học Hàng hải Việt Nam",
     "admissions_year": 2026,
-    "source_url": "https://vimaru.edu.vn",
+    "source_url": "https://tuyensinh.vimaru.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -6024,7 +6024,7 @@
     "institution_code": "KTA",
     "official_name": "Trường Đại Học Kiến Trúc Hà Nội",
     "admissions_year": 2026,
-    "source_url": "https://hau.edu.vn",
+    "source_url": "https://tuyensinh.hau.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -6211,7 +6211,7 @@
     "institution_code": "SPD",
     "official_name": "Trường Đại học Đồng Tháp",
     "admissions_year": 2026,
-    "source_url": "https://dthu.edu.vn",
+    "source_url": "https://tuyensinh.dthu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -6332,7 +6332,7 @@
     "institution_code": "TTN",
     "official_name": "Trường Đại học Tây Nguyên",
     "admissions_year": 2026,
-    "source_url": "https://ttn.edu.vn",
+    "source_url": "https://tuyensinh.ttn.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -6393,7 +6393,7 @@
     "institution_code": "DQN",
     "official_name": "Trường Đại học Quy Nhơn",
     "admissions_year": 2026,
-    "source_url": "https://qnu.edu.vn",
+    "source_url": "https://tuyensinh.qnu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -6756,7 +6756,7 @@
     "institution_code": "DQB",
     "official_name": "Trường Đại Học Quảng Bình",
     "admissions_year": 2026,
-    "source_url": "https://qbu.edu.vn",
+    "source_url": "https://qbu.edu.vn/2026/08/diem-trung-tuyen-theo-diem-thi-thpt-doi-voi-cac-nganh-dao-tao-trinh-do-dai-hoc-nam-2026-dot-1/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -6801,7 +6801,7 @@
     "institution_code": "DPQ",
     "official_name": "Trường Đại Học Phạm Văn Đồng",
     "admissions_year": 2026,
-    "source_url": "https://pdu.edu.vn",
+    "source_url": "https://tuyensinh.pdu.edu.vn/thong-bao-diem-trung-tuyen-dot-1-ky-tuyen-sinh-nam-2026/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -6850,7 +6850,7 @@
     "institution_code": "HHT",
     "official_name": "Trường Đại học Hà Tĩnh",
     "admissions_year": 2026,
-    "source_url": "https://ts.htu.edu.vn",
+    "source_url": "https://ts.htu.edu.vn/ts-dh/diem-trung-tuyen-dot-1-nam-2026",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8001,7 +8001,7 @@
     "institution_code": "SKH",
     "official_name": "Trường Đại học Sư phạm Kỹ thuật Hưng Yên (UTEHY)",
     "admissions_year": 2026,
-    "source_url": "https://utehy.edu.vn",
+    "source_url": "https://tuyensinh.utehy.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8073,7 +8073,7 @@
     "institution_code": "MBS",
     "official_name": "Trường Đại Học Mở TPHCM",
     "admissions_year": 2026,
-    "source_url": "https://ou.edu.vn",
+    "source_url": "https://tuyensinh.ou.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8212,7 +8212,7 @@
     "institution_code": "GTA",
     "official_name": "Trường Đại học Công nghệ Giao thông vận tải",
     "admissions_year": 2026,
-    "source_url": "https://utt.edu.vn",
+    "source_url": "https://utt.edu.vn/tuyensinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8458,7 +8458,7 @@
     "institution_code": "VLU",
     "official_name": "Trường Đại học Công nghệ kỹ thuật Vĩnh Long",
     "admissions_year": 2026,
-    "source_url": "https://vlute.edu.vn",
+    "source_url": "https://tuyensinh.vlute.edu.vn",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8562,7 +8562,7 @@
     "institution_code": "DQK",
     "official_name": "Trường Đại Học Kinh Doanh và Công Nghệ Hà Nội (HUBT)",
     "admissions_year": 2026,
-    "source_url": "https://hubt.edu.vn",
+    "source_url": "https://tuyensinh.hubt.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -8922,7 +8922,7 @@
     "institution_code": "NTT",
     "official_name": "Trường Đại Học Nguyễn Tất Thành",
     "admissions_year": 2026,
-    "source_url": "https://ntt.edu.vn",
+    "source_url": "https://tuyensinh.ntt.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT200_HOC_BA",
@@ -9311,7 +9311,7 @@
     "institution_code": "DDT",
     "official_name": "Đại học Duy Tân",
     "admissions_year": 2026,
-    "source_url": "https://duytan.edu.vn",
+    "source_url": "https://tuyensinh2026.duytan.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -9385,7 +9385,7 @@
     "institution_code": "DNC",
     "official_name": "Trường Đại học Nam Cần Thơ",
     "admissions_year": 2026,
-    "source_url": "https://nctu.edu.vn",
+    "source_url": "https://tuyensinh.nctu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -9437,7 +9437,7 @@
     "institution_code": "HIU",
     "official_name": "Trường Đại học Quốc tế Hồng Bàng",
     "admissions_year": 2026,
-    "source_url": "https://hiu.vn",
+    "source_url": "https://hiu.vn/xet-tuyen-dai-hoc/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -9563,7 +9563,7 @@
     "institution_code": "DCL",
     "official_name": "Trường Đại học Cửu Long",
     "admissions_year": 2026,
-    "source_url": "https://mku.edu.vn",
+    "source_url": "https://tuyensinh.mku.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT200_HOC_BA",
@@ -9621,7 +9621,7 @@
     "institution_code": "DVL",
     "official_name": "Trường Đại học Văn Lang",
     "admissions_year": 2026,
-    "source_url": "https://vanlanguni.edu.vn",
+    "source_url": "https://tuyensinh.vlu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -9774,7 +9774,7 @@
     "institution_code": "ETU",
     "official_name": "Trường Đại Học Hòa Bình",
     "admissions_year": 2026,
-    "source_url": "https://daihochoabinh.edu.vn",
+    "source_url": "https://tuyensinh.daihochoabinh.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -10207,7 +10207,7 @@
     "institution_code": "KSV",
     "official_name": "Đại học Kinh tế TP. Hồ Chí Minh - Phân hiệu Vĩnh Long (UEH Mekong)",
     "admissions_year": 2026,
-    "source_url": "https://kml.ueh.edu.vn",
+    "source_url": "https://tuyensinh.ueh.edu.vn/phanhieu-vinlong",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -10380,7 +10380,7 @@
     "institution_code": "TLS",
     "official_name": "Trường Đại học Thủy lợi (Phân hiệu miền Nam / Cơ sở 2)",
     "admissions_year": 2026,
-    "source_url": "https://tlus.edu.vn",
+    "source_url": "https://tlus.edu.vn/tuyen-sinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -10452,7 +10452,7 @@
     "institution_code": "SDU",
     "official_name": "Trường Đại học Sao Đỏ",
     "admissions_year": 2026,
-    "source_url": "https://saodo.edu.vn",
+    "source_url": "https://saodo.edu.vn/tuyen-sinh",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -10678,7 +10678,7 @@
     "institution_code": "DTD",
     "official_name": "Trường Đại học Tây Đô",
     "admissions_year": 2026,
-    "source_url": "https://tdu.edu.vn",
+    "source_url": "https://ts.tdu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -10737,7 +10737,7 @@
     "institution_code": "DKC",
     "official_name": "Trường Đại học Công nghệ TP.HCM (HUTECH)",
     "admissions_year": 2026,
-    "source_url": "https://hutech.edu.vn",
+    "source_url": "https://www.hutech.edu.vn/tuyensinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -10855,7 +10855,7 @@
     "institution_code": "DLH",
     "official_name": "Trường Đại học Lạc Hồng",
     "admissions_year": 2026,
-    "source_url": "https://lhu.edu.vn",
+    "source_url": "https://tuyensinh.lhu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11078,7 +11078,7 @@
     "institution_code": "TDD",
     "official_name": "Trường Đại học Thành Đô",
     "admissions_year": 2026,
-    "source_url": "https://thanhdo.edu.vn",
+    "source_url": "https://tuyensinh.thanhdo.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11139,7 +11139,7 @@
     "institution_code": "DBD",
     "official_name": "Trường Đại Học Bình Dương",
     "admissions_year": 2026,
-    "source_url": "https://bdu.edu.vn",
+    "source_url": "https://tuyensinh.bdu.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11175,7 +11175,7 @@
     "institution_code": "DTV",
     "official_name": "Trường Đại học Lương Thế Vinh",
     "admissions_year": 2026,
-    "source_url": "https://ltvu.edu.vn",
+    "source_url": "https://www.ltvu.edu.vn/tuyen-sinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11283,7 +11283,7 @@
     "institution_code": "BVU",
     "official_name": "Trường Đại học Bà Rịa – Vũng Tàu",
     "admissions_year": 2026,
-    "source_url": "https://bvu.edu.vn",
+    "source_url": "https://tuyensinh.bvu.edu.vn",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -11453,7 +11453,7 @@
     "institution_code": "FPT",
     "official_name": "Trường Đại học FPT",
     "admissions_year": 2026,
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11671,7 +11671,7 @@
     "institution_code": "HTY",
     "official_name": "Học viện Tài chính - Phân hiệu Hưng Yên",
     "admissions_year": 2026,
-    "source_url": "https://hvtc.edu.vn",
+    "source_url": "https://phhy.hvtc.edu.vn/tuyen-sinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11723,7 +11723,7 @@
     "institution_code": "TTG",
     "official_name": "Trường Đại Học Tiền Giang",
     "admissions_year": 2026,
-    "source_url": "https://tgu.edu.vn",
+    "source_url": "https://tgu.edu.vn/topic/?19966",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -11889,7 +11889,7 @@
     "institution_code": "DNT",
     "official_name": "Trường Đại Học Ngoại Ngữ Tin Học TPHCM (HUFLIT)",
     "admissions_year": 2026,
-    "source_url": "https://huflit.edu.vn",
+    "source_url": "https://huflit.edu.vn/vi/tin-tuc/diem-chuan-huflit-2026/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -12257,7 +12257,7 @@
     "institution_code": "HSU",
     "official_name": "Trường Đại Học Hoa Sen",
     "admissions_year": 2026,
-    "source_url": "https://hoasen.edu.vn",
+    "source_url": "https://tuyensinh.hoasen.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT409_CCQT",
@@ -12312,7 +12312,7 @@
     "institution_code": "DPT",
     "official_name": "Trường Đại Học Phan Thiết",
     "admissions_year": 2026,
-    "source_url": "https://upt.edu.vn",
+    "source_url": "https://ts.upt.edu.vn",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -12608,7 +12608,7 @@
     "institution_code": "EIU",
     "official_name": "Trường Đại học Quốc tế Miền Đông (EIU)",
     "admissions_year": 2026,
-    "source_url": "https://eiu.edu.vn",
+    "source_url": "https://eiu.edu.vn/tuyen-sinh",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -12780,7 +12780,7 @@
     "institution_code": "DHE",
     "official_name": "Khoa Kỹ thuật và Công nghệ - Đại học Huế (Trường Kỹ thuật và Công nghệ - ĐH Huế)",
     "admissions_year": 2026,
-    "source_url": "https://fet.hueuni.edu.vn",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -13378,7 +13378,7 @@
     "institution_code": "DTM",
     "official_name": "Trường Đại học Tài nguyên và Môi trường TP.HCM",
     "admissions_year": 2026,
-    "source_url": "https://hcmunre.edu.vn",
+    "source_url": "https://tuyensinh.hcmunre.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -13846,7 +13846,7 @@
     "institution_code": "DLA",
     "official_name": "Trường Đại Học Kinh Tế Công Nghiệp Long An",
     "admissions_year": 2026,
-    "source_url": "https://lae.edu.vn",
+    "source_url": "https://tuyensinh.daihoclongan.edu.vn/",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -14944,7 +14944,7 @@
     "institution_code": "DSG",
     "official_name": "Trường Đại học Công nghệ Sài Gòn (STU)",
     "admissions_year": 2026,
-    "source_url": "https://stu.edu.vn",
+    "source_url": "https://tuyensinh.stu.edu.vn",
     "supplementary_methods": [
       {
         "code": "PT200_HOC_BA",
@@ -15050,7 +15050,7 @@
     "institution_code": "DBG",
     "official_name": "Trường Đại học Nông Lâm Bắc Giang (BAFU)",
     "admissions_year": 2026,
-    "source_url": "https://bafu.edu.vn",
+    "source_url": "https://bafu.edu.vn/tuyensinh/",
     "supplementary_methods": [
       {
         "code": "PT301_XTT",
@@ -15307,7 +15307,7 @@
     "institution_code": "TKG",
     "official_name": "Trường Đại học Kiên Giang",
     "admissions_year": 2026,
-    "source_url": "https://vnkgu.edu.vn",
+    "source_url": "https://tuyensinh.vnkgu.edu.vn",
     "supplementary_methods": [
       {
         "code": "PT100_THPT",
@@ -15942,7 +15942,7 @@
     "institution_code": "RMU",
     "official_name": "Trường Đại Học Quốc Tế RMIT Việt Nam",
     "admissions_year": 2026,
-    "source_url": "https://rmit.edu.vn",
+    "source_url": "https://www.rmit.edu.vn/vi/hoc-tap-tai-rmit/chuong-trinh-hoc/cu-nhan",
     "supplementary_methods": [
       {
         "code": "PT200_HOC_BA",

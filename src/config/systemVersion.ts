@@ -3,7 +3,7 @@
  * Tự động đồng bộ số lần cập nhật trên thanh trạng thái hệ thống
  */
 export const ACTIVE_SEASON_YEAR = 2027;
-export const SYSTEM_UPDATE_COUNT = 90;
+export const SYSTEM_UPDATE_COUNT = 91;
 export const SYSTEM_LAST_UPDATED = '06/12/2026';
 export const SYSTEM_STATUS_TEXT =
-  'Cập nhật #90: Kiểm toán toàn diện 300 trường & dữ liệu 2027: chuẩn hóa BKA 77 CTĐT & 8 tổ hợp K01–DD2, cập nhật 42 địa chỉ theo NQ 202/2025/QH15, sửa lỗi phân vùng TP./HCM/Bắc-Trung-ĐBSCL (131 trường), phân loại 19 trường công/tư/CA-QĐ, sửa tọa độ LCH/DCA & 4 mã bản đồ, loại bỏ 134 leak tìm kiếm & 8 mâu thuẫn IELTS, chuẩn hóa sâu toàn bộ 6+2 cơ sở tại TP. Cần Thơ (TCT 127 ngành 27,38–44tr, YCT, KCC, DNC, DTD, VTT, FPT_CT, KTS_CT) và đồng bộ 100% src/data ⇄ data.';
+  'Cập nhật #91: Thay Thang 1200 bằng Thang 10 (50 bản ghi BUV & RMU) + cột Cơ sở/Tỉnh; Tra cứu học phí toàn bộ 317+ cơ sở với chi tiết từng ngành & cả niên khóa học (3–6 năm); Chẩn đoán 4 bước thêm Cả nước & 34 Tỉnh/Thành mới; Phân tách độc lập phân hiệu đa cơ sở (FPT 5 cơ sở, CMC, KMA, RMU...) & sửa 5 parent_code; Chuẩn hóa phân loại link Đề án/Cổng TS & gắn Danh bạ Bộ GD&ĐT; Bố cục trang chủ rộng kiểu học thuật, thanh bên thu gọn & thêm 2 màu Cam/Hồng.';

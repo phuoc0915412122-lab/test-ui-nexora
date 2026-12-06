@@ -23,6 +23,7 @@ import {
   AUDITED_SOURCE_REGISTRY,
   type SectorGroup,
 } from '../../data/admissionsAuditedEngine';
+import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import {
   CAND_INSTITUTION_CODES,
   executeAdmissionsCalculation,
@@ -981,7 +982,11 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                       className="text-[#0B66B2] font-bold hover:underline inline-flex items-center gap-1"
                     >
                       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Mở</span>
+                      <span>
+                        {s.direct_url.includes('danh-sach-cac-co-so-giao-duc')
+                          ? 'Danh bạ Bộ GD&ĐT'
+                          : classifyAdmissionsLink(s.direct_url).label}
+                      </span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
                     </a>
                   </td>

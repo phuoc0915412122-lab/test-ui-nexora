@@ -1043,6 +1043,16 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
+    source_id: 'SRC_01C_MOET_INSTITUTION_DIR',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Bộ Giáo dục & Đào tạo',
+    document_title: 'Danh sách các cơ sở giáo dục đại học chính thức — Bộ GD&ĐT',
+    direct_url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc',
+    publication_date: '2026-03-15',
+    exact_evidence_supported: 'Danh bạ pháp lý chính thức các cơ sở giáo dục đại học được Bộ GD&ĐT công bố, dùng làm nguồn đối chiếu tên trường, phân hiệu và địa chỉ.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
     source_id: 'SRC_02_BCA_CA2026',
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Bộ Công an - Cục Đào tạo',
@@ -1079,7 +1089,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     document_title: 'Cơ sở dữ liệu điểm chuẩn & công thức tính 300 trường đại học năm 2026',
     direct_url: 'https://diemthi.tuyensinh247.com/diem-xet-tuyen.html',
     publication_date: '2026-04-10',
-    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 4.260 bản ghi điểm chuẩn - ngành xét tuyển quy chuẩn.',
+    exact_evidence_supported: 'Dữ liệu phân hóa 300 trường và 4.368+ bản ghi điểm chuẩn - ngành xét tuyển quy chuẩn.',
     verification_status: 'VERIFIED_SECONDARY_TUYENSINH247'
   },
   {
@@ -1225,8 +1235,8 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
   {
     source_id: 'SRC_20_SPK_HCMUTE_ADMISSIONS_2026',
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
-    issuing_organization: 'Trường ĐH Sư phạm Kỹ thuật TP.HCM (SPK)',
-    document_title: 'Đề án tuyển sinh & học phí ĐH Sư phạm Kỹ thuật TP.HCM 2026',
+    issuing_organization: 'Trường ĐH Công nghệ Kỹ thuật TP.HCM (SPK)',
+    document_title: 'Đề án tuyển sinh & học phí ĐH Công nghệ Kỹ thuật TP.HCM (HCMUTE) 2026',
     direct_url: 'https://tuyensinh.hcmute.edu.vn/',
     publication_date: '2026-03-24',
     exact_evidence_supported: 'Kỹ thuật điều khiển, Cơ điện tử, Công nghệ ô tô, Sư phạm công nghệ; học phí chuẩn 29-34 triệu/năm.',
@@ -1293,10 +1303,10 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
-    source_id: 'SRC_27_DAV_ADMISSIONS_2026',
+    source_id: 'SRC_27_HQT_ADMISSIONS_2026',
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
-    issuing_organization: 'Học viện Ngoại giao (DAV)',
-    document_title: 'Đề án tuyển sinh Học viện Ngoại giao năm 2026',
+    issuing_organization: 'Học viện Ngoại giao (HQT)',
+    document_title: 'Đề án tuyển sinh Học viện Ngoại giao (mã HQT) năm 2026',
     direct_url: 'https://tuyensinh.dav.edu.vn/',
     publication_date: '2026-04-01',
     exact_evidence_supported: 'Quan hệ quốc tế, Truyền thông quốc tế, Luật quốc tế, Kinh doanh quốc tế; học phí 34-45 triệu/năm.',

@@ -82,6 +82,30 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     tableSubheadBg: '#FEE2E2',
     borderTint: '#FCA5A5',
   },
+  {
+    name: 'Cam Học Thuật',
+    hex: '#C2410C',
+    deepHex: '#9A3412',
+    topbarBg: '#7C2D12',
+    footerBg: '#7C2D12',
+    heroStart: '#431407',
+    heroEnd: '#9A3412',
+    stripBg: '#FFF7ED',
+    tableSubheadBg: '#FFEDD5',
+    borderTint: '#FDBA74',
+  },
+  {
+    name: 'Hồng Học Thuật',
+    hex: '#BE185D',
+    deepHex: '#9D174D',
+    topbarBg: '#831843',
+    footerBg: '#831843',
+    heroStart: '#500724',
+    heroEnd: '#9D174D',
+    stripBg: '#FDF2F8',
+    tableSubheadBg: '#FCE7F3',
+    borderTint: '#F9A8D4',
+  },
 ];
 
 export const DEFAULT_ACCENT_COLOR = '#0B66B2';

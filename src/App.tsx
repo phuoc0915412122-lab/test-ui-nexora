@@ -53,6 +53,25 @@ const PortalShell: React.FC = () => {
   const [isDataModalOpen, setIsDataModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('nexora_sidebar_collapsed') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSidebarCollapsed = useCallback(() => {
+    setIsSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('nexora_sidebar_collapsed', next ? 'true' : 'false');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const {
     savedSchoolCodes,
@@ -183,7 +202,7 @@ const PortalShell: React.FC = () => {
       return (
         <HomePage
           onNavigate={navigate}
-          onSelectSchool={(code) => handleSelectSchool(code)}
+          onSelectSchool={(code, cid) => handleSelectSchool(code, cid)}
           onOpenAIChat={handleOpenAIChat}
         />
       );
@@ -192,7 +211,7 @@ const PortalShell: React.FC = () => {
       return (
         <CounselorPage
           onNavigate={navigate}
-          onSelectSchool={(code) => handleSelectSchool(code)}
+          onSelectSchool={(code, cid) => handleSelectSchool(code, cid)}
           onOpenAIChat={handleOpenAIChat}
         />
       );
@@ -235,7 +254,7 @@ const PortalShell: React.FC = () => {
         <SchoolsDirectoryPage
           savedCodes={savedSchoolCodes}
           onToggleSave={toggleSavedSchool}
-          onSelectSchool={(sc) => handleSelectSchool(sc)}
+          onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)}
         />
       );
     }
@@ -248,6 +267,7 @@ const PortalShell: React.FC = () => {
           isSaved={savedSchoolCodes.includes(schoolCode)}
           onToggleSave={() => toggleSavedSchool(schoolCode)}
           onBack={() => navigate('truong')}
+          onSelectCampus={(cid) => handleSelectSchool(schoolCode, cid)}
           onCalculateScore={handleCalculateRecord}
           onCompareSchool={() => navigate('so-sanh')}
           onOpenAIChat={handleOpenAIChat}
@@ -264,10 +284,10 @@ const PortalShell: React.FC = () => {
       );
     }
     if (route === 'diem-chuan') {
-      return <CutoffsPage onSelectSchool={(sc) => handleSelectSchool(sc)} />;
+      return <CutoffsPage onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)} />;
     }
     if (route === 'hoc-phi') {
-      return <TuitionPage onSelectSchool={(sc) => handleSelectSchool(sc)} />;
+      return <TuitionPage onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)} />;
     }
     if (route === 'ban-do') {
       return <CampusMapPage onSelectSchool={(sc, cid) => handleSelectSchool(sc, cid)} />;
@@ -303,6 +323,8 @@ const PortalShell: React.FC = () => {
         currentRoute={route}
         savedCount={savedSchoolCodes.length}
         mobileOpen={isMobileNavOpen}
+        collapsed={isSidebarCollapsed}
+        onToggleCollapse={toggleSidebarCollapsed}
         onNavigate={navigate}
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenAIChat={handleOpenAIChat}
@@ -310,10 +332,16 @@ const PortalShell: React.FC = () => {
         onCloseMobile={() => setIsMobileNavOpen(false)}
       />
 
-      <div className="lg:pl-[272px] min-h-[100dvh] flex flex-col">
+      <div
+        className={`min-h-[100dvh] flex flex-col transition-[padding] duration-300 ease-out ${
+          isSidebarCollapsed ? 'lg:pl-[68px]' : 'lg:pl-[272px]'
+        }`}
+      >
         <PortalTopBar
           currentRoute={route}
           savedCount={savedSchoolCodes.length}
+          isSidebarCollapsed={isSidebarCollapsed}
+          onToggleSidebar={toggleSidebarCollapsed}
           onOpenMobile={() => setIsMobileNavOpen(true)}
           onOpenSearch={() => setIsSearchOpen(true)}
           onNavigate={navigate}

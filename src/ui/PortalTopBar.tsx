@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bookmark, Menu, Search, ShieldCheck } from 'lucide-react';
+import { Bookmark, Menu, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
@@ -7,6 +7,8 @@ import type { ViewRoute } from '../utils/router';
 interface PortalTopBarProps {
   currentRoute: ViewRoute;
   savedCount: number;
+  isSidebarCollapsed?: boolean;
+  onToggleSidebar?: () => void;
   onOpenMobile: () => void;
   onOpenSearch: () => void;
   onNavigate: (route: ViewRoute, param?: string) => void;
@@ -35,6 +37,8 @@ const SECTION_LABEL_BY_ROUTE: Partial<Record<ViewRoute, string>> = {
 export const PortalTopBar: React.FC<PortalTopBarProps> = ({
   currentRoute,
   savedCount,
+  isSidebarCollapsed = false,
+  onToggleSidebar,
   onOpenMobile,
   onOpenSearch,
   onNavigate,
@@ -50,6 +54,22 @@ export const PortalTopBar: React.FC<PortalTopBarProps> = ({
     >
       <div className="min-h-[38px] px-3 sm:px-5 flex items-center justify-between gap-2 py-1 text-[11px]">
         <div className="flex items-center gap-2 min-w-0">
+          {onToggleSidebar && (
+            <button
+              type="button"
+              onClick={onToggleSidebar}
+              aria-label={isSidebarCollapsed ? 'Mở rộng thanh bên trái' : 'Thu gọn thanh bên trái'}
+              aria-expanded={!isSidebarCollapsed}
+              title={isSidebarCollapsed ? 'Mở rộng thanh bên trái' : 'Thu gọn thanh bên trái'}
+              className="hidden lg:inline-flex min-w-[30px] min-h-[28px] items-center justify-center rounded-[2px] border border-white/25 hover:bg-white/15 cursor-pointer shrink-0"
+            >
+              {isSidebarCollapsed ? (
+                <PanelLeftOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <PanelLeftClose className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+            </button>
+          )}
           <button
             type="button"
             onClick={onOpenMobile}

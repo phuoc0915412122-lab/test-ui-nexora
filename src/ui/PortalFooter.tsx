@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
+import { getActiveMapCampuses } from '../data/institutionCoordinates';
 import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
@@ -20,6 +21,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
 }) => {
   const { activeSwatches, footerBgColor } = useTheme();
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const activeMapCampusCount = getActiveMapCampuses().length;
 
   const handleCopyHex = async (hex: string) => {
     try {
@@ -136,7 +138,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={() => onNavigate('ban-do')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Bản đồ 314 cơ sở tại 34 tỉnh/thành
+                  Bản đồ {activeMapCampusCount} cơ sở tại 34 tỉnh/thành
                 </button>
               </li>
               <li>
@@ -157,7 +159,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               Quy Mô &amp; Minh Bạch
             </h3>
             <ul className="space-y-1.5 text-white/85 tabular-nums">
-              <li>• {AUDITED_INSTITUTIONS_300.length} Cơ sở Đại học · 314 Điểm cơ sở</li>
+              <li>• {AUDITED_INSTITUTIONS_300.length} Cơ sở Đại học · {activeMapCampusCount} Điểm cơ sở</li>
               <li>
                 • {VERIFIED_COMBINATIONS_219.length} Tổ hợp môn ·{' '}
                 {AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} Bản ghi ngành

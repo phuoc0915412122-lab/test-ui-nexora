@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { Institution, MajorMethodScoringRecord } from '../../data/admissionsAuditedEngine';
 import type { InstitutionEnrichedPolicy } from '../../data/institutionPolicies300';
+import type { CampusProfileEntry } from '../../data/campusNetworkCatalog';
 import {
   buildPerMajorSemesterTuitionRows,
   buildSchoolCampusLifeProfile,
@@ -137,14 +138,15 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
   school: Institution;
   enrichedPolicy?: InstitutionEnrichedPolicy;
   schoolRecords: MajorMethodScoringRecord[];
-}> = ({ school, enrichedPolicy, schoolRecords }) => {
+  campusFocus?: CampusProfileEntry | null;
+}> = ({ school, enrichedPolicy, schoolRecords, campusFocus }) => {
   const profile = useMemo(
     () => buildSchoolCampusLifeProfile(school, enrichedPolicy),
     [school, enrichedPolicy]
   );
   const tuitionRows = useMemo(
-    () => buildPerMajorSemesterTuitionRows(school, schoolRecords),
-    [school, schoolRecords]
+    () => buildPerMajorSemesterTuitionRows(school, schoolRecords, campusFocus),
+    [school, schoolRecords, campusFocus]
   );
 
   const [isResearching, setIsResearching] = useState(false);

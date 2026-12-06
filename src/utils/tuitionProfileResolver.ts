@@ -115,6 +115,11 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: '19,1 triệu/năm (Công tác xã hội, Tâm lý học); 31–42 triệu/năm (Điều dưỡng, Kỹ thuật y học); 55,2–62,2 triệu/năm (Y khoa) và 80 triệu/năm (Răng - Hàm - Mặt).',
     clcDesc: 'Điều dưỡng chương trình tiên tiến & Phân hiệu Thanh Hóa áp dụng theo biểu mức công bố chính thức ĐH Y Hà Nội.',
   },
+  YHT: {
+    shortRange: '27 – 55,2 triệu/năm (Phân hiệu Thanh Hóa ĐH Y Hà Nội)',
+    standardDesc: '27–42 triệu/năm (Điều dưỡng, Kỹ thuật xét nghiệm y học, Phục hồi chức năng); 55,2 triệu/năm (Y khoa tại Phân hiệu Thanh Hóa — ĐH Y Hà Nội).',
+    clcDesc: 'Áp dụng biểu phí và quy chế đào tạo chung của Trường Đại học Y Hà Nội (YHB) tại cơ sở Thanh Hóa.',
+  },
   YDS: {
     shortRange: '30 – 84,7 triệu/năm',
     standardDesc: '30 – 46 triệu/năm (Điều dưỡng, KTYH); 55 – 84,7 triệu/năm (Dược học, Y khoa, RHM).',

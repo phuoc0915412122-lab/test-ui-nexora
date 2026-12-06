@@ -662,7 +662,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -685,7 +685,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -708,7 +708,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -731,7 +731,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -755,7 +755,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -779,7 +779,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -803,7 +803,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -827,7 +827,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -851,7 +851,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -874,7 +874,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -897,7 +897,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -920,7 +920,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -943,7 +943,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -966,7 +966,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -989,7 +989,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -1013,7 +1013,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -1037,7 +1037,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -1061,7 +1061,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ump.edu.vn/",
+    "source_url": "https://ump.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -2113,7 +2113,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 23,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Tiêu chí phụ ưu tiên điểm Toán",
-    "source_url": "https://cs2.ftu.edu.vn",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -2139,7 +2139,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 23,
     "bonus_and_priority_rule": "Quy đổi IELTS >= 6.5 kết hợp điểm thi THPT / ĐGNL ĐHQG",
     "eligibility_and_tie_breaker": "Ưu tiên môn Ngoại ngữ / Toán",
-    "source_url": "https://cs2.ftu.edu.vn",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -2165,7 +2165,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 23,
     "bonus_and_priority_rule": "Hỗ trợ quy đổi chứng chỉ ngoại ngữ quốc tế",
     "eligibility_and_tie_breaker": "Thứ tự nguyện vọng",
-    "source_url": "https://cs2.ftu.edu.vn",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -2190,7 +2190,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 24,
     "bonus_and_priority_rule": "IELTS từ 6.5 trở lên quy đổi thang 10 theo bảng quy chuẩn FTU",
     "eligibility_and_tie_breaker": "Học lực Giỏi năm lớp 12 + IELTS >= 6.5",
-    "source_url": "https://cs2.ftu.edu.vn",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4090,7 +4090,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4115,7 +4115,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4140,7 +4140,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4165,7 +4165,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4190,7 +4190,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4214,7 +4214,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4239,7 +4239,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4264,7 +4264,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4288,7 +4288,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4312,7 +4312,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4336,7 +4336,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4361,7 +4361,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4386,7 +4386,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4411,7 +4411,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4436,7 +4436,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4460,7 +4460,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4484,7 +4484,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4509,7 +4509,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4534,7 +4534,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4559,7 +4559,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4584,7 +4584,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4608,7 +4608,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4632,7 +4632,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4657,7 +4657,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4682,7 +4682,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4705,7 +4705,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4728,7 +4728,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -4752,7 +4752,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Học bổng & xếp hạng SchoolRank ĐH FPT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihoc.fpt.edu.vn/",
+    "source_url": "https://daihoc.fpt.edu.vn/tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -6896,7 +6896,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -6919,7 +6919,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -6942,7 +6942,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -6965,7 +6965,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -6988,7 +6988,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -7011,7 +7011,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -7034,7 +7034,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -7057,7 +7057,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vnam.edu.vn/",
+    "source_url": "https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -8895,7 +8895,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -8920,7 +8920,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -8945,7 +8945,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -8969,7 +8969,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -8993,7 +8993,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9017,7 +9017,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9041,7 +9041,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9065,7 +9065,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9089,7 +9089,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9113,7 +9113,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9137,7 +9137,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9161,7 +9161,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9185,7 +9185,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9209,7 +9209,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9233,7 +9233,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -9257,7 +9257,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ute.udn.vn/",
+    "source_url": "https://ts.udn.vn/files/2026/2026_4_10_49_15_27_dsk_thong_tin_tuyen_sinh_2026_new_09.4.2026_24_ct%C4%91t.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12629,7 +12629,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12653,7 +12653,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12677,7 +12677,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12702,7 +12702,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12727,7 +12727,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12752,7 +12752,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12777,7 +12777,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12802,7 +12802,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12827,7 +12827,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12851,7 +12851,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12875,7 +12875,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12899,7 +12899,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12923,7 +12923,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12947,7 +12947,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12972,7 +12972,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -12997,7 +12997,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13022,7 +13022,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13047,7 +13047,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13070,7 +13070,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13094,7 +13094,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13118,7 +13118,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13142,7 +13142,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13166,7 +13166,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13190,7 +13190,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13214,7 +13214,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13238,7 +13238,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13263,7 +13263,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -13288,7 +13288,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ut.edu.vn/",
+    "source_url": "https://ts26.uth.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14899,7 +14899,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14923,7 +14923,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14948,7 +14948,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14972,7 +14972,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -14996,7 +14996,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15020,7 +15020,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15045,7 +15045,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15069,7 +15069,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15093,7 +15093,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15117,7 +15117,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15141,7 +15141,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15166,7 +15166,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15191,7 +15191,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15216,7 +15216,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15241,7 +15241,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15266,7 +15266,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15291,7 +15291,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15315,7 +15315,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15340,7 +15340,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15364,7 +15364,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.vku.udn.vn/",
+    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15389,7 +15389,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15414,7 +15414,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15439,7 +15439,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15464,7 +15464,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15489,7 +15489,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15514,7 +15514,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15539,7 +15539,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15564,7 +15564,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15589,7 +15589,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15614,7 +15614,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15639,7 +15639,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15664,7 +15664,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15689,7 +15689,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15714,7 +15714,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15739,7 +15739,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15764,7 +15764,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15789,7 +15789,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15814,7 +15814,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15839,7 +15839,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15864,7 +15864,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uet.vnu.edu.vn/",
+    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15889,7 +15889,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15914,7 +15914,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15939,7 +15939,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15964,7 +15964,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -15989,7 +15989,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16014,7 +16014,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16039,7 +16039,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16064,7 +16064,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16089,7 +16089,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16114,7 +16114,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16139,7 +16139,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16164,7 +16164,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16189,7 +16189,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16214,7 +16214,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16239,7 +16239,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16264,7 +16264,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -16289,7 +16289,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uit.edu.vn/",
+    "source_url": "https://tuyensinh.uit.edu.vn/2026-thong-bao-nguong-dam-bao-chat-luong-dau-vao-theo-phuong-thuc-xet-tuyen-tong-hop-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -20916,7 +20916,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -20941,7 +20941,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -20965,7 +20965,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -20989,7 +20989,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21013,7 +21013,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21037,7 +21037,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21062,7 +21062,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21086,7 +21086,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21110,7 +21110,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21134,7 +21134,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21158,7 +21158,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21182,7 +21182,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21206,7 +21206,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21230,7 +21230,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21254,7 +21254,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21278,7 +21278,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21302,7 +21302,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21326,7 +21326,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21350,7 +21350,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21374,7 +21374,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21398,7 +21398,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21422,7 +21422,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21446,7 +21446,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21470,7 +21470,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21494,7 +21494,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hcmus.edu.vn/",
+    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21520,7 +21520,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21545,7 +21545,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21570,7 +21570,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21595,7 +21595,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21620,7 +21620,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21644,7 +21644,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21670,7 +21670,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21695,7 +21695,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21720,7 +21720,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21746,7 +21746,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21772,7 +21772,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21798,7 +21798,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21824,7 +21824,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21850,7 +21850,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21876,7 +21876,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21900,7 +21900,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21924,7 +21924,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21948,7 +21948,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21973,7 +21973,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -21997,7 +21997,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22022,7 +22022,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22047,7 +22047,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22073,7 +22073,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22097,7 +22097,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22120,7 +22120,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22144,7 +22144,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22168,7 +22168,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinhdaihoc.ueh.edu.vn/",
+    "source_url": "https://tuyensinh.ueh.edu.vn/bai-viet/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-ma-truong-ksa-ksv-khoa-52-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22195,7 +22195,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22222,7 +22222,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22248,7 +22248,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22274,7 +22274,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22300,7 +22300,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22326,7 +22326,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22350,7 +22350,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -22374,7 +22374,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ueb.edu.vn/",
+    "source_url": "https://tuyensinh.ueb.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34174,7 +34174,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34197,7 +34197,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34222,7 +34222,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34245,7 +34245,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34268,7 +34268,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34291,7 +34291,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34314,7 +34314,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34337,7 +34337,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -34360,7 +34360,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tump.edu.vn/",
+    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35803,7 +35803,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35826,7 +35826,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35851,7 +35851,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35875,7 +35875,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35899,7 +35899,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35922,7 +35922,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35945,7 +35945,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35969,7 +35969,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -35993,7 +35993,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36017,7 +36017,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36041,7 +36041,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36065,7 +36065,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36088,7 +36088,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36111,7 +36111,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36134,7 +36134,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36157,7 +36157,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36180,7 +36180,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36203,7 +36203,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36227,7 +36227,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36250,7 +36250,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36274,7 +36274,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36298,7 +36298,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36321,7 +36321,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnue.edu.vn/",
+    "source_url": "https://admissions.tnue.edu.vn/dai-hoc-chinh-quy/thong-tin-tuyen-sinh-trinh-do-dai-hoc-nam-2026-hinh-thuc-dao-tao-dai-hoc-chinh-quy-cua-truong-dai-hoc-su-pham-dai-hoc-thai-nguyen",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36344,7 +36344,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36369,7 +36369,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36393,7 +36393,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36417,7 +36417,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36441,7 +36441,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36465,7 +36465,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36489,7 +36489,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36513,7 +36513,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36537,7 +36537,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36560,7 +36560,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36583,7 +36583,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36606,7 +36606,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36629,7 +36629,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36652,7 +36652,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36676,7 +36676,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36700,7 +36700,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36724,7 +36724,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36747,7 +36747,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36772,7 +36772,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36796,7 +36796,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36820,7 +36820,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -36844,7 +36844,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dhsphue.edu.vn/",
+    "source_url": "https://tuyensinh.dhsphue.edu.vn/Modules/Tintuc/front_detail_news.aspx?idmenu=135&idnews=1282",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38685,7 +38685,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38710,7 +38710,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38735,7 +38735,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38761,7 +38761,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38786,7 +38786,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38813,7 +38813,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38836,7 +38836,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38861,7 +38861,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38886,7 +38886,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38912,7 +38912,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38938,7 +38938,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://dav.edu.vn/",
+    "source_url": "https://tuyensinh.dav.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38961,7 +38961,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -38985,7 +38985,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39009,7 +39009,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39033,7 +39033,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39056,7 +39056,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39079,7 +39079,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39103,7 +39103,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39127,7 +39127,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39151,7 +39151,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39175,7 +39175,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39199,7 +39199,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39222,7 +39222,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39245,7 +39245,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39269,7 +39269,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39293,7 +39293,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ulis.vnu.edu.vn/",
+    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39316,7 +39316,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39340,7 +39340,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39364,7 +39364,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39387,7 +39387,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39410,7 +39410,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39434,7 +39434,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39458,7 +39458,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39482,7 +39482,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39506,7 +39506,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39530,7 +39530,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39553,7 +39553,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39576,7 +39576,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39600,7 +39600,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39625,7 +39625,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39649,7 +39649,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39674,7 +39674,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39698,7 +39698,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39721,7 +39721,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ufl.udn.vn/",
+    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39746,7 +39746,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39771,7 +39771,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39796,7 +39796,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39821,7 +39821,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39847,7 +39847,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39873,7 +39873,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39898,7 +39898,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39923,7 +39923,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39948,7 +39948,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39973,7 +39973,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -39999,7 +39999,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -40024,7 +40024,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -40049,7 +40049,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huflis.edu.vn/",
+    "source_url": "https://tuyensinh.huflis.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026_20251231114356",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42033,7 +42033,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42059,7 +42059,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42084,7 +42084,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42110,7 +42110,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42136,7 +42136,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42162,7 +42162,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42188,7 +42188,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42213,7 +42213,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42239,7 +42239,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42265,7 +42265,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42291,7 +42291,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42317,7 +42317,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42343,7 +42343,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42369,7 +42369,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uel.edu.vn/",
+    "source_url": "https://tuyensinh.uel.edu.vn/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42395,7 +42395,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hlu.edu.vn/",
+    "source_url": "https://tuyensinh.hlu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42421,7 +42421,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hlu.edu.vn/",
+    "source_url": "https://tuyensinh.hlu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42447,7 +42447,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hlu.edu.vn/",
+    "source_url": "https://tuyensinh.hlu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42471,7 +42471,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hlu.edu.vn/",
+    "source_url": "https://tuyensinh.hlu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42495,7 +42495,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hlu.edu.vn/",
+    "source_url": "https://tuyensinh.hlu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42521,7 +42521,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42545,7 +42545,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42571,7 +42571,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42596,7 +42596,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42621,7 +42621,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42646,7 +42646,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42671,7 +42671,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42694,7 +42694,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42719,7 +42719,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42744,7 +42744,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42769,7 +42769,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -42793,7 +42793,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmulaw.edu.vn/",
+    "source_url": "https://tuyensinh.hcmulaw.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47613,7 +47613,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47638,7 +47638,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47663,7 +47663,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47688,7 +47688,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47713,7 +47713,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47738,7 +47738,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47762,7 +47762,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47786,7 +47786,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47811,7 +47811,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47836,7 +47836,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47861,7 +47861,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47886,7 +47886,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47911,7 +47911,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47935,7 +47935,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47960,7 +47960,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -47985,7 +47985,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -48010,7 +48010,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -48034,7 +48034,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -48059,7 +48059,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://due.udn.vn/",
+    "source_url": "https://due.udn.vn/vi-vn/daotao/daotaochitiet/id/22895/cid/3419",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50053,7 +50053,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50077,7 +50077,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50102,7 +50102,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50127,7 +50127,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50152,7 +50152,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50177,7 +50177,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50202,7 +50202,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50227,7 +50227,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50252,7 +50252,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50277,7 +50277,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50302,7 +50302,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50327,7 +50327,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50352,7 +50352,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50377,7 +50377,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50402,7 +50402,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50427,7 +50427,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50452,7 +50452,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hce.edu.vn/",
+    "source_url": "https://tuyensinh.hce.edu.vn/5-phuong-thuc-tuyen-sinh-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50645,7 +50645,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50669,7 +50669,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50693,7 +50693,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50718,7 +50718,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50742,7 +50742,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50766,7 +50766,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50790,7 +50790,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50814,7 +50814,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50838,7 +50838,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50862,7 +50862,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50886,7 +50886,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50910,7 +50910,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50934,7 +50934,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50958,7 +50958,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -50982,7 +50982,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51007,7 +51007,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51032,7 +51032,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51056,7 +51056,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51080,7 +51080,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51104,7 +51104,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51128,7 +51128,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51153,7 +51153,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51177,7 +51177,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51201,7 +51201,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51225,7 +51225,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51249,7 +51249,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51273,7 +51273,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51297,7 +51297,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51322,7 +51322,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -51346,7 +51346,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.dut.udn.vn/",
+    "source_url": "https://dut.udn.vn/Tuyensinh2019/Tintuc/id/11780",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52681,7 +52681,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52706,7 +52706,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52730,7 +52730,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52754,7 +52754,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52778,7 +52778,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52802,7 +52802,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52827,7 +52827,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52851,7 +52851,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52875,7 +52875,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52900,7 +52900,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52923,7 +52923,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52947,7 +52947,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52972,7 +52972,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -52997,7 +52997,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53022,7 +53022,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53047,7 +53047,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53071,7 +53071,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53096,7 +53096,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53121,7 +53121,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53146,7 +53146,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53170,7 +53170,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53194,7 +53194,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53218,7 +53218,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53242,7 +53242,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53266,7 +53266,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://humg.edu.vn/",
+    "source_url": "https://dkxt.humg.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53953,7 +53953,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -53977,7 +53977,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54001,7 +54001,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54025,7 +54025,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54049,7 +54049,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54073,7 +54073,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54097,7 +54097,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54121,7 +54121,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54145,7 +54145,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54169,7 +54169,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54193,7 +54193,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54218,7 +54218,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54242,7 +54242,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54266,7 +54266,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54291,7 +54291,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54316,7 +54316,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54341,7 +54341,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54364,7 +54364,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54388,7 +54388,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -54412,7 +54412,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tnut.edu.vn/",
+    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57625,7 +57625,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57650,7 +57650,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57674,7 +57674,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57698,7 +57698,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57722,7 +57722,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57746,7 +57746,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57770,7 +57770,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57794,7 +57794,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57819,7 +57819,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57844,7 +57844,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57869,7 +57869,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57894,7 +57894,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57919,7 +57919,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57944,7 +57944,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57969,7 +57969,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -57992,7 +57992,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58016,7 +58016,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58039,7 +58039,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://vui.edu.vn/",
+    "source_url": "https://tuyensinh.vui.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58064,7 +58064,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58089,7 +58089,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58114,7 +58114,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58139,7 +58139,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58164,7 +58164,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58190,7 +58190,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58216,7 +58216,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58242,7 +58242,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58268,7 +58268,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58294,7 +58294,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58320,7 +58320,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://huemed-univ.edu.vn/",
+    "source_url": "https://huemed-univ.edu.vn/uploads/Thongbao/TTTS2026_977.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58523,7 +58523,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uhsvnu.edu.vn/",
+    "source_url": "https://www.uhsvnu.edu.vn/tuyen-sinh-dao-tao/thong-tin-tuyen-sinh/tu-van-tuyen-sinh/thong-tin-tuyen-sinh-nam-2026-18052026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58547,7 +58547,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uhsvnu.edu.vn/",
+    "source_url": "https://www.uhsvnu.edu.vn/tuyen-sinh-dao-tao/thong-tin-tuyen-sinh/tu-van-tuyen-sinh/thong-tin-tuyen-sinh-nam-2026-18052026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58571,7 +58571,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uhsvnu.edu.vn/",
+    "source_url": "https://www.uhsvnu.edu.vn/tuyen-sinh-dao-tao/thong-tin-tuyen-sinh/tu-van-tuyen-sinh/thong-tin-tuyen-sinh-nam-2026-18052026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58595,7 +58595,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uhsvnu.edu.vn/",
+    "source_url": "https://www.uhsvnu.edu.vn/tuyen-sinh-dao-tao/thong-tin-tuyen-sinh/tu-van-tuyen-sinh/thong-tin-tuyen-sinh-nam-2026-18052026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -58619,7 +58619,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://uhsvnu.edu.vn/",
+    "source_url": "https://www.uhsvnu.edu.vn/tuyen-sinh-dao-tao/thong-tin-tuyen-sinh/tu-van-tuyen-sinh/thong-tin-tuyen-sinh-nam-2026-18052026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59409,7 +59409,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59435,7 +59435,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59461,7 +59461,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59487,7 +59487,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59512,7 +59512,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59537,7 +59537,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59562,7 +59562,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59588,7 +59588,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59614,7 +59614,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59639,7 +59639,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59665,7 +59665,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59691,7 +59691,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59716,7 +59716,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59741,7 +59741,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59766,7 +59766,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59791,7 +59791,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59818,7 +59818,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59844,7 +59844,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59868,7 +59868,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59892,7 +59892,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59916,7 +59916,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59940,7 +59940,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59965,7 +59965,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -59989,7 +59989,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -60012,7 +60012,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tvu.edu.vn/",
+    "source_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -62030,7 +62030,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22,
     "bonus_and_priority_rule": "Ngưỡng sàn Khối Sức khỏe Bộ GD&ĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://nctu.edu.vn",
+    "source_url": "https://tuyensinh.nctu.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69050,7 +69050,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 22.5,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69077,7 +69077,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69104,7 +69104,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69131,7 +69131,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 21,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69158,7 +69158,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69185,7 +69185,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -69212,7 +69212,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://bmu.edu.vn/",
+    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70004,7 +70004,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70032,7 +70032,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70056,7 +70056,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70083,7 +70083,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70108,7 +70108,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70134,7 +70134,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70160,7 +70160,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70186,7 +70186,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70211,7 +70211,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70237,7 +70237,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70264,7 +70264,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70291,7 +70291,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70317,7 +70317,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70343,7 +70343,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70369,7 +70369,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70394,7 +70394,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70419,7 +70419,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70444,7 +70444,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70469,7 +70469,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70494,7 +70494,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70519,7 +70519,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70544,7 +70544,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70568,7 +70568,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70593,7 +70593,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -70617,7 +70617,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.agu.edu.vn/",
+    "source_url": "https://tuyensinh.agu.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71149,7 +71149,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71173,7 +71173,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71197,7 +71197,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71221,7 +71221,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71245,7 +71245,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71270,7 +71270,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71294,7 +71294,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71318,7 +71318,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71343,7 +71343,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71367,7 +71367,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71391,7 +71391,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71415,7 +71415,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71439,7 +71439,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71463,7 +71463,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71487,7 +71487,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71511,7 +71511,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71535,7 +71535,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71559,7 +71559,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71583,7 +71583,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71607,7 +71607,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71631,7 +71631,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71655,7 +71655,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71679,7 +71679,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71704,7 +71704,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71728,7 +71728,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://hcmut.edu.vn/",
+    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71752,7 +71752,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71776,7 +71776,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71800,7 +71800,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71823,7 +71823,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71847,7 +71847,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71871,7 +71871,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71895,7 +71895,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71919,7 +71919,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71943,7 +71943,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71967,7 +71967,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -71991,7 +71991,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72015,7 +72015,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72040,7 +72040,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72064,7 +72064,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72087,7 +72087,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72110,7 +72110,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72135,7 +72135,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72159,7 +72159,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72183,7 +72183,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72207,7 +72207,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72231,7 +72231,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72256,7 +72256,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72281,7 +72281,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72305,7 +72305,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72329,7 +72329,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72353,7 +72353,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72378,7 +72378,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72403,7 +72403,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72427,7 +72427,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72451,7 +72451,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ued.udn.vn/",
+    "source_url": "https://tuyensinh.ued.udn.vn/wp-content/uploads/2026/02/DDS.-THONG-TIN-TUYEN-SINH-08.6.2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72484,7 +72484,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth: [(30-Tổng)/7.5]×(ĐT+KV+Đth); bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua 5 vòng sơ tuyển CAND phía Bắc, đặt NV1 trên cổng Bộ GD&ĐT",
-    "source_url": "https://hvannd.edu.vn/",
+    "source_url": "https://hvannd.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cand_region_scope": "Phía Bắc (từ TP. Huế trở ra · Vùng 1, 2, 3, 8)",
     "cutoff_male": 19.01,
@@ -72514,7 +72514,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth: [(30-Tổng)/7.5]×(ĐT+KV+Đth); bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua 5 vòng sơ tuyển CAND phía Bắc, đặt NV1 trên cổng Bộ GD&ĐT",
-    "source_url": "https://hvannd.edu.vn/",
+    "source_url": "https://hvannd.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cand_region_scope": "Phía Bắc (từ TP. Huế trở ra · Vùng 1, 2, 3, 8)",
     "cutoff_male": 22.45,
@@ -72544,7 +72544,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth: [(30-Tổng)/7.5]×(ĐT+KV+Đth); bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua 5 vòng sơ tuyển CAND phía Bắc, đặt NV1 trên cổng Bộ GD&ĐT",
-    "source_url": "https://hvannd.edu.vn/",
+    "source_url": "https://hvannd.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cand_region_scope": "Phía Bắc (từ TP. Huế trở ra · Vùng 1, 2, 3, 8)",
     "cutoff_male": 21.8,
@@ -72907,7 +72907,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72933,7 +72933,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72959,7 +72959,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -72985,7 +72985,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73011,7 +73011,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73037,7 +73037,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73063,7 +73063,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73089,7 +73089,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73115,7 +73115,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73141,7 +73141,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73167,7 +73167,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73193,7 +73193,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73219,7 +73219,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73245,7 +73245,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73271,7 +73271,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73297,7 +73297,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73323,7 +73323,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73349,7 +73349,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73372,7 +73372,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73398,7 +73398,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73424,7 +73424,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73450,7 +73450,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73476,7 +73476,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73502,7 +73502,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73528,7 +73528,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73554,7 +73554,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73580,7 +73580,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73606,7 +73606,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73632,7 +73632,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73658,7 +73658,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73684,7 +73684,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73710,7 +73710,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73736,7 +73736,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73762,7 +73762,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73788,7 +73788,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73814,7 +73814,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73840,7 +73840,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73866,7 +73866,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73892,7 +73892,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73915,7 +73915,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73939,7 +73939,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73963,7 +73963,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -73987,7 +73987,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -74332,7 +74332,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth: [(30-Tổng)/7.5]×(ĐT+KV+Đth); bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua 5 vòng sơ tuyển CAND phía Nam, đặt NV1 trên cổng Bộ GD&ĐT",
-    "source_url": "https://dhannd.edu.vn/",
+    "source_url": "https://dhannd.bocongan.gov.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cutoff_male": 20.69,
     "cutoff_female": 23.87,
@@ -76372,7 +76372,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth: [(30-Tổng)/7.5]×(ĐT+KV+Đth); bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua 5 vòng sơ tuyển CAND, đặt NV1 trên cổng Bộ GD&ĐT",
-    "source_url": "https://hvctcand.bocongan.gov.vn/",
+    "source_url": "https://hvctcand.edu.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cutoff_male": 20.46,
     "cutoff_female": 24.28,
@@ -82528,7 +82528,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82553,7 +82553,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82578,7 +82578,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82603,7 +82603,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82628,7 +82628,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82652,7 +82652,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82676,7 +82676,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82700,7 +82700,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82725,7 +82725,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -82750,7 +82750,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ulsa.edu.vn",
+    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83145,7 +83145,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83170,7 +83170,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83196,7 +83196,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83222,7 +83222,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83246,7 +83246,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83270,7 +83270,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83295,7 +83295,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83320,7 +83320,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 19,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83344,7 +83344,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83370,7 +83370,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83394,7 +83394,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://qnamuni.edu.vn",
+    "source_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83420,7 +83420,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83446,7 +83446,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83472,7 +83472,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83497,7 +83497,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83522,7 +83522,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83547,7 +83547,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83572,7 +83572,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83597,7 +83597,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -83622,7 +83622,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://ldxh.edu.vn",
+    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -84408,7 +84408,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tuyensinh.hcmca.edu.vn/",
+    "source_url": "https://hocviencanbo.hochiminhcity.gov.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -84440,7 +84440,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tuyensinh.hcmca.edu.vn/",
+    "source_url": "https://hocviencanbo.hochiminhcity.gov.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -84472,7 +84472,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tuyensinh.hcmca.edu.vn/",
+    "source_url": "https://hocviencanbo.hochiminhcity.gov.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -84504,7 +84504,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tuyensinh.hcmca.edu.vn/",
+    "source_url": "https://hocviencanbo.hochiminhcity.gov.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -84536,7 +84536,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tuyensinh.hcmca.edu.vn/",
+    "source_url": "https://hocviencanbo.hochiminhcity.gov.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86487,7 +86487,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86512,7 +86512,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86537,7 +86537,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86562,7 +86562,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86587,7 +86587,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86611,7 +86611,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86635,7 +86635,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86659,7 +86659,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86683,7 +86683,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86708,7 +86708,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86733,7 +86733,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86758,7 +86758,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86783,7 +86783,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86808,7 +86808,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.ictu.edu.vn/",
+    "source_url": "https://tuyensinh.ictu.edu.vn/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86884,7 +86884,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86910,7 +86910,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86936,7 +86936,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86961,7 +86961,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -86987,7 +86987,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -87013,7 +87013,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -87039,7 +87039,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://naem.edu.vn",
+    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -87390,7 +87390,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tsqcb.edu.vn/",
+    "source_url": "https://sqcb.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -87415,7 +87415,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://tsqdc.edu.vn/",
+    "source_url": "https://sqdc.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -89298,7 +89298,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần từ 22.50đ cho cả ĐT+KV+Đth; bắt buộc NV1",
     "eligibility_and_tie_breaker": "Qua sơ tuyển CAND Phía Bắc (hệ Công an), đặt NV1",
-    "source_url": "https://daihocpccc.bca.gov.vn",
+    "source_url": "https://daihocpccc.bca.gov.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL",
     "cand_region_scope": "Phía Bắc (từ TP. Huế trở ra · Vùng 1, 2, 3, 8)",
     "cutoff_male": 20.45,
@@ -89331,7 +89331,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://daihocpccc.bca.gov.vn",
+    "source_url": "https://daihocpccc.bca.gov.vn/tuyen-sinh",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -89725,7 +89725,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hul.edu.vn/",
+    "source_url": "https://hul.edu.vn/vi/news/detail/cac-phuong-thuc-tuyen-sinh-va-to-hop-xet-tuyen-vao-truong-dai-hoc-luat-dai-hoc-hue-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -89754,7 +89754,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.hul.edu.vn/",
+    "source_url": "https://hul.edu.vn/vi/news/detail/cac-phuong-thuc-tuyen-sinh-va-to-hop-xet-tuyen-vao-truong-dai-hoc-luat-dai-hoc-hue-nam-2026",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90500,7 +90500,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 18,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90523,7 +90523,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90546,7 +90546,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90569,7 +90569,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90592,7 +90592,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -90615,7 +90615,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Trần điểm cộng 3.0đ; giảm dần từ 75% theo TT 06/2026/TT-BGDĐT",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hufa.hueuni.edu.vn/",
+    "source_url": "https://tuyensinh.hueuni.edu.vn/News/Detail/cac-phuong-thuc-tuyen-sinh-dai-hoc-he-chinh-quy-cua-dai-hoc-hue-nam-2026_20260226073154",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94676,7 +94676,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94702,7 +94702,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94728,7 +94728,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94754,7 +94754,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94779,7 +94779,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94805,7 +94805,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94831,7 +94831,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94857,7 +94857,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94883,7 +94883,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94909,7 +94909,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tbu.edu.vn",
+    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94938,7 +94938,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hvdt.edu.vn/",
+    "source_url": "https://vaea.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94964,7 +94964,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -94990,7 +94990,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95016,7 +95016,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95042,7 +95042,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95068,7 +95068,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95094,7 +95094,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95120,7 +95120,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95146,7 +95146,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95171,7 +95171,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95196,7 +95196,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95222,7 +95222,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95248,7 +95248,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95272,7 +95272,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95299,7 +95299,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95324,7 +95324,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://husc.edu.vn",
+    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95352,7 +95352,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95380,7 +95380,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95408,7 +95408,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95435,7 +95435,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95461,7 +95461,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95485,7 +95485,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95509,7 +95509,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95540,7 +95540,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95566,7 +95566,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -95593,7 +95593,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.tnus.edu.vn",
+    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97021,7 +97021,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97051,7 +97051,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97081,7 +97081,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97111,7 +97111,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97141,7 +97141,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97171,7 +97171,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97201,7 +97201,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97231,7 +97231,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97256,7 +97256,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97281,7 +97281,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "http://hict.edu.vn/",
+    "source_url": "https://cuit.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97333,7 +97333,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97361,7 +97361,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97389,7 +97389,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97417,7 +97417,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97446,7 +97446,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97472,7 +97472,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97498,7 +97498,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97524,7 +97524,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97550,7 +97550,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97576,7 +97576,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97602,7 +97602,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97628,7 +97628,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -97655,7 +97655,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuyensinh.huaf.edu.vn/",
+    "source_url": "https://tuyensinh.huaf.edu.vn/thong-bao-dang-ky-xet-tuyen-dai-hoc-he-chinh-quy-nam-2026/",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98847,7 +98847,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98873,7 +98873,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98898,7 +98898,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98923,7 +98923,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98949,7 +98949,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -98975,7 +98975,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99000,7 +99000,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99025,7 +99025,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99051,7 +99051,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99077,7 +99077,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99103,7 +99103,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99127,7 +99127,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -99153,7 +99153,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 15,
     "bonus_and_priority_rule": "Giảm dần ưu tiên theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn nếu đồng điểm",
-    "source_url": "https://tuaf.edu.vn",
+    "source_url": "https://tuyensinh.tuaf.edu.vn/cauhoithuonggap/index.php",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -109682,7 +109682,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 20,
     "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo quy chế Bộ GD&ĐT",
     "eligibility_and_tie_breaker": "Tiêu chí phụ ưu tiên điểm Toán/Ngoại ngữ",
-    "source_url": "https://ftu.edu.vn/tuyensinh",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -109705,7 +109705,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 20,
     "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo quy chế Bộ GD&ĐT",
     "eligibility_and_tie_breaker": "Tiêu chí phụ ưu tiên Toán A00 >= 9.0",
-    "source_url": "https://ftu.edu.vn/tuyensinh",
+    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -109730,7 +109730,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 20,
     "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên NV cao hơn",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {
@@ -109755,7 +109755,7 @@ export const AUDITED_MAJOR_METHOD_SCORING_DB: MajorMethodScoringRecord[] = [
     "moet_quality_floor_30": 20,
     "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo TT 06/2026",
     "eligibility_and_tie_breaker": "Ưu tiên điểm Tiếng Anh",
-    "source_url": "https://neu.edu.vn/",
+    "source_url": "https://neu.edu.vn/wp-content/uploads/2026/03/Thong-tin-TS-nam-2026-hinh-thuc-dao-tao-DHCQ.pdf",
     "verification_status": "VERIFIED_OFFICIAL"
   },
   {

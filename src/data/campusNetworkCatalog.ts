@@ -19,6 +19,8 @@ export interface CampusProfileEntry {
   tuitionText: string;
   tuitionNote: string;
   isPrimary: boolean;
+  officialUrl?: string;
+  tuitionUrl?: string;
 }
 
 export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> = {
@@ -35,7 +37,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 94.8,
       tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
       tuitionNote: 'Biểu phí chuẩn 2026 cơ sở Hà Nội (K22): tối đa 31,6 tr/kỳ chuyên ngành.',
-      isPrimary: true
+      isPrimary: true,
+      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-ha-noi/'
     },
     {
       campusId: 'FPT_CAN_THO',
@@ -49,7 +53,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 58.0,
       tuitionText: '~46,4–75,2 tr/năm (15,48–25,06 tr/kỳ · Giảm 30% ĐBSCL)',
       tuitionNote: '39 chuyên ngành · Áp dụng ưu đãi giảm 30% học phí ĐBSCL tại Phân hiệu Cần Thơ (15,48–25,06 tr/kỳ); ngưỡng sàn 18,0 / 21,0đ.',
-      isPrimary: false
+      isPrimary: false,
+      officialUrl: 'https://cantho.fpt.edu.vn/',
+      tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-can-tho/'
     },
     {
       campusId: 'FPT_HCM',
@@ -63,7 +69,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 94.8,
       tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
       tuitionNote: 'Biểu phí chuẩn 2026 cơ sở TP.HCM tương đương cơ sở Hà Nội.',
-      isPrimary: false
+      isPrimary: false,
+      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-tp-ho-chi-minh/'
     },
     {
       campusId: 'FPT_DA_NANG',
@@ -77,7 +85,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 66.4,
       tuitionText: '~62–66,4 tr/năm (Ưu đãi 30% khu vực Miền Trung)',
       tuitionNote: 'Phân hiệu Đà Nẵng áp dụng ưu đãi học phí 30% so với cơ sở Hà Nội/TP.HCM.',
-      isPrimary: false
+      isPrimary: false,
+      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-da-nang/'
     },
     {
       campusId: 'FPT_QUY_NHON',
@@ -91,7 +101,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 52.0,
       tuitionText: '~46,4–66,4 tr/năm (Ưu đãi 30%–50% phân hiệu AI Quy Nhơn)',
       tuitionNote: 'Hỗ trợ học bổng AI/Miền Trung 30%–50% tùy chương trình tại Quy Nhơn.',
-      isPrimary: false
+      isPrimary: false,
+      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-quy-nhon/'
     }
   ],
   RMU: [
@@ -538,6 +550,38 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~26–32 tr/năm (Cơ sở Hà Nội)',
       tuitionNote: 'Cơ sở đào tạo tại Trịnh Văn Bô, Hà Nội.',
       isPrimary: false
+    }
+  ],
+  CMC: [
+    {
+      campusId: 'CMC_HA_NOI',
+      institutionCode: 'CMC',
+      branchBadge: 'CMC-HN',
+      displayName: 'Trường Đại Học CMC — Cơ sở Hà Nội',
+      shortBranchLabel: 'Cơ sở Hà Nội (Cầu Giấy & Hà Đông)',
+      province: 'TP. Hà Nội',
+      address: 'Số 84 phố Duy Tân, Cầu Giấy & Khu Vạn Phúc, Hà Đông, TP. Hà Nội',
+      tuitionRangeAnnualMln: [56, 70],
+      tuitionMidpointMln: 62.0,
+      tuitionText: '~56–70 tr/năm (Tư thục · Quỹ học bổng 96 tỷ đồng)',
+      tuitionNote: 'Cơ sở chính tại Hà Nội đào tạo CNTT, Vi mạch, AI, Kinh doanh & Thiết kế.',
+      isPrimary: true,
+      officialUrl: 'https://cmc-u.edu.vn'
+    },
+    {
+      campusId: 'CMC_HCM',
+      institutionCode: 'CMC',
+      branchBadge: 'CMC-HCM',
+      displayName: 'Trường Đại Học CMC — Phân hiệu / Cơ sở TP. Hồ Chí Minh',
+      shortBranchLabel: 'Cơ sở TP. Hồ Chí Minh',
+      province: 'TP. Hồ Chí Minh',
+      address: 'Khu vực TP. Hồ Chí Minh (hệ thống đào tạo & doanh nghiệp Tập đoàn CMC phía Nam)',
+      tuitionRangeAnnualMln: [56, 70],
+      tuitionMidpointMln: 62.0,
+      tuitionText: '~56–70 tr/năm (Cơ sở TP.HCM · Tập đoàn CMC)',
+      tuitionNote: 'Tuyển sinh & kết nối thực tập doanh nghiệp công nghệ Tập đoàn CMC tại TP.HCM.',
+      isPrimary: false,
+      officialUrl: 'https://cmc-u.edu.vn'
     }
   ]
 };

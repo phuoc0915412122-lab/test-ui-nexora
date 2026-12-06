@@ -1,7 +1,16 @@
 import { Institution, MajorMethodScoringRecord, SectorGroup } from './admissionsAuditedEngine';
 import { InstitutionEnrichedPolicy } from './institutionPolicies300';
+import { getCampusesForInstitution, type CampusProfileEntry } from './campusNetworkCatalog';
 import { estimateSchoolProgramTuitionMln } from '../services/careerCatalog';
 import { normalizeProgramKey } from '../utils/schoolProgramStats';
+import { formatSectorName } from '../utils/admissionsFormatters';
+import { getVerifiedSchoolTuitionProfile } from '../utils/tuitionProfileResolver';
+
+export interface ReasonToChooseItem {
+  title: string;
+  detail: string;
+  badge?: string;
+}
 
 export interface CampusLifeFactItem {
   title: string;
@@ -47,6 +56,7 @@ export interface SchoolCampusLifeProfile {
   examsAndChallenges: CampusLifeFactItem[];
   semesterBillingOverview: string;
   livingCostHint: string;
+  reasonsToChoose: ReasonToChooseItem[];
 }
 
 interface FlagshipCampusLifeSeed {
@@ -57,6 +67,7 @@ interface FlagshipCampusLifeSeed {
   examsAndChallenges: CampusLifeFactItem[];
   semesterBillingOverview: string;
   livingCostHint: string;
+  reasonsToChoose?: ReasonToChooseItem[];
 }
 
 const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
@@ -96,7 +107,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu theo từng học kỳ (2 kỳ chính/năm) căn cứ số tín chỉ đăng ký thực tế. Chương trình chuẩn khoảng 28–40 triệu/năm (~14–20 triệu/kỳ); ELITECH/tiên tiến từ 35–68 triệu/năm (~17,5–34 triệu/kỳ).',
-    livingCostHint: 'Khuôn viên Bách Khoa Hà Nội (Hai Bà Trưng): chi phí trọ hoặc KTX khoảng 4,0 – 6,5 triệu đồng/tháng.'
+    livingCostHint: 'Khuôn viên Bách Khoa Hà Nội (Hai Bà Trưng): chi phí trọ hoặc KTX khoảng 4,0 – 6,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Đại học kỹ thuật – công nghệ đầu ngành cả nước', detail: '77 chương trình đào tạo (PA 2027) từ Kỹ thuật cơ khí, Điện – Tự động hóa, CNTT, AI đến Thiết kế vi mạch bán dẫn.', badge: 'Trọng điểm' },
+      { title: 'Tổ chức kỳ thi Đánh giá tư duy (TSA)', detail: 'Chủ trì kỳ thi TSA thang 100 được hơn 40 trường ĐH công nhận, đa dạng cơ hội xét tuyển bên cạnh 8 tổ hợp THPT.', badge: 'TSA & THPT' },
+      { title: 'Hệ thống phòng thí nghiệm & viện nghiên cứu chuẩn quốc tế', detail: 'Thư viện Tạ Quang Bửu 10 tầng, trung tâm BK-Maker và hợp tác R&D với Samsung, Viettel, Bosch, Mitsubishi.', badge: 'Nghiên cứu' },
+      { title: 'Chương trình ELITECH, PFIEV & Việt–Nhật', detail: 'Đào tạo kỹ sư chất lượng cao giảng dạy bằng tiếng Anh/Pháp/Nhật với cơ hội chuyển tiếp và thực tập nước ngoài.', badge: 'Quốc tế' },
+      { title: 'Học bổng Trần Đại Nghĩa & hỗ trợ tài chính rộng mở', detail: 'Quỹ học bổng khuyến khích học tập, học bổng doanh nghiệp và mạng lưới cựu sinh viên Bách khoa hỗ trợ việc làm.', badge: 'Học bổng' },
+    ]
   },
   KHA: {
     summaryBanner:
@@ -134,7 +152,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu theo 2 học kỳ chính/năm theo số tín chỉ đăng ký. Hệ chuẩn năm học 2026–2027 khoảng 20–28 triệu/năm (~10–14 triệu/kỳ); các ngành CLC/POHE/tiếng Anh khoảng 41–68 triệu/năm (~20,5–34 triệu/kỳ).',
-    livingCostHint: 'Khu Trần Đại Nghĩa – Giải Phóng – Trường Chinh: khoảng 4,5 – 7,0 triệu đồng/tháng.'
+    livingCostHint: 'Khu Trần Đại Nghĩa – Giải Phóng – Trường Chinh: khoảng 4,5 – 7,0 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Đại học trọng điểm về Kinh tế, Tài chính & Quản trị', detail: 'Đầu tàu đào tạo Kinh tế, Kiểm toán, Kế toán, Marketing, Khoa học dữ liệu & Fintech tại Việt Nam.', badge: 'Top đầu' },
+      { title: 'Cơ sở vật chất hiện đại tại Tòa nhà Thế kỷ A2', detail: 'Giảng đường thông minh, thư viện số Phạm Văn Đồng và khuôn viên trung tâm kết nối khối Bách – Kinh – Xây.', badge: 'Hạ tầng' },
+      { title: 'Chương trình Tiên tiến, POHE & Định hướng ứng dụng', detail: 'Giáo trình chuyển giao từ các đại học Mỹ/Anh, giảng dạy hoàn toàn bằng tiếng Anh và thực tập sớm từ năm 3.', badge: 'POHE / CLC' },
+      { title: 'Quy đổi IELTS & chứng chỉ quốc tế linh hoạt', detail: 'Chấp nhận xét kết hợp IELTS, SAT/ACT, HSA/TSA với bảng quy đổi điểm minh bạch.', badge: 'Xét kết hợp' },
+      { title: 'Mạng lưới 40+ CLB & kết nối Big4 / Ngân hàng', detail: 'Sinh viên tiếp cận sớm tuyển dụng thực tập tại PwC, Deloitte, EY, KPMG, Vietcombank, BIDV.', badge: 'Nghề nghiệp' },
+    ]
   },
   NTH: {
     summaryBanner:
@@ -172,7 +197,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu 2 học kỳ chính/năm (có học kỳ hè tự chọn). Chương trình tiêu chuẩn khoảng 25–28 triệu/năm (~12,5–14 triệu/kỳ); Chất lượng cao/Định hướng nghề nghiệp quốc tế khoảng 48–52 triệu/năm (~24–26 triệu/kỳ); Tiên tiến ~75–85 triệu/năm (~37,5–42,5 triệu/kỳ).',
-    livingCostHint: 'Khu Chùa Láng – Nguyễn Chí Thanh – Cầu Giấy: khoảng 4,5 – 7,5 triệu đồng/tháng.'
+    livingCostHint: 'Khu Chùa Láng – Nguyễn Chí Thanh – Cầu Giấy: khoảng 4,5 – 7,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Thương hiệu hàng đầu về Kinh tế đối ngoại & Kinh doanh quốc tế', detail: 'Điểm chuẩn nhóm đầu cả nước với 3 cơ sở tại Hà Nội, TP.HCM (NTS) và Quảng Ninh.', badge: '3 cơ sở' },
+      { title: 'Môi trường quốc tế hóa & đa ngôn ngữ', detail: 'Đào tạo chuyên sâu bằng tiếng Anh, Nhật, Pháp, Trung kết hợp học bổng trao đổi sinh viên quốc tế.', badge: 'Quốc tế' },
+      { title: 'Hệ sinh thái 45+ CLB & các cuộc thi Business Case', detail: 'Môi trường rèn luyện kỹ năng thuyết trình, đàm phán thương mại, Logistics và phân tích tài chính.', badge: 'CLB' },
+      { title: 'Học phí hệ chuẩn công lập hợp lý', detail: 'Chương trình chuẩn giữ ở mức ~25–28 triệu/năm bên cạnh các hệ CLC và Tiên tiến.', badge: 'Minh bạch' },
+      { title: 'Tỷ lệ sinh viên có việc làm đúng chuyên ngành cao', detail: 'Cộng đồng cựu sinh viên FTU rộng khắp tại các tập đoàn đa quốc gia, ngân hàng và xuất nhập khẩu.', badge: 'Việc làm' },
+    ]
   },
   YHB: {
     summaryBanner:
@@ -210,7 +242,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu theo 2 học kỳ chính/năm theo biểu mức ĐH Y Hà Nội: Tâm lý học/CTXH ~19,1 triệu/năm (~9,5 tr/kỳ); Điều dưỡng/KTYH/Dinh dưỡng ~31–42 triệu/năm; Y khoa ~55,2–62,2 triệu/năm; Răng - Hàm - Mặt ~80 triệu/năm.',
-    livingCostHint: 'Khu Tôn Thất Tùng – Chùa Bộc – Phương Mai: khoảng 4,0 – 6,5 triệu đồng/tháng.'
+    livingCostHint: 'Khu Tôn Thất Tùng – Chùa Bộc – Phương Mai: khoảng 4,0 – 6,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Trường Y khoa truyền thống lâu đời nhất Việt Nam', detail: 'Hơn 120 năm lịch sử đào tạo bác sĩ, chuyên gia y tế đầu ngành và Bác sĩ nội trú.', badge: 'Đầu ngành' },
+      { title: 'Thực hành tại các bệnh viện tuyến trung ương', detail: 'Trực tiếp lâm sàng tại Bệnh viện ĐH Y Hà Nội, Bạch Mai, Việt Đức, Nhi TW và Phụ sản TW.', badge: 'Lâm sàng' },
+      { title: 'Có Phân hiệu Thanh Hóa (YHT) mở rộng chỉ tiêu', detail: 'Thí sinh có thêm lựa chọn học chương trình chuẩn ĐH Y Hà Nội tại Thanh Hóa với điểm chuẩn nhẹ hơn 1–1,5đ.', badge: '2 cơ sở' },
+      { title: 'Đa dạng ngành Sức khỏe & Tâm lý – Điều dưỡng', detail: 'Từ Y khoa, RHM (6 năm) đến Điều dưỡng, KTYH, Dinh dưỡng, Y tế công cộng và Tâm lý học.', badge: 'Đa ngành Y' },
+      { title: 'Đội ngũ giảng viên đầu ngành & cộng đồng sinh viên gắn kết', detail: 'Giáo sư, bác sĩ đầu ngành trực tiếp giảng dạy lý thuyết và hướng dẫn thực hành bệnh phòng.', badge: 'Chất lượng' },
+    ]
   },
   QHI: {
     summaryBanner:
@@ -286,7 +325,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Ngành Sư phạm: 0 đ (miễn học phí + hỗ trợ 3,63 triệu/tháng theo NĐ 116). Các ngành ngoài sư phạm (Tâm lý học, CNTT, Việt Nam học...) đóng theo 2 học kỳ/năm khoảng 15–20 triệu/năm (~7,5–10 triệu/kỳ).',
-    livingCostHint: 'KTX ĐH Sư phạm hoặc trọ Cầu Giấy: khoảng 3,5 – 5,5 triệu đồng/tháng.'
+    livingCostHint: 'KTX ĐH Sư phạm hoặc trọ Cầu Giấy: khoảng 3,5 – 5,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Miễn 100% học phí & hỗ trợ 3,63 tr/tháng (NĐ 116)', detail: 'Sinh viên các ngành Sư phạm theo chỉ tiêu đặt hàng được Nhà nước hỗ trợ toàn bộ học phí và sinh hoạt phí.', badge: '0 đ học phí' },
+      { title: 'Trường trọng điểm quốc gia đào tạo giáo viên & SPT', detail: 'Chủ trì kỳ thi Đánh giá năng lực SPT theo chương trình GDPT 2018 với 2 cơ sở Hà Nội & Hà Nam (Ninh Bình).', badge: 'SPT & THPT' },
+      { title: 'Mạnh cả khoa học cơ bản, tâm lý & công nghệ giáo dục', detail: 'Đào tạo song song Sư phạm các môn văn hóa, Giáo dục đặc biệt, Tâm lý học và CNTT.', badge: 'Đa lĩnh vực' },
+      { title: 'Thực tập sư phạm tại hệ thống trường phổ thông chất lượng cao', detail: 'Kết nối trực tiếp với Trường THPT Chuyên ĐHSP và hệ thống trường phổ thông đối tác.', badge: 'Thực hành' },
+      { title: 'Chi phí sinh hoạt & KTX khu Cầu Giấy tiết kiệm', detail: 'Ký túc xá ngay trong khuôn viên 136 Xuân Thủy thuận tiện di chuyển và sinh hoạt.', badge: 'KTX tiện lợi' },
+    ]
   },
   QSB: {
     summaryBanner:
@@ -324,7 +370,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu 2 học kỳ chính/năm (~15 tuần/kỳ). Chương trình tiêu chuẩn khoảng 30–32 triệu/năm (~15–16 triệu/kỳ); Chương trình giảng dạy bằng tiếng Anh/Tiên tiến khoảng 80–88 triệu/năm (~40–44 triệu/kỳ).',
-    livingCostHint: 'KTX ĐHQG-HCM khu A/B rất tiết kiệm (1–1,5 triệu phòng + sinh hoạt tổng ~3,5–5,5 triệu/tháng).'
+    livingCostHint: 'KTX ĐHQG-HCM khu A/B rất tiết kiệm (1–1,5 triệu phòng + sinh hoạt tổng ~3,5–5,5 triệu/tháng).',
+    reasonsToChoose: [
+      { title: 'Trường kỹ thuật đầu tàu phía Nam thuộc ĐHQG-HCM', detail: 'Đào tạo mũi nhọn Thiết kế vi mạch bán dẫn, Cơ điện tử, CNTT, Kỹ thuật hóa học, Xây dựng và Logistics.', badge: 'ĐHQG-HCM' },
+      { title: 'Phương thức xét tuyển tổng hợp thang 100 minh bạch', detail: 'Kết hợp 70% V-ACT + 20% THPT + 10% Học bạ giúp thí sinh phát huy toàn diện năng lực học tập.', badge: 'Tổng hợp 100' },
+      { title: '2 cơ sở Lý Thường Kiệt (Q.10) & Làng ĐH Thủ Đức', detail: 'Hưởng trọn hạ tầng KTX ĐHQG-HCM và tuyến Metro số 1 kết nối trung tâm TP.HCM.', badge: '2 cơ sở' },
+      { title: 'Chương trình PFIEV, Tiên tiến & Giảng dạy tiếng Anh', detail: 'Liên kết chặt chẽ với doanh nghiệp FDI (Intel, Bosch, Renesas, Schneider) và chuyển tiếp quốc tế.', badge: 'Quốc tế' },
+      { title: 'Học phí hệ đại trà công lập ổn định (~28–34 tr/năm)', detail: 'Mức phí công lập hợp lý với nhiều gói học bổng tài năng và hỗ trợ sinh viên kỹ thuật.', badge: 'Công lập' },
+    ]
   },
   QSC: {
     summaryBanner:
@@ -476,7 +529,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Khác đa số trường công, ĐH FPT chia 9 học kỳ chuyên ngành (3 kỳ/năm) + các mức tiếng Anh dự bị. Tại Hà Nội/TP.HCM ~28,7–33,6 triệu/kỳ; Phân hiệu Cần Thơ (39 chuyên ngành) áp dụng ưu đãi giảm 30% ĐBSCL còn 15,48–25,06 triệu/kỳ (~46,4–75,2 triệu/năm).',
-    livingCostHint: 'KTX ngay trong campus (đặc biệt Hòa Lạc / Thủ Đức / Đà Nẵng / Cần Thơ): khoảng 3,2 – 7,5 triệu đồng/tháng.'
+    livingCostHint: 'KTX ngay trong campus (đặc biệt Hòa Lạc / Thủ Đức / Đà Nẵng / Cần Thơ): khoảng 3,2 – 7,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Trải nghiệm thực tập doanh nghiệp OJT 100% từ năm 3', detail: 'Sinh viên đi làm thực tế 4–8 tháng tại doanh nghiệp trong và ngoài nước (Nhật, Đức, Singapore...) trước khi tốt nghiệp.', badge: 'Thực chiến OJT' },
+      { title: 'Giáo trình chuẩn quốc tế & 100% tiếng Anh (LUK)', detail: 'Học kỳ tiếng Anh chuẩn bị Little UK kết hợp giáo trình cập nhật liên tục từ ACM, IEEE và đối tác công nghệ.', badge: 'Quốc tế hóa' },
+      { title: '5 campus hiện đại & ưu đãi 30% học phí vùng', detail: 'Có mặt tại Hà Nội, TP.HCM, Đà Nẵng, Cần Thơ và Quy Nhơn; riêng Cần Thơ & Đà Nẵng ưu đãi giảm 30% học phí (~46,4–75,2 tr/năm).', badge: '5 cơ sở' },
+      { title: 'Lộ trình 3 năm (9 kỳ chuyên ngành) tiết kiệm thời gian', detail: 'Mô hình 3 học kỳ/năm giúp sinh viên ra trường sớm, nắm bắt cơ hội việc làm AI, Vi mạch bán dẫn, KTPM, Kinh doanh số.', badge: '3 năm · 9 kỳ' },
+      { title: 'Bản sắc Võ Vovinam, nhạc cụ dân tộc & kỹ năng mềm', detail: 'Phát triển toàn diện thể chất, tinh thần kỷ luật và khả năng thích nghi đa văn hóa.', badge: 'Bản sắc FPTU' },
+    ]
   },
   TCT: {
     summaryBanner:
@@ -514,7 +574,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu 2 học kỳ chính/năm theo biểu mức chính thức 2026–2027 (27,38 – 44,00 triệu/năm): Sư phạm định mức 27,38 tr (miễn 100% NĐ 116); Hệ đại trà 28,63–33,40 triệu/năm (~14,3–16,7 tr/kỳ); CTCLC/CTTT 44,00 triệu/năm (~22,0 tr/kỳ).',
-    livingCostHint: 'Thành phố Cần Thơ chi phí cực kỳ dễ chịu: khoảng 2,5 – 4,5 triệu đồng/tháng.'
+    livingCostHint: 'Thành phố Cần Thơ chi phí cực kỳ dễ chịu: khoảng 2,5 – 4,5 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Đại học trọng điểm quốc gia vùng Đồng bằng sông Cửu Long', detail: '127 mã ngành xét tuyển đa lĩnh vực: CNTT, Kỹ thuật, Kinh tế, Luật, Nông nghiệp CNC, Thủy sản & Sư phạm.', badge: '127 mã ngành' },
+      { title: '4 cơ sở đào tạo thuận lợi tại Ninh Kiều, Hòa An & Sóc Trăng', detail: 'Khu II 87 ha với Learning Resource Center, KTX A–B sức chứa lớn cùng các mã ngành phân hiệu hậu tố H và S.', badge: '4 cơ sở' },
+      { title: 'Học phí công lập minh bạch 27,38–44 tr/năm (SP miễn NĐ 116)', detail: 'Biểu phí 2026–2027 hợp lý kết hợp chi phí sinh hoạt tại TP. Cần Thơ chỉ ~2,5–4,5 tr/tháng.', badge: 'Tiết kiệm' },
+      { title: 'Tổ chức kỳ thi riêng V-SAT & xét đa phương thức', detail: 'Chấp nhận điểm THPT, V-SAT (thi nhiều đợt trên máy tính tại CTU), học bạ và chứng chỉ ngoại ngữ.', badge: 'V-SAT CTU' },
+      { title: 'Nghiên cứu ứng dụng gắn kinh tế – nông nghiệp ĐBSCL', detail: 'Đội ngũ giảng viên uy tín, hợp tác quốc tế mạnh về thích ứng biến đổi khí hậu, thủy sản và chuyển đổi số.', badge: 'Nghiên cứu' },
+    ]
   },
   YCT: {
     summaryBanner:
@@ -552,7 +619,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu 2 học kỳ chính/năm theo biểu mức 2026–2027 (50,14 – 71,05 triệu/năm): Điều dưỡng/Hộ sinh/KTYH/YTCC ~50,14–55,00 tr/năm; Dược học ~62,00 tr/năm; Y khoa & Răng - Hàm - Mặt ~65,00–71,05 tr/năm.',
-    livingCostHint: 'Khu Nguyễn Văn Cừ – Tân An (TP. Cần Thơ): khoảng 3,0 – 4,8 triệu đồng/tháng.'
+    livingCostHint: 'Khu Nguyễn Văn Cừ – Tân An (TP. Cần Thơ): khoảng 3,0 – 4,8 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Trung tâm đào tạo Y Dược công lập hàng đầu vùng ĐBSCL', detail: '15 ngành sức khỏe từ Y khoa, Răng - Hàm - Mặt, Dược học đến Y học cổ truyền, Điều dưỡng và Kỹ thuật y học.', badge: '15 ngành Y' },
+      { title: 'Bệnh viện Trường ĐH Y Dược Cần Thơ ngay trong khuôn viên', detail: 'Thực hành lâm sàng tại bệnh viện trường, BVĐK Trung ương Cần Thơ và hệ thống bệnh viện khu vực ĐBSCL.', badge: 'Bệnh viện' },
+      { title: 'Xét tuyển cả kết quả kỳ thi V-SAT & điểm thi THPT', detail: 'Mở rộng cơ hội cho thí sinh khu vực ĐBSCL và cả nước với ngưỡng sàn chuẩn Bộ GD&ĐT.', badge: 'THPT & V-SAT' },
+      { title: 'Chi phí sinh hoạt dễ chịu tại trung tâm Ninh Kiều – Tân An', detail: 'KTX trong trường và chi phí ăn ở ~3,0–4,8 tr/tháng giúp giảm gánh nặng tài chính trong 5–6 năm học.', badge: 'Cần Thơ' },
+      { title: 'Nhu cầu nhân lực bác sĩ – dược sĩ vùng ĐBSCL luôn cao', detail: 'Cơ hội công tác rộng mở tại các bệnh viện tuyến tỉnh, trung ương và phòng khám khu vực phía Nam.', badge: 'Việc làm cao' },
+    ]
   },
   KCC: {
     summaryBanner:
@@ -590,7 +664,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Thu theo tín chỉ từng học kỳ (trung bình ~583–660 nghìn/tín chỉ): khoảng 16,1 – 17,2 triệu/năm (~8,06 – 8,58 triệu/HK1) theo biểu phí chính thức CTUET.',
-    livingCostHint: 'Khu Cái Khế – Ninh Kiều (TP. Cần Thơ): khoảng 2,5 – 4,2 triệu đồng/tháng.'
+    livingCostHint: 'Khu Cái Khế – Ninh Kiều (TP. Cần Thơ): khoảng 2,5 – 4,2 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Học phí công lập thấp hàng đầu khu vực (16,1–17,2 tr/năm)', detail: 'Đơn giá 620–660 nghìn/tín chỉ giúp sinh viên dễ tiếp cận các ngành kỹ thuật và công nghệ.', badge: 'Tiết kiệm nhất' },
+      { title: '22 ngành kỹ thuật – công nghệ – logistics ứng dụng', detail: 'Tập trung CNTT, Khoa học dữ liệu, Tự động hóa, Cơ điện tử, Công nghệ thực phẩm và Logistics ĐBSCL.', badge: '22 ngành' },
+      { title: 'Vị trí trung tâm trục Nguyễn Văn Cừ (Cái Khế, Cần Thơ)', detail: 'Thuận tiện kết nối KTX, thư viện thành phố và các khu công nghiệp – cảng logistics khu vực.', badge: 'Trung tâm' },
+      { title: 'Đào tạo gắn xưởng thực hành & doanh nghiệp', detail: 'Tăng thời lượng lab/xưởng kỹ thuật và thực tập năm 3–4 tại các nhà máy chế biến, tự động hóa.', badge: 'Thực hành' },
+      { title: 'Điểm chuẩn vừa sức (15,0–24,5đ) & xét học bạ/V-ACT/V-SAT', detail: 'Phù hợp học sinh khá giỏi muốn theo đuổi khối kỹ thuật công lập tại Cần Thơ.', badge: 'Đa phương thức' },
+    ]
   },
   DNC: {
     summaryBanner:
@@ -628,7 +709,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Trường tư thục thu theo học kỳ/tín chỉ: khối Kinh tế – Kỹ thuật – Luật khoảng 32–42 triệu/năm (~16–21 tr/kỳ); Dược học khoảng 55–65 triệu/năm; Y khoa & Răng - Hàm - Mặt khoảng 80–98 triệu/năm.',
-    livingCostHint: 'KTX ĐH Nam Cần Thơ hoặc trọ khu An Bình (TP. Cần Thơ): khoảng 2,8 – 4,8 triệu đồng/tháng.'
+    livingCostHint: 'KTX ĐH Nam Cần Thơ hoặc trọ khu An Bình (TP. Cần Thơ): khoảng 2,8 – 4,8 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Quy mô 49 ngành đa lĩnh vực & Bệnh viện ĐH Nam Cần Thơ', detail: 'Có bệnh viện thực hành đa khoa 300+ giường ngay trong khuôn viên phục vụ khối Y khoa, RHM, Dược.', badge: '49 ngành' },
+      { title: 'Viện nghiên cứu – thực hành ô tô DNC & xưởng kỹ thuật', detail: 'Đầu tư đồng bộ thiết bị thực hành ô tô, cơ khí, CNTT và khách sạn – du lịch ngay tại trường.', badge: 'Cơ sở hiện đại' },
+      { title: 'KTX nội trú tiện nghi & hồ bơi – khu thể thao liên hợp', detail: 'Phục vụ hàng nghìn sinh viên nội trú từ các tỉnh ĐBSCL với môi trường sinh hoạt an toàn.', badge: 'KTX nội trú' },
+      { title: 'Chương trình giảng dạy tiếng Anh & liên kết quốc tế', detail: 'Có các lớp Y khoa và Kinh doanh giảng dạy tăng cường tiếng Anh phục vụ hội nhập.', badge: 'Quốc tế' },
+      { title: 'Nhiều chính sách học bổng đầu vào & hỗ trợ sinh viên', detail: 'Xét tuyển linh hoạt THPT, học bạ, ĐGNL và V-SAT với quỹ học bổng khuyến khích hàng năm.', badge: 'Học bổng' },
+    ]
   },
   DTD: {
     summaryBanner:
@@ -666,7 +754,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Trường tư thục thu theo tín chỉ từng học kỳ: khối Kinh tế – CNTT – Luật – Du lịch khoảng 24–32 triệu/năm (~12–16 tr/kỳ); Điều dưỡng/Dinh dưỡng 36–44 triệu/năm; Dược học 48–58 triệu/năm.',
-    livingCostHint: 'Khu Cái Răng (TP. Cần Thơ): chi phí trọ và sinh hoạt dễ chịu ~2,5 – 4,2 triệu đồng/tháng.'
+    livingCostHint: 'Khu Cái Răng (TP. Cần Thơ): chi phí trọ và sinh hoạt dễ chịu ~2,5 – 4,2 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: '29 ngành ứng dụng trọng tâm tại khu vực Cái Răng, Cần Thơ', detail: 'Thế mạnh về Dược học, Điều dưỡng, Thú y, Du lịch – Lữ hành, CNTT và Quản trị kinh doanh.', badge: '29 ngành' },
+      { title: 'Học phí tư thục dễ tiếp cận (~24–32 tr/năm khối Kinh tế–CNTT)', detail: 'Mức phí phù hợp với gia đình tại ĐBSCL, chia đóng linh hoạt theo từng học kỳ tín chỉ.', badge: 'Hợp lý' },
+      { title: 'Học bổng đầu vào từ 1,3 – 13 triệu đồng cho tân sinh viên', detail: 'Ưu đãi cho học sinh THPT kết nghĩa, thí sinh điểm cao và con em gia đình chính sách vùng ĐBSCL.', badge: 'Học bổng' },
+      { title: 'Hệ thống phòng thực hành Dược – Điều dưỡng & Thú y chuyên biệt', detail: 'Chú trọng giờ thực hành lab, kiến tập nhà thuốc, bệnh viện và doanh nghiệp du lịch.', badge: 'Thực hành' },
+      { title: 'Môi trường gần gũi, dễ hòa nhập cho sinh viên miền Tây', detail: 'Quy mô lớp vừa phải, giảng viên theo sát tiến độ học tập và chuẩn đầu ra.', badge: 'Gắn kết' },
+    ]
   },
   VTT: {
     summaryBanner:
@@ -704,7 +799,14 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
     ],
     semesterBillingOverview:
       'Trường tư thục công bố theo học kỳ (12,1 – 64,6 triệu/năm): Luật/Kinh tế/CNTT từ 6,05 tr/HK (~12,1–22 tr/năm); Dược học 22,3 tr/HK (~44,6 tr/năm); Y khoa & Răng - Hàm - Mặt 32,3 tr/HK (~64,6 tr/năm).',
-    livingCostHint: 'KTX ngay trong khuôn viên Thạnh Xuân (TP. Cần Thơ): khoảng 2,4 – 4,0 triệu đồng/tháng.'
+    livingCostHint: 'KTX ngay trong khuôn viên Thạnh Xuân (TP. Cần Thơ): khoảng 2,4 – 4,0 triệu đồng/tháng.',
+    reasonsToChoose: [
+      { title: 'Tập trung 8 ngành mũi nhọn Y – Dược – Luật – Kinh tế – CNTT', detail: 'Chuyên sâu vào Y khoa, Răng - Hàm - Mặt, Dược học, Luật, CNTT và Quản trị kinh doanh.', badge: '8 ngành cốt lõi' },
+      { title: 'Học phí Y khoa (~64,6 tr) & Luật/Kinh tế (~12,1 tr) cạnh tranh', detail: 'Công bố rõ ràng theo từng học kỳ, thấp hơn đáng kể mặt bằng Y khoa tư thục tại TP.HCM.', badge: 'Minh bạch' },
+      { title: 'Khuôn viên rộng lớn dọc Quốc lộ 1A (Thạnh Xuân, Cần Thơ)', detail: 'Kiến trúc châu Âu nổi bật, có KTX nội trú, thư viện và bệnh viện thực hành ngay tại trường.', badge: 'Campus rộng' },
+      { title: 'Môi trường học tập yên tĩnh, tập trung chuyên môn', detail: 'Giảm áp lực di chuyển và tiết kiệm chi phí trọ (~2,4–4,0 tr/tháng) tại cửa ngõ Cần Thơ.', badge: 'Tiết kiệm' },
+      { title: 'Tuân thủ chuẩn đầu vào khối Sức khỏe của Bộ GD&ĐT', detail: 'Đảm bảo chất lượng đào tạo thực hành lâm sàng, dược lý và thi kiểm tra chuyên môn chặt chẽ.', badge: 'Chuẩn Bộ' },
+    ]
   },
   DDK: {
     summaryBanner:
@@ -1244,6 +1346,66 @@ function getSectorTemplate(sector: SectorGroup, school: Institution, policy?: In
   };
 }
 
+function buildFactualReasonsToChoose(
+  school: Institution,
+  policy?: InstitutionEnrichedPolicy | null
+): ReasonToChooseItem[] {
+  const sectorLabel = formatSectorName(school.primary_sector);
+  const province = school.verified_province_city || 'Việt Nam';
+  const extraProvs = Array.isArray(school.extraProvinces) && school.extraProvinces.length > 0
+    ? ` (mở rộng tại ${school.extraProvinces.join(', ')})`
+    : '';
+  const ownershipText = school.ownership_type || 'Công lập';
+  const tuitionProfile = getVerifiedSchoolTuitionProfile(school);
+  const methodsCount = school.latest_admission_methods?.length || 1;
+  const methodsText = school.latest_admission_methods?.slice(0, 3).join(', ') || 'THPT, Học bạ, ĐGNL';
+
+  const certDetail = policy?.language_cert_policy
+    ? policy.language_cert_policy.notes ||
+      (policy.language_cert_policy.accepts_ielts
+        ? 'Chấp nhận quy đổi hoặc cộng điểm ưu tiên đối với chứng chỉ ngoại ngữ quốc tế (IELTS/TOEFL) theo đề án chính thức.'
+        : 'Áp dụng quy chuẩn ngoại ngữ đầu ra và quy chế xét tuyển theo đề án chính thức của trường.')
+    : 'Áp dụng quy chế quy đổi và ưu tiên xét tuyển chứng chỉ ngoại ngữ theo đề án tuyển sinh chính thức.';
+
+  const scholarshipDetail =
+    policy?.scholarships && policy.scholarships.length > 0
+      ? policy.scholarships
+          .slice(0, 2)
+          .map((s) => `${s.name}${s.value_summary ? ` (${s.value_summary})` : ''}`)
+          .join('; ')
+      : school.primary_sector === 'SU_PHAM_GIAO_DUC' || school.primary_sector === 'CONG_AN_QUAN_DOI'
+        ? 'Hưởng chính sách miễn học phí và hỗ trợ sinh hoạt phí theo Nghị định 116 / quy chế bao cấp của Nhà nước.'
+        : 'Hệ thống học bổng khuyến khích học tập, học bổng tân sinh viên thủ khoa và hỗ trợ sinh viên vượt khó theo từng học kỳ.';
+
+  return [
+    {
+      title: `Trụ cột đào tạo nhóm ngành ${sectorLabel}`,
+      detail: `${school.official_name} (${ownershipText}) định vị thế mạnh trọng tâm ở lĩnh vực ${sectorLabel} với mã trường ${school.institution_code || school.code}.`,
+      badge: 'Định vị cốt lõi'
+    },
+    {
+      title: `Vị trí đào tạo tại ${province}${extraProvs ? ' & đa cơ sở' : ''}`,
+      detail: `Trụ sở chính đặt tại ${province}${extraProvs}, thuận lợi kết nối hệ sinh thái thực tập, bệnh viện/doanh nghiệp và nguồn nhân lực vùng.`,
+      badge: 'Địa bàn & Cơ sở'
+    },
+    {
+      title: `Khung học phí: ${tuitionProfile.shortRange}`,
+      detail: `${tuitionProfile.standardDesc}. ${scholarshipDetail}`,
+      badge: 'Tài chính & Học bổng'
+    },
+    {
+      title: `${methodsCount} phương thức xét tuyển linh hoạt`,
+      detail: `Thí sinh có thể dự tuyển qua ${methodsText}, giảm rủi ro dồn toàn bộ cơ hội vào một kỳ thi duy nhất.`,
+      badge: 'Cơ hội trúng tuyển'
+    },
+    {
+      title: 'Chính sách ngoại ngữ & đầu ra nghề nghiệp',
+      detail: certDetail,
+      badge: 'Chuẩn đầu ra'
+    }
+  ];
+}
+
 export function buildSchoolCampusLifeProfile(
   school: Institution,
   policy?: InstitutionEnrichedPolicy | null
@@ -1256,6 +1418,7 @@ export function buildSchoolCampusLifeProfile(
     `https://www.google.com/search?q=${encodeURIComponent(school.official_name + ' trang chủ chính thức')}`;
 
   const baseSearchLinks = buildYoutubeSearchLinks(school);
+  const factualReasons = buildFactualReasonsToChoose(school, policy);
 
   if (flagship) {
     const channelEntry: CampusLifeYoutubeLink = {
@@ -1276,7 +1439,10 @@ export function buildSchoolCampusLifeProfile(
       campusLifeHighlights: flagship.campusLifeHighlights,
       examsAndChallenges: flagship.examsAndChallenges,
       semesterBillingOverview: flagship.semesterBillingOverview,
-      livingCostHint: flagship.livingCostHint
+      livingCostHint: flagship.livingCostHint,
+      reasonsToChoose: flagship.reasonsToChoose && flagship.reasonsToChoose.length > 0
+        ? flagship.reasonsToChoose
+        : factualReasons
     };
   }
 
@@ -1292,7 +1458,8 @@ export function buildSchoolCampusLifeProfile(
     campusLifeHighlights: sectorTemplate.campusLifeHighlights,
     examsAndChallenges: sectorTemplate.examsAndChallenges,
     semesterBillingOverview: sectorTemplate.semesterBillingOverview,
-    livingCostHint: sectorTemplate.livingCostHint
+    livingCostHint: sectorTemplate.livingCostHint,
+    reasonsToChoose: factualReasons
   };
 }
 
@@ -1336,11 +1503,19 @@ function getChallengeNoteForMajor(majorName: string, sector: SectorGroup): strin
 
 export function buildPerMajorSemesterTuitionRows(
   school: Institution,
-  schoolRecords: MajorMethodScoringRecord[]
+  schoolRecords: MajorMethodScoringRecord[],
+  campusFocus?: CampusProfileEntry | null
 ): PerMajorSemesterTuitionRow[] {
   const code = String(school.institution_code || school.code || '').toUpperCase();
   const seenKeys = new Set<string>();
   const rows: PerMajorSemesterTuitionRow[] = [];
+  const primaryCampus = getCampusesForInstitution(code).find((c) => c.isPrimary);
+  const hasCampusMid =
+    campusFocus && typeof campusFocus.tuitionMidpointMln === 'number' && campusFocus.tuitionMidpointMln > 0;
+  const campusRatio =
+    hasCampusMid && primaryCampus && primaryCampus.tuitionMidpointMln > 0
+      ? campusFocus!.tuitionMidpointMln / primaryCampus.tuitionMidpointMln
+      : 1;
 
   for (const rec of schoolRecords) {
     const cleanName = String(rec.audited_major_name || '')
@@ -1361,6 +1536,13 @@ export function buildPerMajorSemesterTuitionRows(
 
     const strippedCode = String(rec.program_id || '').replace(new RegExp(`^${code}_+`), '');
     let annualMln = estimateSchoolProgramTuitionMln(school, strippedCode, cleanName);
+    if (annualMln > 0 && hasCampusMid) {
+      if (isFpt) {
+        annualMln = campusFocus!.tuitionMidpointMln;
+      } else if (!campusFocus!.isPrimary && campusRatio > 0 && campusRatio !== 1) {
+        annualMln = Number((annualMln * campusRatio).toFixed(1));
+      }
+    }
     if (isMilitaryOrPolice || isPedagogyMajor) {
       annualMln = 0;
     }

@@ -870,10 +870,10 @@ try {
       ok('ERR-09 check passes: BKA mapped into 7480201 CNTT recommendations');
     }
 
-    if (instMap.get('SPK')?.official_scheme_or_cutoff_url !== 'https://hcmute.edu.vn/') {
+    if (instMap.get('SPK')?.official_scheme_or_cutoff_url !== 'https://tuyensinh.hcmute.edu.vn/') {
       fail(`ERR-11 regression: SPK URL is ${instMap.get('SPK')?.official_scheme_or_cutoff_url}`);
     } else {
-      ok('ERR-11 check passes: SPK uses reliable https://hcmute.edu.vn/');
+      ok('ERR-11 check passes: SPK uses verified https://tuyensinh.hcmute.edu.vn/');
     }
 
     const emptyStrRep = buildPanorama({ studentName: 'T', mbtiType: 'INTJ', riasecScores: { R: 30, I: 85, A: 20, S: 40, E: 35, C: 55 }, careerInterests: 'Toán học', careerStrengths: '', careerWeaknesses: '', gradebookSummary: fakeGradebook, maxTuitionMln: 40, selectedRegions: ['NAM'], chosenMajorName: 'Toán học', chosenComboCode: 'A00', chosenScore: 27 });
@@ -1714,11 +1714,11 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 90')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 91')
     ) {
-      fail('#87/#88/#89/#90 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
+      fail('#87/#88/#89/#90/#91 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#87/#88/#89/#90 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #90');
+      ok('#87/#88/#89/#90/#91 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #91');
     }
 
     // #88/#89 Anti-Slop & Editorial University Portal Guards
@@ -1730,7 +1730,7 @@ try {
     );
     const hasCrestTrackCss = indexCssSrc.includes('nx-crest-track');
     const hasAtThemeInline = indexCssSrc.includes('@theme inline');
-    const hasAll5Presets = ['#0B66B2', '#005AAB', '#004A99', '#0E4DA4', '#991B1B'].every((hex) =>
+    const hasAll5Presets = ['#0B66B2', '#005AAB', '#004A99', '#0E4DA4', '#991B1B', '#C2410C', '#BE185D'].every((hex) =>
       themeCtxSrc.includes(hex)
     );
     const hasFixedSchedulePhases =
@@ -1988,6 +1988,72 @@ try {
       fail(`#90 P2/P3 regression failed: tctRows=${tctRows90.length}, tctSec=${instMap.get('TCT')?.primary_sector}, tctCamp=${tctCampuses90.length}, vttRows=${vttRows90.length}, ktsCt=${ktsCtRows90.length}, bkaK01=${bkaK01Ok}, ctTuition=${ctMajorTuitionOk}, pubIntlMil=${publicIntlMilOk}, polPunct=${polPunctOk}, syncDiff=${syncMismatches90.join(',')}`);
     } else {
       ok(`#90 P2/P3 checks pass: TCT 127 programs + 4 campuses + 27,38-44,00tr, YCT/KCC/DNC/DTD/VTT/FPT_CT/KTS_CT grounded, BKA K01 exact formula, Can Tho per-major tuitions, VJU/QSQ/YQH/ZNH ownership/tuition, clean policy punct & 100% src/data <-> data/ parity (${syncFiles90.length + 1} files)`);
+    }
+
+    // Build #91 Comprehensive Guards
+    const cutoffsPageSrc91 = fs.readFileSync(path.join(nxRoot, 'src/features/cutoffs/CutoffsPage.tsx'), 'utf8');
+    const tuitionPageSrc91 = fs.readFileSync(path.join(nxRoot, 'src/features/tuition/TuitionPage.tsx'), 'utf8');
+    const wizardSrc91 = fs.readFileSync(path.join(nxRoot, 'src/features/home/GuidanceWizard.tsx'), 'utf8');
+    const scheduleDataSrc91 = fs.readFileSync(path.join(nxRoot, 'src/data/admissionsSchedule2026.ts'), 'utf8');
+    const sidebarSrc91 = fs.readFileSync(path.join(nxRoot, 'src/ui/PortalSidebar.tsx'), 'utf8');
+    const schoolDetailSrc91 = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolDetailPage.tsx'), 'utf8');
+    const homeSrc91 = fs.readFileSync(path.join(nxRoot, 'src/features/home/HomePage.tsx'), 'utf8');
+    const footerSrc91 = fs.readFileSync(path.join(nxRoot, 'src/ui/PortalFooter.tsx'), 'utf8');
+
+    const campusDirBundle91 = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/utils/campusDirectoryEntries.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const campusDirMod91 = await import('data:text/javascript;base64,' + Buffer.from(campusDirBundle91.outputFiles[0].text).toString('base64'));
+    const allEntries91 = campusDirMod91.getAllCampusDirectoryEntries();
+    const hasFptCanTho91 = allEntries91.some(e => e.campusId === 'FPT_CAN_THO');
+    const hasCmcHcm91 = allEntries91.some(e => e.campusId === 'CMC_HCM');
+    const hasLchHaNoi91 = allEntries91.some(e => e.campusId === 'LCH_HA_NOI');
+
+    const parentCodesFixed91 =
+      instMap.get('DDP')?.parent_code === 'ĐH Đà Nẵng' &&
+      instMap.get('DHQ')?.parent_code === 'ĐH Huế' &&
+      instMap.get('DTP')?.parent_code === 'ĐH Thái Nguyên' &&
+      instMap.get('DTG')?.parent_code === 'ĐH Thái Nguyên' &&
+      instMap.get('QSP')?.parent_code === 'ĐHQG-HCM' &&
+      Array.isArray(instMap.get('CMC')?.extraProvinces) &&
+      instMap.get('CMC').extraProvinces.includes('TP. Hồ Chí Minh');
+
+    const antiSlopBadFiles91 = srcFiles.filter((f) => {
+      const txt = fs.readFileSync(f, 'utf8');
+      return /backdrop-blur|dangerouslySetInnerHTML|\brounded-(?:lg|xl|2xl|3xl)\b|\bshadow-(?:xs|sm|md|lg|xl|2xl)\b/.test(txt);
+    });
+
+    if (
+      cutoffsPageSrc91.includes('THANG_1200') ||
+      !cutoffsPageSrc91.includes('THANG_10') ||
+      !cutoffsPageSrc91.includes('classifyAdmissionsLink') ||
+      !tuitionPageSrc91.includes('estimateMajorDurationYears') ||
+      !tuitionPageSrc91.includes('getAllCampusDirectoryEntries') ||
+      !tuitionPageSrc91.includes('budgetMax < 500') ||
+      !tuitionPageSrc91.includes('redirect_target_code') ||
+      !homeSrc91.includes('resolveMajorSectorGroupLabel') ||
+      !footerSrc91.includes('getActiveMapCampuses') ||
+      !wizardSrc91.includes('Cả nước') ||
+      !wizardSrc91.includes('PROVINCES_34') ||
+      scheduleDataSrc91.includes('ts.hnue.edu.vn') ||
+      !scheduleDataSrc91.includes('https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc') ||
+      !sidebarSrc91.includes('onToggleCollapse') ||
+      !schoolDetailSrc91.includes('Lý do nên chọn') ||
+      allEntries91.length < 317 ||
+      !hasFptCanTho91 ||
+      !hasCmcHcm91 ||
+      !hasLchHaNoi91 ||
+      !parentCodesFixed91 ||
+      antiSlopBadFiles91.length > 0
+    ) {
+      fail(`#91 validation failed: thang1200=${cutoffsPageSrc91.includes('THANG_1200')}, thang10=${cutoffsPageSrc91.includes('THANG_10')}, tuitionDur=${tuitionPageSrc91.includes('estimateMajorDurationYears')}, budget500=${tuitionPageSrc91.includes('budgetMax < 500')}, homeSector=${homeSrc91.includes('resolveMajorSectorGroupLabel')}, footerMap=${footerSrc91.includes('getActiveMapCampuses')}, wizard34=${wizardSrc91.includes('PROVINCES_34')}, deadHnue=${scheduleDataSrc91.includes('ts.hnue.edu.vn')}, entries=${allEntries91.length}, fptCT=${hasFptCanTho91}, cmcHCM=${hasCmcHcm91}, lchHN=${hasLchHaNoi91}, parentFix=${parentCodesFixed91}, antiSlopBad=${antiSlopBadFiles91.map(f => path.relative(nxRoot, f)).join(',')}`);
+    } else {
+      ok(`#91 checks pass: Thang 10 (no 1200), 317+ campus projections (${allEntries91.length}), FPT_CAN_THO/CMC_HCM/LCH_HA_NOI/parent_code fixed, full-course tuition + VIN/YHT/LBS/DNV + 34-province GuidanceWizard, HomePage formatted clusters, MOET official dir & HNUE link fixed, collapsible sidebar, Reasons-to-Choose, Cam/Hong presets & 0 anti-slop violations`);
     }
   }
 } catch (err) {

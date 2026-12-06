@@ -3,6 +3,7 @@ import { ExternalLink, Search, ShieldCheck } from 'lucide-react';
 import { AUDITED_SOURCE_REGISTRY } from '../../data/admissionsAuditedEngine';
 import { removeVietnameseTones } from '../../services/unifiedSearchEngine';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalTable } from '../../ui/PortalTable';
 
@@ -100,7 +101,11 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                 >
-                  <span>Mở link</span>
+                  <span>
+                    {s.direct_url.includes('danh-sach-cac-co-so-giao-duc')
+                      ? 'Danh bạ Bộ GD&ĐT'
+                      : classifyAdmissionsLink(s.direct_url).label}
+                  </span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </td>
@@ -146,7 +151,11 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                   >
-                    <span>Mở link</span>
+                    <span>
+                    {s.direct_url.includes('danh-sach-cac-co-so-giao-duc')
+                      ? 'Danh bạ Bộ GD&ĐT'
+                      : classifyAdmissionsLink(s.direct_url).label}
+                  </span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 </td>

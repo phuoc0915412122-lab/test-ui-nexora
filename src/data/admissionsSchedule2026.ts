@@ -202,7 +202,7 @@ export const ADMISSIONS_TIMELINE_2027: AdmissionsMilestone[] = [
       ],
       whereDetailed: 'Tại Cổng tuyển sinh trực tuyến / Phòng Đào tạo của từng trường đại học bạn nộp xét tuyển thẳng (tra link chính thức tại Tab 03 — Tra cứu 300 trường hoặc Tab 4.4 bên cạnh).',
       registerLinks: [
-        { label: 'Tra cứu cổng từng trường Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'register' },
+        { label: 'Tra cứu cổng từng trường Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'register' },
         { label: 'Hệ thống Thí sinh Bộ GD&ĐT', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
@@ -236,7 +236,7 @@ export const ADMISSIONS_TIMELINE_2027: AdmissionsMilestone[] = [
         { label: 'Đăng ký Nguyện vọng (Bộ GD&ĐT)', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
-        { label: 'Tra mã ngành & Đề án trường', url: 'https://tuyensinh.moet.gov.vn', kind: 'info' },
+        { label: 'Tra mã ngành & Đề án trường', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'info' },
         { label: 'Văn bản chỉ đạo Bộ GD&ĐT', url: 'https://moet.gov.vn', kind: 'info' }
       ]
     }
@@ -375,7 +375,7 @@ export const ADMISSIONS_TIMELINE_2027: AdmissionsMilestone[] = [
         { label: 'Tra cứu Kết quả trên Bộ GD&ĐT', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
-        { label: 'Danh bạ Cổng 300 trường Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'info' }
+        { label: 'Danh bạ Cổng 300 trường Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'info' }
       ]
     }
   },
@@ -427,7 +427,7 @@ export const ADMISSIONS_TIMELINE_2027: AdmissionsMilestone[] = [
       ],
       whereDetailed: 'Tại Phòng Công tác sinh viên / Ban Tuyển sinh của từng trường đại học trúng tuyển (tra chi tiết từng trường ở Tab 4.4 bên cạnh).',
       registerLinks: [
-        { label: 'Danh sách Trường xét bổ sung Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'register' }
+        { label: 'Danh sách Trường xét bổ sung Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'register' }
       ],
       infoLinks: [
         { label: 'Cổng Thông tin Bộ GD&ĐT', url: 'https://moet.gov.vn', kind: 'info' }
@@ -622,7 +622,7 @@ export const ADMISSIONS_TIMELINE_2026: AdmissionsMilestone[] = [
       ],
       whereDetailed: 'Tại cổng tuyển sinh trực tuyến / Phòng Đào tạo của trường đại học mục tiêu.',
       registerLinks: [
-        { label: 'Tra cổng trường Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'register' },
+        { label: 'Tra cổng trường Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'register' },
         { label: 'Cổng Thí sinh Bộ GD&ĐT', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
@@ -712,7 +712,7 @@ export const ADMISSIONS_TIMELINE_2026: AdmissionsMilestone[] = [
         { label: 'Đăng ký Nguyện vọng (Bộ GD&ĐT)', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
-        { label: 'Tra mã ngành & Đề án trường', url: 'https://tuyensinh.moet.gov.vn', kind: 'info' }
+        { label: 'Tra mã ngành & Đề án trường', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'info' }
       ]
     }
   },
@@ -819,7 +819,7 @@ export const ADMISSIONS_TIMELINE_2026: AdmissionsMilestone[] = [
         { label: 'Tra cứu Kết quả trên Bộ GD&ĐT', url: 'https://thisinh.thitotnghiepthpt.edu.vn', kind: 'register' }
       ],
       infoLinks: [
-        { label: 'Danh bạ Trường Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'info' }
+        { label: 'Danh bạ Trường Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'info' }
       ]
     }
   },
@@ -870,7 +870,7 @@ export const ADMISSIONS_TIMELINE_2026: AdmissionsMilestone[] = [
       ],
       whereDetailed: 'Tại Phòng Công tác sinh viên / Ban Tuyển sinh của trường đại học trúng tuyển.',
       registerLinks: [
-        { label: 'Danh sách Trường Bộ GD&ĐT', url: 'https://tuyensinh.moet.gov.vn', kind: 'register' }
+        { label: 'Danh sách Trường Bộ GD&ĐT', url: 'https://moet.gov.vn/co-so-giao-duc/danh-sach-cac-co-so-giao-duc', kind: 'register' }
       ],
       infoLinks: [
         { label: 'Cổng Thông tin Bộ GD&ĐT', url: 'https://moet.gov.vn', kind: 'info' }
@@ -1099,7 +1099,7 @@ export const SEPARATE_EXAMS_LIST: SeparateExam[] = [
       { label: 'Cổng đăng ký SPT (register.hnue.edu.vn)', url: 'https://register.hnue.edu.vn', kind: 'register' }
     ],
     infoLinks: [
-      { label: 'Trang Tuyển sinh ĐHSP Hà Nội', url: 'https://ts.hnue.edu.vn', kind: 'info' }
+      { label: 'Trang Tuyển sinh ĐHSP Hà Nội', url: 'https://tuyensinh.hnue.edu.vn/', kind: 'info' }
     ],
     rounds: [
       {
