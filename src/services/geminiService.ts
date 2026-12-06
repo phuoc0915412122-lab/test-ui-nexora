@@ -1671,6 +1671,28 @@ export interface GeminiDiagnosisResponse {
  * Sends full academic, aptitude, personal interests and personal question to Gemini
  * Returns structured qualitative diagnosis and semantic guidance
  */
+interface AnalyzeServerFailure {
+  code?: string;
+  message?: string;
+  provider?: string;
+}
+
+async function parseAnalyzeServerError(res: Response): Promise<AnalyzeServerFailure> {
+  const ctype = res.headers.get('content-type') || '';
+  if (ctype.includes('application/json')) {
+    const errorBody = await res.json().catch(() => null);
+    return {
+      code: typeof errorBody?.code === 'string' ? errorBody.code : undefined,
+      message: typeof errorBody?.error === 'string' ? errorBody.error : undefined,
+      provider: typeof errorBody?.provider === 'string' ? errorBody.provider : undefined
+    };
+  }
+  return {
+    code: `HTTP_${res.status}`,
+    message: `Máy chủ phân tích trả về lỗi HTTP ${res.status}. Đề xuất bên dưới do bộ phân tích cục bộ tạo.`
+  };
+}
+
 export async function requestGeminiDossierDiagnosis(params: {
   scores: Record<string, number | '' | undefined>;
   aptitudeScores?: Record<string, number | '' | undefined>;
@@ -2338,18 +2360,8 @@ USER_REQUEST:
           };
         }
       }
-    } else if (ctype.includes('application/json')) {
-      const errorBody = await res.json().catch(() => null);
-      serverFailure = {
-        code: typeof errorBody?.code === 'string' ? errorBody.code : undefined,
-        message: typeof errorBody?.error === 'string' ? errorBody.error : undefined,
-        provider: typeof errorBody?.provider === 'string' ? errorBody.provider : undefined
-      };
     } else {
-      serverFailure = {
-        code: `HTTP_${res.status}`,
-        message: `Máy chủ phân tích trả về lỗi HTTP ${res.status}. Đề xuất bên dưới do bộ phân tích cục bộ tạo.`
-      };
+      serverFailure = await parseAnalyzeServerError(res);
     }
   } catch {
     serverFailure = serverFailure || {
@@ -2763,6 +2775,8 @@ export async function requestGeminiUniversityRecommendations(params: {
   headline?: string;
   summary?: string;
   error?: string;
+  errorCode?: string;
+  errorProvider?: string;
   modelUsed?: string;
 }> {
   const hasCandidateScoreEarly =
@@ -3534,6 +3548,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
   }
 
   // 1d. Try Serverless /api/ai/counselor/analyze (analysisType: 'schools')
+  let schoolServerFailure: AnalyzeServerFailure | null = null;
   try {
     const proxyController = new AbortController();
     const proxyTimer = setTimeout(() => proxyController.abort(), 28000);
@@ -3574,9 +3589,14 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
           modelUsed: proxyData.modelUsed || 'DeepSeek Cloud Proxy'
         };
       }
+    } else if (!proxyRes.ok) {
+      schoolServerFailure = await parseAnalyzeServerError(proxyRes);
     }
   } catch {
-    // Graceful fallback to audited database + domain-verified seeds below
+    schoolServerFailure = {
+      code: 'AI_NETWORK_ERROR',
+      message: 'Không kết nối được máy chủ phân tích trường. Đề xuất bên dưới do bộ đối chiếu CSDL cục bộ tạo.'
+    };
   }
 
   // 2. If audited DB records already match the requested major, return all verified schools sorted by budget & relevance
@@ -3600,6 +3620,13 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     return {
       success: true,
       modelUsed: 'Hệ thống Đối chiếu CSDL 300 Trường (Kiểm chứng Bộ GD&ĐT)',
+      ...(schoolServerFailure
+        ? {
+            error: schoolServerFailure.message,
+            errorCode: schoolServerFailure.code,
+            errorProvider: schoolServerFailure.provider
+          }
+        : {}),
       headline: `Đề xuất trường đào tạo đúng ngành ${params.majorName} (${regionLabel})`,
       summary: `Đã tìm thấy ${dbOnlyPool.length} cơ sở đào tạo ngành ${params.majorName}${comboUpper ? ` (ưu tiên tổ hợp ${comboUpper})` : ''}.`,
       schools: dbOnlyPool
@@ -4574,6 +4601,13 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
   return {
     success: true,
     modelUsed: 'Hệ thống Đối chiếu Trọng điểm (Quy chuẩn Tuyển sinh 2026)',
+    ...(schoolServerFailure
+      ? {
+          error: schoolServerFailure.message,
+          errorCode: schoolServerFailure.code,
+          errorProvider: schoolServerFailure.provider
+        }
+      : {}),
     headline: `Đề xuất trường đại học đào tạo ngành ${params.majorName} (${regionLabel})`,
     summary: candScore !== null
       ? `Phân tầng 3 cấp độ: Mơ ước · Vừa sức · An toàn dựa trên tổ hợp ${params.comboCode || 'chính'}, mức điểm dự kiến ${candScore.toFixed(2)} và ngân sách ${maxT === 0 ? '0 (Miễn học phí)' : maxT + ' triệu/năm'}.`

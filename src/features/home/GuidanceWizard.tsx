@@ -333,6 +333,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     message: string;
     provider?: string;
   } | null>(null);
+  const [schoolLookupNotice, setSchoolLookupNotice] = useState<{
+    code: string;
+    message: string;
+    provider?: string;
+  } | null>(null);
   const [setupBlocked, setSetupBlocked] = useState(false);
   const [isRecheckingSetup, setIsRecheckingSetup] = useState(false);
   const [setupRecheckNote, setSetupRecheckNote] = useState('');
@@ -344,6 +349,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setDiagnosisProvider(provider);
     setDiagnosisProviderState(provider);
     setDiagnosisError(null);
+    setSchoolLookupNotice(null);
     setSetupBlocked(false);
     setSetupRecheckNote('');
   };
@@ -575,7 +581,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setSetupRecheckNote('');
     try {
       const status = await checkServerAIStatus();
-      const leftoverCreditCase = diagnosisError?.code === 'AI_CREDITS_REQUIRED';
+      const activeFailureCode = diagnosisError?.code || schoolLookupNotice?.code;
+      const leftoverCreditCase = activeFailureCode === 'AI_CREDITS_REQUIRED';
       const ready =
         diagnosisProvider === 'groq'
           ? Boolean(status.hasGroqKey)
@@ -585,6 +592,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       if (ready) {
         setSetupBlocked(false);
         setDiagnosisError(null);
+        setSchoolLookupNotice(null);
         setSetupRecheckNote(
           leftoverCreditCase
             ? `Máy chủ đã có khóa API (${status.analysisProvider || 'đã cấu hình'}). Số dư credit không kiểm tra được từ trình duyệt — chỉ chạy lại sau khi quản trị viên xác nhận đã nạp.`
@@ -601,10 +609,69 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           `Máy chủ vẫn chưa có khóa API (${expectedKey}). Cần thêm biến môi trường trên máy chủ rồi kiểm tra lại.`
         );
       }
+    } catch {
+      setSetupRecheckNote('Không kiểm tra được trạng thái máy chủ lúc này. Vui lòng thử lại.');
     } finally {
       setIsRecheckingSetup(false);
     }
   };
+
+  const renderRecheckStatusNote = () => {
+    if (!setupRecheckNote) return null;
+    const isCreditNotice = setupRecheckNote.includes('credit');
+    return (
+      <div
+        role="status"
+        className={`p-3 rounded-[2px] border text-xs font-semibold ${
+          isCreditNotice
+            ? 'border-[#FCD34D] bg-[#FFFBEB] text-[#92400E]'
+            : 'border-brand-tint bg-surface-tint text-brand-deep'
+        }`}
+      >
+        {setupRecheckNote}
+      </div>
+    );
+  };
+
+  const renderServerNoticeBanner = (
+    notice: { code: string; message: string; provider?: string },
+    showLockCaption: boolean
+  ) => (
+    <div
+      role="alert"
+      className="p-3.5 rounded-[2px] border border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B] space-y-2 text-xs"
+    >
+      <div className="flex items-start gap-2">
+        <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="font-semibold leading-relaxed">{notice.message}</div>
+      </div>
+      {setupBlocked && (
+        <div className="flex flex-wrap items-center gap-2 pl-6">
+          <button
+            type="button"
+            onClick={handleRecheckSetup}
+            disabled={isRecheckingSetup}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#FCA5A5] bg-white text-[#991B1B] font-bold text-[11px] cursor-pointer disabled:opacity-60"
+          >
+            {isRecheckingSetup ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>Kiểm tra lại cấu hình</span>
+          </button>
+          {showLockCaption && (
+            <span className="text-[11px] font-semibold">
+              Nút chạy lại đang tạm khóa cho tới khi cấu hình xong.
+            </span>
+          )}
+        </div>
+      )}
+      {setupRecheckNote && (
+        <p className="pl-6 text-[11px] font-semibold">{setupRecheckNote}</p>
+      )}
+    </div>
+  );
 
   // Step 1: Run Diagnosis
   const handleRunDiagnosis = async () => {
@@ -810,6 +877,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
     setIsLoadingSchools(true);
     setSchoolRecsError('');
+    setSchoolLookupNotice(null);
+    setSetupRecheckNote('');
     try {
       const candidateScore =
         parsedExpectedScore ??
@@ -839,6 +908,20 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         setSchoolRecs([]);
         setSchoolRecsError(res.moetEligibility.warningMessage);
         return;
+      }
+
+      const schoolErrCode = String(res.errorCode || '');
+      if (schoolErrCode || res.error) {
+        const isSetupBlock = schoolErrCode === 'AI_NOT_CONFIGURED' || schoolErrCode === 'AI_CREDITS_REQUIRED';
+        if (isSetupBlock) setSetupBlocked(true);
+        setSchoolLookupNotice({
+          code: schoolErrCode || 'AI_FALLBACK',
+          message:
+            buildDiagnosisErrorNotice(schoolErrCode, res.errorProvider) ||
+            res.error ||
+            'Máy chủ phân tích trường chưa phản hồi. Đề xuất bên dưới do bộ đối chiếu CSDL cục bộ tạo.',
+          provider: res.errorProvider,
+        });
       }
 
       setSchoolRecs(res.schools || []);
@@ -1801,40 +1884,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             )}
           </div>
 
-          {diagnosisError && (
-            <div
-              role="alert"
-              className="p-3.5 rounded-[2px] border border-[#FCA5A5] bg-[#FEF2F2] text-[#991B1B] space-y-2 text-xs"
-            >
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="font-semibold leading-relaxed">{diagnosisError.message}</div>
-              </div>
-              {setupBlocked && (
-                <div className="flex flex-wrap items-center gap-2 pl-6">
-                  <button
-                    type="button"
-                    onClick={handleRecheckSetup}
-                    disabled={isRecheckingSetup}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-[#FCA5A5] bg-white text-[#991B1B] font-bold text-[11px] cursor-pointer disabled:opacity-60"
-                  >
-                    {isRecheckingSetup ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                    <span>Kiểm tra lại cấu hình</span>
-                  </button>
-                  <span className="text-[11px] font-semibold">
-                    Nút chạy lại đang tạm khóa cho tới khi cấu hình xong.
-                  </span>
-                </div>
-              )}
-              {setupRecheckNote && (
-                <p className="pl-6 text-[11px] font-semibold">{setupRecheckNote}</p>
-              )}
-            </div>
-          )}
+          {diagnosisError && renderServerNoticeBanner(diagnosisError, true)}
+          {!diagnosisError && renderRecheckStatusNote()}
 
           {diagnosisSummary && (
             <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint space-y-3 text-xs">
@@ -2130,6 +2181,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 onAction={onNavigateToPathways}
               />
             )}
+
+            {!schoolRecsError && schoolLookupNotice && renderServerNoticeBanner(schoolLookupNotice, false)}
+            {!schoolRecsError && !schoolLookupNotice && renderRecheckStatusNote()}
 
             {!schoolRecsError && schoolRecs.length === 0 && !isLoadingSchools && (
               <EmptyStateBanner
