@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   BookOpen,
   Building2,
@@ -188,6 +188,17 @@ export const PortalSidebar: React.FC<PortalSidebarProps> = ({
   onCloseMobile,
 }) => {
   const { accentColor, accentDeepColor, setAccentColor } = useTheme();
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onCloseMobile();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen, onCloseMobile]);
 
   const handleNavigate = (route: ViewRoute, param?: string) => {
     onCloseMobile();

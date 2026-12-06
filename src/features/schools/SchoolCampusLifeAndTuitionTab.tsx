@@ -160,7 +160,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(deepSeekKey ? { 'x-deepseek-key': deepSeekKey } : {}),
+          ...(deepSeekKey ? { 'x-deepseek-api-key': deepSeekKey } : {}),
         },
         body: JSON.stringify({
           institutionCode: school.code,

@@ -1,4 +1,5 @@
 import seedData from '../data/seed_data.json';
+import { ACTIVE_SEASON_YEAR } from '../config/systemVersion';
 import { LearnerProfile, AIAnalysisRecommendation } from '../types';
 import { VERIFIED_PROGRAMS_DATABASE, VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { retrieveRelevantWebData } from './knowledgeRetriever';
@@ -227,6 +228,30 @@ export const setStoredAiProvider = (p: 'gemini' | 'groq' | 'deepseek'): void => 
   } catch {}
 };
 
+const LOCAL_DIAGNOSIS_PROVIDER_STORAGE = 'nexora_diagnosis_provider';
+
+export type DiagnosisProvider = 'auto' | 'groq' | 'deepseek';
+
+/** Provider used for the automatic dossier diagnosis (defaults to 'auto': prefers Groq, falls back to DeepSeek). */
+export const getDiagnosisProvider = (): DiagnosisProvider => {
+  try {
+    const saved = localStorage.getItem(LOCAL_DIAGNOSIS_PROVIDER_STORAGE);
+    if (saved === 'deepseek') return 'deepseek';
+    if (saved === 'groq') return 'groq';
+    if (saved === 'auto') return 'auto';
+  } catch {}
+  return 'auto';
+};
+
+export const setDiagnosisProvider = (provider: DiagnosisProvider): void => {
+  try {
+    localStorage.setItem(LOCAL_DIAGNOSIS_PROVIDER_STORAGE, provider);
+  } catch {}
+  try {
+    window.dispatchEvent(new CustomEvent('nexora_diagnosis_provider_changed', { detail: { provider } }));
+  } catch {}
+};
+
 function formatApiTestError(providerName: string, status: number, rawMessage?: string): string {
   const msg = String(rawMessage || '');
   if (status === 401 || /invalid|unauthorized|authentication|api key/i.test(msg)) {
@@ -336,6 +361,8 @@ export const checkServerAIStatus = async (): Promise<{
   hasServerKey: boolean;
   hasDeepSeekKey?: boolean;
   hasGroqKey?: boolean;
+  hasGeminiKey?: boolean;
+  analysisProvider?: string;
   recommendedModel: string;
   provider?: string;
   requiresAdminSetup?: boolean;
@@ -347,8 +374,10 @@ export const checkServerAIStatus = async (): Promise<{
       const data = await res.json();
       return {
         hasServerKey: Boolean(data.hasServerKey),
-        hasDeepSeekKey: Boolean(data.hasDeepSeekKey || data.provider === 'deepseek'),
-        hasGroqKey: data.provider === 'groq',
+        hasDeepSeekKey: Boolean(data.hasDeepSeekKey ?? data.provider === 'deepseek'),
+        hasGroqKey: Boolean(data.hasGroqKey ?? data.provider === 'groq'),
+        hasGeminiKey: Boolean(data.hasGeminiKey ?? data.provider === 'gemini'),
+        analysisProvider: data.analysisProvider || data.provider || 'none',
         recommendedModel: data.model || 'none',
         provider: data.provider || 'none',
         requiresAdminSetup: Boolean(data.requiresAdminSetup)
@@ -359,6 +388,8 @@ export const checkServerAIStatus = async (): Promise<{
     hasServerKey: false,
     hasDeepSeekKey: false,
     hasGroqKey: false,
+    hasGeminiKey: false,
+    analysisProvider: 'none',
     recommendedModel: 'none',
     provider: 'none',
     requiresAdminSetup: true
@@ -2140,7 +2171,7 @@ USER_REQUEST:
   };
 
   // 0. Try Direct DeepSeek API first if DeepSeek key is configured on client
-  const clientDeepSeekKey = getStoredDeepSeekKey();
+  const clientDeepSeekKey = getDiagnosisProvider() === 'deepseek' ? getStoredDeepSeekKey() : '';
   if (clientDeepSeekKey) {
     try {
       const dsRes = await callDirectDeepSeekAPI(
@@ -2209,12 +2240,13 @@ USER_REQUEST:
   // 2. Try the serverless admissions endpoint (uses APIKDS / DEEPSEEK_API_KEY on Vercel)
   try {
     const proxyController = new AbortController();
-    const proxyTimeout = setTimeout(() => proxyController.abort(), 14000);
+    const proxyTimeout = setTimeout(() => proxyController.abort(), 28000);
     const mergedInterests = [params.careerInterests, params.personalInterests].filter(Boolean).join('. ');
     const res = await fetch('/api/ai/counselor/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        academicYear: ACTIVE_SEASON_YEAR,
         scores: params.scores || {},
         aptitudeScores: params.aptitudeScores || {},
         careerInterests: mergedInterests,
@@ -2224,7 +2256,8 @@ USER_REQUEST:
         dominantRiasec: params.dominantRiasec || '',
         riasec: params.riasec,
         personalQuestion: params.personalQuestion,
-        careerGoalInterest: params.careerGoalInterest
+        careerGoalInterest: params.careerGoalInterest,
+        aiProvider: getDiagnosisProvider()
       }),
       signal: proxyController.signal
     });
@@ -3346,8 +3379,10 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
   const systemPrompt = `Bạn là Chuyên gia Cố vấn Tuyển sinh Đại học & Phân bổ Nguyện vọng Cấp cao của NX NEXORA (Bộ dữ liệu Tuyển sinh 2026).
 Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đề xuất các trường đại học CHUẨN XÁC VỀ CHUYÊN MÔN, ĐÚNG VÙNG MIỀN và THỰC TẾ ĐIỂM CHUẨN tại Việt Nam. Không bao giờ đưa ra trường không có ngành đào tạo tương thích.`;
 
-  // 1. Try Live DeepSeek API call if key configured on client
-  const deepseekKey = getStoredDeepSeekKey();
+  const diagnosisProviderPref = getDiagnosisProvider();
+
+  // 1. Try Live DeepSeek API call if key configured on client (when preferred or auto)
+  const deepseekKey = diagnosisProviderPref === 'deepseek' ? getStoredDeepSeekKey() : '';
   if (deepseekKey) {
     try {
       const dsPrompt = `${systemPrompt}\n\n${userPrompt}\n\nTrả về DUY NHẤT một chuỗi JSON hợp lệ theo đúng cấu trúc schema đã yêu cầu. Không thêm văn bản giải thích.`;
@@ -3381,8 +3416,8 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     }
   }
 
-  // 1b. Try Live Groq API call if key configured on client
-  const groqKey = getStoredGroqKey();
+  // 1b. Try Live Groq API call if key configured on client (when groq or auto)
+  const groqKey = diagnosisProviderPref !== 'deepseek' ? getStoredGroqKey() : '';
   if (groqKey) {
     try {
       const groqPrompt = `${systemPrompt}\n\n${userPrompt}\n\nTrả về DUY NHẤT một chuỗi JSON hợp lệ theo đúng cấu trúc schema đã yêu cầu. Không thêm văn bản giải thích.`;
@@ -3471,16 +3506,17 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     }
   }
 
-  // 1d. Try Serverless DeepSeek /api/ai/counselor/analyze (analysisType: 'schools')
+  // 1d. Try Serverless /api/ai/counselor/analyze (analysisType: 'schools')
   try {
     const proxyController = new AbortController();
-    const proxyTimer = setTimeout(() => proxyController.abort(), 14000);
+    const proxyTimer = setTimeout(() => proxyController.abort(), 28000);
     const proxyRes = await fetch('/api/ai/counselor/analyze', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         analysisType: 'schools',
-        academicYear: 2026,
+        academicYear: ACTIVE_SEASON_YEAR,
+        aiProvider: diagnosisProviderPref,
         studentProfile: {
           major: {
             codeTT09: params.majorCode || '',

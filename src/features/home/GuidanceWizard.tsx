@@ -41,9 +41,13 @@ import {
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import {
+  getDiagnosisProvider,
+  getStoredDeepSeekKey,
   requestDeepSeekFullPanoramaReport,
   requestGeminiDossierDiagnosis,
   requestGeminiUniversityRecommendations,
+  setDiagnosisProvider,
+  type DiagnosisProvider,
   type GeneratedUniversityRecommendation,
 } from '../../services/geminiService';
 import {
@@ -318,11 +322,19 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   );
 
   // AI Diagnosis, University Recs, Live Research & 360 Report
+  const [diagnosisProvider, setDiagnosisProviderState] = useState<DiagnosisProvider>(() => getDiagnosisProvider());
   const [isDiagnosing, setIsDiagnosing] = useState(false);
   const [diagnosisSummary, setDiagnosisSummary] = useState<string>('');
+  const [diagnosisSource, setDiagnosisSource] = useState<'ai' | 'local' | null>(null);
+  const [diagnosisModelLabel, setDiagnosisModelLabel] = useState<string>('');
   const [recommendedMajors, setRecommendedMajors] = useState<
     Array<{ key: string; name: string; codeTT09: string; reason: string; combos: string[]; matchScore: number }>
   >([]);
+
+  const changeDiagnosisProvider = (provider: DiagnosisProvider) => {
+    setDiagnosisProvider(provider);
+    setDiagnosisProviderState(provider);
+  };
 
   const [isLoadingSchools, setIsLoadingSchools] = useState(false);
   const [schoolRecs, setSchoolRecs] = useState<GeneratedUniversityRecommendation[]>([]);
@@ -339,9 +351,25 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     if (selectedMajorKey) {
       const resolved = resolveCatalogMajorByKey(selectedMajorKey);
       if (resolved) return resolved;
+      const fromRecommended = recommendedMajors.find((m) => m.key === selectedMajorKey);
+      if (fromRecommended) {
+        const hasOfficialCode = /^\d{7}$/.test(fromRecommended.codeTT09);
+        return {
+          id: fromRecommended.key,
+          codeTT09: hasOfficialCode ? fromRecommended.codeTT09 : '',
+          isOfficialCode: hasOfficialCode,
+          name: fromRecommended.name,
+          sector: 'NGANH_KHAC',
+          admissionsCombos: fromRecommended.combos,
+          targetJobs: [],
+          institutionCodes: [],
+          programCount: 0,
+          admissionRecordCount: 0,
+        };
+      }
     }
     return null;
-  }, [selectedMajorKey]);
+  }, [selectedMajorKey, recommendedMajors]);
 
   const parsedExpectedScore = useMemo(() => {
     const n = parseFloat(expectedScoreInput.replace(',', '.'));
@@ -513,6 +541,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   // Step 1: Run Diagnosis
   const handleRunDiagnosis = async () => {
     setIsDiagnosing(true);
+    setDiagnosisSource(null);
+    setDiagnosisModelLabel('');
     try {
       const effectiveProfile =
         riasecProfile ||
@@ -573,6 +603,56 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         maxTuition: maxTuitionMln,
         selectedRegions,
       });
+
+      const isDeterministicFallback =
+        !aiRes.modelUsed || /Động cơ Cân bằng Đa chiều|deterministic|local/i.test(aiRes.modelUsed);
+
+      if (aiRes.success && Array.isArray(aiRes.diagnosis?.recommendations) && aiRes.diagnosis.recommendations.length > 0) {
+        const mergedRecs = aiRes.diagnosis.recommendations.slice(0, 9).map((rec, idx) => {
+          const recName = String(rec.name || '').trim();
+          const recLower = recName.toLowerCase();
+          const matchedEntry =
+            CAREER_CATALOG.find((c) => rec.codeTT09 && c.codeTT09 === rec.codeTT09) ||
+            CAREER_CATALOG.find((c) => c.name.toLowerCase() === recLower) ||
+            CAREER_CATALOG.find(
+              (c) =>
+                recLower.length >= 4 &&
+                (c.name.toLowerCase().includes(recLower) || recLower.includes(c.name.toLowerCase()))
+            );
+          const key = matchedEntry
+            ? getSelectableMajorKey(matchedEntry)
+            : `${rec.codeTT09 || 'AI'}__${recName}`;
+          const cat = resolveCatalogMajorByKey(key);
+          return {
+            key,
+            name: matchedEntry?.name || recName || 'Ngành đào tạo',
+            codeTT09: rec.codeTT09 || matchedEntry?.codeTT09 || cat?.codeTT09 || 'Đang cập nhật',
+            reason: rec.reason || 'Phù hợp năng lực và sở thích đã khai báo.',
+            combos: cat?.admissionsCombos?.length
+              ? cat.admissionsCombos
+              : Array.isArray(rec.suitableCombos) && rec.suitableCombos.length > 0
+                ? rec.suitableCombos
+                : ['A00', 'D01'],
+            matchScore:
+              typeof rec.matchScore === 'number'
+                ? rec.matchScore
+                : Math.max(72, 94 - idx * 3),
+          };
+        });
+        if (mergedRecs.length > 0) {
+          setRecommendedMajors(mergedRecs);
+          if (!selectedMajorKey) {
+            setSelectedMajorKey(mergedRecs[0].key);
+          }
+        }
+        setDiagnosisSource(isDeterministicFallback ? 'local' : 'ai');
+        setDiagnosisModelLabel(
+          isDeterministicFallback ? 'Bộ phân tích cục bộ (40/35/25)' : (aiRes.modelUsed || 'AI Proxy')
+        );
+      } else {
+        setDiagnosisSource('local');
+        setDiagnosisModelLabel('Bộ phân tích cục bộ');
+      }
 
       if (aiRes.success && (aiRes.diagnosis?.directAnswer || aiRes.diagnosis?.headline)) {
         setDiagnosisSummary(aiRes.diagnosis.directAnswer || aiRes.diagnosis.headline);
@@ -693,9 +773,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setLiveResearchingCode(schoolCode);
     setLiveResearchResult(null);
     try {
+      const deepSeekKey = getStoredDeepSeekKey();
       const resp = await fetch('/api/admissions/research-school-profile', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(deepSeekKey ? { 'x-deepseek-api-key': deepSeekKey } : {}),
+        },
         body: JSON.stringify({
           institutionCode: schoolCode,
           majorName: currentMajor?.name,
@@ -1267,13 +1351,6 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                           }`}
                         >
                           {pole.name}
-                          <span
-                            className={`mt-1 block text-[10px] font-normal leading-snug ${
-                              selected ? 'text-white/85' : 'text-[#64748B]'
-                            }`}
-                          >
-                            {pole.desc}
-                          </span>
                         </button>
                       );
                     })}
@@ -1550,14 +1627,49 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {/* ==================== STEP 5b: DIAGNOSIS sau khi cấp hồ sơ ==================== */}
       {activeTab === 'step-review' && Boolean(dossierCode) && (
         <div className="space-y-6">
-          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5">
-            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-              5.1 · Chẩn đoán hồ sơ &amp; gợi ý ngành – tổ hợp – trường
-            </h3>
-            <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
-              Hồ sơ {dossierCode} đã được cấp. Bấm nút phân tích khi bạn sẵn sàng — kết quả chỉ được
-              tạo khi bạn bấm.
-            </p>
+          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+                  5.1 · Chẩn đoán hồ sơ &amp; gợi ý ngành – tổ hợp – trường
+                </h3>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">
+                  Hồ sơ {dossierCode} đã được cấp. Bấm nút phân tích khi bạn sẵn sàng — kết quả chỉ được
+                  tạo khi bạn bấm.
+                </p>
+              </div>
+              <div
+                role="group"
+                aria-label="Chọn nguồn AI cho chẩn đoán"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                <span className="text-xs font-semibold text-[#475569] mr-1">Nguồn AI:</span>
+                {(
+                  [
+                    { id: 'auto', label: 'Tự động (Ưu tiên Groq)' },
+                    { id: 'groq', label: 'Groq' },
+                    { id: 'deepseek', label: 'DeepSeek' },
+                  ] as const
+                ).map((opt) => {
+                  const active = diagnosisProvider === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => changeDiagnosisProvider(opt.id)}
+                      aria-pressed={active}
+                      className={`min-h-[32px] px-2.5 py-1 rounded-[2px] border border-hairline text-xs font-bold cursor-pointer transition-colors ${
+                        active
+                          ? 'bg-brand text-white border-brand'
+                          : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Step 1 Submit CTA */}
@@ -1602,7 +1714,27 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
           {diagnosisSummary && (
             <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint space-y-3 text-xs">
-              <div className="font-bold text-brand-deep">{diagnosisSummary}</div>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="font-bold text-brand-deep flex-1">{diagnosisSummary}</div>
+                {diagnosisSource && (
+                  <span
+                    className={`px-2 py-0.5 rounded-[2px] text-[10px] font-bold uppercase shrink-0 ${
+                      diagnosisSource === 'ai'
+                        ? 'bg-brand text-white'
+                        : 'bg-white border border-hairline text-[#334155]'
+                    }`}
+                  >
+                    {diagnosisSource === 'ai'
+                      ? `AI trực tuyến · ${diagnosisModelLabel}`
+                      : `Bộ phân tích cục bộ · ${diagnosisModelLabel || '40/35/25'}`}
+                  </span>
+                )}
+              </div>
+              {!moetEligibility.eligibleForUniversity && (
+                <div className="p-2.5 rounded-[2px] border border-[#FCD34D] bg-[#FEF3C7] text-[#92400E] text-[11px] font-semibold">
+                  {moetEligibility.warningTitle}: {moetEligibility.warningMessage} {moetEligibility.alternativePathHint}
+                </div>
+              )}
               {recommendedMajors.length > 0 && (
                 <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
                   <div className="grid grid-cols-1 md:grid-cols-3 -mr-[1px] -mb-[1px]">

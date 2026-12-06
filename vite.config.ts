@@ -160,13 +160,13 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         result = replaceHtmlCommentSlot(result, 'figma:body-end', bodyEnd)
 
         const tags: HtmlTagDescriptor[] = []
-        if (description) {
+        if (description && !/<meta\s[^>]*name=["']description["']/i.test(result)) {
           tags.push({ tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' })
         }
         if (config.robots?.index === false) {
           tags.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' })
         }
-        if (favicon) {
+        if (favicon && !/<link\s[^>]*rel=["']icon["']/i.test(result)) {
           tags.push({ tag: 'link', attrs: { rel: 'icon', href: favicon }, injectTo: 'head' })
         }
         if (socialImage) {
@@ -443,6 +443,11 @@ function careerAiBackendPlugin(): Plugin {
     name: 'career-ai-backend',
     apply: 'serve',
     configureServer(server) {
+      import('dotenv').then((dotenv) => {
+        dotenv.default.config({ path: '.env.local' });
+        dotenv.default.config();
+      }).catch(() => {});
+
       server.middlewares.use((req, res, next) => {
         const url = req.url?.split('?')[0];
 
@@ -460,14 +465,108 @@ function careerAiBackendPlugin(): Plugin {
           return;
         }
 
-        // 1.5 Counselor Analyze
-        if (url === '/api/ai/counselor/analyze' && req.method === 'POST') {
+        // 1.1 School Profile & Campus Life Research
+        if (url === '/api/admissions/research-school-profile' && req.method === 'POST') {
+          let rawBody = '';
+          let bodyTooLarge = false;
+          req.on('data', (chunk) => {
+            if (bodyTooLarge) return;
+            rawBody += chunk.toString('utf-8');
+            if (rawBody.length > 100_000) bodyTooLarge = true;
+          });
+          req.on('end', async () => {
+            if (bodyTooLarge) {
+              res.statusCode = 413;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify({ success: false, error: 'Yêu cầu quá dài.' }));
+              return;
+            }
+            try {
+              const body = JSON.parse(rawBody || '{}');
+              const [{ AUDITED_INSTITUTIONS_300 }, { getInstitutionPolicyByCode }, researchMod] = await Promise.all([
+                server.ssrLoadModule('/src/data/auditedInstitutionsData.ts'),
+                server.ssrLoadModule('/src/data/institutionPolicyDirectory.js'),
+                import('./scripts/school_profile_research.mjs')
+              ]);
+              const mode = String(body?.mode || '').trim().toLowerCase();
+              const researchFn = mode === 'campus_life'
+                ? researchMod.researchSchoolCampusLife
+                : researchMod.researchSchoolProfile;
+              const rawHeaderKey = req.headers?.['x-deepseek-api-key'];
+              const clientDeepSeekKey = (Array.isArray(rawHeaderKey) ? rawHeaderKey[0] : rawHeaderKey || '').toString().trim();
+              const result = await researchFn({
+                body,
+                clientKey: req.socket?.remoteAddress || 'unknown-client',
+                clientDeepSeekKey,
+                env: process.env,
+                loadInstitutions: async () => AUDITED_INSTITUTIONS_300,
+                loadPolicy: async (institutionCode: string) => getInstitutionPolicyByCode(institutionCode)
+              });
+              for (const [name, value] of Object.entries(result.headers || {})) {
+                res.setHeader(name, String(value));
+              }
+              res.statusCode = result.status;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify(result.body));
+            } catch (err: any) {
+              res.statusCode = 500;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify({ success: false, error: err?.message || 'Không thể xử lý yêu cầu tra cứu trường lúc này.' }));
+            }
+          });
+          return;
+        }
+
+        // 1.2 Counselor Status
+        if ((url === '/api/ai/counselor/status' || (url === '/api/ai/counselor' && req.method === 'GET')) && req.method === 'GET') {
+          import('./scripts/counselor_backend.mjs')
+            .then(({ handleCounselorStatusRequest }) => {
+              const result = handleCounselorStatusRequest(process.env);
+              res.statusCode = result.status;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify(result.data));
+            })
+            .catch((err: any) => {
+              res.statusCode = 500;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify({ success: false, error: err?.message || 'Lỗi server' }));
+            });
+          return;
+        }
+
+        // 1.4 Counselor Chat
+        if ((url === '/api/ai/counselor/chat' || url === '/api/ai/counselor') && req.method === 'POST') {
           let body = '';
           req.on('data', chunk => { body += chunk; });
           req.on('end', async () => {
             try {
               const parsed = JSON.parse(body || '{}');
-              const { handleDossierAnalysisRequest } = await import('./src/services/counselorBackend.ts');
+              const { handleCounselorChatRequest } = await import('./scripts/counselor_backend.mjs');
+              const result = await handleCounselorChatRequest({
+                body: parsed,
+                headers: req.headers,
+                env: process.env
+              });
+              res.statusCode = result.status;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify(result.data));
+            } catch (err: any) {
+              res.statusCode = 500;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify({ success: false, error: err?.message || 'Lỗi server' }));
+            }
+          });
+          return;
+        }
+
+        // 1.5 Counselor Analyze
+        if ((url === '/api/ai/counselor/analyze' || url === '/api/ai/analyze') && req.method === 'POST') {
+          let body = '';
+          req.on('data', chunk => { body += chunk; });
+          req.on('end', async () => {
+            try {
+              const parsed = JSON.parse(body || '{}');
+              const { handleDossierAnalysisRequest } = await import('./scripts/counselor_backend.mjs');
               const result = await handleDossierAnalysisRequest({
                 body: parsed,
                 headers: req.headers,
@@ -479,7 +578,7 @@ function careerAiBackendPlugin(): Plugin {
             } catch (err: any) {
               res.statusCode = 500;
               res.setHeader('Content-Type', 'application/json; charset=utf-8');
-              res.end(JSON.stringify({ success: false, error: err.message || 'Lỗi server' }));
+              res.end(JSON.stringify({ success: false, error: err?.message || 'Lỗi server' }));
             }
           });
           return;

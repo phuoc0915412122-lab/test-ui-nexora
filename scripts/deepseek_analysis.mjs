@@ -1,15 +1,63 @@
 import { createHash } from 'node:crypto';
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import official2026ProgramEvidence from '../src/data/official2026ProgramEvidence.json' with { type: 'json' };
-import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
 import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
 
 const REQUEST_TIMEOUT_MS = 45_000;
-const DEEPSEEK_TIMEOUT_MS = 40_000;
+const ANALYSIS_TIMEOUT_MS = 40_000;
 const CACHE_TTL_MS = 5 * 60_000;
 const MAX_CACHE_ITEMS = 100;
 const cache = new Map();
 const inFlight = new Map();
+
+// ============================================================================
+// PROVIDER ROUTING (Groq is the default analyzer; DeepSeek only when asked)
+// ============================================================================
+const ANALYSIS_PROVIDERS = {
+  groq: {
+    label: 'GROQ',
+    endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+    defaultModel: 'llama-3.3-70b-versatile',
+    keyEnv: ['GROQ_API_KEY'],
+    modelEnv: 'GROQ_ADMISSIONS_MODEL'
+  },
+  deepseek: {
+    label: 'DEEPSEEK',
+    endpoint: 'https://api.deepseek.com/chat/completions',
+    defaultModel: 'deepseek-chat',
+    keyEnv: ['APIKDS', 'APIDSK', 'DEEPSEEK_API_KEY', 'DAMINFINITE', 'DAMINFINiTE'],
+    modelEnv: 'DEEPSEEK_ADMISSIONS_MODEL'
+  }
+};
+
+export function resolveAnalysisProviderKey(provider, env = process.env) {
+  const conf = ANALYSIS_PROVIDERS[provider];
+  if (!conf) return '';
+  for (const name of conf.keyEnv) {
+    const value = env?.[name];
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return '';
+}
+
+/**
+ * Resolve which analyzer to use.
+ * - Explicit 'groq' / 'deepseek' wins when its key exists on the server.
+ * - Otherwise NEXORA_ANALYSIS_PROVIDER, then Groq first, then DeepSeek.
+ */
+export function resolveAnalysisProvider(requested, env = process.env) {
+  const wanted = String(requested || '').toLowerCase().trim();
+  if (wanted === 'groq' || wanted === 'deepseek') {
+    return resolveAnalysisProviderKey(wanted, env) ? wanted : '';
+  }
+  const envDefault = String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
+  if ((envDefault === 'groq' || envDefault === 'deepseek') && resolveAnalysisProviderKey(envDefault, env)) {
+    return envDefault;
+  }
+  if (resolveAnalysisProviderKey('groq', env)) return 'groq';
+  if (resolveAnalysisProviderKey('deepseek', env)) return 'deepseek';
+  return '';
+}
 
 const text = (value, max = 1000) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const extractTextContent = value => {
@@ -154,8 +202,18 @@ function getSchoolCatalog(profile = {}, year = new Date().getFullYear()) {
       (requestedMajorName && normalizeName(majorName) === requestedMajorName);
     const combinationMatches = requestedCombination &&
       cleanArray(program.admissionsCombos, 20).some(combo => combo.toUpperCase() === requestedCombination);
-    if (majorMatches && combinationMatches && Number(program.verifiedYear) === Number(year)) {
-      school.matchedProgram = program;
+    if (majorMatches && combinationMatches) {
+      const programYear = Number(program.verifiedYear) || 0;
+      const currentYear = Number(school.matchedProgram?.verifiedYear) || 0;
+      const isExactTarget = programYear === Number(year);
+      const currentIsExactTarget = currentYear === Number(year);
+      if (
+        !school.matchedProgram ||
+        (isExactTarget && !currentIsExactTarget) ||
+        (!currentIsExactTarget && programYear > currentYear)
+      ) {
+        school.matchedProgram = program;
+      }
     }
   }
 
@@ -300,9 +358,15 @@ function parseJson(value) {
   try { return JSON.parse(cleaned); } catch { return null; }
 }
 
-function parseDeepSeekResult(raw, type, profile = {}, year = new Date().getFullYear()) {
+function parseDeepSeekResult(raw, type, profile = {}, year = new Date().getFullYear(), providerLabel = 'AI') {
   const parsed = parseJson(raw);
-  if (!parsed || typeof parsed !== 'object') throw Object.assign(new Error('INVALID_DEEPSEEK_JSON'), { status: 502, provider: 'DEEPSEEK', outputChars: typeof raw === 'string' ? raw.length : 0 });
+  if (!parsed || typeof parsed !== 'object') {
+    throw Object.assign(new Error('INVALID_MODEL_JSON'), {
+      status: 502,
+      provider: providerLabel,
+      outputChars: typeof raw === 'string' ? raw.length : 0
+    });
+  }
   if (type === 'schools') {
     const schoolCount = getSchoolCatalog(profile, year).length;
     return {
@@ -333,10 +397,12 @@ function parseDeepSeekResult(raw, type, profile = {}, year = new Date().getFullY
   };
 }
 
-async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
-  const apiKey = resolveServerDeepSeekKey(env);
-  if (!apiKey) throw Object.assign(new Error('DEEPSEEK_NOT_CONFIGURED'), { status: 503 });
-  const model = text(env.DEEPSEEK_ADMISSIONS_MODEL, 100) || 'deepseek-chat';
+async function askProvider({ provider = 'deepseek', type, profile, year, env, timeoutMs }) {
+  const conf = ANALYSIS_PROVIDERS[provider] || ANALYSIS_PROVIDERS.deepseek;
+  const P = conf.label;
+  const apiKey = resolveAnalysisProviderKey(provider, env);
+  if (!apiKey) throw Object.assign(new Error(`${P}_NOT_CONFIGURED`), { status: 503 });
+  const model = text(env[conf.modelEnv], 100) || conf.defaultModel;
   const deadline = Date.now() + Math.max(1, timeoutMs);
   const maxAttempts = 2;
   let lastError = null;
@@ -352,10 +418,10 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
     const protocol = attempt === 1 ? 'chat_json_mode' : 'chat_json_mode_retry';
 
     try {
-      const result = await requestJson('https://api.deepseek.com/chat/completions', {
+      const result = await requestJson(conf.endpoint, {
         apiKey,
         timeoutMs: attemptTimeoutMs,
-        provider: 'DEEPSEEK',
+        provider: P,
         body: {
           model,
           temperature: 0.25,
@@ -369,9 +435,9 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
       });
       if (result?.status === 'failed') {
         const rawCode = text(result?.error?.code, 80).toUpperCase();
-        throw Object.assign(new Error('DEEPSEEK_RESPONSE_FAILED'), {
+        throw Object.assign(new Error(`${P}_RESPONSE_FAILED`), {
           status: 502,
-          provider: 'DEEPSEEK',
+          provider: P,
           upstreamCode: /^[A-Z][A-Z0-9_]{1,39}$/.test(rawCode) ? rawCode : ''
         });
       }
@@ -388,15 +454,15 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
       const content = (chatContent || topLevelOutputText || responseContent).trim();
       const finishReason = text(choice?.finish_reason || result?.incomplete_details?.reason || result?.status, 40);
       if (result?.status === 'incomplete' || finishReason === 'max_output_tokens' || finishReason === 'length') {
-        throw Object.assign(new Error('DEEPSEEK_OUTPUT_TRUNCATED'), { status: 502, provider: 'DEEPSEEK', finishReason, outputChars: content.length, protocol });
+        throw Object.assign(new Error(`${P}_OUTPUT_TRUNCATED`), { status: 502, provider: P, finishReason, outputChars: content.length, protocol });
       }
       if (!content.trim()) {
         const outputTypes = Array.isArray(result?.choices) ? ['choices'] : outputItems.map(item => text(item?.type, 30)).filter(Boolean).slice(0, 8);
         const responseKeys = Object.keys(result || {}).filter(key => !key.startsWith('__')).slice(0, 12);
         const rawErrorCode = text(result?.error?.code || result?.error?.type, 80).toUpperCase();
         const responseErrorCode = /^[A-Z][A-Z0-9_]{1,39}$/.test(rawErrorCode) ? rawErrorCode : '';
-        throw Object.assign(new Error('DEEPSEEK_EMPTY_OUTPUT'), {
-          status: 502, provider: 'DEEPSEEK', finishReason, outputChars: 0, outputTypes, protocol,
+        throw Object.assign(new Error(`${P}_EMPTY_OUTPUT`), {
+          status: 502, provider: P, finishReason, outputChars: 0, outputTypes, protocol,
           responseKeys,
           ...(responseErrorCode ? { responseErrorCode } : {}),
           responseContentType: result?.__responseContentType || '',
@@ -405,7 +471,7 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
       }
       let parsed;
       try {
-        parsed = parseDeepSeekResult(content, type, profile, year);
+        parsed = parseDeepSeekResult(content, type, profile, year, P);
       } catch (error) {
         error.finishReason = finishReason;
         throw error;
@@ -414,14 +480,23 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
     } catch (error) {
       if (error && typeof error === 'object' && !error.protocol) error.protocol = protocol;
       lastError = error;
-      const retryableOutputError = ['INVALID_DEEPSEEK_JSON', 'DEEPSEEK_OUTPUT_TRUNCATED', 'DEEPSEEK_EMPTY_OUTPUT', 'DEEPSEEK_INVALID_JSON_RESPONSE', 'DEEPSEEK_RESPONSE_BODY_READ_FAILED', 'DEEPSEEK_TIMEOUT'].includes(error?.message);
+      const errMsg = String(error?.message || '');
+      const retryableOutputError =
+        errMsg === 'INVALID_MODEL_JSON' ||
+        errMsg === 'INVALID_DEEPSEEK_JSON' ||
+        errMsg.endsWith('_INVALID_MODEL_JSON') ||
+        errMsg.endsWith('_OUTPUT_TRUNCATED') ||
+        errMsg.endsWith('_EMPTY_OUTPUT') ||
+        errMsg.endsWith('_INVALID_JSON_RESPONSE') ||
+        errMsg.endsWith('_RESPONSE_BODY_READ_FAILED') ||
+        errMsg.endsWith('_TIMEOUT');
       if (!retryableOutputError || attempt >= maxAttempts || deadline - Date.now() <= 100) throw error;
       console.info(JSON.stringify({
         event: 'admissions_lookup',
         timestamp: new Date().toISOString(),
         type,
         status: 'invalid_output_retry',
-        provider: 'DeepSeek',
+        provider: P,
         protocol,
         attempt,
         code: error.message,
@@ -437,7 +512,7 @@ async function askDeepSeek({ type, profile, year, env, timeoutMs }) {
     }
   }
 
-  throw lastError || Object.assign(new Error('DEEPSEEK_TIMEOUT'), { status: 504, provider: 'DEEPSEEK' });
+  throw lastError || Object.assign(new Error(`${P}_TIMEOUT`), { status: 504, provider: P });
 }
 
 function verifiedCatalogMajor(recommendation) {
@@ -523,13 +598,24 @@ function buildAnalysis(type, deepSeek, year, profile) {
 
 function failure(error, type, elapsedMs) {
   const status = Number(error?.status) || 502;
-  const provider = 'DeepSeek';
-  const code = error?.message === 'DEEPSEEK_NOT_CONFIGURED' ? 'DEEPSEEK_NOT_CONFIGURED'
-    : ['INVALID_DEEPSEEK_JSON', 'DEEPSEEK_OUTPUT_TRUNCATED', 'DEEPSEEK_EMPTY_OUTPUT', 'DEEPSEEK_INVALID_JSON_RESPONSE'].includes(error?.message) ? 'INVALID_MODEL_RESPONSE'
-      : status === 402 ? 'AI_CREDITS_REQUIRED'
-        : status === 429 ? 'AI_RATE_LIMIT' : status === 401 || status === 403 ? 'AI_AUTH_ERROR'
-          : status === 504 || error?.name === 'AbortError' ? 'AI_TIMEOUT' : 'AI_LOOKUP_FAILED';
-  const message = code === 'DEEPSEEK_NOT_CONFIGURED'
+  const provider = error?.provider || 'AI';
+  const errMsg = String(error?.message || '');
+  const isNotConfigured = errMsg.endsWith('_NOT_CONFIGURED');
+  const isTruncated = errMsg.endsWith('_OUTPUT_TRUNCATED');
+  const isEmptyOutput = errMsg.endsWith('_EMPTY_OUTPUT');
+  const isInvalidJsonResponse = errMsg.endsWith('_INVALID_JSON_RESPONSE');
+  const isBodyReadFailed = errMsg.endsWith('_RESPONSE_BODY_READ_FAILED');
+  const isInvalidModelJson = errMsg === 'INVALID_MODEL_JSON' || errMsg === 'INVALID_DEEPSEEK_JSON' || errMsg.endsWith('_INVALID_MODEL_JSON');
+  const isTimeout = status === 504 || error?.name === 'AbortError' || error?.name === 'TimeoutError' || errMsg.endsWith('_TIMEOUT');
+
+  const code = isNotConfigured ? 'AI_NOT_CONFIGURED'
+    : isTimeout ? 'AI_TIMEOUT'
+      : (isInvalidModelJson || isTruncated || isEmptyOutput || isInvalidJsonResponse || isBodyReadFailed) ? 'INVALID_MODEL_RESPONSE'
+        : status === 402 ? 'AI_CREDITS_REQUIRED'
+          : status === 429 ? 'AI_RATE_LIMIT'
+            : status === 401 || status === 403 ? 'AI_AUTH_ERROR'
+              : 'AI_LOOKUP_FAILED';
+  const message = code === 'AI_NOT_CONFIGURED'
     ? 'Tính năng phân tích chưa được cấu hình trên máy chủ. Vui lòng thử lại sau.'
     : code === 'AI_RATE_LIMIT'
       ? `Hệ thống đang xử lý quá nhiều yêu cầu. Hãy chờ rồi thử lại${error?.retryAfterSeconds ? ` sau ${error.retryAfterSeconds} giây` : ''}.`
@@ -540,11 +626,11 @@ function failure(error, type, elapsedMs) {
           : code === 'AI_TIMEOUT'
             ? 'Phân tích mất quá nhiều thời gian. Vui lòng thử lại sau.'
             : code === 'INVALID_MODEL_RESPONSE'
-              ? error?.message === 'DEEPSEEK_EMPTY_OUTPUT'
+              ? isEmptyOutput
                 ? 'Chưa nhận được nội dung phân tích. Hệ thống đã thử lại; vui lòng thử lại sau.'
-                : error?.message === 'DEEPSEEK_OUTPUT_TRUNCATED'
+                : isTruncated
                   ? 'Kết quả phân tích chưa hoàn tất. Vui lòng thử lại.'
-                  : ['DEEPSEEK_INVALID_JSON_RESPONSE', 'DEEPSEEK_RESPONSE_BODY_READ_FAILED'].includes(error?.message)
+                  : (isInvalidJsonResponse || isBodyReadFailed)
                     ? 'Chưa nhận được kết quả phân tích hoàn chỉnh. Hệ thống đã thử lại; vui lòng thử lại sau.'
                     : 'Kết quả phân tích chưa đúng định dạng. Hệ thống đã thử lại; vui lòng thử lại sau.'
               : 'Hệ thống chưa thể hoàn tất phân tích. Hãy thử lại sau.';
@@ -573,7 +659,21 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
   const hasInput = type === 'schools'
     ? Boolean(profile.major.name && profile.selectedCombination)
     : Boolean(profile.interests || profile.strengths || Object.keys(profile.scores).length || Object.keys(profile.aptitudeScores).length);
-  if (!hasInput) return { status: 400, data: { success: false, code: type === 'schools' ? 'SCHOOL_PROFILE_INCOMPLETE' : 'PROFILE_REQUIRED', error: type === 'schools' ? 'Hãy chọn ngành và tổ hợp trước khi gợi ý trường.' : 'Hãy nhập sở thích, thế mạnh hoặc điểm số trước khi phân tích.' } };
+  if (!hasInput) {
+    return {
+      status: 400,
+      data: {
+        success: false,
+        code: type === 'schools' ? 'SCHOOL_PROFILE_INCOMPLETE' : 'PROFILE_REQUIRED',
+        error: type === 'schools'
+          ? 'Hãy chọn ngành và tổ hợp trước khi gợi ý trường.'
+          : 'Hãy nhập sở thích, thế mạnh hoặc điểm số trước khi phân tích.',
+        expectedFields: type === 'schools'
+          ? ['studentProfile.major.name', 'studentProfile.selectedCombination']
+          : ['careerInterests', 'careerStrengths', 'scores', 'aptitudeScores']
+      }
+    };
+  }
 
   const moetEligibility = evaluateMoetEligibility({
     scores: profile.scores || {},
@@ -606,9 +706,21 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
     };
   }
 
-  if (!resolveServerDeepSeekKey(env)) return failure(Object.assign(new Error('DEEPSEEK_NOT_CONFIGURED'), { status: 503 }), type, 0);
+  const requestedProvider = parsedBody.aiProvider || parsedBody.provider || '';
+  const wanted = String(requestedProvider).toLowerCase().trim();
+  const isAutoMode = !wanted || wanted === 'auto';
+  const provider = resolveAnalysisProvider(requestedProvider, env);
+  if (!provider) {
+    const missingLabel = wanted === 'deepseek' ? 'DEEPSEEK' : (wanted === 'groq' ? 'GROQ' : 'AI');
+    return failure(Object.assign(new Error(`${missingLabel}_NOT_CONFIGURED`), { status: 503, provider: missingLabel }), type, 0);
+  }
 
-  const key = createHash('sha256').update(JSON.stringify({ type, year, profile })).digest('hex');
+  const alternateProvider = provider === 'groq' ? 'deepseek' : 'groq';
+  const providerOrder = isAutoMode && resolveAnalysisProviderKey(alternateProvider, env)
+    ? [provider, alternateProvider]
+    : [provider];
+
+  const key = createHash('sha256').update(JSON.stringify({ mode: isAutoMode ? 'auto' : provider, provider, type, year, profile })).digest('hex');
   const cached = cache.get(key);
   if (cached && cached.expiresAt > Date.now()) return { status: 200, data: { ...cached.data, fromCache: true } };
   if (inFlight.has(key)) {
@@ -618,10 +730,37 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
 
   const startedAt = Date.now();
   const promise = (async () => {
-    const deepSeek = await askDeepSeek({ type, profile, year, env, timeoutMs: Math.min(DEEPSEEK_TIMEOUT_MS, REQUEST_TIMEOUT_MS) });
+    let usedProvider = providerOrder[0];
+    let deepSeek;
+    let lastError;
+    for (let i = 0; i < providerOrder.length; i += 1) {
+      const candidate = providerOrder[i];
+      try {
+        deepSeek = await askProvider({ provider: candidate, type, profile, year, env, timeoutMs: Math.min(ANALYSIS_TIMEOUT_MS, REQUEST_TIMEOUT_MS) });
+        usedProvider = candidate;
+        break;
+      } catch (err) {
+        lastError = err;
+        const errStatus = Number(err?.status) || 0;
+        const canFallback = isAutoMode && i < providerOrder.length - 1 && (errStatus === 402 || errStatus >= 500 || errStatus === 0 || err?.name === 'AbortError' || err?.name === 'TimeoutError');
+        if (!canFallback) throw err;
+        console.info(JSON.stringify({
+          event: 'admissions_lookup',
+          timestamp: new Date().toISOString(),
+          type,
+          status: 'provider_fallback',
+          fromProvider: ANALYSIS_PROVIDERS[candidate]?.label || candidate,
+          toProvider: ANALYSIS_PROVIDERS[providerOrder[i + 1]]?.label || providerOrder[i + 1],
+          reasonStatus: errStatus || 502,
+          code: err?.message || 'PROVIDER_FAILED'
+        }));
+      }
+    }
+    if (!deepSeek) throw lastError;
     const analysis = buildAnalysis(type, deepSeek.parsed, year, profile);
-    const data = { success: true, provider: 'deepseek', analyzer: deepSeek.model, modelUsed: deepSeek.model, fromCache: false, analysis };
-    console.info(JSON.stringify({ event: 'admissions_lookup', timestamp: new Date().toISOString(), type, status: 'ok', elapsedMs: Date.now() - startedAt, cache: 'miss', analyzer: deepSeek.model, recommendations: type === 'schools' ? analysis.recommendedSchools.length : analysis.recommendedMajors.length, verifiedRecommendations: 0, sourceUrls: [] }));
+    const providerLabel = ANALYSIS_PROVIDERS[usedProvider]?.label || usedProvider;
+    const data = { success: true, provider: usedProvider, analyzer: deepSeek.model, modelUsed: deepSeek.model, fromCache: false, analysis };
+    console.info(JSON.stringify({ event: 'admissions_lookup', timestamp: new Date().toISOString(), type, status: 'ok', provider: providerLabel, elapsedMs: Date.now() - startedAt, cache: 'miss', analyzer: deepSeek.model, recommendations: type === 'schools' ? analysis.recommendedSchools.length : analysis.recommendedMajors.length, verifiedRecommendations: 0, sourceUrls: [] }));
     cache.set(key, { data, expiresAt: Date.now() + CACHE_TTL_MS });
     while (cache.size > MAX_CACHE_ITEMS) cache.delete(cache.keys().next().value);
     return data;

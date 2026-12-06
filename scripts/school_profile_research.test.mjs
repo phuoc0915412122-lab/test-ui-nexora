@@ -160,6 +160,77 @@ const untrustedResult = await researchSchoolProfile({
 assert.equal(untrustedResult.status, 422);
 assert.equal(untrustedCalls.filter((call) => call.url.endsWith('/chat/completions')).length, 0);
 
+// Groq fallback when DeepSeek returns 402 (credits exhausted)
+const groqFallbackFetch = async (url, options) => {
+  const u = String(url);
+  if (u.includes('api.deepseek.com')) {
+    return new Response(JSON.stringify({ error: { message: 'Insufficient Balance' } }), {
+      status: 402,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+  if (u.startsWith('https://mau.edu.vn/')) {
+    return new Response('<html><body>' + evidence.admissions + ' ' + evidence.tuition + '</body></html>', {
+      status: 200,
+      headers: { 'Content-Type': 'text/html' }
+    });
+  }
+  if (u.includes('api.groq.com/openai/v1/chat/completions')) {
+    assert.equal(options.headers.Authorization, 'Bearer groq-test-key');
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            admissionsYear: '2026',
+            admissionMethods: [{
+              name: 'Xét điểm thi tốt nghiệp THPT',
+              detail: 'Trường sử dụng kết quả kỳ thi tốt nghiệp THPT.',
+              sourceId: 'S1',
+              evidenceQuote: evidence.admissions
+            }],
+            cutoffFacts: [],
+            tuitionFacts: [],
+            scholarships: [],
+            verificationNotes: []
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
+  throw new Error('Unexpected URL in Groq fallback test: ' + u);
+};
+const groqFallbackResult = await researchSchoolProfile({
+  body: { institutionCode: 'ABC', forceRefresh: true },
+  clientKey: 'groq-fallback-test',
+  env: { DEEPSEEK_API_KEY: 'ds-exhausted', GROQ_API_KEY: 'groq-test-key' },
+  fetchImpl: groqFallbackFetch,
+  ...loaders
+});
+assert.equal(groqFallbackResult.status, 200);
+assert.equal(groqFallbackResult.body.data.provider, 'Groq');
+assert.equal(groqFallbackResult.body.data.admissionMethods.length, 1);
+
+// Groq 401 error reports Groq (not DeepSeek)
+const groqAuthErrResult = await researchSchoolProfile({
+  body: { institutionCode: 'ABC', forceRefresh: true },
+  clientKey: 'groq-auth-err-test',
+  env: { GROQ_API_KEY: 'groq-bad-key' },
+  fetchImpl: async (url) => {
+    const u = String(url);
+    if (u.startsWith('https://mau.edu.vn/')) {
+      return new Response('<html><body>' + evidence.admissions + '</body></html>', { status: 200 });
+    }
+    if (u.includes('api.groq.com')) {
+      return new Response(JSON.stringify({ error: { message: 'Invalid API key' } }), { status: 401 });
+    }
+    throw new Error('Unexpected URL: ' + u);
+  },
+  ...loaders
+});
+assert.equal(groqAuthErrResult.status, 503);
+assert.match(groqAuthErrResult.body.error, /Groq/);
+assert.match(groqAuthErrResult.body.error, /GROQ_API_KEY/);
+
 // Campus life, exam challenges, per-semester tuition & YouTube sanitization checks
 assert.equal(
   sanitizeYouTubeUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=tracking'),

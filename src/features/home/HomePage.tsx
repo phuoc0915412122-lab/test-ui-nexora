@@ -35,10 +35,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
       badge: getMilestoneRealtimeBadge(m),
     }));
     const activeOrUpcoming = withStatus.filter((x) => x.badge.tone !== 'past');
-    const source = activeOrUpcoming.length >= 5 ? activeOrUpcoming : withStatus;
+    const source = activeOrUpcoming.length >= 6 ? activeOrUpcoming : withStatus;
     const critical = source.filter((x) => x.milestone.isCritical);
-    if (critical.length >= 5) return critical.slice(0, 5);
-    return source.slice(0, 5);
+    if (critical.length >= 6) return critical.slice(0, 6);
+    return source.slice(0, 6);
   }, []);
 
   const tickerSchools = useMemo(
@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-[1px] bg-hairline border border-hairline">
               {[
-                { label: 'Bản ghi ngành xét tuyển', value: AUDITED_MAJOR_METHOD_SCORING_DB.length },
+                { label: 'BẢN GHI NGÀNH XÉT TUYỂN', value: AUDITED_MAJOR_METHOD_SCORING_DB.length },
                 { label: 'Trường ĐH đối soát', value: AUDITED_INSTITUTIONS_300.length },
                 { label: 'Tổ hợp môn MOET', value: VERIFIED_COMBINATIONS_219.length },
                 { label: 'Đơn vị tỉnh/thành', value: 34 },

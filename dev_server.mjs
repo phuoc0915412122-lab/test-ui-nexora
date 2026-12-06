@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.local' });
+dotenv.config();
 import http from 'node:http';
 import { createServer as createViteServer } from 'vite';
 import { spawn } from 'node:child_process';
@@ -6,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleCounselorChatRequest, handleCounselorStatusRequest, handleDossierAnalysisRequest } from './scripts/counselor_backend.mjs';
-import { researchSchoolProfile } from './scripts/school_profile_research.mjs';
+import { researchSchoolCampusLife, researchSchoolProfile } from './scripts/school_profile_research.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,9 +93,14 @@ async function start() {
           const body = JSON.parse(rawBody || '{}');
           const { AUDITED_INSTITUTIONS_300 } = await vite.ssrLoadModule('/src/data/auditedInstitutionsData.ts');
           const { getInstitutionPolicyByCode } = await vite.ssrLoadModule('/src/data/institutionPolicyDirectory.js');
-          const result = await researchSchoolProfile({
+          const mode = String(body?.mode || '').trim().toLowerCase();
+          const researchFn = mode === 'campus_life' ? researchSchoolCampusLife : researchSchoolProfile;
+          const rawHeaderKey = req.headers?.['x-deepseek-api-key'];
+          const clientDeepSeekKey = (Array.isArray(rawHeaderKey) ? rawHeaderKey[0] : rawHeaderKey || '').toString().trim();
+          const result = await researchFn({
             body,
             clientKey: req.socket.remoteAddress || 'unknown-client',
+            clientDeepSeekKey,
             env: process.env,
             loadInstitutions: async () => AUDITED_INSTITUTIONS_300,
             loadPolicy: async (institutionCode) => getInstitutionPolicyByCode(institutionCode)

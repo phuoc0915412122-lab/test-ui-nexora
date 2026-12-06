@@ -330,14 +330,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nx-kenburns,
-  .nx-marquee-track,
-  .nx-live-dot,
-  .nx-hero-progress,
-  .nx-step-stagger > *,
-  .nx-stamp,
-  .nx-hex-pulse {
-    animation: none !important;
+  :root .nx-kenburns,
+  :root .nx-marquee-track,
+  :root .nx-live-dot,
+  :root .nx-hero-progress,
+  :root .nx-step-stagger > *,
+  :root .nx-stamp,
+  :root .nx-hex-pulse {
+    animation: none;
   }
 
   .nx-card:hover {

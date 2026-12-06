@@ -6,7 +6,7 @@
  */
 
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
-import { handleDeepSeekAnalysis } from './deepseek_analysis.mjs';
+import { handleDeepSeekAnalysis, resolveAnalysisProvider } from './deepseek_analysis.mjs';
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
 import { evaluateMoetEligibility, parseSubjectScoresFromText } from '../src/utils/moetEligibility.js';
 
@@ -316,7 +316,7 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
       data: {
         success: false,
         code: 'ADMIN_KEY_REQUIRED',
-        error: 'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến APIKDS, DEEPSEEK_API_KEY, DAMINFINITE hoặc GEMINI_API_KEY trên Vercel). Quản trị viên vui lòng cấu hình hoặc người dùng tự dán key cá nhân ở thanh đầu trang.'
+        error: 'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến GROQ_API_KEY, GEMINI_API_KEY, APIKDS hoặc DEEPSEEK_API_KEY trên Vercel). Quản trị viên vui lòng cấu hình hoặc người dùng tự dán key cá nhân ở thanh đầu trang.'
       }
     };
   }
@@ -324,9 +324,16 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   const tuitionContext = getTuitionContext(cleanMessage);
   const systemInstruction = buildCounselorSystemPrompt({ profile, realityAnswer }, undefined, tuitionContext);
 
-  // 0. If DeepSeek Key is configured, use DeepSeek Chat first (with fallback to Gemini/Groq if needed)
-  if (deepSeekKey) {
-    const model = env.DEEPSEEK_CHAT_MODEL?.trim() || 'deepseek-chat';
+  const envPreferred = String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
+  const baseOrder = envPreferred === 'deepseek'
+    ? ['deepseek', 'gemini', 'groq']
+    : envPreferred === 'gemini'
+      ? ['gemini', 'groq', 'deepseek']
+      : ['groq', 'gemini', 'deepseek'];
+  const keyMap = { groq: groqKey, gemini: geminiKey, deepseek: deepSeekKey };
+  const configuredProviders = baseOrder.filter((name) => Boolean(keyMap[name]));
+
+  const tryOpenAICompatibleChat = async ({ providerName, endpoint, apiKey, model, temperature, maxTokens, timeoutLabel }) => {
     const messages = [{ role: 'system', content: systemInstruction }];
     const recentHistory = Array.isArray(history) ? history.slice(-10) : [];
     for (const item of recentHistory) {
@@ -343,17 +350,17 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 25000);
 
-      const response = await fetch('https://api.deepseek.com/chat/completions', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${deepSeekKey}`
+          Authorization: `Bearer ${apiKey}`
         },
         body: JSON.stringify({
           model,
           messages,
-          temperature: 0.65,
-          max_tokens: 1400,
+          temperature,
+          max_tokens: maxTokens,
           response_format: { type: 'json_object' }
         }),
         signal: controller.signal
@@ -364,52 +371,71 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
         const data = await response.json();
         const rawText = data.choices?.[0]?.message?.content || '';
         const parsed = parseAIModelOutput(rawText);
-
         return {
-          status: 200,
-          data: {
-            success: true,
-            sessionId: sessionId || `sess_${Date.now()}`,
-            modelUsed: model,
-            provider: 'deepseek',
-            ...parsed
+          ok: true,
+          result: {
+            status: 200,
+            data: {
+              success: true,
+              sessionId: sessionId || `sess_${Date.now()}`,
+              modelUsed: model,
+              provider: providerName,
+              ...parsed
+            }
           }
         };
       }
 
-      if (!geminiKey && !groqKey) {
-        const status = response.status;
-        const errJson = await response.json().catch(() => ({}));
+      const status = response.status;
+      const errJson = await response.json().catch(() => ({}));
+      if (providerName === 'deepseek') {
         return {
-          status: status >= 400 && status < 600 ? status : 502,
+          ok: false,
+          result: {
+            status: status >= 400 && status < 600 ? status : 502,
+            data: {
+              success: false,
+              code: `DEEPSEEK_HTTP_${status}`,
+              error: status === 401 || status === 403
+                ? 'Khóa API DeepSeek không hợp lệ hoặc đã hết hạn. Vui lòng kiểm tra lại cấu hình DeepSeek API Key.'
+                : (status === 402
+                    ? 'Tài khoản DeepSeek chưa đủ hạn mức để trả lời. Vui lòng kiểm tra số dư DeepSeek.'
+                    : (errJson?.error?.message || `Lỗi kết nối dịch vụ DeepSeek (HTTP ${status}).`))
+            }
+          }
+        };
+      }
+
+      return {
+        ok: false,
+        result: {
+          status: status >= 400 && status < 600 ? status : 500,
           data: {
             success: false,
-            code: `DEEPSEEK_HTTP_${status}`,
-            error: status === 401 || status === 403
-              ? 'Khóa API DeepSeek không hợp lệ hoặc đã hết hạn. Vui lòng kiểm tra lại cấu hình DeepSeek API Key.'
-              : (status === 402
-                  ? 'Tài khoản DeepSeek chưa đủ hạn mức để trả lời. Vui lòng kiểm tra số dư DeepSeek.'
-                  : (errJson?.error?.message || `Lỗi kết nối dịch vụ DeepSeek (HTTP ${status}).`))
+            code: `GROQ_HTTP_${status}`,
+            error: status === 429
+              ? 'Hệ thống Groq đang quá tải hạn mức. Vui lòng thử lại sau vài giây.'
+              : 'Lỗi xác thực hoặc kết nối tới dịch vụ Groq AI.'
           }
-        };
-      }
+        }
+      };
     } catch (err) {
-      if (!geminiKey && !groqKey) {
-        const isTimeout = err.name === 'AbortError';
-        return {
+      const isTimeout = err?.name === 'AbortError';
+      return {
+        ok: false,
+        result: {
           status: 504,
           data: {
             success: false,
             code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
-            error: isTimeout ? 'Kết nối DeepSeek bị quá thời gian chờ (25s).' : `Lỗi mạng: ${err.message}`
+            error: isTimeout ? `Kết nối ${timeoutLabel} bị quá thời gian chờ (25s).` : `Lỗi mạng: ${err?.message || 'Unknown'}`
           }
-        };
-      }
+        }
+      };
     }
-  }
+  };
 
-  // 1. If Gemini Key is present, call Google Gemini with resilient model fallback
-  if (geminiKey) {
+  const tryGeminiChat = async () => {
     const geminiModels = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
     const contents = [];
     const recentHistory = Array.isArray(history) ? history.slice(-6) : [];
@@ -463,13 +489,16 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
           const parsed = parseAIModelOutput(rawText);
 
           return {
-            status: 200,
-            data: {
-              success: true,
-              sessionId: sessionId || `sess_${Date.now()}`,
-              modelUsed: model,
-              provider: 'gemini',
-              ...parsed
+            ok: true,
+            result: {
+              status: 200,
+              data: {
+                success: true,
+                sessionId: sessionId || `sess_${Date.now()}`,
+                modelUsed: model,
+                provider: 'gemini',
+                ...parsed
+              }
             }
           };
         }
@@ -478,121 +507,70 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
         const errJson = await response.json().catch(() => ({}));
         lastError = { status, message: errJson?.error?.message || `HTTP ${status}` };
 
-        // If rate limited or service overloaded, try next model in fallback list
         if (status === 503 || status === 429 || status === 404) {
           continue;
         }
-
-        // If invalid API key (401 / 403), do not retry other models with the same bad key
         if (status === 401 || status === 403) {
           break;
         }
-
       } catch (err) {
-        lastError = { status: 504, message: err.message };
+        lastError = { status: 504, message: err?.message || 'Timeout' };
         continue;
       }
     }
 
-    // If all models in the fallback chain were exhausted
-    if (lastError) {
-      let userMsg = 'Đã có lỗi xảy ra khi kết nối tới dịch vụ Google Gemini.';
-      if (lastError.status === 429 || lastError.status === 503) {
-        userMsg = 'Hệ thống AI đang nhận được nhiều yêu cầu cùng lúc. Bạn vui lòng thử lại nhé.';
-      } else if (lastError.status === 401 || lastError.status === 403) {
-        userMsg = 'Khóa API Gemini trên máy chủ không hợp lệ hoặc đã hết hạn. Quản trị viên vui lòng kiểm tra lại cấu hình GEMINI_API_KEY.';
-      } else if (lastError.message) {
-        userMsg = `Lỗi dịch vụ AI: ${lastError.message}`;
-      }
-
-      return {
-        status: lastError.status >= 400 && lastError.status < 600 ? lastError.status : 500,
-        data: { success: false, code: `AI_HTTP_${lastError.status}`, error: userMsg }
-      };
+    let userMsg = 'Đã có lỗi xảy ra khi kết nối tới dịch vụ Google Gemini.';
+    if (lastError?.status === 429 || lastError?.status === 503) {
+      userMsg = 'Hệ thống AI đang nhận được nhiều yêu cầu cùng lúc. Bạn vui lòng thử lại nhé.';
+    } else if (lastError?.status === 401 || lastError?.status === 403) {
+      userMsg = 'Khóa API Gemini trên máy chủ không hợp lệ hoặc đã hết hạn. Quản trị viên vui lòng kiểm tra lại cấu hình GEMINI_API_KEY.';
+    } else if (lastError?.message) {
+      userMsg = `Lỗi dịch vụ AI: ${lastError.message}`;
     }
-  }
-
-  // 2. Groq Fallback
-  if (groqKey) {
-    const model = 'llama-3.3-70b-versatile';
-    const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
-
-    const messages = [{ role: 'system', content: systemInstruction }];
-    const recentHistory = Array.isArray(history) ? history.slice(-10) : [];
-    for (const item of recentHistory) {
-      if (item && item.content) {
-        messages.push({
-          role: item.role === 'model' || item.role === 'assistant' ? 'assistant' : 'user',
-          content: item.content.slice(0, 2000)
-        });
+    const errStatus = lastError?.status || 502;
+    return {
+      ok: false,
+      result: {
+        status: errStatus >= 400 && errStatus < 600 ? errStatus : 500,
+        data: { success: false, code: `AI_HTTP_${errStatus}`, error: userMsg }
       }
-    }
-    messages.push({ role: 'user', content: cleanMessage });
+    };
+  };
 
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 25000);
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${groqKey}`
-        },
-        body: JSON.stringify({
-          model,
-          messages,
-          temperature: 0.7,
-          max_tokens: 1200,
-          response_format: { type: 'json_object' }
-        }),
-        signal: controller.signal
+  let lastFailureResult = null;
+  for (const candidate of configuredProviders) {
+    let attempt;
+    if (candidate === 'groq') {
+      attempt = await tryOpenAICompatibleChat({
+        providerName: 'groq',
+        endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+        apiKey: groqKey,
+        model: env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile',
+        temperature: 0.7,
+        maxTokens: 1200,
+        timeoutLabel: 'Groq'
       });
-
-      clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        const status = response.status;
-        return {
-          status: status >= 400 && status < 600 ? status : 500,
-          data: {
-            success: false,
-            code: `GROQ_HTTP_${status}`,
-            error: status === 429
-              ? 'Hệ thống Groq đang quá tải hạn mức. Vui lòng thử lại sau vài giây.'
-              : 'Lỗi xác thực hoặc kết nối tới dịch vụ Groq AI.'
-          }
-        };
-      }
-
-      const data = await response.json();
-      const rawText = data.choices?.[0]?.message?.content || '';
-      const parsed = parseAIModelOutput(rawText);
-
-      return {
-        status: 200,
-        data: {
-          success: true,
-          sessionId: sessionId || `sess_${Date.now()}`,
-          modelUsed: model,
-          provider: 'groq',
-          ...parsed
-        }
-      };
-    } catch (err) {
-      const isTimeout = err.name === 'AbortError';
-      return {
-        status: 504,
-        data: {
-          success: false,
-          code: isTimeout ? 'TIMEOUT' : 'NETWORK_ERROR',
-          error: isTimeout ? 'Kết nối Groq bị quá thời gian chờ (25s).' : `Lỗi mạng: ${err.message}`
-        }
-      };
+    } else if (candidate === 'gemini') {
+      attempt = await tryGeminiChat();
+    } else {
+      attempt = await tryOpenAICompatibleChat({
+        providerName: 'deepseek',
+        endpoint: 'https://api.deepseek.com/chat/completions',
+        apiKey: deepSeekKey,
+        model: env.DEEPSEEK_CHAT_MODEL?.trim() || 'deepseek-chat',
+        temperature: 0.65,
+        maxTokens: 1400,
+        timeoutLabel: 'DeepSeek'
+      });
     }
+
+    if (attempt.ok) {
+      return attempt.result;
+    }
+    lastFailureResult = attempt.result;
   }
 
-  return {
+  return lastFailureResult || {
     status: 500,
     data: { success: false, code: 'UNEXPECTED_STATE', error: 'Trạng thái xử lý không xác định.' }
   };
@@ -603,17 +581,34 @@ export function handleCounselorStatusRequest(env = process.env) {
   const hasGemini = Boolean(env.GEMINI_API_KEY?.trim());
   const hasGroq = Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim());
   const hasServerKey = hasDeepSeek || hasGemini || hasGroq;
-  const provider = hasDeepSeek ? 'deepseek' : (hasGemini ? 'gemini' : (hasGroq ? 'groq' : 'none'));
-  const model = hasDeepSeek
-    ? (env.DEEPSEEK_CHAT_MODEL?.trim() || 'deepseek-chat')
-    : (hasGemini ? 'gemini-2.5-flash-lite' : (hasGroq ? 'llama-3.3-70b-versatile' : 'none'));
+  const analysisProvider = resolveAnalysisProvider('', env) || 'none';
+
+  const envPreferred = String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
+  let provider = 'none';
+  if (envPreferred === 'groq' && hasGroq) provider = 'groq';
+  else if (envPreferred === 'gemini' && hasGemini) provider = 'gemini';
+  else if (envPreferred === 'deepseek' && hasDeepSeek) provider = 'deepseek';
+  else if (hasGroq) provider = 'groq';
+  else if (hasGemini) provider = 'gemini';
+  else if (hasDeepSeek) provider = 'deepseek';
+
+  const model = provider === 'groq'
+    ? (env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile')
+    : provider === 'gemini'
+      ? 'gemini-2.5-flash-lite'
+      : provider === 'deepseek'
+        ? (env.DEEPSEEK_CHAT_MODEL?.trim() || 'deepseek-chat')
+        : 'none';
 
   return {
     status: 200,
     data: {
       success: true,
       hasServerKey,
+      hasGroqKey: hasGroq,
+      hasGeminiKey: hasGemini,
       hasDeepSeekKey: hasDeepSeek,
+      analysisProvider,
       provider,
       model,
       requiresAdminSetup: !hasServerKey

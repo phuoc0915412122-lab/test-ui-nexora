@@ -252,8 +252,10 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
 
     const markerLayer = L.layerGroup().addTo(map);
     const sovLayer = L.layerGroup().addTo(map);
+    const coastalIslandLayer = L.layerGroup();
 
     for (const island of VIETNAM_MAJOR_ISLANDS) {
+      const targetLayer = island.isArchipelago ? sovLayer : coastalIslandLayer;
       L.marker([island.lat, island.lng], {
         interactive: false,
         keyboard: false,
@@ -263,8 +265,18 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
           iconAnchor: island.isArchipelago ? [98, 11] : [58, 9],
           html: `<span class="${island.isArchipelago ? 'nx-sovereignty-label' : 'nx-island-label'}">${island.name}</span>`,
         }),
-      }).addTo(sovLayer);
+      }).addTo(targetLayer);
     }
+
+    const syncCoastalIslands = () => {
+      if (map.getZoom() >= 7) {
+        if (!map.hasLayer(coastalIslandLayer)) coastalIslandLayer.addTo(map);
+      } else if (map.hasLayer(coastalIslandLayer)) {
+        map.removeLayer(coastalIslandLayer);
+      }
+    };
+    syncCoastalIslands();
+    map.on('zoomend', syncCoastalIslands);
 
     mapInstanceRef.current = map;
     markerLayerRef.current = markerLayer;
@@ -276,6 +288,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
     }
 
     return () => {
+      map.off('zoomend', syncCoastalIslands);
       ro?.disconnect();
       map.remove();
       mapInstanceRef.current = null;

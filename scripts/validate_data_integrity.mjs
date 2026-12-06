@@ -1706,15 +1706,16 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 88')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 89')
     ) {
-      fail('#87/#88 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
+      fail('#87/#88/#89 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#87/#88 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #88');
+      ok('#87/#88/#89 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #89');
     }
 
-    // #88 Anti-Slop & Editorial University Portal Guards
+    // #88/#89 Anti-Slop & Editorial University Portal Guards
     const heroBannerSrc88 = fs.readFileSync(path.join(nxRoot, 'src/features/home/HeroUniversityBanner.tsx'), 'utf8');
+    const featuredCampusesSrc89 = fs.readFileSync(path.join(nxRoot, 'src/data/featuredCampuses.ts'), 'utf8');
     const schedulePageSrc88 = fs.readFileSync(path.join(nxRoot, 'src/features/schedule/AdmissionsSchedulePage.tsx'), 'utf8');
     const offPaletteLeaks = srcFiles.filter((f) =>
       /#5B21B6|#6D28D9|#EFE5D4|CrestGlyph/i.test(fs.readFileSync(f, 'utf8'))
@@ -1733,8 +1734,13 @@ try {
     const hasDynamicFooterCount =
       footerSrc87.includes('AUDITED_MAJOR_METHOD_SCORING_DB.length') &&
       !footerSrc87.includes('4.260');
+    const localCampusMatches = featuredCampusesSrc89.match(/\/images\/campuses\/[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)/gi) || [];
+    const allLocalCampusesExist =
+      localCampusMatches.length >= 4 &&
+      localCampusMatches.every((rel) => fs.existsSync(path.join(nxRoot, 'public', rel.replace(/^\/+/, ''))));
     const hasVerifiedHeroCampusPhotos =
-      heroBannerSrc88.includes('thumb.wikimedia.org') &&
+      heroBannerSrc88.includes('FEATURED_CAMPUSES') &&
+      allLocalCampusesExist &&
       !heroBannerSrc88.includes('CrestGlyph') &&
       !heroBannerSrc88.includes('nx-crest-track');
     const hasCleanOgImage = !indexHtmlSrc.includes('guide_roamie_hero.png');
