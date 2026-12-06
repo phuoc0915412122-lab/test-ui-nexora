@@ -1,4 +1,5 @@
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
+import { getGroqKeyEntries, markPreferredGroqKeyAlias, shouldRotateGroqKey } from './groq_key_pool.mjs';
 
 const SEARCH_ENDPOINT = 'https://api.deepseek.com/v1/tools/search';
 const CHAT_ENDPOINT = 'https://api.deepseek.com/chat/completions';
@@ -65,8 +66,34 @@ function getDeepSeekApiKey(env, clientKey) {
   return typeof clientKey === 'string' ? clientKey.trim().replace(/^["']|["']$/g, '').slice(0, 200) : '';
 }
 
-function getGroqApiKey(env) {
-  return typeof env?.GROQ_API_KEY === 'string' ? env.GROQ_API_KEY.trim().slice(0, 200) : '';
+function getGroqApiKeys(env) {
+  return getGroqKeyEntries(env);
+}
+
+async function requestGroqJsonWithRotation(fetchImpl, env, body, timeoutMs) {
+  const entries = getGroqKeyEntries(env);
+  if (!entries.length) {
+    const err = new Error('GROQ_NOT_CONFIGURED');
+    err.status = 503;
+    err.provider = 'Groq';
+    throw err;
+  }
+  let lastErr = null;
+  for (let i = 0; i < entries.length; i += 1) {
+    const entry = entries[i];
+    try {
+      const payload = await requestJson(fetchImpl, GROQ_CHAT_ENDPOINT, entry.key, body, timeoutMs);
+      markPreferredGroqKeyAlias(entry.alias);
+      return payload;
+    } catch (err) {
+      lastErr = err;
+      if (i < entries.length - 1 && shouldRotateGroqKey(err)) {
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
 }
 
 function isDeepSeekCreditsOrSearchUnavailable(error) {
@@ -239,7 +266,7 @@ async function requestJson(fetchImpl, url, apiKey, body, timeoutMs) {
 function getDeepSeekFailure(error) {
   const provider = error?.provider || 'DeepSeek';
   const keyHint = provider === 'Groq'
-    ? 'GROQ_API_KEY'
+    ? 'GROQ_API_KEY / APIgroq1..3'
     : 'DAMINFINiTE hoặc DEEPSEEK_API_KEY';
   if (error?.name === 'AbortError') {
     return { status: 504, error: `${provider} tra cứu quá thời gian chờ. Vui lòng thử lại sau.` };
@@ -490,8 +517,9 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
     }
 
     const deepSeekApiKey = getDeepSeekApiKey(env, clientDeepSeekKey);
-    const groqApiKey = getGroqApiKey(env);
-    if (!deepSeekApiKey && !groqApiKey) {
+    const groqKeyEntries = getGroqApiKeys(env);
+    const hasGroqKey = groqKeyEntries.length > 0;
+    if (!deepSeekApiKey && !hasGroqKey) {
       return {
         status: 503,
         body: { success: false, error: 'Tra cứu DeepSeek chưa được bật. Quản trị viên cần cấu hình secret DAMINFINiTE hoặc DEEPSEEK_API_KEY trên máy chủ.' }
@@ -524,7 +552,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
 
     const year = new Date().getFullYear();
     let sourceEvidence = [];
-    let forceGroq = !deepSeekApiKey && Boolean(groqApiKey);
+    let forceGroq = !deepSeekApiKey && hasGroqKey;
 
     if (deepSeekApiKey) {
       const queries = makeSearchQueries(searchDomains, year, majorName, comboCode);
@@ -541,7 +569,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
       if (!sourceEvidence.length) {
         const firstFailure = searchResults.find((result) => result.status === 'rejected');
         if (firstFailure) {
-          if (groqApiKey && isDeepSeekCreditsOrSearchUnavailable(firstFailure.reason)) {
+          if (hasGroqKey && isDeepSeekCreditsOrSearchUnavailable(firstFailure.reason)) {
             forceGroq = true;
           } else {
             throw firstFailure.reason;
@@ -615,7 +643,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
           stream: false
         }, 25_000);
       } catch (err) {
-        if (groqApiKey && isDeepSeekCreditsOrSearchUnavailable(err)) {
+        if (hasGroqKey && isDeepSeekCreditsOrSearchUnavailable(err)) {
           forceGroq = true;
         } else {
           throw err;
@@ -626,7 +654,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
     if (forceGroq) {
       usedModel = groqModel;
       providerName = 'Groq';
-      completion = await requestJson(fetchImpl, GROQ_CHAT_ENDPOINT, groqApiKey, {
+      completion = await requestGroqJsonWithRotation(fetchImpl, env, {
         model: groqModel,
         messages: [
           { role: 'system', content: systemPrompt },
@@ -759,8 +787,9 @@ export async function researchSchoolCampusLife({
   const resolvedApiKey =
     cleanScalarText(clientDeepSeekKey, 256) ||
     (typeof resolveServerDeepSeekKey === 'function' ? resolveServerDeepSeekKey(env) : '');
-  const groqApiKey = getGroqApiKey(env);
-  if (!resolvedApiKey && !groqApiKey) {
+  const groqKeyEntries = getGroqApiKeys(env);
+  const hasGroqKey = groqKeyEntries.length > 0;
+  if (!resolvedApiKey && !hasGroqKey) {
     return {
       status: 503,
       body: {
@@ -827,7 +856,7 @@ export async function researchSchoolCampusLife({
   try {
     let officialSources = [];
     let youtubeCandidates = [];
-    let forceGroq = !resolvedApiKey && Boolean(groqApiKey);
+    let forceGroq = !resolvedApiKey && hasGroqKey;
 
     if (resolvedApiKey) {
       try {
@@ -853,7 +882,7 @@ export async function researchSchoolCampusLife({
         );
         youtubeCandidates = extractYoutubeCandidates([searchPayloads[3], searchPayloads[0]]);
       } catch (searchErr) {
-        if (groqApiKey && isDeepSeekCreditsOrSearchUnavailable(searchErr)) {
+        if (hasGroqKey && isDeepSeekCreditsOrSearchUnavailable(searchErr)) {
           forceGroq = true;
         } else {
           throw searchErr;
@@ -935,7 +964,7 @@ export async function researchSchoolCampusLife({
           26000
         );
       } catch (chatErr) {
-        if (groqApiKey && isDeepSeekCreditsOrSearchUnavailable(chatErr)) {
+        if (hasGroqKey && isDeepSeekCreditsOrSearchUnavailable(chatErr)) {
           forceGroq = true;
         } else {
           throw chatErr;
@@ -945,10 +974,9 @@ export async function researchSchoolCampusLife({
 
     if (forceGroq) {
       const groqModel = cleanText(env.GROQ_ADMISSIONS_MODEL, 100) || DEFAULT_GROQ_MODEL;
-      completion = await requestJson(
+      completion = await requestGroqJsonWithRotation(
         fetchImpl,
-        GROQ_CHAT_ENDPOINT,
-        groqApiKey,
+        env,
         { model: groqModel, ...chatBody },
         26000
       );

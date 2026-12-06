@@ -2,6 +2,12 @@ import { createHash } from 'node:crypto';
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import official2026ProgramEvidence from '../src/data/official2026ProgramEvidence.json' with { type: 'json' };
 import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
+import {
+  GROQ_ENV_KEY_NAMES,
+  getGroqKeyEntries,
+  markPreferredGroqKeyAlias,
+  shouldRotateGroqKey
+} from './groq_key_pool.mjs';
 
 const REQUEST_TIMEOUT_MS = 45_000;
 const ANALYSIS_TIMEOUT_MS = 40_000;
@@ -18,7 +24,7 @@ const ANALYSIS_PROVIDERS = {
     label: 'GROQ',
     endpoint: 'https://api.groq.com/openai/v1/chat/completions',
     defaultModel: 'llama-3.3-70b-versatile',
-    keyEnv: ['GROQ_API_KEY'],
+    keyEnv: [...GROQ_ENV_KEY_NAMES],
     modelEnv: 'GROQ_ADMISSIONS_MODEL'
   },
   deepseek: {
@@ -31,6 +37,7 @@ const ANALYSIS_PROVIDERS = {
 };
 
 export function resolveAnalysisProviderKey(provider, env = process.env) {
+  if (provider === 'groq') return getGroqKeyEntries(env)[0]?.key || '';
   const conf = ANALYSIS_PROVIDERS[provider];
   if (!conf) return '';
   for (const name of conf.keyEnv) {
@@ -400,115 +407,145 @@ function parseDeepSeekResult(raw, type, profile = {}, year = new Date().getFullY
 async function askProvider({ provider = 'deepseek', type, profile, year, env, timeoutMs }) {
   const conf = ANALYSIS_PROVIDERS[provider] || ANALYSIS_PROVIDERS.deepseek;
   const P = conf.label;
-  const apiKey = resolveAnalysisProviderKey(provider, env);
-  if (!apiKey) throw Object.assign(new Error(`${P}_NOT_CONFIGURED`), { status: 503 });
+  const keyEntries = provider === 'groq'
+    ? getGroqKeyEntries(env)
+    : (() => {
+        const apiKey = resolveAnalysisProviderKey(provider, env);
+        return apiKey ? [{ alias: P, key: apiKey }] : [];
+      })();
+  if (!keyEntries.length) throw Object.assign(new Error(`${P}_NOT_CONFIGURED`), { status: 503, provider: P });
   const model = text(env[conf.modelEnv], 100) || conf.defaultModel;
   const deadline = Date.now() + Math.max(1, timeoutMs);
   const maxAttempts = 2;
   let lastError = null;
 
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    const remainingMs = deadline - Date.now();
-    if (remainingMs <= 100) break;
-    const attemptsLeft = maxAttempts - attempt + 1;
-    const attemptTimeoutMs = Math.max(100, Math.floor(remainingMs / attemptsLeft));
-    const retryInstruction = attempt > 1
-      ? '\nLƯU Ý: Đây là lần thử lại. Hoàn thành phân tích ngắn gọn và chỉ trả một object JSON hợp lệ theo các trường đã nêu; không trả lời rỗng.'
-      : '';
-    const protocol = attempt === 1 ? 'chat_json_mode' : 'chat_json_mode_retry';
+  for (let keyIndex = 0; keyIndex < keyEntries.length; keyIndex += 1) {
+    const entry = keyEntries[keyIndex];
 
-    try {
-      const result = await requestJson(conf.endpoint, {
-        apiKey,
-        timeoutMs: attemptTimeoutMs,
-        provider: P,
-        body: {
-          model,
-          temperature: 0.25,
-          max_tokens: type === 'schools' ? 2800 : 3800,
-          messages: [
-            { role: 'system', content: 'Bạn là chuyên gia tư vấn hướng nghiệp tại Việt Nam. Phân tích hồ sơ và chỉ trả về một object JSON hợp lệ theo đúng các trường trong yêu cầu; không bịa dữ kiện tuyển sinh.' },
-            { role: 'user', content: `${deepSeekPrompt(type, profile, year)}${retryInstruction}` }
-          ],
-          response_format: { type: 'json_object' }
-        }
-      });
-      if (result?.status === 'failed') {
-        const rawCode = text(result?.error?.code, 80).toUpperCase();
-        throw Object.assign(new Error(`${P}_RESPONSE_FAILED`), {
-          status: 502,
-          provider: P,
-          upstreamCode: /^[A-Z][A-Z0-9_]{1,39}$/.test(rawCode) ? rawCode : ''
-        });
-      }
-      const outputItems = Array.isArray(result?.output) ? result.output : [];
-      const choice = result?.choices?.[0];
-      const responseContent = outputItems
-        .filter(item => item?.type === 'message' && (!item.role || item.role === 'assistant'))
-        .flatMap(item => Array.isArray(item.content) ? item.content : [])
-        .filter(item => typeof item?.text === 'string' && item.type !== 'reasoning_text')
-        .map(item => item.text)
-        .join('\n');
-      const topLevelOutputText = typeof result?.output_text === 'string' ? result.output_text : '';
-      const chatContent = extractTextContent(choice?.message?.content);
-      const content = (chatContent || topLevelOutputText || responseContent).trim();
-      const finishReason = text(choice?.finish_reason || result?.incomplete_details?.reason || result?.status, 40);
-      if (result?.status === 'incomplete' || finishReason === 'max_output_tokens' || finishReason === 'length') {
-        throw Object.assign(new Error(`${P}_OUTPUT_TRUNCATED`), { status: 502, provider: P, finishReason, outputChars: content.length, protocol });
-      }
-      if (!content.trim()) {
-        const outputTypes = Array.isArray(result?.choices) ? ['choices'] : outputItems.map(item => text(item?.type, 30)).filter(Boolean).slice(0, 8);
-        const responseKeys = Object.keys(result || {}).filter(key => !key.startsWith('__')).slice(0, 12);
-        const rawErrorCode = text(result?.error?.code || result?.error?.type, 80).toUpperCase();
-        const responseErrorCode = /^[A-Z][A-Z0-9_]{1,39}$/.test(rawErrorCode) ? rawErrorCode : '';
-        throw Object.assign(new Error(`${P}_EMPTY_OUTPUT`), {
-          status: 502, provider: P, finishReason, outputChars: 0, outputTypes, protocol,
-          responseKeys,
-          ...(responseErrorCode ? { responseErrorCode } : {}),
-          responseContentType: result?.__responseContentType || '',
-          responseChars: Number(result?.__responseChars) || 0
-        });
-      }
-      let parsed;
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 100) break;
+      const attemptsLeft = maxAttempts - attempt + 1;
+      const attemptTimeoutMs = keyEntries.length === 1
+        ? Math.max(100, Math.floor(remainingMs / attemptsLeft))
+        : Math.max(100, Math.floor(remainingMs / Math.max(1, keyEntries.length - keyIndex)));
+      const retryInstruction = attempt > 1
+        ? '\nLƯU Ý: Đây là lần thử lại. Hoàn thành phân tích ngắn gọn và chỉ trả một object JSON hợp lệ theo các trường đã nêu; không trả lời rỗng.'
+        : '';
+      const protocol = attempt === 1 ? 'chat_json_mode' : 'chat_json_mode_retry';
+
       try {
-        parsed = parseDeepSeekResult(content, type, profile, year, P);
+        const result = await requestJson(conf.endpoint, {
+          apiKey: entry.key,
+          timeoutMs: attemptTimeoutMs,
+          provider: P,
+          body: {
+            model,
+            temperature: 0.25,
+            max_tokens: type === 'schools' ? 2800 : 3800,
+            messages: [
+              { role: 'system', content: 'Bạn là chuyên gia tư vấn hướng nghiệp tại Việt Nam. Phân tích hồ sơ và chỉ trả về một object JSON hợp lệ theo đúng các trường trong yêu cầu; không bịa dữ kiện tuyển sinh.' },
+              { role: 'user', content: `${deepSeekPrompt(type, profile, year)}${retryInstruction}` }
+            ],
+            response_format: { type: 'json_object' }
+          }
+        });
+        if (result?.status === 'failed') {
+          const rawCode = text(result?.error?.code, 80).toUpperCase();
+          throw Object.assign(new Error(`${P}_RESPONSE_FAILED`), {
+            status: 502,
+            provider: P,
+            upstreamCode: /^[A-Z][A-Z0-9_]{1,39}$/.test(rawCode) ? rawCode : ''
+          });
+        }
+        const outputItems = Array.isArray(result?.output) ? result.output : [];
+        const choice = result?.choices?.[0];
+        const responseContent = outputItems
+          .filter(item => item?.type === 'message' && (!item.role || item.role === 'assistant'))
+          .flatMap(item => Array.isArray(item.content) ? item.content : [])
+          .filter(item => typeof item?.text === 'string' && item.type !== 'reasoning_text')
+          .map(item => item.text)
+          .join('\n');
+        const topLevelOutputText = typeof result?.output_text === 'string' ? result.output_text : '';
+        const chatContent = extractTextContent(choice?.message?.content);
+        const content = (chatContent || topLevelOutputText || responseContent).trim();
+        const finishReason = text(choice?.finish_reason || result?.incomplete_details?.reason || result?.status, 40);
+        if (result?.status === 'incomplete' || finishReason === 'max_output_tokens' || finishReason === 'length') {
+          throw Object.assign(new Error(`${P}_OUTPUT_TRUNCATED`), { status: 502, provider: P, finishReason, outputChars: content.length, protocol });
+        }
+        if (!content.trim()) {
+          const outputTypes = Array.isArray(result?.choices) ? ['choices'] : outputItems.map(item => text(item?.type, 30)).filter(Boolean).slice(0, 8);
+          const responseKeys = Object.keys(result || {}).filter(key => !key.startsWith('__')).slice(0, 12);
+          const rawErrorCode = text(result?.error?.code || result?.error?.type, 80).toUpperCase();
+          const responseErrorCode = /^[A-Z][A-Z0-9_]{1,39}$/.test(rawErrorCode) ? rawErrorCode : '';
+          throw Object.assign(new Error(`${P}_EMPTY_OUTPUT`), {
+            status: 502, provider: P, finishReason, outputChars: 0, outputTypes, protocol,
+            responseKeys,
+            ...(responseErrorCode ? { responseErrorCode } : {}),
+            responseContentType: result?.__responseContentType || '',
+            responseChars: Number(result?.__responseChars) || 0
+          });
+        }
+        let parsed;
+        try {
+          parsed = parseDeepSeekResult(content, type, profile, year, P);
+        } catch (error) {
+          error.finishReason = finishReason;
+          throw error;
+        }
+        if (provider === 'groq') {
+          markPreferredGroqKeyAlias(entry.alias);
+        }
+        return { parsed, model, keyAlias: entry.alias };
       } catch (error) {
-        error.finishReason = finishReason;
-        throw error;
+        if (error && typeof error === 'object' && !error.protocol) error.protocol = protocol;
+        lastError = error;
+
+        if (provider === 'groq' && keyIndex < keyEntries.length - 1 && deadline - Date.now() > 100 && shouldRotateGroqKey(error)) {
+          console.info(JSON.stringify({
+            event: 'admissions_lookup',
+            timestamp: new Date().toISOString(),
+            type,
+            status: 'groq_key_rotate',
+            provider: P,
+            fromKeyAlias: entry.alias,
+            toKeyAlias: keyEntries[keyIndex + 1].alias,
+            reasonStatus: Number(error?.status) || 502,
+            code: error?.message || 'KEY_FAILED'
+          }));
+          break;
+        }
+
+        const errMsg = String(error?.message || '');
+        const retryableOutputError =
+          errMsg === 'INVALID_MODEL_JSON' ||
+          errMsg === 'INVALID_DEEPSEEK_JSON' ||
+          errMsg.endsWith('_INVALID_MODEL_JSON') ||
+          errMsg.endsWith('_OUTPUT_TRUNCATED') ||
+          errMsg.endsWith('_EMPTY_OUTPUT') ||
+          errMsg.endsWith('_INVALID_JSON_RESPONSE') ||
+          errMsg.endsWith('_RESPONSE_BODY_READ_FAILED') ||
+          (keyEntries.length === 1 && errMsg.endsWith('_TIMEOUT'));
+        if (!retryableOutputError || attempt >= maxAttempts || deadline - Date.now() <= 100) throw error;
+        console.info(JSON.stringify({
+          event: 'admissions_lookup',
+          timestamp: new Date().toISOString(),
+          type,
+          status: 'invalid_output_retry',
+          provider: P,
+          protocol,
+          attempt,
+          code: error.message,
+          ...(error.finishReason ? { finishReason: error.finishReason } : {}),
+          outputChars: Number(error.outputChars) || 0,
+          ...(Array.isArray(error.outputTypes) ? { outputTypes: error.outputTypes } : {}),
+          ...(Array.isArray(error.responseKeys) ? { responseKeys: error.responseKeys } : {}),
+          ...(error.responseErrorCode ? { responseErrorCode: error.responseErrorCode } : {}),
+          ...(error.responseContentType ? { responseContentType: error.responseContentType } : {}),
+          ...(Number.isFinite(Number(error.responseChars)) ? { responseChars: Number(error.responseChars) } : {}),
+          ...(error.responseReadErrorName ? { responseReadErrorName: error.responseReadErrorName } : {})
+        }));
       }
-      return { parsed, model };
-    } catch (error) {
-      if (error && typeof error === 'object' && !error.protocol) error.protocol = protocol;
-      lastError = error;
-      const errMsg = String(error?.message || '');
-      const retryableOutputError =
-        errMsg === 'INVALID_MODEL_JSON' ||
-        errMsg === 'INVALID_DEEPSEEK_JSON' ||
-        errMsg.endsWith('_INVALID_MODEL_JSON') ||
-        errMsg.endsWith('_OUTPUT_TRUNCATED') ||
-        errMsg.endsWith('_EMPTY_OUTPUT') ||
-        errMsg.endsWith('_INVALID_JSON_RESPONSE') ||
-        errMsg.endsWith('_RESPONSE_BODY_READ_FAILED') ||
-        errMsg.endsWith('_TIMEOUT');
-      if (!retryableOutputError || attempt >= maxAttempts || deadline - Date.now() <= 100) throw error;
-      console.info(JSON.stringify({
-        event: 'admissions_lookup',
-        timestamp: new Date().toISOString(),
-        type,
-        status: 'invalid_output_retry',
-        provider: P,
-        protocol,
-        attempt,
-        code: error.message,
-        ...(error.finishReason ? { finishReason: error.finishReason } : {}),
-        outputChars: Number(error.outputChars) || 0,
-        ...(Array.isArray(error.outputTypes) ? { outputTypes: error.outputTypes } : {}),
-        ...(Array.isArray(error.responseKeys) ? { responseKeys: error.responseKeys } : {}),
-        ...(error.responseErrorCode ? { responseErrorCode: error.responseErrorCode } : {}),
-        ...(error.responseContentType ? { responseContentType: error.responseContentType } : {}),
-        ...(Number.isFinite(Number(error.responseChars)) ? { responseChars: Number(error.responseChars) } : {}),
-        ...(error.responseReadErrorName ? { responseReadErrorName: error.responseReadErrorName } : {})
-      }));
     }
   }
 
@@ -616,7 +653,7 @@ function failure(error, type, elapsedMs) {
             : status === 401 || status === 403 ? 'AI_AUTH_ERROR'
               : 'AI_LOOKUP_FAILED';
   const message = code === 'AI_NOT_CONFIGURED'
-    ? `Chưa cấu hình API chẩn đoán trên máy chủ (thiếu khóa ${provider === 'GROQ' ? 'GROQ_API_KEY' : provider === 'DEEPSEEK' ? 'DEEPSEEK_API_KEY' : 'API'}). Quản trị viên cần thêm khóa rồi chạy lại.`
+    ? `Chưa cấu hình API chẩn đoán trên máy chủ (thiếu khóa ${provider === 'GROQ' ? 'GROQ_API_KEY / APIgroq1..3' : provider === 'DEEPSEEK' ? 'DEEPSEEK_API_KEY' : 'API'}). Quản trị viên cần thêm khóa rồi chạy lại.`
     : code === 'AI_RATE_LIMIT'
       ? `Hệ thống đang xử lý quá nhiều yêu cầu. Hãy chờ rồi thử lại${error?.retryAfterSeconds ? ` sau ${error.retryAfterSeconds} giây` : ''}.`
       : code === 'AI_CREDITS_REQUIRED'
@@ -746,7 +783,16 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
       } catch (err) {
         lastError = err;
         const errStatus = Number(err?.status) || 0;
-        const canFallback = isAutoMode && i < providerOrder.length - 1 && (errStatus === 402 || errStatus >= 500 || errStatus === 0 || err?.name === 'AbortError' || err?.name === 'TimeoutError');
+        const canFallback = isAutoMode && i < providerOrder.length - 1 && (
+          errStatus === 401 ||
+          errStatus === 402 ||
+          errStatus === 403 ||
+          errStatus === 429 ||
+          errStatus >= 500 ||
+          errStatus === 0 ||
+          err?.name === 'AbortError' ||
+          err?.name === 'TimeoutError'
+        );
         if (!canFallback) throw err;
         console.info(JSON.stringify({
           event: 'admissions_lookup',

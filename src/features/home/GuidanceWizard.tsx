@@ -601,10 +601,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       } else {
         const expectedKey =
           diagnosisProvider === 'groq'
-            ? 'GROQ_API_KEY'
+            ? 'GROQ_API_KEY / APIgroq1..3'
             : diagnosisProvider === 'deepseek'
               ? 'DEEPSEEK_API_KEY'
-              : 'GROQ_API_KEY hoặc DEEPSEEK_API_KEY';
+              : 'GROQ_API_KEY / APIgroq1..3 hoặc DEEPSEEK_API_KEY';
         setSetupRecheckNote(
           `Máy chủ vẫn chưa có khóa API (${expectedKey}). Cần thêm biến môi trường trên máy chủ rồi kiểm tra lại.`
         );

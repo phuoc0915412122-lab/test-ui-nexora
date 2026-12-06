@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
+import { getGroqKeyEntries, markPreferredGroqKeyAlias, shouldRotateGroqKey } from './groq_key_pool.mjs';
 
 const LOOKUP_TIMEOUT_MS = 15_000;
 const GEMINI_TIMEOUT_MS = 11_500;
@@ -372,54 +373,65 @@ async function runGemini({ type, profile, year, apiKey, timeoutMs, env }) {
 }
 
 async function normalizeWithGroq({ type, rawSummary, candidates, env, timeoutMs }) {
-  const apiKey = cleanText(env.GROQ_API_KEY, 500);
-  if (!apiKey) return { summary: rawSummary, items: [], provider: 'deterministic', warning: 'Chưa cấu hình Groq; kết quả đã được chuẩn hóa bằng quy tắc của hệ thống.' };
+  const groqEntries = getGroqKeyEntries(env);
+  if (!groqEntries.length) return { summary: rawSummary, items: [], provider: 'deterministic', warning: 'Chưa cấu hình Groq; kết quả đã được chuẩn hóa bằng quy tắc của hệ thống.' };
   const model = cleanText(env.GROQ_ADMISSIONS_MODEL, 100) || 'openai/gpt-oss-20b';
-  try {
-    const result = await fetchJson('https://api.groq.com/openai/v1/chat/completions', {
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: {
-        model,
-        temperature: 0,
-        max_completion_tokens: 1600,
-        messages: [
-          {
-            role: 'system',
-            content: 'Bạn chỉ được sắp xếp và diễn đạt lại các kết quả có chỉ số trong dữ liệu đầu vào. Không tạo hoặc sửa tên, mã, giá trị, năm hay nguồn. Chỉ trả JSON theo schema.'
-          },
-          {
-            role: 'user',
-            content: JSON.stringify({ type, summary: rawSummary, candidates })
+  let lastError = null;
+  for (let i = 0; i < groqEntries.length; i += 1) {
+    const entry = groqEntries[i];
+    try {
+      const result = await fetchJson('https://api.groq.com/openai/v1/chat/completions', {
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${entry.key}` },
+        body: {
+          model,
+          temperature: 0,
+          max_completion_tokens: 1600,
+          messages: [
+            {
+              role: 'system',
+              content: 'Bạn chỉ được sắp xếp và diễn đạt lại các kết quả có chỉ số trong dữ liệu đầu vào. Không tạo hoặc sửa tên, mã, giá trị, năm hay nguồn. Chỉ trả JSON theo schema.'
+            },
+            {
+              role: 'user',
+              content: JSON.stringify({ type, summary: rawSummary, candidates })
+            }
+          ],
+          response_format: {
+            type: 'json_schema',
+            json_schema: { name: 'nexora_admissions_normalization', strict: true, schema: GROQ_NORMALIZATION_SCHEMA }
           }
-        ],
-        response_format: {
-          type: 'json_schema',
-          json_schema: { name: 'nexora_admissions_normalization', strict: true, schema: GROQ_NORMALIZATION_SCHEMA }
-        }
-      },
-      timeoutMs
-    });
-    const parsed = parseJson(result?.choices?.[0]?.message?.content || '');
-    if (!parsed || !Array.isArray(parsed.items)) throw new Error('INVALID_GROQ_JSON');
-    return { summary: cleanText(parsed.summary, 1500), items: parsed.items, provider: 'groq', warning: '' };
-  } catch (error) {
-    return {
-      summary: rawSummary,
-      items: [],
-      provider: 'deterministic',
-      warning: error?.status === 401 || error?.status === 403
-        ? 'Không thể chuẩn hóa bằng Groq do khóa hoặc quyền truy cập không hợp lệ; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-        : error?.status === 429
-          ? 'Groq đang quá tải; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-          : error?.status === 503
-            ? 'Groq đang bận; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-            : error?.status === 504 || error?.name === 'AbortError'
-              ? 'Groq phản hồi quá thời hạn; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-              : error?.status === 400 || error?.message === 'INVALID_GROQ_JSON'
-                ? 'Groq trả cấu trúc không hợp lệ; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-                : 'Không kết nối được Groq; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
-    };
+        },
+        timeoutMs
+      });
+      const parsed = parseJson(result?.choices?.[0]?.message?.content || '');
+      if (!parsed || !Array.isArray(parsed.items)) throw new Error('INVALID_GROQ_JSON');
+      markPreferredGroqKeyAlias(entry.alias);
+      return { summary: cleanText(parsed.summary, 1500), items: parsed.items, provider: 'groq', warning: '' };
+    } catch (error) {
+      lastError = error;
+      if (i < groqEntries.length - 1 && shouldRotateGroqKey(error)) {
+        continue;
+      }
+      break;
+    }
   }
+  const error = lastError;
+  return {
+    summary: rawSummary,
+    items: [],
+    provider: 'deterministic',
+    warning: error?.status === 401 || error?.status === 403
+      ? 'Không thể chuẩn hóa bằng Groq do khóa hoặc quyền truy cập không hợp lệ; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+      : error?.status === 429
+        ? 'Groq đang quá tải; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+        : error?.status === 503
+          ? 'Groq đang bận; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+          : error?.status === 504 || error?.name === 'AbortError'
+            ? 'Groq phản hồi quá thời hạn; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+            : error?.status === 400 || error?.message === 'INVALID_GROQ_JSON'
+              ? 'Groq trả cấu trúc không hợp lệ; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+              : 'Không kết nối được Groq; hệ thống chỉ hiển thị dữ kiện nguồn đã kiểm tra.'
+  };
 }
 
 function selectNormalizedItems(normalized, count) {

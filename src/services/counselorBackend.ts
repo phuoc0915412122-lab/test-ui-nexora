@@ -28,6 +28,39 @@ import {
 } from '../utils/moetEligibility.js';
 export { SECTOR_RIASEC_VECTORS } from '../data/riasecSectorProfiles';
 
+const GROQ_ENV_ALIASES = [
+  'GROQ_API_KEY',
+  'APIgroq1',
+  'APIgroq2',
+  'APIgroq3',
+  'GROQ_API_KEY_1',
+  'GROQ_API_KEY_2',
+  'GROQ_API_KEY_3',
+  'APIGROQ1',
+  'APIGROQ2',
+  'APIGROQ3'
+] as const;
+
+function resolveGroqKeys(env: Record<string, string | undefined> = {}): string[] {
+  const keys: string[] = [];
+  const seen = new Set<string>();
+  for (const alias of GROQ_ENV_ALIASES) {
+    const raw = env?.[alias];
+    const cleaned = typeof raw === 'string' ? raw.trim().replace(/^["']|["']$/g, '').trim() : '';
+    if (cleaned && !seen.has(cleaned)) {
+      seen.add(cleaned);
+      keys.push(cleaned);
+    }
+  }
+  return keys;
+}
+
+function withResolvedGroqEnv(env: Record<string, string | undefined> = {}): Record<string, string | undefined> {
+  if (env?.GROQ_API_KEY?.trim()) return env;
+  const groqKeys = resolveGroqKeys(env);
+  return groqKeys[0] ? { ...env, GROQ_API_KEY: groqKeys[0] } : env;
+}
+
 export interface EvidenceProfileInput {
   interests?: string[];
   statedInterests?: string[];
@@ -229,7 +262,8 @@ export async function handleCounselorChatRequest({
   }
 
   // 4. Resolve Server-Side AI Provider Adapter
-  const activeProvider = resolveActiveProvider(env);
+  const effectiveEnv = withResolvedGroqEnv(env);
+  const activeProvider = resolveActiveProvider(effectiveEnv);
 
   if (!activeProvider) {
     return {
@@ -238,7 +272,7 @@ export async function handleCounselorChatRequest({
         success: false,
         code: 'ADMIN_KEY_REQUIRED',
         error:
-          'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến môi trường GEMINI_API_KEY hoặc GROQ_API_KEY trong file .env hoặc trên Vercel). Quản trị viên vui lòng cấu hình để kích hoạt AI Career Counselor thời gian thực.'
+          'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến môi trường GEMINI_API_KEY hoặc GROQ_API_KEY / APIgroq1..3 trong file .env hoặc trên Vercel). Quản trị viên vui lòng cấu hình để kích hoạt AI Career Counselor thời gian thực.'
       }
     };
   }
@@ -273,7 +307,7 @@ export async function handleCounselorChatRequest({
       systemPrompt,
       messages: formattedMessages,
       timeoutMs: 25000,
-      env
+      env: effectiveEnv
     });
 
     // 7. Validate and Normalize Structured Output Schema
@@ -332,7 +366,7 @@ export async function handleCounselorChatRequest({
  * Handle GET /api/ai/counselor/status
  */
 export function handleCounselorStatusRequest(env = process.env) {
-  const status = getProviderStatus(env);
+  const status = getProviderStatus(withResolvedGroqEnv(env));
   return {
     status: 200,
     data: {
@@ -856,7 +890,7 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
 
   const DEFAULT_SERVER_GEMINI_KEY = '';
   const geminiKey = (env.GEMINI_API_KEY && env.GEMINI_API_KEY.trim()) || DEFAULT_SERVER_GEMINI_KEY;
-  const groqKey = env.GROQ_API_KEY && env.GROQ_API_KEY.trim();
+  const groqKeys = resolveGroqKeys(env);
 
   // 1. Try Gemini
   if (geminiKey) {
@@ -921,7 +955,7 @@ Hãy phân tích toàn diện và trả về JSON theo đúng định dạng.`;
   }
 
   // 2. Try Groq
-  if (groqKey) {
+  for (const groqKey of groqKeys) {
     try {
       const endpoint = 'https://api.groq.com/openai/v1/chat/completions';
       const controller = new AbortController();

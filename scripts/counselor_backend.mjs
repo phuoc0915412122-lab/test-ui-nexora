@@ -8,6 +8,7 @@
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
 import { handleDeepSeekAnalysis, resolveAnalysisProvider } from './deepseek_analysis.mjs';
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
+import { getGroqKeyEntries, markPreferredGroqKeyAlias, shouldRotateGroqKey } from './groq_key_pool.mjs';
 import { evaluateMoetEligibility, parseSubjectScoresFromText } from '../src/utils/moetEligibility.js';
 
 const rateLimitMap = new Map();
@@ -308,15 +309,15 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
 
   const deepSeekKey = resolveServerDeepSeekKey(env);
   const geminiKey = env.GEMINI_API_KEY?.trim() || '';
-  const groqKey = env.GROQ_API_KEY?.trim() || '';
+  const groqEntries = getGroqKeyEntries(env);
 
-  if (!deepSeekKey && !geminiKey && !groqKey) {
+  if (!deepSeekKey && !geminiKey && groqEntries.length === 0) {
     return {
       status: 503,
       data: {
         success: false,
         code: 'ADMIN_KEY_REQUIRED',
-        error: 'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến GROQ_API_KEY, GEMINI_API_KEY, APIKDS hoặc DEEPSEEK_API_KEY trên Vercel). Quản trị viên vui lòng cấu hình hoặc người dùng tự dán key cá nhân ở thanh đầu trang.'
+        error: 'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến GROQ_API_KEY, APIgroq1..3, GEMINI_API_KEY, APIKDS, APIDSK hoặc DEEPSEEK_API_KEY trên Vercel). Quản trị viên vui lòng cấu hình hoặc người dùng tự dán key cá nhân ở thanh đầu trang.'
       }
     };
   }
@@ -330,7 +331,7 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
     : envPreferred === 'gemini'
       ? ['gemini', 'groq', 'deepseek']
       : ['groq', 'gemini', 'deepseek'];
-  const keyMap = { groq: groqKey, gemini: geminiKey, deepseek: deepSeekKey };
+  const keyMap = { groq: groqEntries.length > 0, gemini: Boolean(geminiKey), deepseek: Boolean(deepSeekKey) };
   const configuredProviders = baseOrder.filter((name) => Boolean(keyMap[name]));
 
   const tryOpenAICompatibleChat = async ({ providerName, endpoint, apiKey, model, temperature, maxTokens, timeoutLabel }) => {
@@ -541,15 +542,30 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   for (const candidate of configuredProviders) {
     let attempt;
     if (candidate === 'groq') {
-      attempt = await tryOpenAICompatibleChat({
-        providerName: 'groq',
-        endpoint: 'https://api.groq.com/openai/v1/chat/completions',
-        apiKey: groqKey,
-        model: env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile',
-        temperature: 0.7,
-        maxTokens: 1200,
-        timeoutLabel: 'Groq'
-      });
+      const groqModel = env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || 'llama-3.3-70b-versatile';
+      for (let i = 0; i < groqEntries.length; i += 1) {
+        const entry = groqEntries[i];
+        attempt = await tryOpenAICompatibleChat({
+          providerName: 'groq',
+          endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+          apiKey: entry.key,
+          model: groqModel,
+          temperature: 0.7,
+          maxTokens: 1200,
+          timeoutLabel: 'Groq'
+        });
+        if (attempt.ok) {
+          markPreferredGroqKeyAlias(entry.alias);
+          return attempt.result;
+        }
+        lastFailureResult = attempt.result;
+        const failureStatus = attempt.result?.status;
+        const failureCode = attempt.result?.data?.code;
+        if (!(shouldRotateGroqKey(failureStatus) || failureCode === 'TIMEOUT' || failureCode === 'NETWORK_ERROR')) {
+          break;
+        }
+      }
+      continue;
     } else if (candidate === 'gemini') {
       attempt = await tryGeminiChat();
     } else {
@@ -579,7 +595,8 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
 export function handleCounselorStatusRequest(env = process.env) {
   const hasDeepSeek = Boolean(resolveServerDeepSeekKey(env));
   const hasGemini = Boolean(env.GEMINI_API_KEY?.trim());
-  const hasGroq = Boolean(env.GROQ_API_KEY && env.GROQ_API_KEY.trim());
+  const groqEntries = getGroqKeyEntries(env);
+  const hasGroq = groqEntries.length > 0;
   const hasServerKey = hasDeepSeek || hasGemini || hasGroq;
   const analysisProvider = resolveAnalysisProvider('', env) || 'none';
 
@@ -606,6 +623,7 @@ export function handleCounselorStatusRequest(env = process.env) {
       success: true,
       hasServerKey,
       hasGroqKey: hasGroq,
+      groqKeyCount: groqEntries.length,
       hasGeminiKey: hasGemini,
       hasDeepSeekKey: hasDeepSeek,
       analysisProvider,

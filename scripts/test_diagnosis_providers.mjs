@@ -14,6 +14,7 @@ import {
   clearDeepSeekAnalysisCache,
   resolveAnalysisProvider
 } from './deepseek_analysis.mjs';
+import { resetGroqKeyPoolState } from './groq_key_pool.mjs';
 
 const sampleBody = {
   scores: { math: 8.5, physics: 8, english: 7.5, chemistry: 7 },
@@ -309,9 +310,161 @@ try {
     chatFallbackRes.status === 200 && chatFallbackRes.data.provider === 'groq',
     `status=${chatFallbackRes.status} provider=${chatFallbackRes.data.provider}`
   );
+
+  // 13. APIgroq1 / APIgroq2 / APIgroq3 recognition + groqKeyCount + rotation + preferred memory + auto DeepSeek fallback
+  resetGroqKeyPoolState();
+  check('nhận diện APIgroq1 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq1: 'gsk_1' }) === 'groq');
+  check('nhận diện APIgroq2 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq2: 'gsk_2' }) === 'groq');
+  check('nhận diện APIgroq3 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq3: 'gsk_3' }) === 'groq');
+
+  const statusPool3 = handleCounselorStatusRequest({
+    APIgroq1: 'gsk_1',
+    APIgroq2: 'gsk_2',
+    APIgroq3: 'gsk_3',
+    APIDSK: 'sk-ds'
+  });
+  check(
+    'handleCounselorStatusRequest nhận diện đủ 3 key APIgroq1..3 (groqKeyCount=3)',
+    statusPool3.status === 200 &&
+      statusPool3.data.hasGroqKey === true &&
+      statusPool3.data.groqKeyCount === 3 &&
+      statusPool3.data.analysisProvider === 'groq' &&
+      statusPool3.data.provider === 'groq',
+    JSON.stringify(statusPool3.data)
+  );
+
+  // 13a. Analysis multi-key rotation + preferred alias memory
+  clearDeepSeekAnalysisCache();
+  resetGroqKeyPoolState();
+  const analyzeAuthSequence = [];
+  globalThis.fetch = async (_url, options) => {
+    const auth = String(options?.headers?.Authorization || '');
+    analyzeAuthSequence.push(auth);
+    if (auth === 'Bearer gsk_rate_limited') {
+      return new Response(JSON.stringify({ error: { message: 'rate limit exceeded' } }), {
+        status: 429,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            headline: 'Gợi ý ngành từ APIgroq2',
+            directAnswer: 'Phù hợp kỹ thuật phần mềm.',
+            strengthsEvaluation: 'Toán lý tốt.',
+            risksAndBottlenecks: 'Cần thêm tiếng Anh.',
+            recommendations: [{ majorIndex: 0, name: 'Công nghệ thông tin', category: 'CNTT', whyFit: 'Hợp logic', evidence: 'Toán 8.5', nextStep: 'Xem đề án' }]
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+
+  const rotateEnv = { APIgroq1: 'gsk_rate_limited', APIgroq2: 'gsk_good', APIgroq3: 'gsk_backup' };
+  const rotateRes1 = await handleDossierAnalysisRequest({
+    body: { ...sampleBody, aiProvider: 'groq', careerInterests: 'groq-pool-rotate-1' },
+    headers: { 'x-forwarded-for': 'test-groq-pool-1' },
+    env: rotateEnv
+  });
+  const rotateRes2 = await handleDossierAnalysisRequest({
+    body: { ...sampleBody, aiProvider: 'groq', careerInterests: 'groq-pool-rotate-2' },
+    headers: { 'x-forwarded-for': 'test-groq-pool-2' },
+    env: rotateEnv
+  });
+  check(
+    'Phân tích xoay vòng APIgroq1 (429) → APIgroq2 (200) và ưu tiên APIgroq2 cho lượt sau',
+    rotateRes1.status === 200 &&
+      rotateRes1.data.provider === 'groq' &&
+      rotateRes2.status === 200 &&
+      analyzeAuthSequence[0] === 'Bearer gsk_rate_limited' &&
+      analyzeAuthSequence[1] === 'Bearer gsk_good' &&
+      analyzeAuthSequence[2] === 'Bearer gsk_good',
+    JSON.stringify(analyzeAuthSequence)
+  );
+
+  // 13b. Chat multi-key rotation (APIgroq1 401 -> APIgroq2 429 -> APIgroq3 200)
+  resetGroqKeyPoolState();
+  const chatAuthSequence = [];
+  globalThis.fetch = async (_url, options) => {
+    const auth = String(options?.headers?.Authorization || '');
+    chatAuthSequence.push(auth);
+    if (auth === 'Bearer gsk_bad_auth') {
+      return new Response(JSON.stringify({ error: { message: 'invalid api key' } }), { status: 401 });
+    }
+    if (auth === 'Bearer gsk_rate_limited') {
+      return new Response(JSON.stringify({ error: { message: 'rate limited' } }), { status: 429 });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            reply: 'Phản hồi chat thành công từ APIgroq3',
+            quickReplies: ['Xem điểm chuẩn']
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const chatRotateRes = await handleCounselorChatRequest({
+    body: { message: 'Em muốn hỏi ngành CNTT' },
+    headers: { 'x-forwarded-for': 'test-chat-groq-pool' },
+    env: { APIgroq1: 'gsk_bad_auth', APIgroq2: 'gsk_rate_limited', APIgroq3: 'gsk_ok' }
+  });
+  check(
+    'Chat xoay vòng qua cả 3 key APIgroq1 (401) → APIgroq2 (429) → APIgroq3 (200)',
+    chatRotateRes.status === 200 &&
+      chatRotateRes.data.provider === 'groq' &&
+      chatAuthSequence.length === 3 &&
+      chatAuthSequence[0] === 'Bearer gsk_bad_auth' &&
+      chatAuthSequence[1] === 'Bearer gsk_rate_limited' &&
+      chatAuthSequence[2] === 'Bearer gsk_ok',
+    `status=${chatRotateRes.status} seq=${JSON.stringify(chatAuthSequence)}`
+  );
+
+  // 13c. All 3 Groq keys return 429 under aiProvider='auto' -> fallback to DeepSeek 200
+  clearDeepSeekAnalysisCache();
+  resetGroqKeyPoolState();
+  const exhaustedCalls = [];
+  globalThis.fetch = async (url, options) => {
+    const u = String(url);
+    const auth = String(options?.headers?.Authorization || '');
+    exhaustedCalls.push({ u, auth });
+    if (u.includes('api.groq.com')) {
+      return new Response(JSON.stringify({ error: { message: 'rate limit' } }), { status: 429 });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            headline: 'DeepSeek backup khi 3 key Groq hết hạn mức',
+            directAnswer: 'Phù hợp khối kỹ thuật.',
+            strengthsEvaluation: 'Toán tốt.',
+            risksAndBottlenecks: 'Cần ôn thêm.',
+            recommendations: [{ majorIndex: 0, name: 'Công nghệ thông tin', category: 'CNTT', whyFit: 'Hợp', evidence: 'Toán 8.5', nextStep: 'Xem trường' }]
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const exhaustedRes = await handleDossierAnalysisRequest({
+    body: { ...sampleBody, aiProvider: 'auto', careerInterests: 'all-groq-429-fallback' },
+    headers: { 'x-forwarded-for': 'test-all-groq-exhausted' },
+    env: { APIgroq1: 'gsk_1', APIgroq2: 'gsk_2', APIgroq3: 'gsk_3', APIDSK: 'sk-ds-ok' }
+  });
+  check(
+    'aiProvider=auto fallback sang DeepSeek 200 khi cả 3 key Groq đều trả 429',
+    exhaustedRes.status === 200 &&
+      exhaustedRes.data.provider === 'deepseek' &&
+      exhaustedCalls.filter((c) => c.u.includes('api.groq.com')).length === 3 &&
+      exhaustedCalls.some((c) => c.u.includes('api.deepseek.com')),
+    `status=${exhaustedRes.status} provider=${exhaustedRes.data.provider} calls=${exhaustedCalls.length}`
+  );
+  resetGroqKeyPoolState();
 } finally {
   globalThis.fetch = origFetch;
   clearDeepSeekAnalysisCache();
+  resetGroqKeyPoolState();
 }
 
 console.log(failures === 0 ? '\nTẤT CẢ PASS' : `\n${failures} FAIL`);
