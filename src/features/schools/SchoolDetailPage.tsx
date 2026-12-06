@@ -130,6 +130,25 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     [schoolRecords]
   );
 
+  const heroThptCombos = useMemo(() => {
+    if (Array.isArray(school?.official_thpt_combinations) && school.official_thpt_combinations.length > 0) {
+      return school.official_thpt_combinations;
+    }
+    const EXCLUDED_METHODS = new Set([
+      'PT402_DGTD_TSA',
+      'PT500_HO_SO_NANG_LUC',
+      'PT2_CCNN_BCA',
+      'PT303_RIENG',
+    ]);
+    return Array.from(
+      new Set(
+        schoolRecords
+          .filter((r) => !EXCLUDED_METHODS.has(r.method_id))
+          .flatMap((r) => r.subject_combinations || [])
+      )
+    ).sort();
+  }, [school, schoolRecords]);
+
   const filteredSchoolRecords = useMemo(() => {
     const q = majorSearchQuery.toLowerCase().trim();
     return schoolRecords.filter((r) => {
@@ -165,8 +184,30 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     campusFocus && campusFocus.institutionCode === resolvedSchoolCode ? campusFocus : null;
   const tuitionProfile = getVerifiedSchoolTuitionProfile(school);
   const campusLifeMeta = buildSchoolCampusLifeProfile(school, enrichedPolicy);
-  const firstScholarship =
-    enrichedPolicy?.scholarships?.[0]?.name || 'Học bổng khuyến học & tài năng';
+  const firstScholarship = enrichedPolicy?.scholarships?.[0]?.name || '';
+  const dormHighlightTitle = campusLifeMeta?.campusLifeHighlights?.find((h) =>
+    /ký túc|ktx|nội trú/i.test(`${h.title} ${h.detail}`)
+  )?.title;
+  const isRedirectedOrEmpty =
+    schoolRecords.length === 0 ||
+    school.institution_status === 'MERGED_HISTORICAL' ||
+    school.institution_status === 'DUPLICATE_BRANCH_ROW';
+  const heroProgramsTitle = school.official_total_programs
+    ? `${school.official_total_programs} ${school.official_program_unit || 'ngành'}`
+    : schoolProgramSummary.baseMajorCount > 0
+      ? `${schoolProgramSummary.baseMajorCount} ngành lập bảng`
+      : isRedirectedOrEmpty
+        ? 'Chưa niêm yết'
+        : `Đề án ${ACTIVE_SEASON_YEAR}`;
+  const heroProgramsSubtext = school.official_total_programs
+    ? `PA ${school.official_scheme_year || 2026} · ${schoolProgramSummary.baseMajorCount} ngành lập bảng`
+    : schoolProgramSummary.baseMajorCount > 0
+      ? schoolProgramSummary.hasProgramVariants
+        ? `${schoolProgramSummary.programCount} CTĐT đối soát`
+        : `Dữ liệu đối soát ${ACTIVE_SEASON_YEAR}`
+      : isRedirectedOrEmpty
+        ? 'Xem trường tiếp nhận'
+        : `Theo đề án ${ACTIVE_SEASON_YEAR}`;
 
   const tabs: Array<{ id: SchoolTabId; label: string }> = [
     { id: 'overview', label: '1. Tổng quan' },
@@ -200,24 +241,15 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         school={school}
         campusFocus={matchingCampusFocus}
         majorCount={schoolProgramSummary.baseMajorCount || schoolRecords.length}
-        uniqueCombinations={uniqueCombos}
+        programsTitle={heroProgramsTitle}
+        uniqueCombinations={heroThptCombos}
         cutoffSummary={school.cutoff_2026_summary || school.cutoff_2025_summary}
         tuitionSummary={
           matchingCampusFocus ? matchingCampusFocus.tuitionText : tuitionProfile.shortRange
         }
-        quotaSummary={
-          schoolProgramSummary.baseMajorCount > 0
-            ? `${schoolProgramSummary.baseMajorCount} ngành (${schoolProgramSummary.programCount} CT)`
-            : `Theo đề án ${ACTIVE_SEASON_YEAR}`
-        }
+        quotaSummary={heroProgramsSubtext}
         scholarshipSummary={firstScholarship}
-        dormSummary={
-          campusLifeMeta?.campusLifeHighlights?.find((h) =>
-            /ký túc|ktx|nội trú/i.test(`${h.title} ${h.detail}`)
-          )?.title ||
-          campusLifeMeta?.livingCostHint ||
-          'Ký túc xá & nội trú'
-        }
+        dormSummary={dormHighlightTitle}
         isSaved={isSaved}
         onToggleSave={onToggleSave}
         onOpenCalculator={() =>
@@ -226,7 +258,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         onCompareSchool={onCompareSchool}
         isLight
         sectorLabel={formatSectorName(school.primary_sector)}
-        statusLabel={`${formatInstitutionStatus(school.institution_status)} · Mã cơ sở ${resolvedSchoolCode}`}
+        statusLabel={`${formatInstitutionStatus(school.institution_status, school.ownership_type)} · Mã cơ sở ${resolvedSchoolCode}`}
       />
 
       {/* Alerts & Flat 8-Tab Underline Bar */}

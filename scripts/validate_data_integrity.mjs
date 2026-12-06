@@ -27,7 +27,10 @@ if (!combosMatch) {
   const combos = eval('(' + combosMatch[1] + ')');
   ok(`Loaded ${combos.length} combinations`);
 
-  if (!dataCombosMatch || dataCombosMatch[1] !== combosMatch[1]) {
+  const dataCombosExpected = combosMatch[1];
+  const dataCombosActual = dataCombosMatch ? dataCombosMatch[1] : '';
+  const srcNormalizedForData = combosFile.replace("from '../services/scoringEngine'", "from '../src/services/scoringEngine'");
+  if (!dataCombosMatch || dataCombosActual !== dataCombosExpected || dataCombosFile !== srcNormalizedForData) {
     fail('data/verifiedAdmissionDatabase.ts is out of sync with src/data/verifiedAdmissionDatabase.ts');
   } else if (dataCombosFile.includes("from '../services/scoringEngine'")) {
     fail("data/verifiedAdmissionDatabase.ts still has broken relative import '../services/scoringEngine'");
@@ -561,10 +564,15 @@ try {
       ok(`HVQ Tâm lý học giáo dục updated cleanly (${hvqTlgd.subject_combinations.join(', ')})`);
     }
     const bkaEd5 = tlRecs.find((r) => r.institution_code === 'BKA');
-    if (!bkaEd5 || !bkaEd5.subject_combinations.includes('A00')) {
-      fail(`BKA ED5 missing A00 support: ${JSON.stringify(bkaEd5?.subject_combinations)}`);
+    if (
+      !bkaEd5 ||
+      !['A00', 'A01', 'D01', 'K01'].every((c) => bkaEd5.subject_combinations.includes(c)) ||
+      bkaEd5.subject_combinations.includes('C01') ||
+      bkaEd5.subject_combinations.includes('C02')
+    ) {
+      fail(`BKA ED5 invalid combinations (expected A00, A01, D01, K01 without C01/C02): ${JSON.stringify(bkaEd5?.subject_combinations)}`);
     } else {
-      ok(`BKA ED5 supports ${bkaEd5.subject_combinations.join(', ')}`);
+      ok(`BKA ED5 supports ${bkaEd5.subject_combinations.join(', ')} (C01/C02 removed)`);
     }
 
     // 10b. TC-001 exact QA video scenario + 200 matrix combinations across 10 groups
@@ -586,8 +594,8 @@ try {
       // Group 1 (TC-002..TC-021)
       ['TC-002', 'Tâm lý học', 'A01', 'BKA', 25.0], ['TC-003', 'Tâm lý học', 'B00', 'YDS', 26.5],
       ['TC-004', 'Tâm lý học', 'B03', 'DPC', 24.0], ['TC-005', 'Tâm lý học', 'B08', 'DDY', 21.0],
-      ['TC-006', 'Tâm lý học', 'C00', 'QHX', 28.0], ['TC-007', 'Tâm lý học', 'C01', 'BKA', 24.5],
-      ['TC-008', 'Tâm lý học', 'C02', 'BKA', 24.0], ['TC-009', 'Tâm lý học', 'C03', 'DHV', 26.0],
+      ['TC-006', 'Tâm lý học', 'C00', 'QHX', 28.0], ['TC-007', 'Tâm lý học', 'D01', 'BKA', 24.5],
+      ['TC-008', 'Tâm lý học', 'K01', 'BKA', 24.0], ['TC-009', 'Tâm lý học', 'C03', 'DHV', 26.0],
       ['TC-010', 'Tâm lý học', 'D01', 'QSX', 25.5], ['TC-011', 'Tâm lý học', 'D14', 'DLX', 22.5],
       ['TC-012', 'Tâm lý học giáo dục', 'C00', 'SPH', 27.0], ['TC-013', 'Tâm lý học giáo dục', 'D01', 'HVQ', 23.0],
       ['TC-014', 'Xã hội học', 'C00', 'QHX', 26.5], ['TC-015', 'Xã hội học', 'D01', 'QSX', 24.0],
@@ -1706,11 +1714,11 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 89')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 90')
     ) {
-      fail('#87/#88/#89 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
+      fail('#87/#88/#89/#90 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#87/#88/#89 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #89');
+      ok('#87/#88/#89/#90 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #90');
     }
 
     // #88/#89 Anti-Slop & Editorial University Portal Guards
@@ -1770,6 +1778,216 @@ try {
       );
     } else {
       ok('#88 anti-slop guards pass: @theme inline active, backdrop-blur=0, zero CrestGlyph/#5B21B6/#6D28D9/#EFE5D4, zero rounded-lg+/shadow-*, 5 academic presets + hero scrim synced, TRUOC_THI schedule filter fixed, real Wikimedia campus Hero & dynamic footer counts');
+    }
+
+    // =========================================================================
+    // #90 REGRESSION GUARDS: P0 BKA 2027 & Hero Honesty, P1 300-School Audit, P2 Can Tho 6+2, P3 Tuition/Filters/Sync
+    // =========================================================================
+    const bkaInst90 = inst80.find(i => i.institution_code === 'BKA');
+    const bkaPt100Combos90 = [...new Set(db79.filter(r => r.institution_code === 'BKA' && r.method_id === 'PT100_THPT').flatMap(r => r.subject_combinations || []))].sort();
+    const bkaTsaRow90 = db79.find(r => r.record_id === 'BKA_IT1_PT402_TSA');
+    const hero90Src = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolDetailHero.tsx'), 'utf8');
+    const detail90Src = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolDetailPage.tsx'), 'utf8');
+    if (
+      bkaInst90?.official_total_programs !== 77 ||
+      bkaInst90?.official_program_unit !== 'CTĐT' ||
+      bkaInst90?.official_scheme_year !== 2027 ||
+      bkaInst90?.official_scheme_or_cutoff_url !== 'https://ts.hust.edu.vn/' ||
+      bkaPt100Combos90.join(',') !== 'A00,A01,B00,D01,D04,D07,DD2,K01' ||
+      (bkaTsaRow90?.subject_combinations || []).length !== 0 ||
+      !hero90Src.includes('official_total_programs') ||
+      hero90Src.includes('uniqueCombinations.length || 4') ||
+      hero90Src.includes("'A00, A01, D01'") ||
+      !detail90Src.includes('official_thpt_combinations') ||
+      !detail90Src.includes('PT402_DGTD_TSA') ||
+      detail90Src.includes("campusLifeMeta?.livingCostHint ||\n          'Ký túc xá & nội trú'")
+    ) {
+      fail(`#90 P0 regression failed: bkaTotal=${bkaInst90?.official_total_programs}, bkaCombos=${bkaPt100Combos90.join(',')}, bkaTsa=${JSON.stringify(bkaTsaRow90?.subject_combinations)}`);
+    } else {
+      ok('#90 P0 check passes: BKA 77 CTĐT PA 2027, exact 8 THPT combos (K01,A00,A01,B00,D01,D04,D07,DD2), TSA cleared, Hero stat card honesty wired');
+    }
+
+    // P1: 42 stale NQ 202/2025 addresses, 3 wrong-city schools (NHF/DDA/HCB), 19 ownership/status, DQU URL, D90, non-THPT combos, synthetic cutoffs, 15 policies, region & coordinates
+    const oldProvinceRegex90 = /\b(Bình Dương|Bà Rịa|Vũng Tàu|Hải Dương|Vĩnh Phúc|Hòa Bình|Nam Định|Hà Nam|Phú Yên|Quảng Nam|Bình Định|Thái Bình|Long An|Hậu Giang|Sóc Trăng|Quảng Bình|Kon Tum|Ninh Thuận|Bình Thuận|Đắk Nông|Bắc Giang|Hà Giang|Yên Bái|Bắc Kạn|Bạc Liêu|Trà Vinh|Bến Tre|Tiền Giang|Kiên Giang|Thừa Thiên)\b/i;
+    const staleAddr90 = inst80.filter(i => {
+      const cleanedAddr = String(i.detailed_address_and_history || '')
+        .replace(/Đại lộ Bình Dương|Phường Bình Dương|Khu Sóc Trăng/gi, '');
+      return oldProvinceRegex90.test(cleanedAddr);
+    });
+    const nhfBadCity = db79.filter(r => r.institution_code === 'NHF' && r.campus_location !== 'TP. Hà Nội');
+    const ddaBadCity = db79.filter(r => r.institution_code === 'DDA' && r.campus_location !== 'Bắc Ninh & TP. Hà Nội');
+    const hcbBadCity = db79.filter(r => r.institution_code === 'HCB' && r.campus_location !== 'Bắc Ninh');
+    const priv15Check = ['VTT','FBU','UMT','DPC','THU','DCA','BMU','DLA','DCQ','DVB','DHH','LCDF','CIV','DPX','DCV']
+      .filter(c => instMap.get(c)?.institution_status !== 'PRIVATE' || instMap.get(c)?.ownership_type === 'Công lập');
+    const mil2Check = ['YQH','ZNH'].filter(c => instMap.get(c)?.ownership_type !== 'Công an / Quân đội');
+    const vnu2Check = ['QSA','QHK'].filter(c => instMap.get(c)?.institution_status !== 'VNU_MEMBER');
+    const hasD90 = db79.some(r => (r.subject_combinations || []).includes('D90'));
+    const nonThptLeak = ['VIN_7720101_PT500', 'CSH_DTTS_PT2'].filter(id => (db79.find(r => r.record_id === id)?.subject_combinations || []).length > 0)
+      .concat(db79.filter(r => r.institution_code === 'CIV' && (r.subject_combinations || []).length > 0).map(r => r.record_id));
+    const synthCut26 = inst80.filter(i => /\d+\.\d{2}\s*[–-]\s*\d+\.\d{2}\s*đ/.test(i.cutoff_2026_summary || ''));
+    const placeCut25 = inst80.filter(i => /Chưa có trên bảng tổng hợp/.test(i.cutoff_2025_summary || ''));
+    const polLeakRe90 = /nguồn tra cứu|kết quả tra cứu|kết quả tìm kiếm|chưa hiển thị|không hiển thị|chưa công bố|chưa xác minh được/i;
+    const polLeaks90 = Object.entries(policies300).filter(([, v]) => polLeakRe90.test(JSON.stringify(v))).map(([k]) => k);
+    const ieltsContra90 = Object.entries(policies300).filter(([, v]) => v.language_cert_policy?.accepts_ielts === true && v.language_cert_policy?.ielts_mode === 'NOT_APPLICABLE').map(([k]) => k);
+
+    const vdbBundle90 = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/verifiedAdmissionDatabase.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const vdbMod90 = await import('data:text/javascript;base64,' + Buffer.from(vdbBundle90.outputFiles[0].text).toString('base64'));
+    const vdbUnis90 = vdbMod90.VERIFIED_UNIVERSITIES || [];
+    const regionMapCheck =
+      vdbUnis90.find(u => u.code === 'HHA')?.region === 'Bắc' &&
+      vdbUnis90.find(u => u.code === 'DDK')?.region === 'Trung' &&
+      vdbUnis90.find(u => u.code === 'DHY')?.region === 'Trung' &&
+      vdbUnis90.find(u => u.code === 'TCT')?.region === 'ĐBSCL' &&
+      vdbUnis90.find(u => u.code === 'YCT')?.region === 'ĐBSCL' &&
+      !vdbMod90.CURATED_TOP_UNIVERSITIES.some(u => u.code === 'HMU' || u.code === 'DAV');
+
+    const coordsBundle90 = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/data/institutionCoordinates.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const coordsMod90 = await import('data:text/javascript;base64,' + Buffer.from(coordsBundle90.outputFiles[0].text).toString('base64'));
+    const exactCoords90 = coordsMod90.EXACT_CAMPUS_COORDINATES || {};
+    const deadKeysPresent = ['GTS', 'DTU', 'HHP', 'YHP'].filter(k => Boolean(exactCoords90[k]));
+    const newKeysMissing = ['UTH', 'DDT', 'HHA', 'YPB', 'KCC', 'DNC', 'DTD', 'VTT', 'HCP'].filter(k => !exactCoords90[k]);
+
+    if (
+      staleAddr90.length > 0 ||
+      nhfBadCity.length > 0 || ddaBadCity.length > 0 || hcbBadCity.length > 0 ||
+      priv15Check.length > 0 || mil2Check.length > 0 || vnu2Check.length > 0 ||
+      instMap.get('DQU')?.official_scheme_or_cutoff_url !== 'https://qnamuni.edu.vn/' ||
+      hasD90 || nonThptLeak.length > 0 ||
+      synthCut26.length > 0 || placeCut25.length > 0 ||
+      polLeaks90.length > 0 || ieltsContra90.length > 0 ||
+      /Thừa Thiên/i.test(JSON.stringify(policies300)) ||
+      /Trường Đại học Cần Thơ/i.test(JSON.stringify(policies300)) ||
+      !regionMapCheck ||
+      deadKeysPresent.length > 0 || newKeysMissing.length > 0 ||
+      exactCoords90.DKK?.[0]?.campusId !== 'DKK_HA_NOI' ||
+      !/Sĩ quan Chính trị/i.test(exactCoords90.LCH?.[0]?.campusName || '') ||
+      !/Intracom/i.test(exactCoords90.DCA?.[0]?.campusName || '')
+    ) {
+      fail(`#90 P1 regression failed: staleAddr=${staleAddr90.map(i=>i.institution_code).join(',')}, badCity=${nhfBadCity.length}/${ddaBadCity.length}/${hcbBadCity.length}, priv=${priv15Check.join(',')}, mil=${mil2Check.join(',')}, vnu=${vnu2Check.join(',')}, d90=${hasD90}, nonThpt=${nonThptLeak.join(',')}, synth26=${synthCut26.length}, place25=${placeCut25.length}, polLeaks=${polLeaks90.length}, ieltsContra=${ieltsContra90.join(',')}, region=${regionMapCheck}, deadCoord=${deadKeysPresent.join(',')}, missingCoord=${newKeysMissing.join(',')}`);
+    } else {
+      ok('#90 P1 check passes: 0 stale NQ202 addresses, NHF/DDA/HCB cities fixed, 19 ownership/status fixed, DQU URL/0 D90/0 synthetic cutoffs, 0 policy search leaks/IELTS contradictions, TP. region + LCH/DCA/DKK/4-key map coords fixed');
+    }
+
+    // P2 & P3: Can Tho 6+2, Tuition branch order, Directory filter, src/data <-> data/ parity
+    const tuitionResBundle = buildSync({
+      entryPoints: [path.join(nxRoot, 'src/utils/tuitionProfileResolver.ts')],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent'
+    });
+    const tuitionResMod = await import('data:text/javascript;base64,' + Buffer.from(tuitionResBundle.outputFiles[0].text).toString('base64'));
+    const tctProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('TCT'));
+    const yctProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('YCT'));
+    const kccProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('KCC'));
+    const dncProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('DNC'));
+    const dtdProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('DTD'));
+    const vttProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('VTT'));
+    const bmuProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('BMU'));
+    const thuProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('THU'));
+    const tctRows90 = db79.filter(r => r.institution_code === 'TCT');
+    const vttRows90 = db79.filter(r => r.institution_code === 'VTT');
+    const ktsCtRows90 = db79.filter(r => r.institution_code === 'KTS' && r.campus_location === 'TP. Cần Thơ');
+    const tctCampuses90 = campusNetMod.getCampusesForInstitution('TCT');
+    const dirPageSrc90 = fs.readFileSync(path.join(nxRoot, 'src/features/schools/SchoolsDirectoryPage.tsx'), 'utf8');
+
+    const syncFiles90 = [
+      'admissionsAuditedEngine.ts',
+      'auditedInstitutionsData.ts',
+      'auditedMajorScoringDatabase.ts',
+      'official2026ProgramEvidence.json',
+      'riasecSectorProfiles.ts',
+      'seed_data.json',
+      ...fs.readdirSync(path.join(nxRoot, 'src/data/audited_dist')).map(f => `audited_dist/${f}`)
+    ];
+    const syncMismatches90 = syncFiles90.filter(rel => {
+      const a = fs.readFileSync(path.join(nxRoot, 'src/data', rel));
+      const b = fs.readFileSync(path.join(nxRoot, 'data', rel));
+      return !a.equals(b);
+    });
+
+    // Additional Build #90 runtime guards: BKA K01 exact formula, Can Tho per-major tuitions, VJU/QSQ/YQH/ZNH ownership & policy punct
+    const k01Input90 = {
+      thptScores: { math: 9, literature: 7, physics: 8.5 },
+      transcriptAvg6HK: {},
+      priorityRegionCode: 'KV3',
+      priorityObjectCode: 'NONE',
+      rawIncentiveBonus: 0,
+      aspirationOrder: 1,
+      graduationYear: 2026,
+      admissionYear: 2026
+    };
+    const k01F07 = engineMod.executeAdmissionsCalculation('F07_MATH_DOUBLE_30', 'BKA', k01Input90, 'THANG_30', 30, 'K01');
+    const k01F01 = engineMod.executeAdmissionsCalculation('F01_THPT_111_30', 'BKA', k01Input90, 'THANG_30', 30, 'K01');
+    const k01Bio = engineMod.executeAdmissionsCalculation('F03_BKA_K01_30', 'BKA', { ...k01Input90, thptScores: { math: 9, literature: 7, biology: 8.5 } }, 'THANG_30', 30, 'K01');
+    const bkaK01Ok = k01F07.isCalculated && k01F07.officialAdmissionsScore === 25.5 && k01F01.isCalculated && k01F01.officialAdmissionsScore === 25.5 && k01Bio.isCalculated && k01Bio.officialAdmissionsScore === 25.5;
+
+    const ctMajorTuitionOk =
+      mod.estimateSchoolProgramTuitionMln(instMap.get('YCT'), '7720101', 'Y khoa') === 71.1 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('YCT'), '7720301', 'Điều dưỡng') === 50.1 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('KCC'), '7480201', 'Công nghệ thông tin') === 17.2 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('KCC'), '7380101', 'Luật') === 16.1 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('DNC'), '7720101', 'Y khoa') === 90.0 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('DNC'), '7340101', 'Quản trị kinh doanh') === 34.0 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('DTD'), '7720201', 'Dược học') === 52.0 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('DTD'), '7810101', 'Du lịch') === 26.0 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('VTT'), '7720101', 'Y khoa (Bác sĩ y khoa)') === 64.6 &&
+      mod.estimateSchoolProgramTuitionMln(instMap.get('VTT'), '7380101', 'Luật') === 12.1;
+
+    const vjuProf90 = tuitionResMod.getVerifiedSchoolTuitionProfile(instMap.get('VJU'));
+    const vdbVju = vdbUnis90.find(u => u.code === 'VJU');
+    const vdbQsq = vdbUnis90.find(u => u.code === 'QSQ');
+    const vdbYqh = vdbUnis90.find(u => u.code === 'YQH');
+    const vdbZnh = vdbUnis90.find(u => u.code === 'ZNH');
+    const znhGuide = guideMod.buildSchoolApplicationGuide(instMap.get('ZNH'));
+    const publicIntlMilOk =
+      vjuProf90.isPrivateOrIntl === false &&
+      !/tư thục/i.test(vdbVju?.tuitionDescription || '') &&
+      !/tư thục/i.test(vdbQsq?.tuitionDescription || '') &&
+      vdbYqh?.tuitionStandardMlnYear === 0 &&
+      vdbZnh?.tuitionStandardMlnYear === 0 &&
+      /quân đội/i.test(znhGuide.specialSectorTag);
+
+    const polJson90 = JSON.stringify(policies300);
+    const polPunctOk = !/(?:;\s*\.|,\s*\.|\.\s+(?:xem|theo dõi)\b)/.test(polJson90) && !/nguồn công bố|được tra cứu/i.test(polJson90);
+
+    if (
+      tctRows90.length !== 127 ||
+      instMap.get('TCT')?.primary_sector !== 'DA_NGANH' ||
+      policies300['TCT']?.language_cert_policy?.accepts_ielts !== true ||
+      tctCampuses90.length !== 4 ||
+      !tctProf90.shortRange.includes('27,38') || !tctProf90.shortRange.includes('44,00') ||
+      !yctProf90.shortRange.includes('50,14') ||
+      !kccProf90.shortRange.includes('16,1') ||
+      /chuẩn công lập/i.test(dncProf90.standardDesc + dtdProf90.standardDesc + vttProf90.standardDesc + bmuProf90.standardDesc + thuProf90.standardDesc) ||
+      vttRows90.length !== 8 ||
+      !db79.some(r => r.record_id === 'DNC_7720501_PT100') ||
+      ktsCtRows90.length !== 4 ||
+      !dirPageSrc90.includes('isPrivateSchool') ||
+      !bkaK01Ok ||
+      !ctMajorTuitionOk ||
+      !publicIntlMilOk ||
+      !polPunctOk ||
+      syncMismatches90.length > 0
+    ) {
+      fail(`#90 P2/P3 regression failed: tctRows=${tctRows90.length}, tctSec=${instMap.get('TCT')?.primary_sector}, tctCamp=${tctCampuses90.length}, vttRows=${vttRows90.length}, ktsCt=${ktsCtRows90.length}, bkaK01=${bkaK01Ok}, ctTuition=${ctMajorTuitionOk}, pubIntlMil=${publicIntlMilOk}, polPunct=${polPunctOk}, syncDiff=${syncMismatches90.join(',')}`);
+    } else {
+      ok(`#90 P2/P3 checks pass: TCT 127 programs + 4 campuses + 27,38-44,00tr, YCT/KCC/DNC/DTD/VTT/FPT_CT/KTS_CT grounded, BKA K01 exact formula, Can Tho per-major tuitions, VJU/QSQ/YQH/ZNH ownership/tuition, clean policy punct & 100% src/data <-> data/ parity (${syncFiles90.length + 1} files)`);
     }
   }
 } catch (err) {

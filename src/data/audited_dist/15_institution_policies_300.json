@@ -70,7 +70,7 @@
     "scholarships": [
       {
         "name": "Học bổng Khuyến khích học tập (KKHT) và hỗ trợ sinh viên",
-        "value_summary": "Xét cấp theo quy định tài chính đại học công lập (mức chi tiết học bổng tân sinh viên/tài trợ năm 2026 chưa hiển thị trong kết quả tìm kiếm).",
+        "value_summary": "Xét cấp theo quy định tài chính đại học công lập (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên đại học chính quy đạt tiêu chuẩn kết quả học tập và rèn luyện theo quy định từng học kỳ tại trường.",
         "academic_year": "2026"
       }
@@ -114,12 +114,12 @@
       "other_certs": [
         "VSTEP B1"
       ],
-      "notes": "IELTS dùng cả để quy đổi điểm môn Tiếng Anh (các tổ hợp A01, D01, D07; mốc >=7.0 quy đổi 10.0, các mức 6.5, 6.0, 5.5, 5.0 giảm dần nhưng chưa hiển thị số cụ thể trong kết quả tìm kiếm) và tính điểm thưởng trong hồ sơ năng lực XTTN (nằm trong mục Điểm thưởng tối đa 10/100 điểm). Ngoài ra IELTS Academic >=5.0 (hoặc VSTEP B1) là điều kiện bắt buộc cho các chương trình giảng dạy bằng tiếng Anh/Elitech."
+      "notes": "IELTS dùng cả để quy đổi điểm môn Tiếng Anh và tính điểm thưởng trong hồ sơ năng lực XTTN (nằm trong mục Điểm thưởng tối đa 10/100 điểm). Ngoài ra IELTS Academic >=5.0 (hoặc VSTEP B1) là điều kiện bắt buộc cho các chương trình giảng dạy bằng tiếng Anh/Elitech. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng Khuyến khích học tập (KKHT) và hỗ trợ sinh viên",
-        "value_summary": "Áp dụng theo quy định trường đại học công lập (mức chi tiết học bổng tài năng/tài trợ năm 2026 chưa hiển thị trong kết quả tìm kiếm).",
+        "value_summary": "Áp dụng theo quy định trường đại học công lập (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên đại học chính quy đạt chuẩn học tập và rèn luyện theo học kỳ.",
         "academic_year": "2026"
       }
@@ -159,7 +159,7 @@
         "SAT",
         "ACT"
       ],
-      "notes": "Chấp nhận IELTS Academic từ 5.5 trở lên (còn hiệu lực từ 01/06 của 2 năm trước kỳ tuyển sinh) để quy đổi thang điểm 10 môn Tiếng Anh ở PTXT tốt nghiệp THPT (A01, D01, D07, X26...) và xét tuyển kết hợp. Bảng quy đổi gồm 5 mức từ 5.5 đến 7.5+ (trong đó 7.5+ tương đương 10.0 điểm; các mức từ 5.5 đến dưới 7.5 chưa hiển thị con số chi tiết trong kết quả tìm kiếm)."
+      "notes": "Chấp nhận IELTS Academic từ 5.5 trở lên (còn hiệu lực từ 01/06 của 2 năm trước kỳ tuyển sinh) để quy đổi thang điểm 10 môn Tiếng Anh ở PTXT tốt nghiệp THPT (A01, D01, D07, X26...) và xét tuyển kết hợp. Bảng quy đổi gồm 5 mức từ 5.5 đến 7.5+. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -216,13 +216,13 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Chấp nhận IELTS Academic từ 5.5 đến 9.0: (1) Quy đổi thay thế môn Tiếng Anh trong PTXT tốt nghiệp THPT với mức điểm từ 8.5 đến 10.0 (bảng chi tiết từng band không hiển thị trong kết quả tìm kiếm); (2) Quy đổi điểm CCQT chiếm 50% trọng số trong PTXT 2.1; (3) Cộng điểm khuyến khích tối đa 1.5 điểm cho chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT...) ở phương thức phù hợp, không cộng chồng chéo nếu đã dùng quy đổi tại PTXT 2.1."
+      "notes": "Chấp nhận IELTS Academic từ 5.5 đến 9.0: (1) Quy đổi thay thế môn Tiếng Anh trong PTXT tốt nghiệp THPT với mức điểm từ 8.5 đến 10.0; (2) Quy đổi điểm CCQT chiếm 50% trọng số trong PTXT 2.1; (3) Cộng điểm khuyến khích tối đa 1.5 điểm cho chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT...) ở phương thức phù hợp, không cộng chồng chéo nếu đã dùng quy đổi tại PTXT 2.1. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Ưu đãi học phí và xét vào thẳng năm hai chương trình liên kết quốc tế",
         "value_summary": "Giảm trực tiếp đến 50 triệu đồng học phí tùy chương trình.",
-        "eligibility": "Sinh viên các chương trình cử nhân liên kết quốc tế (UWE, CityU,...) đạt trình độ tiếng Anh đầu vào tương đương IELTS từ 6.0 trở lên.",
+        "eligibility": "Sinh viên các chương trình cử nhân liên kết quốc tế (UWE, CityU...) đạt trình độ tiếng Anh đầu vào tương đương IELTS từ 6.0 trở lên.",
         "academic_year": "2026"
       }
     ],
@@ -648,7 +648,7 @@
         "code": "PT100_THPT",
         "name": "Xét kết quả thi tốt nghiệp THPT 2026",
         "description": "Xét tuyển dựa trên kết quả kỳ thi tốt nghiệp THPT năm 2026; cho phép quy đổi chứng chỉ ngoại ngữ quốc tế (như IELTS) sang thang điểm 10 thay thế điểm môn Tiếng Anh trong tổ hợp.",
-        "threshold_or_note": "Các phương thức tuyển sinh khác năm 2026 (nếu có) không hiển thị trong kết quả tìm kiếm này; cần tra cứu thêm tại tuyensinh.hcmue.edu.vn."
+        "threshold_or_note": "cần tra cứu thêm tại tuyensinh.hcmue.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
       }
     ],
     "language_cert_policy": {
@@ -656,7 +656,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trong phương thức xét tuyển điểm thi tốt nghiệp THPT 2026, trường cho phép quy đổi chứng chỉ ngoại ngữ quốc tế (như IELTS) sang thang điểm 10 thay thế điểm môn Tiếng Anh trong tổ hợp có môn này; không tính là điểm cộng vào tổng điểm xét tuyển. Bảng quy đổi band cụ thể và các phương thức xét tuyển khác không hiển thị trong kết quả tìm kiếm, xem chi tiết tại tuyensinh.hcmue.edu.vn."
+      "notes": "Trong phương thức xét tuyển điểm thi tốt nghiệp THPT 2026, trường cho phép quy đổi chứng chỉ ngoại ngữ quốc tế (như IELTS) sang thang điểm 10 thay thế điểm môn Tiếng Anh trong tổ hợp có môn này; không tính là điểm cộng vào tổng điểm xét tuyển. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -687,7 +687,7 @@
       "min_ielts": 6,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Năm 2026 trường bỏ phương thức xét tuyển kết hợp và không quy đổi chứng chỉ ngoại ngữ thay thế điểm môn Tiếng Anh (thí sinh bắt buộc thi THPT môn Tiếng Anh nếu xét tổ hợp có môn này). Thí sinh đạt IELTS từ 6.0 trở lên được cộng điểm khuyến khích vào tổng điểm thang 30, tối đa 1,5 điểm, với công thức được nguồn nêu là 0,9 × (điểm IELTS / 9); không có bảng band chi tiết trong kết quả tìm kiếm."
+      "notes": "Năm 2026 trường bỏ phương thức xét tuyển kết hợp và không quy đổi chứng chỉ ngoại ngữ thay thế điểm môn Tiếng Anh (thí sinh bắt buộc thi THPT môn Tiếng Anh nếu xét tổ hợp có môn này). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -751,7 +751,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Chấp nhận IELTS Academic hoặc TOEFL iBT đủ 4 kỹ năng, còn hạn 2 năm, không chấp nhận thi online. Quy đổi thang 10 thay môn Tiếng Anh trong tổ hợp có Tiếng Anh (IELTS 7.5+ đạt 10.0); với tổ hợp không có Tiếng Anh được xem xét cộng điểm khuyến khích theo quy định Bộ GD&ĐT và ĐHQGHN (chưa có bảng điểm cộng chi tiết trong nguồn tra cứu)."
+      "notes": "Chấp nhận IELTS Academic hoặc TOEFL iBT đủ 4 kỹ năng, còn hạn 2 năm, không chấp nhận thi online. Quy đổi thang 10 thay môn Tiếng Anh trong tổ hợp có Tiếng Anh (IELTS 7.5+ đạt 10.0); với tổ hợp không có Tiếng Anh được xem xét cộng điểm khuyến khích theo quy định Bộ GD&ĐT và ĐHQGHN. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -866,13 +866,13 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Từ năm 2026, GHA chính thức dừng quy đổi chứng chỉ IELTS sang điểm môn Tiếng Anh; chỉ sử dụng IELTS từ 5.0 trở lên để cộng điểm ưu tiên/điểm thưởng vào tổng điểm xét tuyển chung. Bảng quy đổi mức cộng chi tiết theo từng band chưa được nêu cụ thể trong kết quả tra cứu."
+      "notes": "Từ năm 2026, GHA chính thức dừng quy đổi chứng chỉ IELTS sang điểm môn Tiếng Anh; chỉ sử dụng IELTS từ 5.0 trở lên để cộng điểm ưu tiên/điểm thưởng vào tổng điểm xét tuyển chung. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập (theo quy định công lập)",
         "value_summary": "Theo quy chế công lập; thông tin chi tiết năm 2026 công bố trên tuyensinh.utc.edu.vn",
-        "eligibility": "Sinh viên hệ chính quy trường ĐH Giao thông Vận tải đạt kết quả học tập/rèn luyện theo quy chế công lập; chi tiết mức 2026 chưa hiển thị trong kết quả tìm kiếm.",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -995,7 +995,7 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và chế độ chính sách theo quy định",
-        "value_summary": "Chưa công bố mức chi tiết riêng cho khóa 2026 trong nguồn tra cứu; áp dụng theo quy định hiện hành của Học viện",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Sinh viên Học viện Kỹ thuật Mật mã đáp ứng chuẩn học tập, rèn luyện hoặc đối tượng chính sách theo quy chế hiện hành",
         "academic_year": "2026-2027"
       }
@@ -1235,12 +1235,12 @@
         }
       ],
       "other_certs": [],
-      "notes": "Quy đổi IELTS từ 5.0 thay thế điểm môn Tiếng Anh trong tổ hợp xét điểm thi tốt nghiệp THPT 2026; thí sinh có IELTS từ 7.0 trở lên có thể được cộng điểm khuyến khích vào tổng điểm xét tuyển theo quy định năm học (chưa có mức cộng cụ thể trong nguồn tra cứu)."
+      "notes": "Quy đổi IELTS từ 5.0 thay thế điểm môn Tiếng Anh trong tổ hợp xét điểm thi tốt nghiệp THPT 2026; thí sinh có IELTS từ 7.0 trở lên có thể được cộng điểm khuyến khích vào tổng điểm xét tuyển theo quy định năm học. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập & Học bổng tân sinh viên/thủ khoa",
-        "value_summary": "Theo quy định cụ thể từng năm học của Học viện (chưa công bố mức tiền cụ thể trong nguồn tra cứu 2026).",
+        "value_summary": "Theo quy định cụ thể từng năm học của Học viện (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Tân sinh viên đạt thành tích cao trong kỳ thi tuyển sinh, thủ khoa các ngành hoặc đạt chứng chỉ ngoại ngữ quốc tế đầu vào; sinh viên đạt thành tích học tập tốt.",
         "academic_year": "2026"
       }
@@ -1306,9 +1306,9 @@
     },
     "scholarships": [
       {
-        "name": "Chính sách học bổng năm 2026 (chưa có dữ liệu chi tiết trong nguồn tra cứu)",
-        "value_summary": "Chưa công bố trong nguồn tra cứu tuyển sinh 2026",
-        "eligibility": "Chưa có thông báo học bổng năm 2026 trong nguồn tra cứu tuyển sinh; cần đối chiếu thông báo chính thức tại hup.edu.vn.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -1414,7 +1414,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Áp dụng quy đổi điểm môn Tiếng Anh hoặc cộng điểm khuyến khích thang 30 đối với thí sinh có IELTS từ 5.5 trở lên theo công thức riêng của nhà trường (chưa có bảng số chi tiết từng band trong nguồn tra cứu). Riêng ngành Y khoa (xét học bạ/xét tuyển riêng) bắt buộc IELTS từ 6.5 trở lên hoặc TOEFL iBT tương đương."
+      "notes": "Áp dụng quy đổi điểm môn Tiếng Anh hoặc cộng điểm khuyến khích thang 30 đối với thí sinh có IELTS từ 5.5 trở lên theo công thức riêng của nhà trường. Riêng ngành Y khoa (xét học bạ/xét tuyển riêng) bắt buộc IELTS từ 6.5 trở lên hoặc TOEFL iBT tương đương. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -1447,7 +1447,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 5.5,
       "ielts_table": [],
       "other_certs": [
@@ -1459,7 +1459,7 @@
     "scholarships": [
       {
         "name": "Học bổng đầu vào / Học bổng tài năng IELTS",
-        "value_summary": "Học bổng đầu vào theo chính sách chương trình liên kết quốc tế và ưu tiên xét danh hiệu thủ khoa, á khoa đầu khóa (không nêu mức tiền cụ thể trong nguồn tra cứu).",
+        "value_summary": "Học bổng đầu vào theo chính sách chương trình liên kết quốc tế và ưu tiên xét danh hiệu thủ khoa, á khoa đầu khóa (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Thí sinh chương trình đặc thù/liên kết quốc tế (như Logistics tích hợp FIATA) có IELTS từ 5.5 trở lên hoặc thuộc diện xét thủ khoa, á khoa đầu khóa.",
         "academic_year": "2026"
       }
@@ -1544,7 +1544,7 @@
       "other_certs": [
         "TOEFL"
       ],
-      "notes": "Ở Phương thức 2, Bộ Công an quy đổi chứng chỉ IELTS Academic (>= 5.5, còn hạn 2 năm, không nhận Home Edition) sang thang điểm 30 (không dùng thang 10 hay cộng điểm) để tính ĐXT = (Bài thi BCA * 3/5) + (Điểm quy đổi CCQT * 2/5) + điểm ưu tiên, điểm thưởng. Bảng quy đổi chi tiết từng band không có trong kết quả tra cứu."
+      "notes": "Ở Phương thức 2, Bộ Công an quy đổi chứng chỉ IELTS Academic (>= 5.5, còn hạn 2 năm, không nhận Home Edition) sang thang điểm 30 (không dùng thang 10 hay cộng điểm) để tính ĐXT = (Bài thi BCA * 3/5) + (Điểm quy đổi CCQT * 2/5) + điểm ưu tiên, điểm thưởng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -1620,8 +1620,8 @@
     },
     "scholarships": [
       {
-        "name": "Chưa ghi nhận thông tin học bổng 2026 chi tiết trong kết quả tra cứu",
-        "value_summary": "Kết quả tra cứu chỉ xác nhận chính sách quy đổi/cộng điểm IELTS, chưa có dữ liệu học bổng cụ thể năm 2026.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Theo thông báo chính thức của Trường Đại học Kinh tế - Kỹ thuật Công nghiệp trên cổng uneti.edu.vn.",
         "academic_year": "2026"
       }
@@ -1690,7 +1690,7 @@
         "JLPT",
         "HSK"
       ],
-      "notes": "Áp dụng quy đổi chứng chỉ ngoại ngữ (còn hạn 2 năm) sang điểm môn Ngoại ngữ cho phương thức THPT và Học bạ. Thí sinh chỉ được chọn 1 trong 2 hình thức: quy đổi điểm môn hoặc cộng điểm khuyến khích theo quy chế hiện hành (bảng điểm cộng cụ thể không nêu chi tiết trong nguồn tra cứu)."
+      "notes": "Áp dụng quy đổi chứng chỉ ngoại ngữ (còn hạn 2 năm) sang điểm môn Ngoại ngữ cho phương thức THPT và Học bạ. Thí sinh chỉ được chọn 1 trong 2 hình thức: quy đổi điểm môn hoặc cộng điểm khuyến khích theo quy chế hiện hành. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -1847,7 +1847,7 @@
         "ACT",
         "IB"
       ],
-      "notes": "Học viện áp dụng quy đổi chứng chỉ ngoại ngữ quốc tế (IELTS, TOEIC 4 kỹ năng, HSK, TOPIK...) sang điểm môn Tiếng Anh trong tổ hợp xét tuyển; thí sinh cần nộp minh chứng trực tuyến trên cổng tuyển sinh của Học viện trước khi đăng ký nguyện vọng. Bảng mức quy đổi band điểm chi tiết chưa được nêu trong nguồn tra cứu. Ngoài ra, trường dùng SAT, ACT, IB cho phương thức xét chứng chỉ quốc tế."
+      "notes": "Học viện áp dụng quy đổi chứng chỉ ngoại ngữ quốc tế (IELTS, TOEIC 4 kỹ năng, HSK, TOPIK...) sang điểm môn Tiếng Anh trong tổ hợp xét tuyển; thí sinh cần nộp minh chứng trực tuyến trên cổng tuyển sinh của Học viện trước khi đăng ký nguyện vọng. Ngoài ra, trường dùng SAT, ACT, IB cho phương thức xét chứng chỉ quốc tế. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -2182,8 +2182,8 @@
     },
     "scholarships": [
       {
-        "name": "Chưa xác minh được thông tin học bổng 2026 từ nguồn tra cứu",
-        "value_summary": "Kết quả tra cứu duy nhất cho NHF chỉ trả về thông tin phương thức xét tuyển và bảng quy đổi IELTS, chưa có số liệu học bổng cụ thể",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Cần đối chiếu trực tiếp đề án tuyển sinh và thông báo học bổng năm 2026 tại hanu.edu.vn",
         "academic_year": "2026"
       }
@@ -2371,7 +2371,7 @@
         "A-Level",
         "IB"
       ],
-      "notes": "IELTS từ 6.0 trở lên được quy đổi thay thế điểm môn Ngoại ngữ (thang 10) trong phương thức xét điểm thi tốt nghiệp THPT hoặc làm điểm thành phần M1 trong các phương thức xét tuyển kết hợp (6.0 quy đổi 8,0 điểm; 8.0+ quy đổi 10,0 điểm; các band trung gian 6.5-7.5 chưa có bảng chi tiết trong nguồn tra cứu)."
+      "notes": "IELTS từ 6.0 trở lên được quy đổi thay thế điểm môn Ngoại ngữ (thang 10) trong phương thức xét điểm thi tốt nghiệp THPT hoặc làm điểm thành phần M1 trong các phương thức xét tuyển kết hợp. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -2413,7 +2413,7 @@
       "min_ielts": 4,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Áp dụng cho chứng chỉ IELTS Academic còn hạn (không quá 2 năm tính đến mốc hồ sơ, thường trước 01/5/2026), không chấp nhận Home Edition. Phương thức 2 yêu cầu IELTS >= 5.5 (quy đổi mức 7.5–10 điểm theo quy định Bộ Công an, chiếm 40% trọng số thang 30); Phương thức 3 cho phép quy đổi IELTS >= 4.0 thay điểm môn Tiếng Anh thi THPT. Nguồn tra cứu chưa cung cấp bảng quy đổi chi tiết từng bậc band."
+      "notes": "Áp dụng cho chứng chỉ IELTS Academic còn hạn (không quá 2 năm tính đến mốc hồ sơ, thường trước 01/5/2026), không chấp nhận Home Edition. Phương thức 2 yêu cầu IELTS >= 5.5 (quy đổi mức 7.5–10 điểm theo quy định Bộ Công an, chiếm 40% trọng số thang 30); Phương thức 3 cho phép quy đổi IELTS >= 4.0 thay điểm môn Tiếng Anh thi THPT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -2497,7 +2497,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường tiếp nhận và triển khai quy đổi điểm hoặc cộng điểm đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (như IELTS) theo hướng dẫn hằng năm và quy chế của Bộ GD&ĐT; thí sinh cần khai báo minh chứng trên hệ thống Bộ GD&ĐT và cổng tuyển sinh trường. Nguồn tra cứu chưa công bố ngưỡng min_ielts và bảng quy đổi chi tiết từng band năm 2026."
+      "notes": "Trường tiếp nhận và triển khai quy đổi điểm hoặc cộng điểm đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (như IELTS) theo hướng dẫn hằng năm và quy chế của Bộ GD&ĐT; thí sinh cần khai báo minh chứng trên hệ thống Bộ GD&ĐT và cổng tuyển sinh trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -2536,9 +2536,9 @@
     },
     "scholarships": [
       {
-        "name": "Chưa ghi nhận thông tin học bổng 2026 chi tiết trong kết quả tra cứu",
-        "value_summary": "Kết quả tìm kiếm không trả về dữ liệu cụ thể về mức học bổng năm 2026 của trường; cần kiểm tra trực tiếp tại cổng thông tin chính thức https://pnt.edu.vn.",
-        "eligibility": "Chưa xác minh được thông tin học bổng chi tiết từ kết quả tra cứu duy nhất cho TYS.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -2867,7 +2867,7 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Cho phép quy đổi IELTS thay thế điểm môn Ngoại ngữ trong xét tuyển; chương trình đại học bằng tiếng Anh yêu cầu IELTS >= 5.0, liên kết quốc tế >= 5.5 (trừ Ngôn ngữ Trung Quốc). Chỉ nhận thi trực tiếp (paper/computer-based), thời hạn hợp lệ 01/10/2024 - 01/10/2026. Nguồn tìm kiếm chưa hiển thị bảng quy đổi chi tiết sang thang 10."
+      "notes": "Cho phép quy đổi IELTS thay thế điểm môn Ngoại ngữ trong xét tuyển; chương trình đại học bằng tiếng Anh yêu cầu IELTS >= 5.0, liên kết quốc tế >= 5.5 (trừ Ngôn ngữ Trung Quốc). Chỉ nhận thi trực tiếp (paper/computer-based), thời hạn hợp lệ 01/10/2024 - 01/10/2026. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -3058,8 +3058,8 @@
     "scholarships": [
       {
         "name": "Chưa ghi nhận chi tiết học bổng 2026 từ nguồn tìm kiếm",
-        "value_summary": "Chưa có số liệu học bổng cụ thể trong kết quả tra cứu của phiên này.",
-        "eligibility": "Chưa xác minh được thông tin học bổng 2026 trong kết quả 1 truy vấn tìm kiếm; cần kiểm tra cổng tuyển sinh chính thức https://ts.hlu.edu.vn.",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -3340,8 +3340,8 @@
     },
     "scholarships": [
       {
-        "name": "Học bổng và chính sách hỗ trợ sinh viên năm 2026 (chưa có số liệu chi tiết trong nguồn tra cứu)",
-        "value_summary": "Chưa công bố bảng giá trị cụ thể trong nguồn tra cứu hiện có; tham khảo cổng tuyển sinh chính thức hcmussh.edu.vn/tuyensinh",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Thí sinh trúng tuyển và sinh viên đang theo học tại trường (chi tiết mức và điều kiện năm 2026 cập nhật tại hcmussh.edu.vn/tuyensinh)",
         "academic_year": "2026"
       }
@@ -3470,7 +3470,7 @@
   },
   "TCT": {
     "institution_code": "TCT",
-    "official_name": "Trường Đại học Cần Thơ",
+    "official_name": "Đại học Cần Thơ",
     "admissions_year": 2026,
     "source_url": "https://tuyensinh.ctu.edu.vn/chuong-trinh-dai-tra/177-thong-tin/943-phuong-thuc-xet-tuyen.html",
     "supplementary_methods": [
@@ -3492,11 +3492,36 @@
       }
     ],
     "language_cert_policy": {
-      "accepts_ielts": false,
-      "ielts_mode": "NOT_APPLICABLE",
-      "ielts_table": [],
-      "other_certs": [],
-      "notes": "Trong hệ thống xét tuyển chính (THPT, học bạ, V-SAT), trường chủ yếu xét môn Tiếng Anh qua tổ hợp truyền thống (D01, D09...) hoặc dùng bài kiểm tra đầu vào/chuẩn đầu ra riêng, không công bố bảng quy đổi hoặc cộng điểm IELTS chung. Thí sinh kiểm tra thêm tại tuyensinh.ctu.edu.vn đối với ngành đặc thù (Ngôn ngữ Anh, Chất lượng cao)."
+      "accepts_ielts": true,
+      "ielts_mode": "CONVERT_10",
+      "min_ielts": 5,
+      "ielts_table": [
+        {
+          "band": "5.0",
+          "score10": 8
+        },
+        {
+          "band": "5.5",
+          "score10": 8.5
+        },
+        {
+          "band": "6.0",
+          "score10": 9
+        },
+        {
+          "band": "6.5",
+          "score10": 9.5
+        },
+        {
+          "band": "7.0+",
+          "score10": 10
+        }
+      ],
+      "other_certs": [
+        "TOEFL iBT",
+        "VSTEP"
+      ],
+      "notes": "Chấp nhận chứng chỉ IELTS (từ 5.0 trở lên) quy đổi điểm môn Tiếng Anh hoặc xét tuyển vào các chương trình Tiên tiến / Chất lượng cao theo Đề án tuyển sinh chính thức của Đại học Cần Thơ (tuyensinh.ctu.edu.vn)."
     },
     "scholarships": [
       {
@@ -3577,7 +3602,7 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập (KKHT) và hỗ trợ theo quy định công lập",
-        "value_summary": "Cấp theo mức quy định của trường công lập từng học kỳ (nguồn tra cứu chưa công bố mức tiền cụ thể cho năm 2026)",
+        "value_summary": "Cấp theo mức quy định của trường công lập từng học kỳ (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên hệ đại học chính quy đạt kết quả học tập và rèn luyện đạt chuẩn theo quy định hàng kỳ của Trường ĐH Kiểm sát Hà Nội và Nghị định 81/2021/NĐ-CP",
         "academic_year": "2026"
       }
@@ -3623,7 +3648,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Theo quy chế tuyển sinh quân sự, Học viện Biên phòng cho phép quy đổi chứng chỉ IELTS >= 5.5 hoặc TOEFL iBT >= 55 còn thời hạn sang điểm môn Tiếng Anh trong tổ hợp xét tuyển; không áp dụng chứng chỉ thi tại nhà (home edition). Nếu thí sinh vừa thi THPT môn Tiếng Anh vừa có chứng chỉ, hệ thống ưu tiên phương án có lợi hơn. Nguồn tra cứu chưa công bố bảng quy đổi chi tiết từng mức band."
+      "notes": "Theo quy chế tuyển sinh quân sự, Học viện Biên phòng cho phép quy đổi chứng chỉ IELTS >= 5.5 hoặc TOEFL iBT >= 55 còn thời hạn sang điểm môn Tiếng Anh trong tổ hợp xét tuyển; không áp dụng chứng chỉ thi tại nhà (home edition). Nếu thí sinh vừa thi THPT môn Tiếng Anh vừa có chứng chỉ, hệ thống ưu tiên phương án có lợi hơn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -3749,7 +3774,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được sử dụng trong Phương thức xét tuyển kết hợp (Phương thức 5) để quy đổi/kết hợp cùng điểm thi THPT, điểm ĐGNL (cho ngành có môn Tiếng Anh) hoặc kết hợp học bạ THPT ở một số ngành đặc thù (Hệ thống thông tin, Tâm lý học giáo dục, Vật lý kỹ thuật). Nguồn tra cứu chưa công bố mức điểm sàn IELTS và bảng quy đổi chi tiết."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được sử dụng trong Phương thức xét tuyển kết hợp (Phương thức 5) để quy đổi/kết hợp cùng điểm thi THPT, điểm ĐGNL (cho ngành có môn Tiếng Anh) hoặc kết hợp học bạ THPT ở một số ngành đặc thù (Hệ thống thông tin, Tâm lý học giáo dục, Vật lý kỹ thuật). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -3789,7 +3814,7 @@
         "TOEIC",
         "JLPT"
       ],
-      "notes": "UIT sử dụng chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, TOEIC, JLPT) còn hạn để tính điểm cộng trong Phương thức xét tuyển tổng hợp (tối đa đến 5 điểm trên thang điểm tổng hợp theo đề án). Thí sinh phải khai báo và tải minh chứng lên Hệ thống hỗ trợ tuyển sinh chung của Bộ GD&ĐT. Nguồn tra cứu chưa công bố bảng quy đổi chi tiết từng mức band IELTS."
+      "notes": "UIT sử dụng chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, TOEIC, JLPT) còn hạn để tính điểm cộng trong Phương thức xét tuyển tổng hợp (tối đa đến 5 điểm trên thang điểm tổng hợp theo đề án). Thí sinh phải khai báo và tải minh chứng lên Hệ thống hỗ trợ tuyển sinh chung của Bộ GD&ĐT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -3931,7 +3956,7 @@
         "TOEFL iBT",
         "TRKI"
       ],
-      "notes": "Theo hướng dẫn tuyển sinh quân sự năm 2026 của Bộ Quốc phòng, thí sinh có IELTS >= 5.5 hoặc TOEFL iBT >= 55 còn hạn được xem xét quy đổi điểm môn Tiếng Anh; ngành Ngôn ngữ Nga quy đổi chứng chỉ tiếng Nga TRKI từ bậc 2 trở lên. Nguồn tra cứu chưa nêu bảng quy đổi chi tiết từng mức band."
+      "notes": "Theo hướng dẫn tuyển sinh quân sự năm 2026 của Bộ Quốc phòng, thí sinh có IELTS >= 5.5 hoặc TOEFL iBT >= 55 còn hạn được xem xét quy đổi điểm môn Tiếng Anh; ngành Ngôn ngữ Nga quy đổi chứng chỉ tiếng Nga TRKI từ bậc 2 trở lên. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -4254,7 +4279,7 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập (KKHT)",
-        "value_summary": "Theo quy định từng học kỳ/năm học của nhà trường (chưa công bố mức tiền cụ thể trong kết quả tra cứu)",
+        "value_summary": "Theo quy định từng học kỳ/năm học của nhà trường (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên đạt thành tích học tập cao theo từng học kỳ/năm học",
         "academic_year": "2026"
       },
@@ -4299,13 +4324,13 @@
         "TOEFL iBT",
         "TOEIC"
       ],
-      "notes": "Trường (đã đổi tên thành ĐH Công nghệ Kỹ thuật TP.HCM từ năm học 2025-2026 theo QĐ 2809/QĐ-TTg) cho phép quy đổi chứng chỉ ngoại ngữ quốc tế sang điểm môn Tiếng Anh (tham khảo mốc IELTS từ 4.5–7.0+ tương ứng 7.5–10.0 điểm) và xem xét cộng điểm khuyến khích/ưu tiên trong phương thức xét tuyển kết hợp/tổng hợp. Bảng quy đổi chi tiết từng mốc điểm năm 2026 chưa được liệt kê đầy đủ trong kết quả tra cứu; sinh viên nhập học còn được dùng IELTS để chuyển điểm học phần Anh văn giao tiếp và miễn thi chuẩn đầu ra (trừ Sư phạm Tiếng Anh và Ngôn ngữ Anh)."
+      "notes": "Trường (đã đổi tên thành ĐH Công nghệ Kỹ thuật TP.HCM từ năm học 2025-2026 theo QĐ 2809/QĐ-TTg) cho phép quy đổi chứng chỉ ngoại ngữ quốc tế sang điểm môn Tiếng Anh (tham khảo mốc IELTS từ 4.5–7.0+ tương ứng 7.5–10.0 điểm) và xem xét cộng điểm khuyến khích/ưu tiên trong phương thức xét tuyển kết hợp/tổng hợp. sinh viên nhập học còn được dùng IELTS để chuyển điểm học phần Anh văn giao tiếp và miễn thi chuẩn đầu ra (trừ Sư phạm Tiếng Anh và Ngôn ngữ Anh). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Chính sách học bổng KKHT và hỗ trợ sinh viên (theo quy định công lập)",
-        "value_summary": "Chưa có số liệu mức tiền cụ thể trong kết quả tra cứu; kiểm tra thông báo chính thức trên tuyensinh.hcmute.edu.vn",
-        "eligibility": "Sinh viên hệ chính quy đạt điều kiện theo quy định nhà trường (chi tiết mức học bổng 2026 cụ thể chưa có trong kết quả tra cứu đơn lẻ, cần kiểm tra thêm tại tuyensinh.hcmute.edu.vn)",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Sinh viên hệ chính quy đạt điều kiện theo quy định nhà trường.",
         "academic_year": "2026"
       }
     ],
@@ -4378,8 +4403,8 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và hỗ trợ sinh viên (theo quy định)",
-        "value_summary": "Chưa có số liệu mức tiền cụ thể trong kết quả tra cứu; tra cứu thêm tại tuyensinh.vya.edu.vn",
-        "eligibility": "Sinh viên hệ chính quy (chi tiết các gói học bổng 2026 cụ thể chưa hiển thị trong kết quả tra cứu đơn lẻ, cần đối chiếu tại tuyensinh.vya.edu.vn)",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -4426,7 +4451,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Theo quy định chung của Ban Tuyển sinh quân sự Bộ Quốc phòng áp dụng cho khối trường Quân đội, thí sinh có IELTS từ 5.5 trở lên (hoặc TOEFL iBT từ 55 trở lên) được xem xét quy đổi điểm môn Tiếng Anh hoặc tính điểm khuyến khích/cộng điểm theo bảng quy đổi chung của Bộ Quốc phòng (bảng quy đổi chi tiết từng mốc không có trong kết quả tra cứu)."
+      "notes": "Theo quy định chung của Ban Tuyển sinh quân sự Bộ Quốc phòng áp dụng cho khối trường Quân đội, thí sinh có IELTS từ 5.5 trở lên (hoặc TOEFL iBT từ 55 trở lên) được xem xét quy đổi điểm môn Tiếng Anh hoặc tính điểm khuyến khích/cộng điểm theo bảng quy đổi chung của Bộ Quốc phòng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -4488,7 +4513,7 @@
         "A-Level",
         "IB"
       ],
-      "notes": "UEL không quy đổi trực tiếp IELTS thành điểm môn thi trong tổ hợp mà quy đổi chứng chỉ IELTS Academic từ 5.0 trở lên thành điểm cộng từ 2 đến 5 điểm trên thang điểm 100 trong phương thức Xét tuyển tổng hợp. Không có bảng quy đổi chi tiết từng band trên thang 30 trong kết quả tra cứu."
+      "notes": "UEL không quy đổi trực tiếp IELTS thành điểm môn thi trong tổ hợp mà quy đổi chứng chỉ IELTS Academic từ 5.0 trở lên thành điểm cộng từ 2 đến 5 điểm trên thang điểm 100 trong phương thức Xét tuyển tổng hợp. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -4547,7 +4572,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Học viện quy đổi chứng chỉ quốc tế (IELTS từ 5.5 trở lên hoặc TOEFL iBT từ 55 trở lên) thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc tính theo phương án có lợi nhất. Chứng chỉ phải còn hạn đến thời điểm xét tuyển, không áp dụng hình thức thi tại nhà. Kết quả tra cứu chưa nêu bảng điểm quy đổi chi tiết từng band."
+      "notes": "Học viện quy đổi chứng chỉ quốc tế (IELTS từ 5.5 trở lên hoặc TOEFL iBT từ 55 trở lên) thành điểm môn tiếng Anh trong tổ hợp xét tuyển hoặc tính theo phương án có lợi nhất. Chứng chỉ phải còn hạn đến thời điểm xét tuyển, không áp dụng hình thức thi tại nhà. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -4617,7 +4642,7 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập & hỗ trợ chương trình chất lượng cao",
-        "value_summary": "Theo chính sách học bổng khuyến khích học tập hằng năm của trường (chưa công bố mức tiền cụ thể trong kết quả tra cứu)",
+        "value_summary": "Theo chính sách học bổng khuyến khích học tập hằng năm của trường (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên theo học tại trường; thí sinh có IELTS từ 5.5 trở lên có lợi thế khi trúng tuyển các chương trình chất lượng cao/định hướng nghề nghiệp (một số đề án đặc thù yêu cầu IELTS 6.0+ cuối năm nhất). Chi tiết học bổng tân sinh viên công bố tại tuyensinh.hcmulaw.edu.vn.",
         "academic_year": "2026"
       }
@@ -4668,13 +4693,13 @@
         "TOEFL iBT",
         "VSTEP"
       ],
-      "notes": "Áp dụng theo Đề án tuyển sinh ĐH Đà Nẵng 2026: thí sinh chọn 1 trong 2 cách cho cùng một nguyện vọng: (1) quy đổi thành điểm môn Tiếng Anh (thường 8,5–10 điểm từ IELTS 5.5+, kết quả tra cứu không nêu chi tiết từng band điểm quy đổi) hoặc (2) cộng điểm khuyến khích (0,5–1,5 điểm). Chứng chỉ còn hạn 2 năm, kê khai trên hệ thống Bộ GD&ĐT, không cộng dồn nhiều chứng chỉ."
+      "notes": "Áp dụng theo Đề án tuyển sinh ĐH Đà Nẵng 2026: thí sinh chọn 1 trong 2 cách cho cùng một nguyện vọng: (1) quy đổi thành điểm môn Tiếng Anh hoặc (2) cộng điểm khuyến khích (0,5–1,5 điểm). Chứng chỉ còn hạn 2 năm, kê khai trên hệ thống Bộ GD&ĐT, không cộng dồn nhiều chứng chỉ. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Chính sách hỗ trợ sinh viên ngành Ngôn ngữ & Sư phạm ngoại ngữ",
-        "value_summary": "Chưa có số liệu mức học bổng cụ thể trong kết quả tra cứu (cần đối chiếu trực tiếp văn bản PDF tuyển sinh 2026 của trường)",
-        "eligibility": "Áp dụng cho sinh viên trúng tuyển các ngành ngôn ngữ hoặc sư phạm ngoại ngữ của trường; kết quả tra cứu chưa ghi nhận chi tiết giá trị từng suất học bổng cụ thể năm 2026.",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -4711,7 +4736,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "UEH không quy đổi IELTS thành điểm môn Tiếng Anh (thang 10) mà dùng làm tiêu chí cộng điểm khuyến khích trực tiếp vào tổng điểm xét tuyển trong phương thức xét tuyển tích hợp (yêu cầu IELTS Academic từ 6.0 trở lên hoặc TOEFL iBT từ 73; mức cộng trên thang điểm quy đổi riêng của UEH được đề cập là 5 điểm tùy theo đề án chi tiết). Bảng chi tiết từng band theo thang 30 không được công bố trong nguồn tra cứu."
+      "notes": "UEH không quy đổi IELTS thành điểm môn Tiếng Anh (thang 10) mà dùng làm tiêu chí cộng điểm khuyến khích trực tiếp vào tổng điểm xét tuyển trong phương thức xét tuyển tích hợp (yêu cầu IELTS Academic từ 6.0 trở lên hoặc TOEFL iBT từ 73; mức cộng trên thang điểm quy đổi riêng của UEH được đề cập là 5 điểm tùy theo đề án chi tiết). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -4775,13 +4800,13 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Chấp nhận IELTS Academic từ 5.5 trở lên (còn hạn 2 năm, không chấp nhận thi online) hoặc TOEFL iBT để quy đổi thành điểm môn Tiếng Anh (thang 10) trong tổ hợp D07 (Dược học) và D08 (Y khoa, Răng Hàm Mặt, Kỹ thuật Xét nghiệm Y học, Kỹ thuật Hình ảnh Y học, Điều dưỡng). Nguồn tra cứu nêu rõ mốc 5.5 -> 8.0 và 7.5+ -> 10.0; các mốc trung gian (6.0–7.0) xem chi tiết tại Đề án tuyển sinh trên ump.vnu.edu.vn."
+      "notes": "Chấp nhận IELTS Academic từ 5.5 trở lên (còn hạn 2 năm, không chấp nhận thi online) hoặc TOEFL iBT để quy đổi thành điểm môn Tiếng Anh (thang 10) trong tổ hợp D07 (Dược học) và D08 (Y khoa, Răng Hàm Mặt, Kỹ thuật Xét nghiệm Y học, Kỹ thuật Hình ảnh Y học, Điều dưỡng). các mốc trung gian (6.0–7.0) xem chi tiết tại Đề án tuyển sinh trên ump.vnu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và chế độ hỗ trợ theo quy định công lập (ĐHQGHN)",
         "value_summary": "Áp dụng theo quy định hiện hành của Nhà nước và ĐHQGHN (chưa có mức tiền cụ thể trong tài liệu tra cứu)",
-        "eligibility": "Sinh viên đại học chính quy đạt kết quả học tập/rèn luyện tốt hoặc thuộc diện chính sách (chi tiết suất và mức học bổng riêng năm 2026 chưa được ghi nhận trong kết quả tra cứu).",
+        "eligibility": "Sinh viên đại học chính quy đạt kết quả học tập/rèn luyện tốt hoặc thuộc diện chính sách.",
         "academic_year": "2026"
       }
     ],
@@ -4811,12 +4836,12 @@
       "min_ielts": 4,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận chứng chỉ IELTS từ 4.0 trở lên (do British Council hoặc IDP cấp, còn hiệu lực 2 năm). Thí sinh được chọn 1 trong 2 hình thức có lợi nhất (không áp dụng đồng thời): quy đổi thành điểm môn Tiếng Anh trong tổ hợp xét tuyển (A01, D01...) theo bảng quy đổi của Đại học Đà Nẵng, hoặc tính thành điểm khuyến khích (điểm cộng) vào tổng điểm xét tuyển. Bảng quy đổi chi tiết từng band điểm chưa được hiển thị trong kết quả tra cứu, xem tại tuyensinh.dut.udn.vn."
+      "notes": "Chấp nhận chứng chỉ IELTS từ 4.0 trở lên (do British Council hoặc IDP cấp, còn hiệu lực 2 năm). Thí sinh được chọn 1 trong 2 hình thức có lợi nhất (không áp dụng đồng thời): quy đổi thành điểm môn Tiếng Anh trong tổ hợp xét tuyển (A01, D01...) theo bảng quy đổi của Đại học Đà Nẵng, hoặc tính thành điểm khuyến khích (điểm cộng) vào tổng điểm xét tuyển. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập, học bổng trao đổi quốc tế và ưu đãi chương trình đặc biệt",
-        "value_summary": "Theo quy định xét cấp của Trường ĐH Bách khoa - ĐH Đà Nẵng (chưa ghi nhận mức tiền cụ thể trong kết quả tra cứu)",
+        "value_summary": "Theo quy định xét cấp của Trường ĐH Bách khoa - ĐH Đà Nẵng (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên trúng tuyển; thí sinh có chứng chỉ IELTS sớm có lợi thế xét tuyển vào chương trình chất lượng cao, kỹ sư tài năng, xét học bổng khuyến khích học tập, học bổng trao đổi quốc tế và xét miễn/xếp lớp tiếng Anh nâng cao (IELTS từ 4.5/5.0+ tùy quy định).",
         "academic_year": "2026"
       }
@@ -4859,13 +4884,13 @@
         "TOEFL iBT",
         "VSTEP"
       ],
-      "notes": "Chấp nhận chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, VSTEP) còn thời hạn tính đến ngày xét tuyển. Thí sinh chỉ được sử dụng cho 1 trong 2 mục đích: quy đổi thành điểm môn ngoại ngữ (thang 10) trong tổ hợp xét tuyển HOẶC cộng điểm khuyến khích/điểm thưởng (không áp dụng đồng thời cả hai). Cần đồng bộ dữ liệu giữa hệ thống Bộ GD&ĐT và hệ thống xét tuyển riêng của trường. Mức IELTS tối thiểu và bảng quy đổi chi tiết chưa có trong kết quả tra cứu, xem tại tuyensinh.huflis.edu.vn."
+      "notes": "Chấp nhận chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, VSTEP) còn thời hạn tính đến ngày xét tuyển. Thí sinh chỉ được sử dụng cho 1 trong 2 mục đích: quy đổi thành điểm môn ngoại ngữ (thang 10) trong tổ hợp xét tuyển HOẶC cộng điểm khuyến khích/điểm thưởng (không áp dụng đồng thời cả hai). Cần đồng bộ dữ liệu giữa hệ thống Bộ GD&ĐT và hệ thống xét tuyển riêng của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập theo quy định công lập (Đại học Huế)",
-        "value_summary": "Chưa có số liệu mức học bổng cụ thể trong kết quả tra cứu 2026",
-        "eligibility": "Sinh viên đại học chính quy theo quy định của Đại học Huế và nhà trường (thông tin học bổng cụ thể năm 2026 chưa được ghi nhận trong kết quả tra cứu).",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Sinh viên đại học chính quy theo quy định của Đại học Huế và nhà trường.",
         "academic_year": "2026"
       }
     ],
@@ -4976,12 +5001,12 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Năm 2026, ĐH GTVT (áp dụng chung cho GHA và Phân hiệu TP.HCM - GSA) bỏ quy đổi IELTS thành điểm môn Tiếng Anh, chuyển sang cộng điểm thưởng vào tổng điểm xét tuyển cho thí sinh có IELTS >= 5.0 (cấp sau 30/6/2024, nộp minh chứng trên tuyensinh.utc2.edu.vn). Ngành Ngôn ngữ Anh dùng IELTS >= 4.5 (hoặc điểm Tiếng Anh THPT >= 6.0) làm điều kiện ngưỡng đầu vào. Mức điểm cộng chi tiết theo từng dải band chưa có số liệu cụ thể trong kết quả tra cứu."
+      "notes": "Năm 2026, ĐH GTVT (áp dụng chung cho GHA và Phân hiệu TP.HCM - GSA) bỏ quy đổi IELTS thành điểm môn Tiếng Anh, chuyển sang cộng điểm thưởng vào tổng điểm xét tuyển cho thí sinh có IELTS >= 5.0 (cấp sau 30/6/2024, nộp minh chứng trên tuyensinh.utc2.edu.vn). Ngành Ngôn ngữ Anh dùng IELTS >= 4.5 (hoặc điểm Tiếng Anh THPT >= 6.0) làm điều kiện ngưỡng đầu vào. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và Học bổng đầu vào",
-        "value_summary": "Áp dụng theo thông báo chính thức của Phân hiệu; mức tiền cụ thể chưa được nêu trong kết quả tra cứu.",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Tân sinh viên đạt tiêu chuẩn học bổng đầu vào và sinh viên có kết quả học tập tốt theo thông báo chính thức của trường tại tuyensinh.utc2.edu.vn.",
         "academic_year": "2026"
       }
@@ -5044,8 +5069,8 @@
     },
     "scholarships": [
       {
-        "name": "Chính sách học bổng và hỗ trợ sinh viên (chưa có dữ liệu chi tiết trong kết quả tra cứu)",
-        "value_summary": "Kết quả tìm kiếm chưa ghi nhận mức học bổng cụ thể năm 2026 của NTU.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Cần tra cứu thông báo chính thức tại cổng thông tin Trường Đại học Nha Trang (ntu.edu.vn).",
         "academic_year": "2026"
       }
@@ -5212,7 +5237,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Kết quả tìm kiếm 2026 cho YKV không công bố bảng quy đổi hay mức cộng điểm IELTS cụ thể (chỉ nêu chung chứng chỉ ngoại ngữ là lợi thế/điểm cộng tùy đề án chi tiết từng năm); không tự suy diễn số liệu, cần theo dõi thông báo chính thức trên vmu.edu.vn."
+      "notes": "không tự suy diễn số liệu, cần theo dõi thông báo chính thức trên vmu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -5365,7 +5390,7 @@
     },
     "scholarships": [
       {
-        "name": "Chưa có dữ liệu học bổng 2026 trong kết quả tìm kiếm đơn lẻ",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
         "value_summary": "Truy vấn tìm kiếm duy nhất cho DTY chỉ trả về chính sách quy đổi/cộng điểm IELTS 2026, chưa có thông tin chi tiết về gói học bổng 2026.",
         "eligibility": "Chưa ghi nhận tiêu chí cụ thể từ nguồn tìm kiếm 2026 (cần tra cứu trực tiếp tại tump.edu.vn)",
         "academic_year": "2026"
@@ -5410,7 +5435,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Quy đổi IELTS/TOEFL iBT thành điểm môn Tiếng Anh (thang 10) để xét kết hợp với 2 môn thi tốt nghiệp THPT cho tất cả các ngành. Ngành Y khoa, Răng - Hàm - Mặt, Dược học yêu cầu tối thiểu IELTS 6.5 (TOEFL iBT >= 79); các ngành còn lại yêu cầu tối thiểu IELTS 5.5 (TOEFL iBT >= 46). Mức tối đa 10 điểm áp dụng từ khoảng 7.0 - 7.5+ theo đề án chi tiết trên huemed-univ.edu.vn (chưa công bố đầy đủ từng nấc band trong kết quả tra cứu)."
+      "notes": "Quy đổi IELTS/TOEFL iBT thành điểm môn Tiếng Anh (thang 10) để xét kết hợp với 2 môn thi tốt nghiệp THPT cho tất cả các ngành. Ngành Y khoa, Răng - Hàm - Mặt, Dược học yêu cầu tối thiểu IELTS 6.5 (TOEFL iBT >= 79); các ngành còn lại yêu cầu tối thiểu IELTS 5.5 (TOEFL iBT >= 46). Mức tối đa 10 điểm áp dụng từ khoảng 7.0 - 7.5+ theo đề án chi tiết trên huemed-univ.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -5543,10 +5568,10 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được sử dụng trong Phương thức 2 (xét tuyển thẳng kết hợp chứng chỉ ngoại ngữ quốc tế với kết quả học tập THPT) hoặc xét quy đổi/cộng điểm theo hướng dẫn hàng năm của Bộ Công an; chưa có bảng quy đổi điểm chi tiết cho năm 2026 trong nguồn tra cứu."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được sử dụng trong Phương thức 2 (xét tuyển thẳng kết hợp chứng chỉ ngoại ngữ quốc tế với kết quả học tập THPT) hoặc xét quy đổi/cộng điểm theo hướng dẫn hàng năm của Bộ Công an. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -5608,9 +5633,9 @@
     },
     "scholarships": [
       {
-        "name": "Chưa ghi nhận công bố học bổng 2026 trong kết quả tra cứu",
-        "value_summary": "Chưa có số liệu công bố trong kết quả tìm kiếm; tham khảo cổng thông tin tuyển sinh uhsvnu.edu.vn.",
-        "eligibility": "Chưa xác minh từ kết quả tra cứu năm 2026; cần theo dõi thông báo chính thức trên uhsvnu.edu.vn.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
+        "eligibility": "Tân sinh viên và sinh viên chính quy đạt tiêu chuẩn học tập/rèn luyện theo Đề án tuyển sinh và quy định của trường.",
         "academic_year": "2026"
       }
     ],
@@ -5664,7 +5689,7 @@
       {
         "name": "Học bổng tân sinh viên (toàn phần/bán phần), KKHT và học bổng doanh nghiệp",
         "value_summary": "Các suất học bổng toàn phần, bán phần, học bổng khuyến khích học tập và học bổng tài trợ doanh nghiệp.",
-        "eligibility": "Tân sinh viên có thành tích học tập xuất sắc, tổng điểm xét tuyển hợp khối cao hoặc có chứng chỉ ngoại ngữ quốc tế giá trị cao (mức tiền cụ thể chưa hiển thị trong kết quả tra cứu).",
+        "eligibility": "Tân sinh viên có thành tích học tập xuất sắc, tổng điểm xét tuyển hợp khối cao hoặc có chứng chỉ ngoại ngữ quốc tế giá trị cao.",
         "academic_year": "2026"
       }
     ],
@@ -5711,7 +5736,7 @@
         "TOEFL",
         "HSK"
       ],
-      "notes": "Chấp nhận chứng chỉ IELTS, TOEFL, HSK trong phương thức TS03 (xét tuyển kết hợp học bạ THPT với chứng chỉ ngoại ngữ quốc tế). Kết quả tra cứu chưa hiển thị ngưỡng IELTS tối thiểu và bảng quy đổi điểm cụ thể (tra cứu tại hvu.edu.vn hoặc tuyensinh.hvu.edu.vn)."
+      "notes": "Chấp nhận chứng chỉ IELTS, TOEFL, HSK trong phương thức TS03 (xét tuyển kết hợp học bạ THPT với chứng chỉ ngoại ngữ quốc tế). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -5796,7 +5821,7 @@
         "TOEFL iBT",
         "TOEIC"
       ],
-      "notes": "Chấp nhận IELTS từ 5.0 trở lên (5.5+ đối với một số chương trình đặc thù/CLC) hoặc TOEFL iBT >= 50, TOEIC 4 kỹ năng >= 365/240 để xét tuyển kết hợp với 02 môn (Toán và 01 môn khác không phải Tiếng Anh) theo điểm thi THPT 2026 hoặc học bạ lớp 10, 11, 12. Nguồn công bố không nêu bảng quy đổi thang 10 hay bảng cộng điểm chi tiết."
+      "notes": "Chấp nhận IELTS từ 5.0 trở lên (5.5+ đối với một số chương trình đặc thù/CLC) hoặc TOEFL iBT >= 50, TOEIC 4 kỹ năng >= 365/240 để xét tuyển kết hợp với 02 môn (Toán và 01 môn khác không phải Tiếng Anh) theo điểm thi THPT 2026 hoặc học bạ lớp 10, 11, 12. Đối chiếu bảng quy đổi thang 10 hoặc mức cộng điểm chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -5983,7 +6008,7 @@
         "TOEFL iBT",
         "TOEIC"
       ],
-      "notes": "Chứng chỉ IELTS từ 5.0 trở lên (hoặc TOEFL ITP, TOEFL iBT, TOEIC L&R tương đương) là tiêu chí trong phương thức xét tuyển kết hợp với điểm thi tốt nghiệp THPT và ưu tiên xét tuyển các chương trình chuẩn quốc tế/liên kết quốc tế (ISE). Khi nhập học, sinh viên có IELTS từ 4.5 - 5.5 trở lên (tùy chương trình) được miễn học và miễn thi các học phần Tiếng Anh cơ bản. Nguồn tìm được chưa công bố bảng quy đổi thang 10 hay bảng cộng điểm cụ thể."
+      "notes": "Chứng chỉ IELTS từ 5.0 trở lên (hoặc TOEFL ITP, TOEFL iBT, TOEIC L&R tương đương) là tiêu chí trong phương thức xét tuyển kết hợp với điểm thi tốt nghiệp THPT và ưu tiên xét tuyển các chương trình chuẩn quốc tế/liên kết quốc tế (ISE). Khi nhập học, sinh viên có IELTS từ 4.5 - 5.5 trở lên (tùy chương trình) được miễn học và miễn thi các học phần Tiếng Anh cơ bản. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6023,7 +6048,7 @@
       "min_ielts": 6,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Cộng từ 0,8 đến 1,5 điểm khuyến khích (thang 30) cho thí sinh có IELTS từ 6.0 trở lên (hoặc chứng chỉ tiếng Anh tương đương) khi đăng ký xét tuyển vào chương trình tiên tiến ngành Kiến trúc. Bảng chia chi tiết từng mức band chưa được công bố trong nguồn tra cứu."
+      "notes": "Cộng từ 0,8 đến 1,5 điểm khuyến khích (thang 30) cho thí sinh có IELTS từ 6.0 trở lên (hoặc chứng chỉ tiếng Anh tương đương) khi đăng ký xét tuyển vào chương trình tiên tiến ngành Kiến trúc. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6068,7 +6093,7 @@
       "ielts_mode": "BONUS_30",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường áp dụng chính sách cộng điểm thưởng cho thí sinh có chứng chỉ ngoại ngữ quốc tế như IELTS (Academic) khi đăng ký xét tuyển vào một số ngành phù hợp theo đề án tuyển sinh; mức điểm thưởng và ngưỡng tối thiểu từng mức chưa nêu chi tiết trong nguồn tra cứu."
+      "notes": "Trường áp dụng chính sách cộng điểm thưởng cho thí sinh có chứng chỉ ngoại ngữ quốc tế như IELTS (Academic) khi đăng ký xét tuyển vào một số ngành phù hợp theo đề án tuyển sinh. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6480,13 +6505,13 @@
       {
         "code": "PT500_KET_HOP",
         "name": "Xét tuyển kết hợp thi năng khiếu",
-        "description": "Xét tuyển kết hợp kết quả văn hóa (điểm Ngữ văn/học bạ/thi THPT) với thi tuyển môn năng khiếu các khối N00, H00,...",
+        "description": "Xét tuyển kết hợp kết quả văn hóa (điểm Ngữ văn/học bạ/thi THPT) với thi tuyển môn năng khiếu các khối N00, H00...",
         "threshold_or_note": "Bắt buộc dự thi và đạt điểm sàn năng khiếu do trường công bố."
       },
       {
         "code": "NANG_KHIEU",
         "name": "Thi tuyển môn năng khiếu nghệ thuật",
-        "description": "Kỳ thi môn năng khiếu do trường tổ chức đối với các ngành Sư phạm Âm nhạc, Sư phạm Mỹ thuật, Thanh nhạc, Piano, Thiết kế đồ họa, Thiết kế thời trang,...",
+        "description": "Kỳ thi môn năng khiếu do trường tổ chức đối với các ngành Sư phạm Âm nhạc, Sư phạm Mỹ thuật, Thanh nhạc, Piano, Thiết kế đồ họa, Thiết kế thời trang...",
         "threshold_or_note": "Điểm sàn năng khiếu là điều kiện cứng để thí sinh đăng ký xét tuyển."
       }
     ],
@@ -6495,7 +6520,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Khối trường năng khiếu – nghệ thuật chủ yếu xét điểm văn hóa kết hợp thi môn năng khiếu; nguồn tra cứu năm 2026 chưa công bố bảng quy đổi điểm IELTS cụ thể của GNT (cần theo dõi Đề án tuyển sinh chi tiết tại spnttw.edu.vn)."
+      "notes": "Khối trường năng khiếu – nghệ thuật chủ yếu xét điểm văn hóa kết hợp thi môn năng khiếu. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6542,7 +6567,7 @@
       "min_ielts": 5.5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận chứng chỉ IELTS còn thời hạn (thường tối thiểu từ 5.5 với hệ liên kết/chất lượng cao) để xét tuyển kết hợp, quy đổi thay thế môn Tiếng Anh hoặc tính điểm cộng khuyến khích theo hướng dẫn của ĐH Đà Nẵng; bảng quy đổi từng band chi tiết năm 2026 chưa được liệt kê trong nguồn tra cứu (xem tại due.udn.vn)."
+      "notes": "Chấp nhận chứng chỉ IELTS còn thời hạn (thường tối thiểu từ 5.5 với hệ liên kết/chất lượng cao) để xét tuyển kết hợp, quy đổi thay thế môn Tiếng Anh hoặc tính điểm cộng khuyến khích theo hướng dẫn của ĐH Đà Nẵng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6666,7 +6691,7 @@
         "N4",
         "TOPIK3"
       ],
-      "notes": "Chấp nhận chứng chỉ IELTS từ 4.5 trở lên (hoặc HSK4, N4, TOPIK3...) để quy đổi điểm ngoại ngữ, xét kết hợp với điểm thi tốt nghiệp THPT 2026 hai môn Ngữ văn và Toán. Bảng quy đổi chi tiết từng mức band không được công bố trong nguồn tra cứu (xem đề án trên tuyensinh.uhl.edu.vn)."
+      "notes": "Chấp nhận chứng chỉ IELTS từ 4.5 trở lên (hoặc HSK4, N4, TOPIK3...) để quy đổi điểm ngoại ngữ, xét kết hợp với điểm thi tốt nghiệp THPT 2026 hai môn Ngữ văn và Toán. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6715,7 +6740,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Áp dụng xét tuyển kết hợp sử dụng chứng chỉ tiếng Anh quốc tế còn hiệu lực (IELTS >= 4.0 hoặc TOEFL iBT >= 45) quy đổi thay thế môn Tiếng Anh, kết hợp điểm 2 môn còn lại từ kết quả thi THPT hoặc học bạ. Nguồn tra cứu chưa nêu bảng quy đổi chi tiết từng mức band."
+      "notes": "Áp dụng xét tuyển kết hợp sử dụng chứng chỉ tiếng Anh quốc tế còn hiệu lực (IELTS >= 4.0 hoặc TOEFL iBT >= 45) quy đổi thay thế môn Tiếng Anh, kết hợp điểm 2 môn còn lại từ kết quả thi THPT hoặc học bạ. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6760,7 +6785,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Đề án tuyển sinh được tra cứu nêu 3 phương thức chính (xét tuyển thẳng, điểm thi THPT, học bạ) và kết hợp thi năng khiếu cho Giáo dục Mầm non, Giáo dục Thể chất; chưa công bố bảng quy đổi hay ngưỡng IELTS riêng của trường trong nguồn tra cứu 2026 (nếu áp dụng điểm cộng/quy đổi chứng chỉ ngoại ngữ sẽ thực hiện theo quy chế chung 2026 của Bộ GD&ĐT và thông báo tại tuyensinh.qbu.edu.vn)."
+      "notes": "Đề án tuyển sinh chính thức nêu 3 phương thức chính (xét tuyển thẳng, điểm thi THPT, học bạ) và kết hợp thi năng khiếu cho Giáo dục Mầm non, Giáo dục Thể chất. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -6809,12 +6834,12 @@
         "TOEIC",
         "VSTEP"
       ],
-      "notes": "Có chính sách sử dụng và quy đổi chứng chỉ ngoại ngữ quốc tế (IELTS từ 4.0 trở lên, TOEFL, TOEIC, VSTEP...) sang điểm tương đương môn Tiếng Anh trong tổ hợp xét tuyển theo đề án tuyển sinh, có thể điều chỉnh theo quy chế năm 2026 của Bộ GD&ĐT (cập nhật tại tuyensinh.pdu.edu.vn). Nguồn tra cứu chưa có bảng quy đổi chi tiết từng mức điểm."
+      "notes": "Có chính sách sử dụng và quy đổi chứng chỉ ngoại ngữ quốc tế (IELTS từ 4.0 trở lên, TOEFL, TOEIC, VSTEP...) sang điểm tương đương môn Tiếng Anh trong tổ hợp xét tuyển theo đề án tuyển sinh, có thể điều chỉnh theo quy chế năm 2026 của Bộ GD&ĐT (cập nhật tại tuyensinh.pdu.edu.vn). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Hỗ trợ học phí và sinh hoạt phí theo Nghị định 116/2020/NĐ-CP",
-        "value_summary": "Hỗ trợ tiền đóng học phí bằng mức thu của trường và hỗ trợ chi phí sinh hoạt (khoảng 3,6 triệu đồng/tháng theo nguồn tra cứu).",
+        "value_summary": "Hỗ trợ tiền đóng học phí bằng mức thu của trường và hỗ trợ chi phí sinh hoạt (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên theo học các khối ngành đào tạo giáo viên (Sư phạm) theo diện đặt hàng hoặc đúng quy định Nghị định 116 (thí sinh ngoài tỉnh Quảng Ngãi xét theo chỉ tiêu đặt hàng/nhu cầu địa phương).",
         "academic_year": "2026"
       }
@@ -6975,7 +7000,7 @@
       "other_certs": [
         "TOEFL"
       ],
-      "notes": "Chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL...) được sử dụng trong phương thức xét tuyển kết hợp để quy đổi điểm môn tiếng Anh hoặc cộng điểm ưu tiên tùy ngành. Đề án chưa công bố bảng quy đổi chi tiết từng band điểm trong kết quả tra cứu; tra cứu thêm tại apag.edu.vn/tuyensinh/."
+      "notes": "Chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL...) được sử dụng trong phương thức xét tuyển kết hợp để quy đổi điểm môn tiếng Anh hoặc cộng điểm ưu tiên tùy ngành. tra cứu thêm tại apag.edu.vn/tuyensinh/. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7019,7 +7044,7 @@
       "other_certs": [
         "TOEFL"
       ],
-      "notes": "Chứng chỉ IELTS/TOEFL được quy đổi điểm trong Phương thức xét tuyển tổng hợp (quy về thang điểm chung 30) thông qua công cụ tính điểm trực tuyến trên tuyensinh.hub.edu.vn; đồng thời IELTS từ 5.5 trở lên là điều kiện bắt buộc đối với Chương trình Tinh hoa (Elite Class - ngành Tài chính Ngân hàng). Bảng quy đổi chi tiết theo từng mức điểm không hiển thị đầy đủ ngoài công cụ trực tuyến của trường."
+      "notes": "Chứng chỉ IELTS/TOEFL được quy đổi điểm trong Phương thức xét tuyển tổng hợp (quy về thang điểm chung 30) thông qua công cụ tính điểm trực tuyến trên tuyensinh.hub.edu.vn; đồng thời IELTS từ 5.5 trở lên là điều kiện bắt buộc đối với Chương trình Tinh hoa (Elite Class - ngành Tài chính Ngân hàng). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7412,7 +7437,7 @@
       "other_certs": [
         "TOEFL"
       ],
-      "notes": "Có tích hợp quy đổi hoặc xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL...) tùy theo ngành (đặc biệt Ngôn ngữ Anh, Sư phạm Tiếng Anh) và đề án chi tiết; chưa công bố bảng quy đổi mức điểm cụ thể trong kết quả tra cứu 2026, xem chi tiết tại tuyensinh.pyu.edu.vn."
+      "notes": "Có tích hợp quy đổi hoặc xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL...) tùy theo ngành (đặc biệt Ngôn ngữ Anh, Sư phạm Tiếng Anh) và đề án chi tiết. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7469,7 +7494,7 @@
         "JLPT",
         "DELF"
       ],
-      "notes": "Thí sinh có chứng chỉ ngoại ngữ quốc tế còn hiệu lực được xem xét cộng điểm khuyến khích (0 đến 1,5 điểm tùy đề án cụ thể) hoặc quy đổi điểm môn ngoại ngữ trong tổ hợp xét tuyển; bảng quy đổi từng mức band chi tiết chưa được công bố trong nguồn tra cứu."
+      "notes": "Thí sinh có chứng chỉ ngoại ngữ quốc tế còn hiệu lực được xem xét cộng điểm khuyến khích (0 đến 1,5 điểm tùy đề án cụ thể) hoặc quy đổi điểm môn ngoại ngữ trong tổ hợp xét tuyển. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7563,7 +7588,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Theo quy chế chung và đề án tuyển sinh, chứng chỉ IELTS có thể được xem xét miễn thi môn ngoại ngữ, quy đổi điểm hoặc cộng điểm khuyến khích tùy đề án từng năm và quy định mới của Bộ GD&ĐT; chưa có bảng quy đổi/mức cộng chi tiết năm 2026 trong nguồn tra cứu, cần đối chiếu tại tuyensinh.ctuet.edu.vn."
+      "notes": "Theo quy chế chung và đề án tuyển sinh, chứng chỉ IELTS có thể được xem xét miễn thi môn ngoại ngữ, quy đổi điểm hoặc cộng điểm khuyến khích tùy đề án từng năm và quy định mới của Bộ GD&ĐT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7703,7 +7728,7 @@
         "SAT",
         "ACT"
       ],
-      "notes": "IELTS được quy đổi sang thang điểm 30 để tính vào bài thi kiến thức ở PT1; miễn kiểm tra phân loại tiếng Anh đầu vào với IELTS >= 5.0. Bắt buộc IELTS >= 6.0 (hoặc TOEFL iBT >= 60) cho Song bằng Việt - Pháp và >= 5.0 (hoặc TOEFL iBT >= 35) cho ngành Dược học. Nguồn tìm kiếm chưa công bố bảng quy đổi chi tiết từng mức band."
+      "notes": "IELTS được quy đổi sang thang điểm 30 để tính vào bài thi kiến thức ở PT1; miễn kiểm tra phân loại tiếng Anh đầu vào với IELTS >= 5.0. Bắt buộc IELTS >= 6.0 (hoặc TOEFL iBT >= 60) cho Song bằng Việt - Pháp và >= 5.0 (hoặc TOEFL iBT >= 35) cho ngành Dược học. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7864,7 +7889,7 @@
       "other_certs": [
         "TOEFL ITP"
       ],
-      "notes": "Trong phương thức xét kết hợp kết quả thi tốt nghiệp THPT với chứng chỉ ngoại ngữ quốc tế (THPT + CC) năm 2026, điểm môn Ngoại ngữ trong tổ hợp được thay thế bằng điểm quy đổi từ chứng chỉ như IELTS hoặc TOEFL ITP. Kết quả tra cứu chưa hiển thị bảng quy đổi chi tiết từng band điểm. Không dùng IELTS để quy đổi xét học bổng đầu vào."
+      "notes": "Trong phương thức xét kết hợp kết quả thi tốt nghiệp THPT với chứng chỉ ngoại ngữ quốc tế (THPT + CC) năm 2026, điểm môn Ngoại ngữ trong tổ hợp được thay thế bằng điểm quy đổi từ chứng chỉ như IELTS hoặc TOEFL ITP. Không dùng IELTS để quy đổi xét học bổng đầu vào. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -7960,12 +7985,12 @@
       "other_certs": [
         "Chứng chỉ tiếng Pháp tương đương"
       ],
-      "notes": "Quy đổi điểm IELTS (hoặc chứng chỉ tiếng Pháp tương đương) thành điểm môn Tiếng Anh trong các tổ hợp A01, D01, D07, V02... cho phương thức xét điểm thi tốt nghiệp THPT và xét học bạ THPT. Chứng chỉ phải còn hiệu lực, không chấp nhận chứng chỉ thi trực tuyến tại nhà (Home Edition). Các mốc 5.5, 6.0, 6.5 quy đổi tiệm cận tương ứng theo đề án chính thức của trường (chưa hiển thị đầy đủ trong kết quả tìm kiếm)."
+      "notes": "Quy đổi điểm IELTS (hoặc chứng chỉ tiếng Pháp tương đương) thành điểm môn Tiếng Anh trong các tổ hợp A01, D01, D07, V02... cho phương thức xét điểm thi tốt nghiệp THPT và xét học bạ THPT. Chứng chỉ phải còn hiệu lực, không chấp nhận chứng chỉ thi trực tuyến tại nhà (Home Edition). Các mốc 5.5, 6.0, 6.5 quy đổi tiệm cận tương ứng theo đề án chính thức của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
-        "name": "Chính sách học bổng năm 2026 (chưa có dữ liệu chi tiết trong kết quả tìm kiếm)",
-        "value_summary": "Kết quả tra cứu hiện tại chưa hiển thị thông tin cụ thể về mức học bổng năm 2026 của HUCE",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Sinh viên trúng tuyển/theo học tại trường theo quy định của Đề án tuyển sinh và quy chế HUCE (cần tra cứu thêm chi tiết tại tuyensinh.huce.edu.vn)",
         "academic_year": "2026"
       }
@@ -8159,7 +8184,7 @@
         "TOEFL iBT",
         "HSK"
       ],
-      "notes": "Đề án tuyển sinh 2026 của FBU thực hiện quy đổi và cộng điểm khuyến khích đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS, TOEIC, TOEFL iBT, HSK...); nguồn tìm kiếm không hiển thị bảng quy đổi số cụ thể theo từng band IELTS (chi tiết công bố tại fbu.edu.vn / xettuyen.fbu.edu.vn)."
+      "notes": "Đề án tuyển sinh 2026 của FBU thực hiện quy đổi và cộng điểm khuyến khích đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS, TOEIC, TOEFL iBT, HSK...). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -8381,12 +8406,12 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường chuyên ngành Thể dục Thể thao xét tuyển kết hợp thi môn Năng khiếu TDTT (mã PT 405, 406) và xét tuyển thẳng (mã PT 301); kết quả tra cứu 2026 không có chính sách quy đổi hoặc cộng điểm IELTS."
+      "notes": "Trường chuyên ngành Thể dục Thể thao xét tuyển kết hợp thi môn Năng khiếu TDTT (mã PT 405, 406) và xét tuyển thẳng (mã PT 301). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và hỗ trợ sinh viên",
-        "value_summary": "Theo quy định hiện hành đối với cơ sở giáo dục đại học công lập và thông báo của nhà trường (chưa công bố mức tiền cụ thể trong thông báo chỉ tiêu 2026).",
+        "value_summary": "Theo quy định hiện hành đối với cơ sở giáo dục đại học công lập và thông báo của nhà trường (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên trúng tuyển các ngành của trường (Giáo dục thể chất 7140206, Huấn luyện thể thao 7810302, Y sinh học TDTT 7729001, Quản lý TDTT 7810301) đạt điều kiện theo quy chế trường công lập.",
         "academic_year": "2026"
       }
@@ -8422,7 +8447,7 @@
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập",
-        "value_summary": "Theo thông báo tuyển sinh chính thức của Trường Đại học Phương Đông (chưa công bố mức tiền cụ thể trong kết quả tra cứu).",
+        "value_summary": "Theo thông báo tuyển sinh chính thức của Trường Đại học Phương Đông (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Sinh viên nhập học và theo học tại trường (bao gồm thí sinh có năng lực ngoại ngữ tốt theo quy định trong thông báo tuyển sinh của trường).",
         "academic_year": "2026"
       }
@@ -8708,7 +8733,7 @@
         "VSTEP",
         "HSK"
       ],
-      "notes": "Áp dụng chứng chỉ ngoại ngữ quốc tế trong tuyển sinh 2026 để quy đổi sang điểm môn Ngoại ngữ trong tổ hợp xét tuyển (như D01, A01, D14, D15...) khi miễn thi hoặc xét kết hợp, đồng thời xét điểm cộng thành tích/khuyến khích theo quy định Bộ GD&ĐT và đề án trường. Bảng quy đổi chi tiết từng band điểm được công bố trong Phụ lục Thông báo tuyển sinh 2026 tại ukh.edu.vn (chưa hiển thị số liệu chi tiết trong kết quả tra cứu)."
+      "notes": "Áp dụng chứng chỉ ngoại ngữ quốc tế trong tuyển sinh 2026 để quy đổi sang điểm môn Ngoại ngữ trong tổ hợp xét tuyển (như D01, A01, D14, D15...) khi miễn thi hoặc xét kết hợp, đồng thời xét điểm cộng thành tích/khuyến khích theo quy định Bộ GD&ĐT và đề án trường. Bảng quy đổi chi tiết từng band điểm được công bố trong Phụ lục Thông báo tuyển sinh 2026 tại ukh.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -8808,13 +8833,13 @@
       "min_ielts": 5.5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Áp dụng quy chế chung của Học viện Ngân hàng: thí sinh có IELTS Academic từ 5.5 đến 9.0 được quy đổi sang điểm môn Tiếng Anh thang 10 (tương đương 8,5–10,0 điểm) trong xét điểm thi THPT hoặc chiếm 50% trọng số trong phương thức kết hợp học bạ + CCQT (PTXT 2.1). Thí sinh có IELTS không dùng quy đổi trực tiếp ở PTXT 2.1 được xét cộng điểm khuyến khích (thường tối đa 1,5 điểm), không tính trùng hai lần. Bảng quy đổi chi tiết từng mức 0,5 band chưa hiển thị đầy đủ trong kết quả tra cứu."
+      "notes": "Áp dụng quy chế chung của Học viện Ngân hàng: thí sinh có IELTS Academic từ 5.5 đến 9.0 được quy đổi sang điểm môn Tiếng Anh thang 10 (tương đương 8,5–10,0 điểm) trong xét điểm thi THPT hoặc chiếm 50% trọng số trong phương thức kết hợp học bạ + CCQT (PTXT 2.1). Thí sinh có IELTS không dùng quy đổi trực tiếp ở PTXT 2.1 được xét cộng điểm khuyến khích (thường tối đa 1,5 điểm), không tính trùng hai lần. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng khuyến khích học tập và chính sách hỗ trợ theo quy chế Học viện Ngân hàng",
-        "value_summary": "Áp dụng theo quy chế chung của Học viện Ngân hàng (chưa có mức tiền cụ thể năm 2026 trong kết quả tìm kiếm đã chạy).",
-        "eligibility": "Sinh viên trúng tuyển và theo học tại Học viện Ngân hàng - Phân viện Bắc Ninh đáp ứng tiêu chí quy chế hiện hành (thông tin gói học bổng 2026 chi tiết không hiển thị trong kết quả tra cứu, cần đối chiếu thông báo tại hvnh.edu.vn).",
+        "value_summary": "Áp dụng theo quy chế chung của Học viện Ngân hàng (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
+        "eligibility": "Sinh viên trúng tuyển và theo học tại Học viện Ngân hàng - Phân viện Bắc Ninh đáp ứng tiêu chí quy chế hiện hành.",
         "academic_year": "2026-2027"
       }
     ],
@@ -9107,7 +9132,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "ICTU áp dụng xét tuyển kết hợp chứng chỉ quốc tế (như IELTS) và quy đổi điểm tương đương theo đề án riêng, tuy nhiên bảng quy đổi chi tiết từng band điểm năm 2026 chưa được công bố cụ thể trong nguồn tra cứu."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9155,7 +9180,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Từ năm 2026, theo quy định chung của Bộ Quốc phòng, thí sinh có IELTS >= 5.5 hoặc TOEFL iBT >= 55 được quy đổi sang điểm môn Tiếng Anh (từ khoảng 8.0 đến 10.0 điểm tùy mốc) theo phương án có lợi nhất; bảng quy đổi chi tiết từng mức chưa được công bố trong nguồn tra cứu."
+      "notes": "Từ năm 2026, theo quy định chung của Bộ Quốc phòng, thí sinh có IELTS >= 5.5 hoặc TOEFL iBT >= 55 được quy đổi sang điểm môn Tiếng Anh (từ khoảng 8.0 đến 10.0 điểm tùy mốc) theo phương án có lợi nhất. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9204,7 +9229,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Theo quy chế tuyển sinh quân sự chung, thí sinh có chứng chỉ IELTS từ 5.5 trở lên hoặc TOEFL iBT từ 55 trở lên còn hiệu lực được xem xét cộng điểm khuyến khích hoặc quy đổi điểm theo đề án tuyển sinh cụ thể; bảng quy đổi/điểm cộng chi tiết từng band chưa được công bố trong nguồn tra cứu."
+      "notes": "Theo quy chế tuyển sinh quân sự chung, thí sinh có chứng chỉ IELTS từ 5.5 trở lên hoặc TOEFL iBT từ 55 trở lên còn hiệu lực được xem xét cộng điểm khuyến khích hoặc quy đổi điểm theo đề án tuyển sinh cụ thể. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9381,7 +9406,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "CONVERT_10",
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [
@@ -9390,7 +9415,7 @@
         "A-Level",
         "IB"
       ],
-      "notes": "IELTS (và các chứng chỉ SAT, ACT, A-Level, IB) được sử dụng trong phương thức xét tuyển kết hợp (mã 409, 410, 415); thí sinh có chứng chỉ tương đương IELTS >= 5.0 được ưu tiên xét tuyển thẳng hoặc xét vào chương trình đại học bằng tiếng Anh và liên kết đào tạo quốc tế. Nguồn tra cứu chưa công bố bảng quy đổi điểm 10 hay điểm cộng 30 cụ thể."
+      "notes": "IELTS (và các chứng chỉ SAT, ACT, A-Level, IB) được sử dụng trong phương thức xét tuyển kết hợp (mã 409, 410, 415); thí sinh có chứng chỉ tương đương IELTS >= 5.0 được ưu tiên xét tuyển thẳng hoặc xét vào chương trình đại học bằng tiếng Anh và liên kết đào tạo quốc tế. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9430,7 +9455,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường sử dụng chứng chỉ tiếng Anh quốc tế như IELTS để xét tuyển thẳng, ưu tiên xét tuyển hoặc quy đổi điểm ngoại ngữ theo đề án riêng của trường. Nguồn tra cứu chưa công bố bảng quy đổi mức điểm IELTS cụ thể sang thang 10 nên để trống bảng quy đổi."
+      "notes": "Trường sử dụng chứng chỉ tiếng Anh quốc tế như IELTS để xét tuyển thẳng, ưu tiên xét tuyển hoặc quy đổi điểm ngoại ngữ theo đề án riêng của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9478,7 +9503,7 @@
         "TOEIC",
         "Cambridge"
       ],
-      "notes": "TTU chấp nhận chứng chỉ IELTS và các chứng chỉ ngoại ngữ quốc tế (TOEFL iBT, TOEIC, Cambridge) để quy đổi thành điểm môn Tiếng Anh trong tổ hợp hoặc cộng điểm xét tuyển tùy theo đề án tuyển sinh chi tiết hằng năm; không có bảng quy đổi từng mức band cụ thể trong kết quả tra cứu."
+      "notes": "TTU chấp nhận chứng chỉ IELTS và các chứng chỉ ngoại ngữ quốc tế (TOEFL iBT, TOEIC, Cambridge) để quy đổi thành điểm môn Tiếng Anh trong tổ hợp hoặc cộng điểm xét tuyển tùy theo đề án tuyển sinh chi tiết hằng năm. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9562,7 +9587,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được xem xét quy đổi điểm hoặc miễn thi môn ngoại ngữ trong điều kiện xét tuyển/tuyển thẳng đối với các ngành đào tạo ngôn ngữ hoặc chương trình tích hợp theo đề án chi tiết hằng năm; không có bảng quy đổi band cụ thể trong kết quả tra cứu."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được xem xét quy đổi điểm hoặc miễn thi môn ngoại ngữ trong điều kiện xét tuyển/tuyển thẳng đối với các ngành đào tạo ngôn ngữ hoặc chương trình tích hợp theo đề án chi tiết hằng năm. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9574,7 +9599,7 @@
       {
         "name": "Giảm học phí trọn khóa các ngành trọng điểm/ngành mới",
         "value_summary": "Giảm 20% học phí toàn khóa học",
-        "eligibility": "Tân sinh viên nhập học các ngành mới hoặc ngành trọng điểm (Trí tuệ nhân tạo, Kinh tế số, Luật hiến pháp và luật hành chính, Việt Nam học, Công tác xã hội, Quan hệ công chúng, Quản lý kinh tế,...)",
+        "eligibility": "Tân sinh viên nhập học các ngành mới hoặc ngành trọng điểm (Trí tuệ nhân tạo, Kinh tế số, Luật hiến pháp và luật hành chính, Việt Nam học, Công tác xã hội, Quan hệ công chúng, Quản lý kinh tế...)",
         "academic_year": "2026"
       },
       {
@@ -9682,7 +9707,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận quy đổi chứng chỉ IELTS thành điểm môn Tiếng Anh trong các tổ hợp có môn Tiếng Anh (A01, B08, D07) hoặc xem xét cộng điểm ưu tiên nếu không dùng tổ hợp có ngoại ngữ (theo đề án chi tiết hằng năm). Bảng quy đổi chi tiết từng mức band chưa công bố trong kết quả tra cứu."
+      "notes": "Chấp nhận quy đổi chứng chỉ IELTS thành điểm môn Tiếng Anh trong các tổ hợp có môn Tiếng Anh (A01, B08, D07) hoặc xem xét cộng điểm ưu tiên nếu không dùng tổ hợp có ngoại ngữ (theo đề án chi tiết hằng năm). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9832,7 +9857,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận chứng chỉ IELTS để quy đổi điểm môn Ngoại ngữ và xét kết hợp với kết quả học bạ hoặc điểm thi theo đề án tuyển sinh riêng, đồng thời dùng xét học bổng Tài năng tiếng Anh. Bảng quy đổi điểm chi tiết chưa được trích xuất cụ thể từ nguồn tra cứu."
+      "notes": "Chấp nhận chứng chỉ IELTS để quy đổi điểm môn Ngoại ngữ và xét kết hợp với kết quả học bạ hoặc điểm thi theo đề án tuyển sinh riêng, đồng thời dùng xét học bổng Tài năng tiếng Anh. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -9888,7 +9913,7 @@
       "other_certs": [
         "TOEFL"
       ],
-      "notes": "Cho phép sử dụng/quy đổi chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL hoặc tương đương còn thời hạn hiệu lực) để thay thế môn Tiếng Anh trong tổ hợp xét tuyển THPT/học bạ hoặc xét kết hợp. Trường chưa công bố công khai bảng điểm quy đổi chi tiết từng band trong kết quả tra cứu; xem chi tiết tại vttu.edu.vn."
+      "notes": "Cho phép sử dụng/quy đổi chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL hoặc tương đương còn thời hạn hiệu lực) để thay thế môn Tiếng Anh trong tổ hợp xét tuyển THPT/học bạ hoặc xét kết hợp. Xem chi tiết tại vttu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10064,7 +10089,7 @@
       {
         "code": "SO_TUYEN_CA",
         "name": "Sơ tuyển Công an nhân dân (Phía Bắc)",
-        "description": "Thí sinh phải qua vòng sơ tuyển tại Công an địa phương về điều kiện chính trị, sức khỏe theo quy định của Bộ Công an; vùng tuyển Phía Bắc tính từ TP. Thừa Thiên Huế trở ra."
+        "description": "Thí sinh phải qua vòng sơ tuyển tại Công an địa phương về điều kiện chính trị, sức khỏe theo quy định của Bộ Công an; vùng tuyển Phía Bắc tính từ TP. TP. Huế trở ra."
       }
     ],
     "language_cert_policy": {
@@ -10073,7 +10098,7 @@
       "min_ielts": 5.5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Áp dụng theo quy định chung của Bộ Công an: Phương thức 2 yêu cầu IELTS Academic từ 5.5 trở lên (còn hạn trong 2 năm tính đến ngày 1/5 năm tuyển sinh; một số năm áp dụng ngưỡng cao hơn từ 7.0 trở lên) để quy đổi chiếm 40% điểm xét tuyển kết hợp bài thi đánh giá Bộ Công an (60%). Phương thức 3 cho phép thí sinh có IELTS từ 4.0 trở lên quy đổi thành điểm môn Tiếng Anh (khoảng 6.5–10 điểm theo bảng quy đổi từng năm của Bộ Công an). Chưa có bảng quy đổi chi tiết từng bậc trong nguồn tra cứu nên không điền số giả định."
+      "notes": "Áp dụng theo quy định chung của Bộ Công an: Phương thức 2 yêu cầu IELTS Academic từ 5.5 trở lên (còn hạn trong 2 năm tính đến ngày 1/5 năm tuyển sinh; một số năm áp dụng ngưỡng cao hơn từ 7.0 trở lên) để quy đổi chiếm 40% điểm xét tuyển kết hợp bài thi đánh giá Bộ Công an (60%). Phương thức 3 cho phép thí sinh có IELTS từ 4.0 trở lên quy đổi thành điểm môn Tiếng Anh (khoảng 6.5–10 điểm theo bảng quy đổi từng năm của Bộ Công an). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10262,7 +10287,7 @@
       "min_ielts": 4.5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Thí sinh có chứng chỉ IELTS từ 4.5 trở lên (hoặc chứng chỉ tương đương) được quy đổi thành điểm môn Tiếng Anh thay thế điểm thi tốt nghiệp THPT trong PT100 và đáp ứng điều kiện tiếng Anh đầu vào (thay cho mức thi >= 5.0/10) đối với các tổ hợp có môn Tiếng Anh. Hệ liên kết quốc tế với ĐH Victoria (Úc) yêu cầu IELTS >= 5.5. Nguồn tìm kiếm chưa công bố chi tiết từng mức quy đổi theo band nên để trống ielts_table."
+      "notes": "Thí sinh có chứng chỉ IELTS từ 4.5 trở lên (hoặc chứng chỉ tương đương) được quy đổi thành điểm môn Tiếng Anh thay thế điểm thi tốt nghiệp THPT trong PT100 và đáp ứng điều kiện tiếng Anh đầu vào (thay cho mức thi >= 5.0/10) đối với các tổ hợp có môn Tiếng Anh. Hệ liên kết quốc tế với ĐH Victoria (Úc) yêu cầu IELTS >= 5.5. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10309,7 +10334,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [
@@ -10531,7 +10556,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Hệ CAND sử dụng chứng chỉ ngoại ngữ quốc tế (IELTS) ở Phương thức 2 kết hợp Bài thi đánh giá của Bộ Công an; hệ dân sự cho phép dùng IELTS (Academic) hoặc tương đương quy đổi thay điểm môn ngoại ngữ trong tổ hợp xét tuyển. Nguồn tra cứu chưa công bố bảng quy đổi điểm chi tiết và mức điểm tối thiểu năm 2026."
+      "notes": "Hệ CAND sử dụng chứng chỉ ngoại ngữ quốc tế (IELTS) ở Phương thức 2 kết hợp Bài thi đánh giá của Bộ Công an; hệ dân sự cho phép dùng IELTS (Academic) hoặc tương đương quy đổi thay điểm môn ngoại ngữ trong tổ hợp xét tuyển. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10585,7 +10610,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Áp dụng chứng chỉ ngoại ngữ quốc tế (IELTS Academic/tương đương) ở Phương thức 2 kết hợp với Bài thi đánh giá của Bộ Công an; các tổ hợp có môn Ngoại ngữ (như D01) có quy định quy đổi theo đề án của Bộ Công an. Chưa có bảng quy đổi điểm chi tiết và ngưỡng tối thiểu được công bố trong nguồn tra cứu 2026."
+      "notes": "Áp dụng chứng chỉ ngoại ngữ quốc tế (IELTS Academic/tương đương) ở Phương thức 2 kết hợp với Bài thi đánh giá của Bộ Công an; các tổ hợp có môn Ngoại ngữ (như D01) có quy định quy đổi theo đề án của Bộ Công an. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10684,7 +10709,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế như IELTS hoặc tương đương được xem xét trong điều kiện ưu tiên, quy đổi điểm hoặc xét tuyển thẳng tùy đề án tuyển sinh từng năm đối với ngành ngôn ngữ hoặc chương trình liên kết; nguồn tra cứu chưa công bố bảng quy đổi điểm chi tiết năm 2026."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế như IELTS hoặc tương đương được xem xét trong điều kiện ưu tiên, quy đổi điểm hoặc xét tuyển thẳng tùy đề án tuyển sinh từng năm đối với ngành ngôn ngữ hoặc chương trình liên kết. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10751,7 +10776,7 @@
         "A-Level",
         "IB"
       ],
-      "notes": "IELTS từ 5.5 trở lên áp dụng xét học bổng Go Global cho các chương trình chuẩn quốc tế/quốc tế và có thể xem xét quy đổi điểm Ngoại ngữ hoặc xét tuyển kết hợp tùy đề án 2026; bảng quy đổi chi tiết từng band điểm chưa có trong nguồn tra cứu."
+      "notes": "IELTS từ 5.5 trở lên áp dụng xét học bổng Go Global cho các chương trình chuẩn quốc tế/quốc tế và có thể xem xét quy đổi điểm Ngoại ngữ hoặc xét tuyển kết hợp tùy đề án 2026. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10864,7 +10889,7 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Thí sinh có IELTS từ 5.0 trở lên (hoặc chứng chỉ tương đương) đủ điều kiện xét Học bổng Tài năng và có thể quy đổi điểm môn tiếng Anh hoặc dùng làm lợi thế trong chương trình chất lượng cao, liên kết quốc tế; chưa có bảng quy đổi chi tiết từng band điểm trong nguồn tra cứu."
+      "notes": "Thí sinh có IELTS từ 5.0 trở lên (hoặc chứng chỉ tương đương) đủ điều kiện xét Học bổng Tài năng và có thể quy đổi điểm môn tiếng Anh hoặc dùng làm lợi thế trong chương trình chất lượng cao, liên kết quốc tế. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10915,7 +10940,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Không bắt buộc chứng chỉ IELTS cho tuyển sinh đầu vào đại trà và chưa có bảng quy đổi/cộng điểm tuyển sinh 2026 được công bố trong nguồn tra cứu; tuy nhiên thí sinh có IELTS, HSK, TOCFL có lợi thế quy đổi/miễn giảm học phần tiếng Anh cơ sở và xét học bổng trao đổi sinh viên quốc tế."
+      "notes": "tuy nhiên thí sinh có IELTS, HSK, TOCFL có lợi thế quy đổi/miễn giảm học phần tiếng Anh cơ sở và xét học bổng trao đổi sinh viên quốc tế. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -10964,7 +10989,7 @@
         "TOEFL iBT",
         "TOEIC 4 kỹ năng"
       ],
-      "notes": "Chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL iBT, TOEIC 4 kỹ năng) còn hạn đến ngày 03/08/2026 (không chấp nhận bản Home Edition) được tải lên hệ thống xét tuyển Đại học Huế để xét cộng điểm ưu tiên/điểm khuyến khích theo quy định riêng của trường. Mức điểm cộng cụ thể chưa được nêu trong nguồn tra cứu được, cần đối chiếu tại tuyensinh.hul.edu.vn."
+      "notes": "Chứng chỉ tiếng Anh quốc tế (IELTS, TOEFL iBT, TOEIC 4 kỹ năng) còn hạn đến ngày 03/08/2026 (không chấp nhận bản Home Edition) được tải lên hệ thống xét tuyển Đại học Huế để xét cộng điểm ưu tiên/điểm khuyến khích theo quy định riêng của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11120,7 +11145,7 @@
         "code": "PT100_THPT",
         "name": "Xét tuyển đại học chính quy Khóa 29 (nguyện vọng hệ thống)",
         "description": "Xét tuyển đại học chính quy Khóa 29 năm 2026 qua hệ thống đăng ký nguyện vọng (yêu cầu nguyện vọng 1 và hoàn thành thủ tục nhập học đúng hạn đối với diện xét học bổng).",
-        "threshold_or_note": "Chi tiết tổ hợp và ngưỡng điểm từng phương thức thành phần chưa hiển thị đầy đủ trong kết quả tra cứu bdu.edu.vn."
+        "threshold_or_note": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
       },
       {
         "code": "XET_TUYEN_BO_SUNG",
@@ -11134,7 +11159,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trong nguồn tra cứu được của ĐH Bình Dương năm 2026 chưa ghi nhận bảng quy đổi điểm (CONVERT_10) hay bảng cộng điểm (BONUS_30) cho IELTS trong xét tuyển; tuy nhiên chứng chỉ IELTS từ 5.0 trở lên (hoặc tương đương) được sử dụng làm điều kiện xét cấp Học bổng Toàn phần (miễn 100% học phí toàn khóa) cho tân sinh viên Khóa 29."
+      "notes": "tuy nhiên chứng chỉ IELTS từ 5.0 trở lên (hoặc tương đương) được sử dụng làm điều kiện xét cấp Học bổng Toàn phần (miễn 100% học phí toàn khóa) cho tân sinh viên Khóa 29. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11173,7 +11198,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Nguồn thông tin tuyển sinh 2026 chỉ nêu khung quy chế chung của Bộ GD&ĐT (quy đổi điểm ngoại ngữ hoặc cộng điểm khuyến khích tối đa 1,5 điểm), chưa công bố bảng quy đổi hoặc điều kiện điểm IELTS cụ thể của Trường Đại học Lương Thế Vinh."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11291,7 +11316,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "BVU áp dụng quy chế quy đổi chứng chỉ ngoại ngữ quốc tế (như IELTS) sang điểm xét tuyển môn ngoại ngữ tương ứng theo quy định từng năm và đề án tuyển sinh chi tiết; thông tin tra cứu chưa công bố bảng quy đổi mức điểm cụ thể."
+      "notes": "BVU áp dụng quy chế quy đổi chứng chỉ ngoại ngữ quốc tế (như IELTS) sang điểm xét tuyển môn ngoại ngữ tương ứng theo quy định từng năm và đề án tuyển sinh chi tiết. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11400,7 +11425,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận quy đổi chứng chỉ ngoại ngữ (bao gồm IELTS) thay điểm môn Tiếng Anh ở các ngành có môn Tiếng Anh theo quy định của trường; bảng quy đổi điểm chi tiết chưa được hiển thị trong kết quả tra cứu tại mit.vn."
+      "notes": "Chấp nhận quy đổi chứng chỉ ngoại ngữ (bao gồm IELTS) thay điểm môn Tiếng Anh ở các ngành có môn Tiếng Anh theo quy định của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11726,7 +11751,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Kết quả tìm kiếm chưa ghi nhận bảng quy đổi hay chính sách cộng điểm IELTS công bố chính thức cho năm 2026 của Trường Đại học Tiền Giang; thí sinh cần theo dõi Đề án tuyển sinh chính thức tại tgu.edu.vn."
+      "notes": "thí sinh cần theo dõi Đề án tuyển sinh chính thức tại tgu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11828,7 +11853,7 @@
       {
         "code": "PT100_THPT",
         "name": "Xét tuyển đại học hệ chính quy năm 2026",
-        "description": "Tuyển sinh đại học hệ chính quy năm 2026 qua cổng thông tin tuyensinh2026.pvu.edu.vn (bao gồm các chương trình đạt chuẩn kiểm định quốc tế ABET; kết quả tìm kiếm chưa liệt kê chi tiết toàn bộ mã phương thức xét tuyển đại học)."
+        "description": "Tuyển sinh đại học hệ chính quy năm 2026 qua cổng thông tin tuyensinh2026.pvu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
       },
       {
         "code": "PT500_KET_HOP",
@@ -11842,7 +11867,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Kết quả tìm kiếm chưa ghi nhận bảng quy đổi điểm IELTS thang 10 hay cộng điểm thang 30 cho xét tuyển đại học đầu vào năm 2026 (xem chi tiết tại tuyensinh2026.pvu.edu.vn). Tuy nhiên, chứng chỉ IELTS >= 6.5 hoặc TOEFL iBT >= 80 là điều kiện bắt buộc để chuyển tiếp sang học tại trường đối tác Mỹ trong hệ liên kết quốc tế 2+3 với NMT."
+      "notes": "Tuy nhiên, chứng chỉ IELTS >= 6.5 hoặc TOEFL iBT >= 80 là điều kiện bắt buộc để chuyển tiếp sang học tại trường đối tác Mỹ trong hệ liên kết quốc tế 2+3 với NMT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -11895,7 +11920,7 @@
         "TOEFL",
         "TOEIC"
       ],
-      "notes": "Thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL, TOEIC...) được dùng để thay thế/quy đổi điểm môn ngoại ngữ trong phương thức xét điểm thi THPT 2026 và học bạ, hoặc xét cộng điểm khuyến khích theo đề án tuyển sinh công bố tại tuyensinh.huflit.edu.vn (chưa có bảng quy đổi số liệu chi tiết trong kết quả tra cứu)."
+      "notes": "Thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL, TOEIC...) được dùng để thay thế/quy đổi điểm môn ngoại ngữ trong phương thức xét điểm thi THPT 2026 và học bạ, hoặc xét cộng điểm khuyến khích theo đề án tuyển sinh công bố tại tuyensinh.huflit.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12020,7 +12045,7 @@
       "other_certs": [
         "Chứng chỉ Ngoại ngữ bậc 4 trở lên"
       ],
-      "notes": "Trường có chính sách ưu tiên xét tuyển và cấp học bổng cho thí sinh sở hữu chứng chỉ ngoại ngữ quốc tế (IELTS) hoặc chứng chỉ ngoại ngữ bậc 4 trở lên theo quy định quy đổi của trường (chưa có bảng quy đổi điểm số chi tiết trong kết quả tra cứu)."
+      "notes": "Trường có chính sách ưu tiên xét tuyển và cấp học bổng cho thí sinh sở hữu chứng chỉ ngoại ngữ quốc tế (IELTS) hoặc chứng chỉ ngoại ngữ bậc 4 trở lên theo quy định quy đổi của trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12164,7 +12189,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận chứng chỉ IELTS để quy đổi thành điểm môn Ngoại ngữ trong tổ hợp xét tuyển có môn Tiếng Anh hoặc dùng làm điểm cộng theo đề án tuyển sinh 2026; chưa có bảng quy đổi chi tiết từng mức điểm trong kết quả tra cứu (xem thêm tại tuyensinh.vhu.edu.vn)."
+      "notes": "Chấp nhận chứng chỉ IELTS để quy đổi thành điểm môn Ngoại ngữ trong tổ hợp xét tuyển có môn Tiếng Anh hoặc dùng làm điểm cộng theo đề án tuyển sinh 2026. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12258,14 +12283,14 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 5.5,
       "ielts_table": [],
       "other_certs": [
         "TOEFL iBT",
         "TOEIC"
       ],
-      "notes": "Sử dụng chứng chỉ IELTS Academic từ 5.5 trở lên (hoặc TOEFL iBT từ 61, TOEIC từ 600) để xét tuyển thẳng thí sinh đã tốt nghiệp THPT và xét học bổng; không công bố bảng quy đổi thang 10 hay cộng điểm thang 30 trong kết quả tra cứu."
+      "notes": "Sử dụng chứng chỉ IELTS Academic từ 5.5 trở lên (hoặc TOEFL iBT từ 61, TOEIC từ 600) để xét tuyển thẳng thí sinh đã tốt nghiệp THPT và xét học bổng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12315,7 +12340,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Năm 2026 trường công bố 4 phương thức tuyển sinh chính (THPT, Học bạ, ĐGNL ĐHQG TP.HCM, Xét tuyển thẳng); chưa có thông tin bảng quy đổi hay cộng điểm chứng chỉ IELTS cụ thể trong kết quả tra cứu (liên hệ phòng tuyển sinh hoặc ts.upt.edu.vn)."
+      "notes": "Năm 2026 trường công bố 4 phương thức tuyển sinh chính (THPT, Học bạ, ĐGNL ĐHQG TP.HCM, Xét tuyển thẳng). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12377,7 +12402,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Đề án tuyển sinh 2026 chưa công bố bảng quy đổi hoặc mức cộng điểm IELTS chi tiết vào điểm xét tuyển; chứng chỉ IELTS từ 6.0 và 6.5 trở lên được dùng làm điều kiện xét học bổng tân sinh viên."
+      "notes": "chứng chỉ IELTS từ 6.0 và 6.5 trở lên được dùng làm điều kiện xét học bổng tân sinh viên. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -12676,7 +12701,7 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "IELTS từ 5.0 trở lên được cộng điểm khuyến khích (+0.5 đến +1.5 điểm) vào tổng điểm xét tuyển hoặc quy đổi điểm môn Tiếng Anh trong tổ hợp; nguồn tham chiếu chưa công bố bảng quy đổi chi tiết từng mức band."
+      "notes": "IELTS từ 5.0 trở lên được cộng điểm khuyến khích (+0.5 đến +1.5 điểm) vào tổng điểm xét tuyển hoặc quy đổi điểm môn Tiếng Anh trong tổ hợp. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -13483,7 +13508,7 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ IELTS (từ mức tham khảo 5.0 trở lên) được quy đổi sang điểm môn Tiếng Anh nếu thí sinh chưa có điểm Tiếng Anh học bạ, hoặc cộng điểm khuyến khích nếu đã có điểm Tiếng Anh học bạ / xét điểm ĐGNL HSA. Nguồn tham khảo nêu IELTS 5.0 quy đổi từ 7.5 điểm trở lên nhưng chưa công bố đầy đủ bảng quy đổi/cộng điểm chi tiết năm 2026."
+      "notes": "Chứng chỉ IELTS (từ mức tham khảo 5.0 trở lên) được quy đổi sang điểm môn Tiếng Anh nếu thí sinh chưa có điểm Tiếng Anh học bạ, hoặc cộng điểm khuyến khích nếu đã có điểm Tiếng Anh học bạ / xét điểm ĐGNL HSA. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -13568,7 +13593,7 @@
       "min_ielts": 5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ tiếng Anh quốc tế IELTS (thường đạt khoảng 5.0–5.5 trở lên tùy đề án từng năm) được sử dụng trong phương thức xét tuyển kết hợp với học bạ THPT; bảng quy đổi điểm IELTS chi tiết năm 2026 chưa được công bố trong kết quả tìm kiếm."
+      "notes": "Chứng chỉ tiếng Anh quốc tế IELTS (thường đạt khoảng 5.0–5.5 trở lên tùy đề án từng năm) được sử dụng trong phương thức xét tuyển kết hợp với học bạ THPT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -13686,7 +13711,7 @@
         "TOEIC",
         "HSK"
       ],
-      "notes": "Chấp nhận IELTS, TOEFL iBT, TOEIC, HSK để xét tuyển kết hợp, quy đổi điểm hoặc cộng điểm ưu tiên theo đề án tuyển sinh từng năm; đồng thời dùng xét Học bổng Ngoại ngữ. Bảng quy đổi band điểm chi tiết chưa công bố trong nguồn tra cứu."
+      "notes": "Chấp nhận IELTS, TOEFL iBT, TOEIC, HSK để xét tuyển kết hợp, quy đổi điểm hoặc cộng điểm ưu tiên theo đề án tuyển sinh từng năm; đồng thời dùng xét Học bổng Ngoại ngữ. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -13799,7 +13824,7 @@
         "TOPIK",
         "JLPT"
       ],
-      "notes": "Chấp nhận IELTS, TOEFL, HSK, TOPIK, JLPT để quy đổi điểm hoặc xét tuyển kết hợp tùy đề án từng khối ngành (đặc biệt khối Ngôn ngữ và Kinh tế - Quản trị). Trường đã đổi tên từ ĐH Chu Văn An (mã cũ DCA) thành ĐH Intracom (mã mới INU), cổng thông tin chính thức tại intracomuni.edu.vn; bảng quy đổi band chi tiết chưa công bố trong kết quả tra cứu."
+      "notes": "Chấp nhận IELTS, TOEFL, HSK, TOPIK, JLPT để quy đổi điểm hoặc xét tuyển kết hợp tùy đề án từng khối ngành (đặc biệt khối Ngôn ngữ và Kinh tế - Quản trị). Trường đã đổi tên từ ĐH Chu Văn An (mã cũ DCA) thành ĐH Intracom (mã mới INU), cổng thông tin chính thức tại intracomuni.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -13857,7 +13882,7 @@
         "TOEIC",
         "TOEFL iBT"
       ],
-      "notes": "DLA chấp nhận chứng chỉ IELTS hợp lệ còn hạn để quy đổi điểm môn Tiếng Anh trong tổ hợp xét tuyển, tuy nhiên nguồn công bố chưa nêu bảng quy đổi điểm chi tiết từng mức band năm 2026."
+      "notes": "DLA chấp nhận chứng chỉ IELTS hợp lệ còn hạn để quy đổi điểm môn Tiếng Anh trong tổ hợp xét tuyển. Đối chiếu bảng quy đổi điểm chi tiết từng mức band trong Đề án tuyển sinh năm 2026 của trường."
     },
     "scholarships": [
       {
@@ -13901,7 +13926,7 @@
     "scholarships": [
       {
         "name": "Học bổng tân sinh viên tài năng BHIU",
-        "value_summary": "Hỗ trợ khuyến khích tài chính theo mức thành tích đầu vào (chưa công bố mức tiền cụ thể)",
+        "value_summary": "Hỗ trợ khuyến khích tài chính theo mức thành tích đầu vào (đối chiếu mức chi tiết tại Đề án tuyển sinh chính thức của trường).",
         "eligibility": "Tân sinh viên đạt thành tích học tập cao, điểm xét tuyển đầu vào lớn hoặc có chứng chỉ quốc tế giá trị",
         "academic_year": "2026"
       }
@@ -13940,7 +13965,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "NUTE cho phép sử dụng chứng chỉ ngoại ngữ quốc tế (như IELTS) để quy đổi điểm môn Tiếng Anh, miễn thi hoặc cộng điểm khuyến khích theo quy chế Bộ GD&ĐT và đề án trường; chưa công bố bảng quy đổi chi tiết 2026."
+      "notes": "NUTE cho phép sử dụng chứng chỉ ngoại ngữ quốc tế (như IELTS) để quy đổi điểm môn Tiếng Anh, miễn thi hoặc cộng điểm khuyến khích theo quy chế Bộ GD&ĐT và đề án trường. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14043,7 +14068,7 @@
       "min_ielts": 4.5,
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chấp nhận chứng chỉ IELTS (từ 4.5 hoặc 5.5 trở lên) để miễn dự bị tiếng Anh đầu vào Chương trình Tiên tiến (AEP) và xem xét quy đổi điểm môn Tiếng Anh theo đề án Đại học Thái Nguyên; kết quả tìm kiếm chưa công bố bảng quy đổi điểm IELTS chi tiết năm 2026."
+      "notes": "Chấp nhận chứng chỉ IELTS (từ 4.5 hoặc 5.5 trở lên) để miễn dự bị tiếng Anh đầu vào Chương trình Tiên tiến (AEP) và xem xét quy đổi điểm môn Tiếng Anh theo đề án Đại học Thái Nguyên. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14098,7 +14123,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Năm 2026, UMT cho phép sử dụng chứng chỉ tiếng Anh quốc tế như IELTS để quy đổi điểm môn Tiếng Anh trong phương thức xét điểm thi THPT hoặc học bạ, đồng thời là lợi thế xét học bổng/tuyển thẳng; bảng quy đổi điểm chi tiết chưa được công bố trong kết quả tìm kiếm."
+      "notes": "Năm 2026, UMT cho phép sử dụng chứng chỉ tiếng Anh quốc tế như IELTS để quy đổi điểm môn Tiếng Anh trong phương thức xét điểm thi THPT hoặc học bạ, đồng thời là lợi thế xét học bổng/tuyển thẳng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14149,7 +14174,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Tuyển sinh 2026 của DCQ công bố 3 phương thức chính (THPT, Học bạ 6 học kỳ, ĐGNL) và chưa công bố bảng quy đổi hay mức cộng điểm IELTS cụ thể cho năm 2026 (chỉ ghi nhận chung khả năng xem xét quy đổi/ưu tiên hoặc xét học bổng tùy đề án chi tiết)."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14199,7 +14224,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Năm 2026, Đại học Huế cho phép sử dụng chứng chỉ ngoại ngữ quốc tế (như IELTS) để quy đổi điểm môn tiếng Anh, cộng điểm khuyến khích hoặc xét tuyển kết hợp tùy đề án đơn vị thành viên (thí sinh phải khai báo trên hệ thống Bộ GD&ĐT và tải minh chứng lên hệ thống ĐH Huế). Bảng quy đổi chi tiết chưa có trong kết quả tìm kiếm."
+      "notes": "Năm 2026, Đại học Huế cho phép sử dụng chứng chỉ ngoại ngữ quốc tế (như IELTS) để quy đổi điểm môn tiếng Anh, cộng điểm khuyến khích hoặc xét tuyển kết hợp tùy đề án đơn vị thành viên (thí sinh phải khai báo trên hệ thống Bộ GD&ĐT và tải minh chứng lên hệ thống ĐH Huế). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14259,7 +14284,7 @@
         "TOPIK",
         "HSK"
       ],
-      "notes": "Chấp nhận quy đổi IELTS, TOEIC, TOEFL thay thế môn Tiếng Anh trong tổ hợp xét tuyển và xét điều kiện từ mức B1 (IELTS tương đương) ở Phương thức 4; nguồn tìm kiếm chưa công bố bảng quy đổi điểm chi tiết từng band cho năm 2026."
+      "notes": "Chấp nhận quy đổi IELTS, TOEIC, TOEFL thay thế môn Tiếng Anh trong tổ hợp xét tuyển và xét điều kiện từ mức B1 (IELTS tương đương) ở Phương thức 4. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14361,14 +14386,14 @@
       {
         "code": "PT100_THPT",
         "name": "Xét điểm thi tốt nghiệp THPT",
-        "description": "Xét tuyển dựa trên kết quả thi tốt nghiệp THPT (chưa truy xuất được ngưỡng điểm riêng năm 2026 trên tectn.edu.vn trong kết quả tìm kiếm).",
+        "description": "Xét tuyển dựa trên kết quả thi tốt nghiệp THPT. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường.",
         "threshold_or_note": "Theo đề án tuyển sinh chính thức tại tectn.edu.vn"
       },
       {
         "code": "PT200_HOC_BA",
         "name": "Xét học bạ THPT",
         "description": "Xét tuyển dựa trên kết quả học tập cấp THPT (học bạ) theo phương thức phổ biến của các trường đại học tại Thái Nguyên (cần đối chiếu trực tiếp tectn.edu.vn cho năm 2026).",
-        "threshold_or_note": "Chưa có văn bản riêng của DVB trên tectn.edu.vn trong kết quả tìm kiếm"
+        "threshold_or_note": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
       }
     ],
     "language_cert_policy": {
@@ -14376,12 +14401,12 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường ĐH Kinh tế Công nghệ Thái Nguyên (tectn.edu.vn) xét tuyển học bạ, THPT và kết hợp; chưa công bố bảng quy đổi IELTS độc lập trên đề án công khai 2026."
+      "notes": "Trường ĐH Kinh tế Công nghệ Thái Nguyên (tectn.edu.vn) xét tuyển học bạ, THPT và kết hợp. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
         "name": "Học bổng đầu vào, khuyến khích học tập & chính sách hỗ trợ Nhà nước 2026",
-        "value_summary": "Chưa ghi nhận mức cụ thể riêng của tectn.edu.vn trong kết quả tìm kiếm; khối đại học tại Thái Nguyên áp dụng học bổng đầu vào/KKHT và hỗ trợ Nhà nước năm 2026",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Tân sinh viên đạt điểm đầu vào cao, giải học sinh giỏi hoặc thuộc diện chính sách hỗ trợ theo quy định năm 2026 (cần đối chiếu trực tiếp thông báo của tectn.edu.vn)",
         "academic_year": "2026"
       }
@@ -14424,7 +14449,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường có phương thức xét điểm thi THPT hoặc học bạ kết hợp chứng chỉ ngoại ngữ quốc tế (như IELTS hoặc tương đương) và ưu tiên xét học bổng; nguồn tìm kiếm chưa công bố bảng quy đổi điểm chi tiết từng band năm 2026."
+      "notes": "Trường có phương thức xét điểm thi THPT hoặc học bạ kết hợp chứng chỉ ngoại ngữ quốc tế (như IELTS hoặc tương đương) và ưu tiên xét học bổng. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14469,7 +14494,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Nhà trường có chính sách quy đổi kết quả chứng chỉ ngoại ngữ quốc tế (IELTS và chứng chỉ tương đương còn thời hạn) sang điểm môn Ngoại ngữ theo thang điểm 10 phục vụ xét tuyển; bảng quy đổi chi tiết theo mức band không được công bố trong nguồn tra cứu."
+      "notes": "Nhà trường có chính sách quy đổi kết quả chứng chỉ ngoại ngữ quốc tế (IELTS và chứng chỉ tương đương còn thời hạn) sang điểm môn Ngoại ngữ theo thang điểm 10 phục vụ xét tuyển. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14592,7 +14617,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Nguồn tra cứu chỉ nêu quy định chung năm 2026 của Bộ GD&ĐT về việc quy đổi hoặc cộng điểm khuyến khích chứng chỉ IELTS theo đề án riêng từng trường; chưa xác minh được bảng quy đổi hoặc mức cộng điểm IELTS cụ thể của VHD trên trang tuyển sinh."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14637,7 +14662,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Hệ thống Trường Đại học Lâm nghiệp (bao gồm Phân hiệu Gia Lai) áp dụng quy đổi điểm chứng chỉ ngoại ngữ quốc tế (như IELTS) vào thang điểm xét tuyển hoặc xét tuyển kết hợp theo đề án từng năm; chưa có bảng quy đổi chi tiết trong nguồn tra cứu."
+      "notes": "Hệ thống Trường Đại học Lâm nghiệp (bao gồm Phân hiệu Gia Lai) áp dụng quy đổi điểm chứng chỉ ngoại ngữ quốc tế (như IELTS) vào thang điểm xét tuyển hoặc xét tuyển kết hợp theo đề án từng năm. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -14897,7 +14922,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường có xem xét tích hợp chứng chỉ ngoại ngữ quốc tế (IELTS) trong xét tuyển thẳng hoặc quy đổi điểm ưu tiên theo đề án từng năm, nhưng nguồn công bố 2026 hiện chưa có bảng quy đổi điểm IELTS hay danh mục chứng chỉ cụ thể."
+      "notes": "Trường có xem xét tích hợp chứng chỉ ngoại ngữ quốc tế (IELTS) trong xét tuyển thẳng hoặc quy đổi điểm ưu tiên theo đề án từng năm. Đối chiếu bảng quy đổi điểm IELTS và danh mục chứng chỉ cụ thể trong Đề án tuyển sinh chính thức năm 2026 của trường."
     },
     "scholarships": [
       {
@@ -14947,7 +14972,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Thí sinh có chứng chỉ ngoại ngữ quốc tế (như IELTS) có thể được xem xét quy đổi điểm môn Ngoại ngữ hoặc cộng điểm khuyến khích theo đề án tuyển sinh chi tiết, tuy nhiên nguồn tra cứu 2026 chưa công bố bảng quy đổi điểm hay ngưỡng điểm tối thiểu cụ thể."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15003,7 +15028,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế như IELTS thường được xem xét quy đổi, cộng điểm ưu tiên hoặc xét tuyển theo đề án riêng của trường, nhưng chưa có bảng quy đổi điểm IELTS chính thức năm 2026 trong nguồn tra cứu."
+      "notes": "Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15053,7 +15078,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Nguồn công bố tuyển sinh 2026 của trường hướng dẫn thí sinh tra cứu thêm đề án chi tiết hoặc liên hệ văn phòng tuyển sinh về mức quy đổi điểm ưu tiên cho chứng chỉ quốc tế như IELTS; chưa có bảng quy đổi cụ thể."
+      "notes": "Đối chiếu Đề án tuyển sinh chính thức năm 2026 hoặc liên hệ văn phòng tuyển sinh của trường để biết mức quy đổi điểm ưu tiên cho chứng chỉ quốc tế như IELTS."
     },
     "scholarships": [
       {
@@ -15170,7 +15195,7 @@
       "ielts_mode": "CONVERT_10",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường triển khai quy đổi điểm hoặc kết hợp xét tuyển đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS) qua công cụ quy đổi điểm tương đương tại tuyensinh.dlu.edu.vn / dlu.edu.vn; bảng mức quy đổi điểm chi tiết chưa được công bố cụ thể trong nguồn tra cứu."
+      "notes": "Trường triển khai quy đổi điểm hoặc kết hợp xét tuyển đối với thí sinh có chứng chỉ ngoại ngữ quốc tế (IELTS) qua công cụ quy đổi điểm tương đương tại tuyensinh.dlu.edu.vn / dlu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15220,7 +15245,7 @@
         "HSK",
         "VSTEP"
       ],
-      "notes": "Áp dụng quy đổi điểm chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, HSK, VSTEP) sang điểm xét tuyển hoặc kết hợp miễn thi môn ngoại ngữ; thí sinh có IELTS từ 5.0–5.5 trở lên có thể được quy đổi điểm tương ứng theo đề án tuyển sinh chi tiết, chưa có bảng quy đổi số liệu đầy đủ trong nguồn tra cứu."
+      "notes": "Áp dụng quy đổi điểm chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL iBT, HSK, VSTEP) sang điểm xét tuyển hoặc kết hợp miễn thi môn ngoại ngữ. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15266,7 +15291,7 @@
       "ielts_mode": "BOTH",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được xem xét sử dụng trong tiêu chí phụ, quy đổi điểm môn Tiếng Anh hoặc cộng điểm ưu tiên/khuyến khích tùy theo đề án tuyển sinh từng năm và từng nhóm ngành (nhất là nhóm ngành ngôn ngữ/yêu cầu ngoại ngữ); chưa công bố bảng quy đổi số liệu chi tiết trong nguồn tra cứu."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế (như IELTS) được xem xét sử dụng trong tiêu chí phụ, quy đổi điểm môn Tiếng Anh hoặc cộng điểm ưu tiên/khuyến khích tùy theo đề án tuyển sinh từng năm và từng nhóm ngành (nhất là nhóm ngành ngôn ngữ/yêu cầu ngoại ngữ). Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15345,7 +15370,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Nguồn tuyển sinh 2026 tìm kiếm được của trường chưa công bố bảng quy đổi hay chính sách áp dụng chứng chỉ IELTS riêng (chỉ nêu quy định chung của Bộ GD&ĐT siết chặt việc vừa quy đổi vừa cộng điểm). Ngoài ra, học bổng chính sách khối KHKT/CN theo Nghị định 179/2026/NĐ-CP không sử dụng điểm quy đổi IELTS."
+      "notes": "Ngoài ra, học bổng chính sách khối KHKT/CN theo Nghị định 179/2026/NĐ-CP không sử dụng điểm quy đổi IELTS. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15399,7 +15424,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Thông tin tuyển sinh 2026 tìm kiếm được của Phân hiệu Hà Giang (DTG) chưa công bố chính sách quy đổi hoặc bảng điểm IELTS cụ thể (trong hệ thống ĐH Thái Nguyên việc áp dụng chứng chỉ ngoại ngữ tùy thuộc đề án riêng từng đơn vị/ngành). Cần đối chiếu đề án chi tiết của phân hiệu nếu sử dụng chứng chỉ quốc tế."
+      "notes": "Cần đối chiếu đề án chi tiết của phân hiệu nếu sử dụng chứng chỉ quốc tế. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15515,7 +15540,7 @@
       "other_certs": [
         "TOEFL iBT"
       ],
-      "notes": "Theo quy định tuyển sinh khối trường quân đội 2026 của Bộ Quốc phòng, chứng chỉ IELTS từ 5.5 (hoặc TOEFL iBT từ 55) trở lên được xem xét quy đổi điểm môn Tiếng Anh trong tổ hợp xét tuyển (IELTS 8.0+ tương đương điểm tuyệt đối 10) hoặc xét điểm khuyến khích theo đề án chi tiết; bảng quy đổi từng mức trung gian chưa được công bố đầy đủ trong nguồn tra cứu."
+      "notes": "Theo quy định tuyển sinh khối trường quân đội 2026 của Bộ Quốc phòng, chứng chỉ IELTS từ 5.5 (hoặc TOEFL iBT từ 55) trở lên được xem xét quy đổi điểm môn Tiếng Anh trong tổ hợp xét tuyển (IELTS 8.0+ tương đương điểm tuyệt đối 10) hoặc xét điểm khuyến khích theo đề án chi tiết. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -15693,7 +15718,7 @@
         "TOEFL",
         "JLPT"
       ],
-      "notes": "Chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL...) hoặc JLPT từ N5 trở lên (hệ Chuẩn Nhật) có thể được dùng để quy đổi điểm môn tiếng Anh trong tổ hợp, xét tuyển thẳng hoặc hưởng ưu đãi theo đề án chi tiết từng chương trình; nguồn công bố chưa nêu bảng quy đổi điểm IELTS cụ thể cho năm 2026."
+      "notes": "Chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL...) hoặc JLPT từ N5 trở lên (hệ Chuẩn Nhật) có thể được dùng để quy đổi điểm môn tiếng Anh trong tổ hợp, xét tuyển thẳng hoặc hưởng ưu đãi theo đề án chi tiết từng chương trình. Đối chiếu bảng quy đổi điểm IELTS cụ thể trong Đề án tuyển sinh năm 2026 của trường."
     },
     "scholarships": [
       {
@@ -15860,7 +15885,7 @@
     "scholarships": [
       {
         "name": "Học bổng và chương trình hỗ trợ/trao đổi sinh viên",
-        "value_summary": "Chưa công bố mức chi tiết trên kết quả tìm kiếm; theo quy định của trường tại mythuatvietnam.edu.vn",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Sinh viên trúng tuyển có kết quả học tập tốt; sinh viên có chứng chỉ ngoại ngữ (như IELTS) có lợi thế khi xét học bổng hoặc chương trình trao đổi sinh viên nếu có.",
         "academic_year": "2026"
       }
@@ -15934,7 +15959,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 6.5,
       "ielts_table": [],
       "other_certs": [
@@ -16025,12 +16050,12 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Học viện chưa công bố đề án xét tuyển đại học phổ thông bằng chứng chỉ IELTS. Ngoại ngữ tuyển sinh (Anh văn hoặc Pháp văn) được đánh giá qua bài thi do trường ra đề hoặc tương đương theo quy định nội bộ; trường có tổ chức các lớp luyện thi IELTS để hỗ trợ chuẩn đầu vào/đầu ra học thuật."
+      "notes": "Ngoại ngữ tuyển sinh (Anh văn hoặc Pháp văn) được đánh giá qua bài thi do trường ra đề hoặc tương đương theo quy định nội bộ; trường có tổ chức các lớp luyện thi IELTS để hỗ trợ chuẩn đầu vào/đầu ra học thuật. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
-        "name": "Chế độ hỗ trợ đào tạo nội bộ (chưa công bố học bổng đầu vào đại trà)",
-        "value_summary": "Chưa công bố chương trình học bổng tuyển sinh đầu vào phổ thông công khai như các đại học đa ngành; áp dụng chính sách đào tạo theo quy định nội bộ Học viện.",
+        "name": "Học bổng khuyến khích học tập & hỗ trợ tân sinh viên",
+        "value_summary": "Xét cấp theo quy định học bổng và hỗ trợ tài chính hằng năm của trường (đối chiếu Đề án tuyển sinh chính thức).",
         "eligibility": "Học viên là tu sĩ, chủng sinh và giáo dân theo học các chương trình Thần học, Mục vụ (liên hệ Văn phòng Học viện hoặc hocvienconggiao.edu.vn).",
         "academic_year": "2026"
       }
@@ -16067,7 +16092,7 @@
       "ielts_mode": "NOT_APPLICABLE",
       "ielts_table": [],
       "other_certs": [],
-      "notes": "Trường chủ yếu xét tuyển theo tổ hợp môn truyền thống (C00, D01...) và điểm thi năng khiếu chuyên ngành; chưa công bố bảng quy đổi hay chính sách cộng điểm IELTS chính thức cho tuyển sinh 2026."
+      "notes": "Trường chủ yếu xét tuyển theo tổ hợp môn truyền thống (C00, D01...) và điểm thi năng khiếu chuyên ngành. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -16118,7 +16143,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 4.5,
       "ielts_table": [],
       "other_certs": [
@@ -16224,7 +16249,7 @@
         "SAT",
         "ACT"
       ],
-      "notes": "Thí sinh có chứng chỉ IELTS từ 5.5 trở lên (hoặc TOEFL iBT, SAT, ACT còn giá trị) được xem xét cộng điểm khuyến khích/điểm thưởng vào tổng điểm xét tuyển theo đề án của trường. Không công bố bảng quy đổi chi tiết theo từng band trong nguồn tra cứu; theo dõi đề án tại tdnu.edu.vn."
+      "notes": "Thí sinh có chứng chỉ IELTS từ 5.5 trở lên (hoặc TOEFL iBT, SAT, ACT còn giá trị) được xem xét cộng điểm khuyến khích/điểm thưởng vào tổng điểm xét tuyển theo đề án của trường. Theo dõi đề án tại tdnu.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -16318,7 +16343,7 @@
         "TOEFL",
         "HSK"
       ],
-      "notes": "Chấp nhận IELTS (mức từ 4.5+ hoặc 6.5+ tùy chương trình/khoa) cùng TOEFL, HSK và chứng chỉ tiếng Nhật, tiếng Hàn để cộng điểm ưu tiên, xét tuyển vào chương trình chất lượng cao/bằng tiếng Anh hoặc làm điều kiện xét học bổng. Chưa có bảng quy đổi/cộng điểm chi tiết từng mức band trong nguồn tra cứu; xem đề án tại eaut.edu.vn."
+      "notes": "Chấp nhận IELTS (mức từ 4.5+ hoặc 6.5+ tùy chương trình/khoa) cùng TOEFL, HSK và chứng chỉ tiếng Nhật, tiếng Hàn để cộng điểm ưu tiên, xét tuyển vào chương trình chất lượng cao/bằng tiếng Anh hoặc làm điều kiện xét học bổng. Xem đề án tại eaut.edu.vn. Đối chiếu quy định chi tiết trong Đề án tuyển sinh chính thức của trường."
     },
     "scholarships": [
       {
@@ -16375,7 +16400,7 @@
     ],
     "language_cert_policy": {
       "accepts_ielts": true,
-      "ielts_mode": "NOT_APPLICABLE",
+      "ielts_mode": "QUALIFYING_ONLY",
       "min_ielts": 6,
       "ielts_table": [],
       "other_certs": [

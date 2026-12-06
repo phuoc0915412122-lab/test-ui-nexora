@@ -1084,7 +1084,7 @@
     {
       "code": "BKA",
       "officialName": "Đại Học Bách Khoa Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "tuitionRange2026": "29.5 – 42.0 triệu/năm",
       "officialWebsite": "https://ctt.hust.edu.vn/",
       "admissionFormulas": [
@@ -1154,7 +1154,7 @@
     {
       "code": "NTH",
       "officialName": "Trường Đại học Ngoại thương",
-      "city": "Hà Nội & TP.HCM",
+      "city": "TP. Hà Nội & TP. Hồ Chí Minh",
       "tuitionRange2026": "30.0 – 85.0 triệu/năm",
       "officialWebsite": "https://qldt.ftu.edu.vn/",
       "admissionFormulas": [
@@ -1226,7 +1226,7 @@
     {
       "code": "KHA",
       "officialName": "Đại Học Kinh Tế Quốc Dân",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "tuitionRange2026": "23.5 – 52.0 triệu/năm",
       "officialWebsite": "https://neu.edu.vn/",
       "admissionFormulas": [
@@ -1300,7 +1300,7 @@
     {
       "code": "TCT",
       "officialName": "Đại Học Cần Thơ",
-      "city": "Cần Thơ",
+      "city": "TP. Cần Thơ",
       "tuitionRange2026": "0.0 – 32.5 triệu/năm",
       "officialWebsite": "https://www.ctu.edu.vn/",
       "admissionFormulas": [
@@ -1368,7 +1368,7 @@
     {
       "code": "QHX",
       "officialName": "Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQG Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "tuitionRange2026": "15.0 – 30.0 triệu/năm",
       "officialWebsite": "https://ussh.vnu.edu.vn/",
       "admissionFormulas": [
@@ -1435,7 +1435,7 @@
     {
       "code": "SPH",
       "officialName": "Trường Đại học Sư phạm Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "tuitionRange2026": "0.0 – 0.0 triệu/năm",
       "officialWebsite": "https://hnue.edu.vn/",
       "admissionFormulas": [
@@ -1486,7 +1486,7 @@
     {
       "code": "MTH",
       "officialName": "Trường Đại học Mỹ thuật Công nghiệp",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "tuitionRange2026": "18.5 – 24.0 triệu/năm",
       "officialWebsite": "https://mythuatcongnghiep.edu.vn/",
       "admissionFormulas": [
@@ -1512,7 +1512,7 @@
     {
       "code": "KTA",
       "name": "Trường Đại học Kiến trúc Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "region": "BAC",
       "tuitionRangeMln": [
         20,
@@ -1539,7 +1539,7 @@
     {
       "code": "KTS",
       "name": "Trường Đại học Kiến trúc TP.HCM",
-      "city": "TP.HCM",
+      "city": "TP. Hồ Chí Minh",
       "region": "NAM",
       "tuitionRangeMln": [
         24,
@@ -1566,7 +1566,7 @@
     {
       "code": "TDH",
       "name": "Trường Đại học Sư phạm Thể dục Thể thao Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "region": "BAC",
       "tuitionRangeMln": [
         0,
@@ -1591,7 +1591,7 @@
     {
       "code": "ANH",
       "name": "Học viện Âm nhạc Quốc gia Việt Nam",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "region": "BAC",
       "tuitionRangeMln": [
         16,
@@ -1615,7 +1615,7 @@
     {
       "code": "SKD",
       "name": "Trường Đại học Sân khấu - Điện ảnh Hà Nội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "region": "BAC",
       "tuitionRangeMln": [
         17,
@@ -1667,7 +1667,7 @@
     {
       "code": "ZNH",
       "name": "Trường Đại học Văn hóa Nghệ thuật Quân đội",
-      "city": "Hà Nội",
+      "city": "TP. Hà Nội",
       "region": "BAC",
       "tuitionRangeMln": [
         0,

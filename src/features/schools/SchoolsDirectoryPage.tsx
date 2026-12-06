@@ -8,7 +8,7 @@ import {
   formatSectorName,
   resolveInstitutionCategoryBadge,
 } from '../../utils/admissionsFormatters';
-import { getSchoolTuitionEstimate } from '../../utils/tuitionProfileResolver';
+import { getSchoolTuitionEstimate, getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalBadge } from '../../ui/PortalBadge';
 import { ExpandableText } from '../../ui/ExpandableText';
@@ -91,11 +91,16 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
         }
         if (tuitionBandFilter !== 'ALL') {
           const tp = getSchoolTuitionEstimate(u);
+          const isPrivateSchool =
+            u.institution_status === 'PRIVATE' ||
+            u.ownership_type === 'Tư thục' ||
+            u.ownership_type === 'Quốc tế' ||
+            getVerifiedSchoolTuitionProfile(u).isPrivateOrIntl;
           if (tuitionBandFilter === 'FREE' && !tp.isSpecial) return false;
-          if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || tp.text.includes('280') || tp.text.includes('330') || tp.text.includes('350') || tp.text.includes('460'))) {
+          if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || isPrivateSchool)) {
             return false;
           }
-          if (tuitionBandFilter === 'AUTONOMOUS_INTL' && !u.official_name.toLowerCase().includes('quốc tế') && u.institution_status !== 'PRIVATE') {
+          if (tuitionBandFilter === 'AUTONOMOUS_INTL' && !isPrivateSchool && !u.official_name.toLowerCase().includes('quốc tế')) {
             return false;
           }
         }

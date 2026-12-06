@@ -29,7 +29,8 @@ export type SectorGroup =
   | 'LUAT_HANH_CHINH'
   | 'NGON_NGU_QUOC_TE'
   | 'CONG_AN_QUAN_DOI'
-  | 'KIEN_TRUC_NGHE_THUAT_TDTT';
+  | 'KIEN_TRUC_NGHE_THUAT_TDTT'
+  | 'DA_NGANH';
 
 export type VerificationStatusType = 
   | 'VERIFIED_OFFICIAL'
@@ -60,9 +61,15 @@ export interface Institution {
   latest_admission_methods?: string[];
   cutoff_2026_summary?: string;
   cutoff_2025_summary?: string;
+  official_total_programs?: number;
+  official_program_unit?: 'ngành' | 'CTĐT' | 'mã xét tuyển' | 'chuyên ngành' | string;
+  official_scheme_year?: number;
+  official_thpt_combinations?: string[];
   verification_status: VerificationStatusType;
   redirect_target_code?: string; // Dùng cho trường đã sáp nhập (DNV -> HCH, LBS -> LBH)
 }
+
+export type AuditedInstitution = Institution;
 
 // -----------------------------------------------------------------------------
 // 2. programs (03_Major_Program_Registry)

@@ -39,10 +39,15 @@ export interface SchoolDetailHeroProps {
     institution_status?: string;
     cutoff_2026_summary?: string;
     cutoff_2025_summary?: string;
+    official_total_programs?: number;
+    official_program_unit?: string;
+    official_scheme_year?: number;
+    official_thpt_combinations?: string[];
     official_scheme_or_cutoff_url?: string;
   };
   campusFocus?: CampusProfileEntry | null;
   majorCount: number;
+  programsTitle?: string;
   uniqueCombinations: string[];
   cutoffSummary?: string;
   tuitionSummary: string;
@@ -71,6 +76,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   school,
   campusFocus,
   majorCount,
+  programsTitle,
   uniqueCombinations,
   cutoffSummary,
   tuitionSummary,
@@ -370,17 +376,26 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             <div className="p-3 bg-surface-tint">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Ngành &amp; CTĐT</div>
               <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
-                {majorCount > 0 ? `${majorCount} ngành` : 'Đề án 2027'}
+                {programsTitle ||
+                  (school.official_total_programs
+                    ? `${school.official_total_programs} ${school.official_program_unit || 'ngành'}`
+                    : majorCount > 0
+                      ? `${majorCount} ngành lập bảng`
+                      : 'Chưa niêm yết')}
               </div>
               {quotaSummary && <div className="text-[10px] text-[#475569] mt-0.5">{quotaSummary}</div>}
             </div>
             <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Tổ hợp xét</div>
               <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
-                {uniqueCombinations.length || 4} tổ hợp
+                {uniqueCombinations.length > 0 ? `${uniqueCombinations.length} tổ hợp` : 'Chưa niêm yết'}
               </div>
-              <div className="text-[10px] text-[#475569] truncate mt-0.5">
-                {uniqueCombinations.slice(0, 4).join(', ') || 'A00, A01, D01'}
+              <div className="text-[10px] text-[#475569] mt-0.5 leading-snug" title={uniqueCombinations.join(', ')}>
+                {uniqueCombinations.length === 0
+                  ? 'Xem trường tiếp nhận'
+                  : uniqueCombinations.length <= 8
+                    ? uniqueCombinations.join(', ')
+                    : `${uniqueCombinations.slice(0, 6).join(', ')} +${uniqueCombinations.length - 6}`}
               </div>
             </div>
             <div className="p-3">
@@ -392,7 +407,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
             <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Ký túc xá / HB</div>
               <div className="text-[11px] font-bold text-[#0F172A] mt-0.5 line-clamp-2">
-                {dormSummary || scholarshipSummary || 'Theo quy định trường'}
+                {dormSummary || scholarshipSummary || 'Ký túc xá & nội trú'}
               </div>
             </div>
           </div>

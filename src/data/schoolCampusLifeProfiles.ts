@@ -475,28 +475,28 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Khác đa số trường công, ĐH FPT chia 9 học kỳ chuyên ngành (3 kỳ/năm) + các mức tiếng Anh dự bị. Học phí mỗi kỳ chuyên ngành khoảng 28,7–33,6 triệu/kỳ (tương đương ~86–100 triệu/năm nếu học 3 kỳ).',
-    livingCostHint: 'KTX ngay trong campus (đặc biệt Hòa Lạc / Thủ Đức / Đà Nẵng): khoảng 4,5 – 7,5 triệu đồng/tháng.'
+      'Khác đa số trường công, ĐH FPT chia 9 học kỳ chuyên ngành (3 kỳ/năm) + các mức tiếng Anh dự bị. Tại Hà Nội/TP.HCM ~28,7–33,6 triệu/kỳ; Phân hiệu Cần Thơ (39 chuyên ngành) áp dụng ưu đãi giảm 30% ĐBSCL còn 15,48–25,06 triệu/kỳ (~46,4–75,2 triệu/năm).',
+    livingCostHint: 'KTX ngay trong campus (đặc biệt Hòa Lạc / Thủ Đức / Đà Nẵng / Cần Thơ): khoảng 3,2 – 7,5 triệu đồng/tháng.'
   },
   TCT: {
     summaryBanner:
-      'Đại học trọng điểm vùng Đồng bằng sông Cửu Long với khuôn viên Khu II rộng 87 ha rợp bóng cây xanh, chi phí sinh hoạt dễ chịu và đời sống sinh viên hiền hòa.',
+      'Đại học trọng điểm vùng Đồng bằng sông Cửu Long với 4 địa điểm đào tạo (Khu II đường 3/2, Khu I đường 30/4, Cơ sở Hòa An & Khu Sóc Trăng) cùng 127 mã xét tuyển đa ngành.',
     tuitionPortalUrl: 'https://tuyensinh.ctu.edu.vn',
     officialChannel: {
       channelName: 'Can Tho University',
       channelUrl: 'https://www.youtube.com/@CTUDHCT',
       verifiedOfficial: true,
-      description: 'Kênh YouTube chính thức của Trường Đại học Cần Thơ (CTU).'
+      description: 'Kênh YouTube chính thức của Đại học Cần Thơ (CTU).'
     },
     campusLifeHighlights: [
       {
-        title: 'Khu II Xuân Khánh xanh – sạch – rộng lớn cùng KTX A & B',
-        detail: 'Không gian thoáng đãng, Hội trường Rùa biểu tượng, hồ Bách Thảo, thư viện Trung tâm Learning Resource Center đạt chuẩn khu vực.',
+        title: 'Khu II 87 ha (Ninh Kiều), Khu I, CS Hòa An & Khu Sóc Trăng + KTX A & B',
+        detail: 'Không gian thoáng đãng, Hội trường Rùa biểu tượng, thư viện Trung tâm Learning Resource Center đạt chuẩn khu vực và KTX sức chứa lớn ngay trong khuôn viên.',
         tag: 'Khuôn viên'
       },
       {
         title: 'Văn hóa sinh viên miền Tây nghĩa tình & chi phí rất hợp lý',
-        detail: 'KTX sức chứa hàng nghìn sinh viên với giá chỉ vài trăm nghìn/tháng; nhiều hội đồng hương, CLB học thuật nông nghiệp – công nghệ – kinh tế.',
+        detail: 'KTX sức chứa hàng nghìn sinh viên với chi phí tiết kiệm; nhiều hội đồng hương, CLB học thuật công nghệ – nông nghiệp – kinh tế – sư phạm.',
         tag: 'Đời sống'
       }
     ],
@@ -513,8 +513,198 @@ const FLAGSHIP_CAMPUS_LIFE_PROFILES: Record<string, FlagshipCampusLifeSeed> = {
       }
     ],
     semesterBillingOverview:
-      'Thu 2 học kỳ chính/năm theo biểu mức công bố CTU 2026–2027: hệ chuẩn ~19–33,4 triệu/năm (~9,5–16,7 tr/kỳ tùy ngành); CTCLC ~44 triệu/năm; Sư phạm miễn 100% theo NĐ 116.',
+      'Thu 2 học kỳ chính/năm theo biểu mức chính thức 2026–2027 (27,38 – 44,00 triệu/năm): Sư phạm định mức 27,38 tr (miễn 100% NĐ 116); Hệ đại trà 28,63–33,40 triệu/năm (~14,3–16,7 tr/kỳ); CTCLC/CTTT 44,00 triệu/năm (~22,0 tr/kỳ).',
     livingCostHint: 'Thành phố Cần Thơ chi phí cực kỳ dễ chịu: khoảng 2,5 – 4,5 triệu đồng/tháng.'
+  },
+  YCT: {
+    summaryBanner:
+      'Trung tâm đào tạo Y Dược trọng điểm vùng ĐBSCL tại Số 179 Nguyễn Văn Cừ (Phường Tân An, TP. Cần Thơ) với 15 ngành sức khỏe gắn Bệnh viện Trường ĐH Y Dược Cần Thơ.',
+    tuitionPortalUrl: 'https://tuyensinh.ctump.edu.vn/',
+    officialChannel: {
+      channelName: 'CTUMP Official',
+      channelUrl: 'https://www.youtube.com/results?search_query=Dai+hoc+Y+Duoc+Can+Tho',
+      verifiedOfficial: false,
+      description: 'Kênh thông tin tuyển sinh và đời sống sinh viên Trường ĐH Y Dược Cần Thơ.'
+    },
+    campusLifeHighlights: [
+      {
+        title: 'KTX sinh viên Y Dược Cần Thơ & Bệnh viện thực hành ngay khuôn viên',
+        detail: 'Sinh viên thực hành lâm sàng tại Bệnh viện Trường ĐH Y Dược Cần Thơ và Bệnh viện Đa khoa Trung ương Cần Thơ cùng nhiều bệnh viện tuyến ĐBSCL.',
+        tag: 'Lâm sàng'
+      },
+      {
+        title: 'CLB Thầy thuốc trẻ & hoạt động khám bệnh thiện nguyện ĐBSCL',
+        detail: 'Nổi bật với phong trào Mùa Hè Xanh y tế vùng sông nước, CLB Kỹ năng tiền lâm sàng và nghiên cứu khoa học Y Dược.',
+        tag: 'Hoạt động'
+      }
+    ],
+    examsAndChallenges: [
+      {
+        title: 'Thi chạy trạm OSCE, thực hành giải phẫu – dược lý & trực bệnh viện',
+        detail: 'Từ năm 3 đi lâm sàng buổi sáng và trực gác theo lịch tua bệnh viện; kiểm tra tay nghề thực hành và thi cuối kỳ chuẩn hóa.',
+        tag: 'Thi cử'
+      },
+      {
+        title: 'Ngưỡng sàn Bộ GD&ĐT & chuẩn ngoại ngữ y khoa',
+        detail: 'Các ngành Y khoa, Răng - Hàm - Mặt, Dược học có ngưỡng điểm đầu vào nghiêm ngặt và lộ trình học 5–6 năm.',
+        tag: 'Quy chế'
+      }
+    ],
+    semesterBillingOverview:
+      'Thu 2 học kỳ chính/năm theo biểu mức 2026–2027 (50,14 – 71,05 triệu/năm): Điều dưỡng/Hộ sinh/KTYH/YTCC ~50,14–55,00 tr/năm; Dược học ~62,00 tr/năm; Y khoa & Răng - Hàm - Mặt ~65,00–71,05 tr/năm.',
+    livingCostHint: 'Khu Nguyễn Văn Cừ – Tân An (TP. Cần Thơ): khoảng 3,0 – 4,8 triệu đồng/tháng.'
+  },
+  KCC: {
+    summaryBanner:
+      'Trường công lập chuyên sâu Kỹ thuật – Công nghệ – Logistics tại Số 256 Nguyễn Văn Cừ (Phường Cái Khế, TP. Cần Thơ) với 22 ngành và học phí tiết kiệm hàng đầu khu vực.',
+    tuitionPortalUrl: 'https://ctuet.edu.vn',
+    officialChannel: {
+      channelName: 'CTUET Media',
+      channelUrl: 'https://www.youtube.com/results?search_query=Dai+hoc+Ky+thuat+Cong+nghe+Can+Tho',
+      verifiedOfficial: false,
+      description: 'Video giới thiệu ngành học và đời sống sinh viên CTUET.'
+    },
+    campusLifeHighlights: [
+      {
+        title: 'Vị trí trung tâm Cái Khế & khu giảng đường kết hợp xưởng thực hành',
+        detail: 'Thuận tiện đi lại trên trục Nguyễn Văn Cừ, gần các KTX sinh viên Cần Thơ và khu doanh nghiệp công nghiệp – logistics ĐBSCL.',
+        tag: 'Vị trí'
+      },
+      {
+        title: 'Môi trường kỹ thuật thực hành & học phí thấp dễ tiếp cận',
+        detail: 'Định hướng ứng dụng cao ở các ngành CNTT, Logistics, Tự động hóa, Công nghệ thực phẩm và Ngôn ngữ Anh/Luật.',
+        tag: 'Thực hành'
+      }
+    ],
+    examsAndChallenges: [
+      {
+        title: 'Đồ án môn học kỹ thuật & thực tập doanh nghiệp năm 3–4',
+        detail: 'Sinh viên thực hành tại phòng lab/xưởng cơ điện tử, tự động hóa và bảo vệ đồ án tốt nghiệp ứng dụng.',
+        tag: 'Đồ án'
+      },
+      {
+        title: 'Chuẩn đầu ra tin học và tiếng Anh B1',
+        detail: 'Đáp ứng chuẩn đầu ra ngoại ngữ và hoàn thành đủ tín chỉ thực hành trước khi tốt nghiệp.',
+        tag: 'Quy chế'
+      }
+    ],
+    semesterBillingOverview:
+      'Thu theo tín chỉ từng học kỳ (trung bình ~583–660 nghìn/tín chỉ): khoảng 16,1 – 17,2 triệu/năm (~8,06 – 8,58 triệu/HK1) theo biểu phí chính thức CTUET.',
+    livingCostHint: 'Khu Cái Khế – Ninh Kiều (TP. Cần Thơ): khoảng 2,5 – 4,2 triệu đồng/tháng.'
+  },
+  DNC: {
+    summaryBanner:
+      'Đại học tư thục đa ngành lớn tại Số 168 Nguyễn Văn Cừ nối dài (Phường An Bình, TP. Cần Thơ) với 49 ngành ĐH, bệnh viện thực hành DNC và khu KTX hiện đại.',
+    tuitionPortalUrl: 'https://nctu.edu.vn',
+    officialChannel: {
+      channelName: 'Nam Can Tho University',
+      channelUrl: 'https://www.youtube.com/results?search_query=Dai+hoc+Nam+Can+Tho',
+      verifiedOfficial: false,
+      description: 'Kênh thông tin sinh viên và cơ sở vật chất ĐH Nam Cần Thơ (DNC).'
+    },
+    campusLifeHighlights: [
+      {
+        title: 'Campus hiện đại 49 ngành, Bệnh viện ĐH Nam Cần Thơ & KTX nội trú',
+        detail: 'Có bệnh viện thực hành ngay khuôn viên, viện nghiên cứu ô tô DNC, hồ bơi, sân thể thao và khu KTX tiện nghi cho sinh viên các tỉnh.',
+        tag: 'KTX & Cơ sở'
+      },
+      {
+        title: 'Chú trọng thực tập sớm tại doanh nghiệp & bệnh viện',
+        detail: 'Sinh viên Y khoa, RHM, Dược, Kỹ thuật ô tô và Kinh tế được bố trí thực hành tại hệ sinh thái đối tác của trường.',
+        tag: 'Thực hành'
+      }
+    ],
+    examsAndChallenges: [
+      {
+        title: 'Chuẩn đầu vào khối Sức khỏe (Y khoa/RHM/Dược) theo quy định Bộ GD&ĐT',
+        detail: 'Đòi hỏi đạt ngưỡng điểm sàn Bộ GD&ĐT và học tập thực hành lâm sàng chặt chẽ đối với khối Y Dược.',
+        tag: 'Quy chế'
+      },
+      {
+        title: 'Kỷ luật chuyên cần & tín chỉ thực hành doanh nghiệp',
+        detail: 'Kiểm tra điểm danh định kỳ và đánh giá quá trình song song bài thi hết học phần.',
+        tag: 'Đánh giá'
+      }
+    ],
+    semesterBillingOverview:
+      'Trường tư thục thu theo học kỳ/tín chỉ: khối Kinh tế – Kỹ thuật – Luật khoảng 32–42 triệu/năm (~16–21 tr/kỳ); Dược học khoảng 55–65 triệu/năm; Y khoa & Răng - Hàm - Mặt khoảng 80–98 triệu/năm.',
+    livingCostHint: 'KTX ĐH Nam Cần Thơ hoặc trọ khu An Bình (TP. Cần Thơ): khoảng 2,8 – 4,8 triệu đồng/tháng.'
+  },
+  DTD: {
+    summaryBanner:
+      'Đại học tư thục đa ngành tại Số 68 Trần Chiên, KV Thạnh Mỹ (Phường Cái Răng, TP. Cần Thơ) đào tạo 29 ngành từ Dược, Điều dưỡng đến Kinh tế, Du lịch và CNTT.',
+    tuitionPortalUrl: 'https://tdu.edu.vn',
+    officialChannel: {
+      channelName: 'Tay Do University',
+      channelUrl: 'https://www.youtube.com/results?search_query=Dai+hoc+Tay+Do+Can+Tho',
+      verifiedOfficial: false,
+      description: 'Thông tin tuyển sinh và đời sống sinh viên ĐH Tây Đô.'
+    },
+    campusLifeHighlights: [
+      {
+        title: 'Khuôn viên Cái Răng thoáng mát & học bổng đầu vào đến 13 triệu',
+        detail: 'Nhiều chính sách học bổng cho thí sinh địa phương, trường THPT kết nghĩa và con em chính sách tại ĐBSCL.',
+        tag: 'Học bổng'
+      },
+      {
+        title: 'Hoạt động CLB Du lịch, Dược học & Thiện nguyện miền Tây',
+        detail: 'Không khí sinh viên gần gũi, dễ hòa nhập cho thí sinh các tỉnh ĐBSCL.',
+        tag: 'Đời sống'
+      }
+    ],
+    examsAndChallenges: [
+      {
+        title: 'Thực hành phòng thí nghiệm Dược/Điều dưỡng & kiến tập du lịch',
+        detail: 'Sinh viên Dược học, Điều dưỡng, Thú y và Du lịch phải hoàn thành đủ giờ lab và thực tập cơ sở.',
+        tag: 'Thực hành'
+      },
+      {
+        title: 'Đảm bảo ngưỡng sàn khối Sức khỏe & tiến độ tín chỉ',
+        detail: 'Ngành Dược học, Điều dưỡng và Dinh dưỡng tuân thủ ngưỡng đảm bảo chất lượng đầu vào của Bộ GD&ĐT.',
+        tag: 'Quy chế'
+      }
+    ],
+    semesterBillingOverview:
+      'Trường tư thục thu theo tín chỉ từng học kỳ: khối Kinh tế – CNTT – Luật – Du lịch khoảng 24–32 triệu/năm (~12–16 tr/kỳ); Điều dưỡng/Dinh dưỡng 36–44 triệu/năm; Dược học 48–58 triệu/năm.',
+    livingCostHint: 'Khu Cái Răng (TP. Cần Thơ): chi phí trọ và sinh hoạt dễ chịu ~2,5 – 4,2 triệu đồng/tháng.'
+  },
+  VTT: {
+    summaryBanner:
+      'Trường ĐH tư thục tại Quốc lộ 1A (xã Thạnh Xuân, TP. Cần Thơ) nổi bật với 8 ngành đào tạo trọng tâm: Y khoa, Răng - Hàm - Mặt, Dược học, Luật, CNTT và Kinh tế.',
+    tuitionPortalUrl: 'https://vttu.edu.vn',
+    officialChannel: {
+      channelName: 'Vo Truong Toan University',
+      channelUrl: 'https://www.youtube.com/results?search_query=Dai+hoc+Vo+Truong+Toan',
+      verifiedOfficial: false,
+      description: 'Thông tin campus và ngành học Trường ĐH Võ Trường Toản.'
+    },
+    campusLifeHighlights: [
+      {
+        title: 'Khuôn viên kiến trúc lâu đài đặc trưng & KTX nội trú trên Quốc lộ 1A',
+        detail: 'Khuôn viên rộng lớn dọc Quốc lộ 1A (xã Thạnh Xuân, TP. Cần Thơ) có KTX ngay trong trường, thư viện và bệnh viện thực hành.',
+        tag: 'KTX & Khuôn viên'
+      },
+      {
+        title: 'Tập trung 8 ngành mũi nhọn với quy mô lớp gắn kết',
+        detail: 'Sinh viên Y Dược, Luật và Kinh tế có môi trường học tập yên tĩnh, tập trung thực hành chuyên môn.',
+        tag: 'Đào tạo'
+      }
+    ],
+    examsAndChallenges: [
+      {
+        title: 'Thi thực hành lâm sàng Y – RHM – Dược & chuẩn đầu ra nghiêm ngặt',
+        detail: 'Khối Y khoa, Răng - Hàm - Mặt, Dược học học tập trung nhiều học phần thực hành bệnh viện và thí nghiệm hóa – dược.',
+        tag: 'Lâm sàng'
+      },
+      {
+        title: 'Cân đối học phí khối Y Dược tư thục theo từng học kỳ',
+        detail: 'Học phí chênh lệch lớn giữa khối Luật/Kinh tế (~12,1 tr/năm) và Y/RHM (~64,6 tr/năm).',
+        tag: 'Tài chính'
+      }
+    ],
+    semesterBillingOverview:
+      'Trường tư thục công bố theo học kỳ (12,1 – 64,6 triệu/năm): Luật/Kinh tế/CNTT từ 6,05 tr/HK (~12,1–22 tr/năm); Dược học 22,3 tr/HK (~44,6 tr/năm); Y khoa & Răng - Hàm - Mặt 32,3 tr/HK (~64,6 tr/năm).',
+    livingCostHint: 'KTX ngay trong khuôn viên Thạnh Xuân (TP. Cần Thơ): khoảng 2,4 – 4,0 triệu đồng/tháng.'
   },
   DDK: {
     summaryBanner:
@@ -860,6 +1050,9 @@ function getSectorTemplate(sector: SectorGroup, school: Institution, policy?: In
   const province = school.verified_province_city || 'địa phương';
   const nameLower = school.official_name.toLowerCase();
   const isPrivate =
+    school.institution_status === 'PRIVATE' ||
+    school.ownership_type === 'Tư thục' ||
+    (school.ownership_type === 'Quốc tế' && school.institution_status !== 'VNU_MEMBER') ||
     nameLower.includes('fpt') ||
     nameLower.includes('vinuni') ||
     nameLower.includes('fulbright') ||
@@ -879,7 +1072,7 @@ function getSectorTemplate(sector: SectorGroup, school: Institution, policy?: In
     nameLower.includes('kinh doanh và công nghệ') ||
     nameLower.includes('thăng long');
 
-  if (sector === 'CONG_AN_QUAN_DOI') {
+  if (sector === 'CONG_AN_QUAN_DOI' || school.ownership_type === 'Công an / Quân đội') {
     return {
       summaryBanner: `Môi trường đào tạo kỷ luật đặc thù (${province}) ăn ở tập trung 100% tại doanh trại/ký túc xá nội trú, rèn luyện thể lực – điều lệnh song song chuyên môn.`,
       campusLifeHighlights: [
@@ -1158,13 +1351,16 @@ export function buildPerMajorSemesterTuitionRows(
     seenKeys.add(programKey);
 
     const isFpt = code === 'FPT';
-    const isMilitaryOrPolice = school.primary_sector === 'CONG_AN_QUAN_DOI';
+    const isMilitaryOrPolice =
+      school.primary_sector === 'CONG_AN_QUAN_DOI' ||
+      school.ownership_type === 'Công an / Quân đội';
     const isPedagogyMajor =
       /^(sư phạm|giáo dục mầm non|giáo dục tiểu học|giáo dục đặc biệt|giáo dục công dân|giáo dục thể chất|giáo dục quốc phòng)/i.test(
         cleanName
       );
 
-    let annualMln = estimateSchoolProgramTuitionMln(school, rec.program_id, cleanName);
+    const strippedCode = String(rec.program_id || '').replace(new RegExp(`^${code}_+`), '');
+    let annualMln = estimateSchoolProgramTuitionMln(school, strippedCode, cleanName);
     if (isMilitaryOrPolice || isPedagogyMajor) {
       annualMln = 0;
     }

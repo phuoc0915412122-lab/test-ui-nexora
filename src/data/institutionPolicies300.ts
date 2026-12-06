@@ -15,7 +15,7 @@ export interface LanguageCertBand {
 
 export interface LanguageCertPolicy {
   accepts_ielts: boolean;
-  ielts_mode: 'CONVERT_10' | 'BONUS_30' | 'BOTH' | 'NOT_APPLICABLE';
+  ielts_mode: 'CONVERT_10' | 'BONUS_30' | 'BOTH' | 'QUALIFYING_ONLY' | 'NOT_APPLICABLE';
   min_ielts?: number;
   ielts_table: LanguageCertBand[];
   other_certs: string[];

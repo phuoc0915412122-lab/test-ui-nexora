@@ -762,6 +762,29 @@ export function resolveCombinationSubjects(
         return buildTuple(makeSub('Toán', mathN, 'math'), makeSub('Sinh học', bioN, 'biology'), makeSub('Bài thi BCA', btbcaN, 'btbca100', 10));
       case 'CA4':
         return buildTuple(makeSub('Toán', mathN, 'math'), makeSub('Địa lý', geogN, 'geography'), makeSub('Bài thi BCA', btbcaN, 'btbca100', 10));
+      case 'K01': {
+        const khtnSub =
+          physN !== null
+            ? makeSub('Vật lý', physN, 'physics')
+            : chemN !== null
+              ? makeSub('Hóa học', chemN, 'chemistry')
+              : bioN !== null
+                ? makeSub('Sinh học', bioN, 'biology')
+                : infoN !== null
+                  ? makeSub('Tin học', infoN, 'informatics')
+                  : makeSub('Lý/Hóa/Sinh/Tin', null, 'physics');
+        const candidates = [
+          physN !== null ? makeSub('Vật lý', physN, 'physics') : null,
+          chemN !== null ? makeSub('Hóa học', chemN, 'chemistry') : null,
+          bioN !== null ? makeSub('Sinh học', bioN, 'biology') : null,
+          infoN !== null ? makeSub('Tin học', infoN, 'informatics') : null,
+        ].filter((s): s is CombinationSubjectDetail => s !== null);
+        const bestKhtn =
+          candidates.length > 0
+            ? candidates.reduce((best, cur) => (cur.score > best.score ? cur : best))
+            : khtnSub;
+        return buildTuple(makeSub('Toán', mathN, 'math'), makeSub('Ngữ văn', litN, 'literature'), bestKhtn);
+      }
       default: {
         const meta = VERIFIED_COMBINATIONS_219.find(c => c.code.toUpperCase() === code && c.subjects.length === 3);
         if (meta) {
@@ -1138,10 +1161,18 @@ export function executeAdmissionsCalculation(
       nativeScale = 'THANG_30';
       scaleMax = 30;
       usedThptComboCheck = true;
-      const fb = fallbackEnteredThpt3Sum();
-      rawScore = fb.sum;
-      if (!fb.allEntered) {
-        markMissing('Điểm 3 môn THPT của tổ hợp');
+      if (effectiveComboCode.toUpperCase() === 'K01' && institutionCode.toUpperCase() === 'BKA') {
+        if (!resolvedCombo.hasAllSubjects) {
+          markMissing('Điểm Toán, Ngữ văn và môn KHTN/Tin (K01)');
+        }
+        rawScore = Math.round(((m1 * 3 + m2 * 1 + m3 * 2) * 0.50) * 100) / 100;
+        notes.push(`Tổ hợp K01 ĐH Bách Khoa Hà Nội: Toán × 3 + Ngữ văn × 1 + ${resolvedCombo.sub3.name} × 2 chia 2.`);
+      } else {
+        const fb = fallbackEnteredThpt3Sum();
+        rawScore = fb.sum;
+        if (!fb.allEntered) {
+          markMissing('Điểm 3 môn THPT của tổ hợp');
+        }
       }
       break;
     }
@@ -1173,20 +1204,28 @@ export function executeAdmissionsCalculation(
       nativeScale = 'THANG_30';
       scaleMax = 30;
       usedThptComboCheck = true;
-      const mathSub07 = resolvedCombo.allSubjects.find((s) => s.field === 'math');
-      if (mathSub07) {
-        if (!mathSub07.entered) markMissing('Toán THPT');
-        if (!resolvedCombo.hasAllSubjects) markMissing('Đủ 3 môn tổ hợp');
-        const otherSum = resolvedCombo.allSubjects
-          .filter((s) => s !== mathSub07)
-          .reduce((acc, s) => acc + s.score, 0);
-        rawScore = Math.round(((mathSub07.score * 2 + otherSum) * 0.75) * 100) / 100;
+      if (effectiveComboCode.toUpperCase() === 'K01') {
+        if (!resolvedCombo.hasAllSubjects) {
+          markMissing('Điểm Toán, Ngữ văn và môn KHTN/Tin (K01)');
+        }
+        rawScore = Math.round(((m1 * 3 + m2 * 1 + m3 * 2) * 0.50) * 100) / 100;
+        notes.push(`Tổ hợp K01 ĐH Bách Khoa Hà Nội: Toán × 3 + Ngữ văn × 1 + ${resolvedCombo.sub3.name} × 2 chia 2.`);
       } else {
-        if (mathN === null) markMissing('Toán THPT');
-        if (!resolvedCombo.hasAllSubjects) markMissing('Đủ 3 môn tổ hợp');
-        rawScore = Math.round(((math * 2 + m2 + m3) * 0.75) * 100) / 100;
+        const mathSub07 = resolvedCombo.allSubjects.find((s) => s.field === 'math');
+        if (mathSub07) {
+          if (!mathSub07.entered) markMissing('Toán THPT');
+          if (!resolvedCombo.hasAllSubjects) markMissing('Đủ 3 môn tổ hợp');
+          const otherSum = resolvedCombo.allSubjects
+            .filter((s) => s !== mathSub07)
+            .reduce((acc, s) => acc + s.score, 0);
+          rawScore = Math.round(((mathSub07.score * 2 + otherSum) * 0.75) * 100) / 100;
+        } else {
+          if (mathN === null) markMissing('Toán THPT');
+          if (!resolvedCombo.hasAllSubjects) markMissing('Đủ 3 môn tổ hợp');
+          rawScore = Math.round(((math * 2 + m2 + m3) * 0.75) * 100) / 100;
+        }
+        notes.push('Môn Toán nhân đôi [(Toán × 2 + Môn 2 + Môn 3) × 3/4] quy về thang 30.');
       }
-      notes.push('Môn Toán nhân đôi [(Toán × 2 + Môn 2 + Môn 3) × 3/4] quy về thang 30.');
       break;
     }
 
@@ -1220,12 +1259,13 @@ export function executeAdmissionsCalculation(
       nativeScale = 'THANG_30';
       scaleMax = 30;
       usedThptComboCheck = true;
-      const khtn = physN ?? chemN ?? infoN;
+      const khtnCandidates = [physN, chemN, bioN, infoN].filter((v): v is number => v !== null);
+      const khtn = khtnCandidates.length > 0 ? Math.max(...khtnCandidates) : null;
       if (mathN === null || litN === null || khtn === null) {
         markMissing('Điểm Toán, Ngữ văn và môn KHTN/Tin (K01)');
       }
-      rawScore = (math * 3 + lit * 1 + (khtn ?? 0) * 2) * 0.50;
-      notes.push('Tổ hợp K01 ĐH Bách Khoa Hà Nội: Toán x3 (chiếm 50%), Văn x1, KHTN x2 chia 2.');
+      rawScore = Math.round(((math * 3 + lit * 1 + (khtn ?? 0) * 2) * 0.50) * 100) / 100;
+      notes.push('Tổ hợp K01 ĐH Bách Khoa Hà Nội: Toán x3 (chiếm 50%), Văn x1, KHTN/Tin x2 chia 2.');
       break;
     }
 

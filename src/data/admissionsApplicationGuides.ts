@@ -329,6 +329,7 @@ function detectSectorTag(school: Institution): string {
   const isVnuCivilianCampus = /^Q[A-Z]{2}$/.test(school.code) && school.primary_sector !== 'CONG_AN_QUAN_DOI';
   if (
     school.primary_sector === 'CONG_AN_QUAN_DOI' ||
+    school.ownership_type === 'Công an / Quân đội' ||
     (!isVnuCivilianCampus && MILITARY_BRANCH_HINTS.test(nameF))
   ) {
     return 'Trường Quân đội (Sơ tuyển)';

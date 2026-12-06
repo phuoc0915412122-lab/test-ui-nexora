@@ -167,7 +167,8 @@ const TEXT_SECTOR_TERMS: Record<string, string[]> = {
   XA_HOI_NHAN_VAN: ['xã hội', 'truyền thông', 'báo chí', 'viết', 'ngôn ngữ', 'tâm lý'],
   KIEN_TRUC_NGHE_THUAT_TDTT: ['thiết kế', 'mỹ thuật', 'nghệ thuật', 'kiến trúc', 'thể thao', 'sáng tạo', 'múa', 'nhảy', 'nhảy múa', 'biên đạo', 'vũ đạo', 'khiêu vũ', 'diễn xuất', 'sân khấu', 'thanh nhạc', 'âm nhạc'],
   NONG_LAM_NGU_SINH_HOC: ['nông nghiệp', 'động vật', 'sinh học', 'môi trường', 'thú y'],
-  CONG_AN_QUAN_DOI: ['công an', 'quân đội', 'an ninh', 'quốc phòng', 'quân sự', 'cảnh sát', 'sĩ quan', 'biên phòng', 'hậu cần', 'lục quân', 'hải quân', 'không quân', 'quân y', 'vũ khí']
+  CONG_AN_QUAN_DOI: ['công an', 'quân đội', 'an ninh', 'quốc phòng', 'quân sự', 'cảnh sát', 'sĩ quan', 'biên phòng', 'hậu cần', 'lục quân', 'hải quân', 'không quân', 'quân y', 'vũ khí'],
+  DA_NGANH: ['đa ngành', 'công nghệ', 'nông nghiệp', 'kinh tế', 'sư phạm', 'thủy sản', 'luật']
 };
 
 function getTextEvidence(text: string, candidate: MajorCandidate): string[] {

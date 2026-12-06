@@ -1,8 +1,8 @@
 import { Institution } from './admissionsAuditedEngine';
 
 /**
- * 02_Institution_Registry: TOÀN BỘ 300 TRƯỜNG ĐẠI HỌC VÀ HỌC VIỆN VIỆT NAM 2026
- * Chuẩn hóa 300 mã trường theo danh bạ kiểm toán độc lập (Thông tư 06/2026/TT-BGDĐT)
+ * 02_Institution_Registry: TOÀN BỘ 300 TRƯỜNG ĐẠI HỌC VÀ HỌC VIỆN VIỆT NAM 2026/2027
+ * Chuẩn hóa 300 mã trường theo danh bạ kiểm toán độc lập (Thông tư 06/2026/TT-BGDĐT & NQ 202/2025/QH15)
  */
 const RAW_INSTITUTIONS_300: Institution[] = [
   {
@@ -32,20 +32,34 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Đại Học Bách Khoa Hà Nội",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hà Nội",
-    "detailed_address_and_history": "Số 1 Đại Cồ Việt, Hai Bà Trưng, Hà Nội",
+    "detailed_address_and_history": "Số 1 Đại Cồ Việt, Phường Bạch Mai, TP. Hà Nội",
     "primary_sector": "KY_THUAT_CONG_NGHE",
-    "official_scheme_or_cutoff_url": "https://ts.hust.edu.vn/index.php/tin-tuc/thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026",
+    "official_scheme_or_cutoff_url": "https://ts.hust.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "SCHEME_DIRECT",
     "latest_admission_methods": [
-      "Xét tuyển tài năng (XTTN)",
-      "Xét tuyển theo điểm thi Đánh giá tư duy (TSA)",
-      "Xét tuyển theo điểm thi tốt nghiệp THPT"
+      "Xét điểm Đánh giá tư duy (TSA)",
+      "Xét điểm thi tốt nghiệp THPT (8 tổ hợp: K01, A00, A01, B00, D01, D04, D07, DD2)",
+      "Xét điểm SAT (mã 7740)",
+      "Tuyển thẳng theo quy định Bộ GD&ĐT"
     ],
-    "cutoff_2026_summary": "20,6-29,54",
+    "cutoff_2026_summary": "20,06 – 29,54 (THPT 2026, 68 CTĐT; cao nhất IT-E10 29,54)",
     "cutoff_2025_summary": "19-29,39",
     "code": "BKA",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công lập",
+    "official_total_programs": 77,
+    "official_program_unit": "CTĐT",
+    "official_scheme_year": 2027,
+    "official_thpt_combinations": [
+      "K01",
+      "A00",
+      "A01",
+      "B00",
+      "D01",
+      "D04",
+      "D07",
+      "DD2"
+    ]
   },
   {
     "institution_code": "HTC",
@@ -107,7 +121,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "NTH",
     "extraProvinces": [
       "Quảng Ninh"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -149,7 +163,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "YHB",
     "extraProvinces": [
       "Thanh Hóa"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -192,7 +206,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "SPH",
     "extraProvinces": [
       "Ninh Bình"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -318,7 +332,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Y Dược Thái Bình",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Hưng Yên",
-    "detailed_address_and_history": "460 Lý Bôn, Quang Trung, TP. Thái Bình",
+    "detailed_address_and_history": "460 Lý Bôn, Phường Trần Hưng Đạo, Hưng Yên",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://tbump.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -348,12 +362,12 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét điểm ĐGNL / ĐGTD"
     ],
-    "cutoff_2026_summary": "24.10 – 25.10 đ (THPT)",
+    "cutoff_2026_summary": "24,10 – 25,10 (THPT 2026)",
     "cutoff_2025_summary": "23,2-24,17",
     "code": "KMA",
     "extraProvinces": [
       "TP. Hồ Chí Minh"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -391,7 +405,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT"
     ],
     "cutoff_2026_summary": "18-25,1",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hpmu.edu.vn",
     "code": "YPB",
     "ownership_type": "Công lập"
   },
@@ -409,11 +423,11 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp (PT 500)",
       "Xét điểm thi tốt nghiệp THPT"
     ],
-    "cutoff_2026_summary": "21.00 – 25.00 đ (THPT)",
+    "cutoff_2026_summary": "20,50 – 25,50 (THPT 2026)",
     "code": "IUH",
     "extraProvinces": [
       "Quảng Ngãi"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -484,7 +498,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Kỹ Thuật Y Tế Hải Dương",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hải Phòng",
-    "detailed_address_and_history": "Số 1 Vũ Hựu, Thanh Bình, TP. Hải Dương",
+    "detailed_address_and_history": "Số 1 Vũ Hựu, Phường Lê Thanh Nghị, TP. Hải Phòng",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://hmtu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -513,7 +527,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét tuyển kết hợp"
     ],
-    "cutoff_2026_summary": "20.50 – 25.80 đ (THPT)",
+    "cutoff_2026_summary": "20,50 – 25,60 (THPT 2026)",
     "code": "UTH",
     "ownership_type": "Công lập"
   },
@@ -576,7 +590,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "DKK",
     "extraProvinces": [
       "Ninh Bình"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -762,7 +776,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT 2026",
       "Xét tuyển kết hợp học bạ và chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "22-34,45",
+    "cutoff_2026_summary": "21,00 – 22,60 (thang 30) · 29,99 – 34,08 (thang 40, ngành ngôn ngữ/truyền thông)",
     "cutoff_2025_summary": "22,1-34,35/40",
     "code": "NHF",
     "ownership_type": "Công lập"
@@ -782,7 +796,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Cộng điểm ưu tiên chứng chỉ quốc tế & HSG (Hệ dân sự)",
       "Tuyển sinh hệ quân sự (Ban Tuyển sinh quân sự)"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "21,50 – 26,50 (THPT 2026)",
     "code": "KQH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -853,7 +867,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Y Dược Cần Thơ",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "179 Nguyễn Văn Cừ, An Khánh, Ninh Kiều, Cần Thơ",
+    "detailed_address_and_history": "Số 179 Nguyễn Văn Cừ, Phường Tân An, TP. Cần Thơ",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://tuyensinh.ctump.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -863,17 +877,29 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm kỳ thi V-SAT",
       "Xét tuyển thẳng và ưu tiên xét tuyển"
     ],
-    "cutoff_2026_summary": "19,6-25,3",
+    "cutoff_2026_summary": "19,60 – 25,30 (THPT 2026, 14/15 ngành: Y khoa 25,30; RHM 25,25; Tâm lý học 24,45; Dược 23,60; Hộ sinh 19,60)",
     "cutoff_2025_summary": "17-24",
     "code": "YCT",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công lập",
+    "official_total_programs": 15,
+    "official_program_unit": "ngành",
+    "official_scheme_year": 2026,
+    "official_thpt_combinations": [
+      "A00",
+      "B00",
+      "B08",
+      "C00",
+      "D01",
+      "D07",
+      "X06"
+    ]
   },
   {
     "institution_code": "TDM",
     "official_name": "Trường Đại học Thủ Dầu Một",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "Số 6 Trần Văn Ơn, Phú Hòa, TP. Thủ Dầu Một, Bình Dương",
+    "detailed_address_and_history": "Số 6 Trần Văn Ơn, Phường Phú Lợi, TP. Hồ Chí Minh",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://tdmu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -1071,7 +1097,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "LPH",
     "extraProvinces": [
       "Đắk Lắk"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -1208,11 +1234,11 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT 2026",
       "Quy đổi / ưu tiên chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "27,50 (THPT 2026)",
     "code": "LCH",
     "extraProvinces": [
       "Bắc Ninh"
-        ],
+    ],
     "ownership_type": "Công an / Quân đội"
   },
   {
@@ -1220,20 +1246,25 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Đại Học Cần Thơ",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "Khu II, đường 3/2, Xuân Khánh, Ninh Kiều, Cần Thơ",
-    "primary_sector": "SU_PHAM_GIAO_DUC",
+    "detailed_address_and_history": "Khu II, đường 3/2, Phường Ninh Kiều, TP. Cần Thơ (cùng Khu I, Cơ sở Hòa An & Khu Sóc Trăng)",
+    "primary_sector": "DA_NGANH",
     "official_scheme_or_cutoff_url": "https://tuyensinh.ctu.edu.vn/chuong-trinh-dai-tra/177-thong-tin/943-phuong-thuc-xet-tuyen.html",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "SCHEME_DIRECT",
     "latest_admission_methods": [
-      "Xét điểm thi tốt nghiệp THPT",
-      "Xét học bạ THPT",
-      "Xét điểm thi V-SAT (Phương thức 4)"
+      "Tuyển thẳng, ưu tiên xét tuyển (PT1)",
+      "Xét điểm thi tốt nghiệp THPT 2026 (PT2)",
+      "Xét học bạ THPT (PT3)",
+      "Xét điểm thi V-SAT (PT4)",
+      "Xét tuyển Chương trình Tiên tiến / Chất lượng cao (PT5)"
     ],
-    "cutoff_2026_summary": "15-28,12",
+    "cutoff_2026_summary": "15,00 – 28,12 (THPT/Học bạ/V-SAT 2026, 127 mã ngành; gồm CS Hòa An & Khu Sóc Trăng)",
     "cutoff_2025_summary": "15-28,61",
     "code": "TCT",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công lập",
+    "official_total_programs": 127,
+    "official_program_unit": "mã xét tuyển",
+    "official_scheme_year": 2026
   },
   {
     "institution_code": "DKS",
@@ -1398,7 +1429,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp điểm thi THPT và CCQT",
       "Xét kết hợp SAT/ACT và CCQT ngoại ngữ"
     ],
-    "cutoff_2026_summary": "27.60 – 28.35 đ (THPT)",
+    "cutoff_2026_summary": "27,60 – 28,35 (THPT 2026)",
     "code": "NTS",
     "ownership_type": "Công lập"
   },
@@ -1449,7 +1480,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Sư Phạm Hà Nội 2",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Phú Thọ",
-    "detailed_address_and_history": "Số 32 đường Nguyễn Văn Linh, Xuân Hòa, Phúc Yên, Vĩnh Phúc",
+    "detailed_address_and_history": "Số 32 đường Nguyễn Văn Linh, Phường Xuân Hòa, Phú Thọ",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://hpu2.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -1501,7 +1532,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và ưu tiên xét tuyển"
     ],
     "cutoff_2026_summary": "20,3-24,4 (thi tốt nghiệp), 23,6-27,5 (học bạ)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hcmuc.edu.vn",
     "code": "VHS",
     "ownership_type": "Công lập"
   },
@@ -1567,7 +1598,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "cutoff_2026_summary": "27,75-29,76",
     "cutoff_2025_summary": "21,47-30",
     "code": "YQH",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công an / Quân đội"
   },
   {
     "institution_code": "QSK",
@@ -1750,7 +1781,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm V-SAT",
       "Xét điểm thi tốt nghiệp THPT"
     ],
-    "cutoff_2026_summary": "24.00 – 26.50 đ (THPT)",
+    "cutoff_2026_summary": "24,00 – 26,50 (THPT 2026)",
     "cutoff_2025_summary": "22,1-25,63",
     "code": "DMS",
     "ownership_type": "Công lập"
@@ -1770,7 +1801,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT và phương thức chung UTC2",
       "Xét kết hợp điều kiện chứng chỉ ngoại ngữ"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "19,00 – 24,80 (THPT 2026)",
     "code": "GSA",
     "ownership_type": "Công lập"
   },
@@ -1810,7 +1841,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét điểm ĐGNL Bộ Quốc phòng"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "24,50 (THPT 2026)",
     "code": "LBH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -1830,7 +1861,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển tài năng / Xét tuyển thẳng",
       "Xét tuyển kết hợp chứng chỉ tiếng Anh quốc tế với Học bạ THPT"
     ],
-    "cutoff_2026_summary": "20.00 – 23.30 đ (THPT)",
+    "cutoff_2026_summary": "24,20 – 26,20 (THPT 2026)",
     "code": "BVS",
     "ownership_type": "Công lập"
   },
@@ -1850,8 +1881,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Phương thức khác (Dự bị đại học / Lưu học sinh)"
     ],
-    "cutoff_2026_summary": "19.20 – 24.20 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "19,20 – 24,20 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vmu.edu.vn",
     "code": "YKV",
     "ownership_type": "Công lập"
   },
@@ -1872,8 +1903,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển thẳng & Dự bị đại học"
     ],
-    "cutoff_2026_summary": "19.20 – 25.40 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "19,20 – 25,40 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://dhktyduocdn.edu.vn",
     "code": "YDN",
     "ownership_type": "Công lập"
   },
@@ -1933,8 +1964,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Quy đổi chứng chỉ tiếng Anh quốc tế"
     ],
-    "cutoff_2026_summary": "21.40 – 25.80 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "21,40 – 25,80 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://smp.udn.vn",
     "code": "DDY",
     "ownership_type": "Công lập"
   },
@@ -1956,12 +1987,12 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Thi tuyển môn Năng khiếu"
     ],
     "cutoff_2026_summary": "16-24,52",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://uah.edu.vn",
     "code": "KTS",
     "extraProvinces": [
       "TP. Cần Thơ",
       "Lâm Đồng"
-        ],
+    ],
     "ownership_type": "Công lập"
   },
   {
@@ -2046,7 +2077,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và cử tuyển/dự bị (TS06, TS07)"
     ],
     "cutoff_2026_summary": "18-26,5",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hvu.edu.vn",
     "code": "THV",
     "ownership_type": "Công lập"
   },
@@ -2084,7 +2115,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả học tập THPT (Học bạ)",
       "Xét tuyển kết hợp chứng chỉ tiếng Anh quốc tế"
     ],
-    "cutoff_2026_summary": "24.80 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "24,80 – 26,20 (THPT 2026)",
     "cutoff_2025_summary": "26,54-30,2/40. 22-24,73/30",
     "code": "HCP",
     "ownership_type": "Công lập"
@@ -2192,7 +2223,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "QSA",
     "official_name": "Trường Đại Học An Giang",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "VNU_MEMBER",
     "verified_province_city": "An Giang",
     "detailed_address_and_history": "18 Ung Văn Khiêm, Đông Xuyên, Long Xuyên, An Giang",
     "primary_sector": "SU_PHAM_GIAO_DUC",
@@ -2203,7 +2234,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và ưu tiên xét tuyển",
       "Xét tuyển tổng hợp"
     ],
-    "cutoff_2026_summary": "17.50 – 26.00 đ (THPT)",
+    "cutoff_2026_summary": "17,50 – 26,00 (THPT 2026)",
     "cutoff_2025_summary": "16-28",
     "code": "QSA",
     "ownership_type": "Công lập"
@@ -2224,7 +2255,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét tuyển kết hợp (ĐGNL / Chứng chỉ quốc tế)"
     ],
-    "cutoff_2026_summary": "23.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "23,00 – 25,50 (THPT 2026)",
     "code": "HCH",
     "ownership_type": "Công lập"
   },
@@ -2253,7 +2284,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "QHK",
     "official_name": "Trường Khoa học liên ngành và Nghệ thuật Hà Nội",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "VNU_MEMBER",
     "verified_province_city": "TP. Hà Nội",
     "detailed_address_and_history": "Nhà G7, 144 Xuân Thủy, Cầu Giấy, Hà Nội",
     "primary_sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
@@ -2290,7 +2321,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng (PT 301)",
       "Xét chuyển dự bị đại học (PT 500)"
     ],
-    "cutoff_2026_summary": "16.00 – 25.20 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 25,20 (THPT 2026)",
     "cutoff_2025_summary": "21,76-24,13 (điểm thi)",
     "code": "TTN",
     "ownership_type": "Công lập"
@@ -2300,7 +2331,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Quy Nhơn",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Gia Lai",
-    "detailed_address_and_history": "170 An Dương Vương, Nguyễn Văn Cừ, Quy Nhơn, Bình Định",
+    "detailed_address_and_history": "170 An Dương Vương, Phường Quy Nhơn Nam, Gia Lai",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://qnu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2332,7 +2363,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Tuyển thẳng và ưu tiên xét tuyển",
       "Thi môn năng khiếu thể thao"
     ],
-    "cutoff_2026_summary": "22.50 – 23.80 đ (THPT)",
+    "cutoff_2026_summary": "19,50 (THPT 2026)",
     "code": "DHC",
     "ownership_type": "Công lập"
   },
@@ -2353,8 +2384,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp thi năng khiếu",
       "Thi tuyển môn năng khiếu nghệ thuật"
     ],
-    "cutoff_2026_summary": "18.50 – 22.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "18,50 – 22,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://spnttw.edu.vn",
     "code": "GNT",
     "ownership_type": "Công lập"
   },
@@ -2396,7 +2427,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả kỳ thi V-SAT",
       "Xét tuyển hoàn thành dự bị đại học"
     ],
-    "cutoff_2026_summary": "24.80 – 26.50 đ (THPT)",
+    "cutoff_2026_summary": "22,00 – 25,80 (THPT 2026)",
     "code": "DTF",
     "ownership_type": "Công lập"
   },
@@ -2424,7 +2455,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Hải Dương",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hải Phòng",
-    "detailed_address_and_history": "Khu 8, Phường Hải Tân, TP. Hải Dương",
+    "detailed_address_and_history": "Khu 8, Phường Tân Hưng, TP. Hải Phòng",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://uhd.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2434,8 +2465,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển kết hợp chứng chỉ tiếng Anh quốc tế"
     ],
-    "cutoff_2026_summary": "18.00 – 25.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "18,00 – 25,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://uhd.edu.vn",
     "code": "DKT",
     "ownership_type": "Công lập"
   },
@@ -2444,7 +2475,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Quảng Bình",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Quảng Trị",
-    "detailed_address_and_history": "312 Lý Thường Kiệt, Đồng Hới, Quảng Bình",
+    "detailed_address_and_history": "312 Lý Thường Kiệt, Phường Đồng Hới, Quảng Trị",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://qbu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2476,7 +2507,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM",
       "Xét tuyển thẳng và dự bị đại học"
     ],
-    "cutoff_2026_summary": "15.00 – 22.30 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 22,30 (THPT 2026)",
     "cutoff_2025_summary": "15-27,25 (điểm thi tốt nghiệp). 15-27,75 (học bạ)",
     "code": "DPQ",
     "ownership_type": "Công lập"
@@ -2496,7 +2527,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển kết hợp chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "25.80 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 25,50 (THPT 2026)",
     "code": "HHT",
     "ownership_type": "Công lập"
   },
@@ -2539,7 +2570,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng theo quy chế Bộ GD&ĐT",
       "Xét tuyển kết hợp ĐGNL hoặc CCQT"
     ],
-    "cutoff_2026_summary": "20.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "21,50 – 24,25 (THPT 2026)",
     "code": "HCS",
     "ownership_type": "Công lập"
   },
@@ -2557,7 +2588,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Phương thức xét tuyển tổng hợp",
       "Xét chứng chỉ quốc tế / Chương trình Tinh hoa"
     ],
-    "cutoff_2026_summary": "24.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "24,40 – 26,20 (THPT 2026)",
     "code": "NHS",
     "ownership_type": "Công lập"
   },
@@ -2578,7 +2609,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng, ưu tiên xét tuyển (Mã 301)",
       "Xét kết quả học tập Dự bị đại học dân tộc (Mã 500)"
     ],
-    "cutoff_2026_summary": "17.00 – 24.78 đ (THPT)",
+    "cutoff_2026_summary": "17,00 – 24,78 (THPT 2026)",
     "cutoff_2025_summary": "14-24,3",
     "code": "DLX",
     "ownership_type": "Công lập"
@@ -2588,7 +2619,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Bạc Liêu",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Cà Mau",
-    "detailed_address_and_history": "178 Võ Thị Sáu, Phường 8, TP. Bạc Liêu",
+    "detailed_address_and_history": "Số 178 Võ Thị Sáu, Phường 8, Cà Mau",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://blu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2610,9 +2641,9 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Quảng Nam",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Đà Nẵng",
-    "detailed_address_and_history": "102 Hùng Vương, TP. Tam Kỳ, Quảng Nam",
+    "detailed_address_and_history": "102 Hùng Vương, Phường Tam Kỳ, TP. Đà Nẵng",
     "primary_sector": "SU_PHAM_GIAO_DUC",
-    "official_scheme_or_cutoff_url": "https://qnu.edu.vn",
+    "official_scheme_or_cutoff_url": "https://qnamuni.edu.vn/",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "OFFICIAL_PORTAL",
     "latest_admission_methods": [
@@ -2622,8 +2653,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả Đánh giá năng lực ĐHQG-HCM và ĐHSP Hà Nội (Mã 402)",
       "Kết hợp xét tuyển văn hóa/ĐGNL và thi Năng khiếu (Mã 405, 406, 501)"
     ],
-    "cutoff_2026_summary": "15.00 – 25.04 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 25,04 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://qnamuni.edu.vn/",
     "code": "DQU",
     "ownership_type": "Công lập"
   },
@@ -2645,7 +2676,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng, ưu tiên xét tuyển (Mã 301)",
       "Xét kết quả học tập Dự bị đại học dân tộc (Mã 500)"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "14,00 – 23,25 (THPT 2026)",
     "code": "DLS",
     "ownership_type": "Công lập"
   },
@@ -2654,7 +2685,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Phú Yên",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Đắk Lắk",
-    "detailed_address_and_history": "Số 01 Nguyễn Văn Huyên, Phường 9, TP. Tuy Hòa, Phú Yên",
+    "detailed_address_and_history": "Số 01 Nguyễn Văn Huyên, Phường Tuy Hòa, Đắk Lắk",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://pyu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2666,8 +2697,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và ưu tiên xét tuyển",
       "Xét tuyển kết hợp / quy đổi chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "15.00 – 24.49 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 24,49 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://pyu.edu.vn",
     "code": "DPY",
     "ownership_type": "Công lập"
   },
@@ -2676,7 +2707,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Phân Hiệu Đại Học Đà Nẵng tại Kon Tum",
     "institution_status": "BRANCH_CAMPUS",
     "verified_province_city": "Quảng Ngãi",
-    "detailed_address_and_history": "704 Phan Đình Phùng, TP. Kon Tum",
+    "detailed_address_and_history": "704 Phan Đình Phùng, Phường Đăk Bla, Quảng Ngãi",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://kontum.udn.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2689,7 +2720,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp điểm thi/học bạ và Năng khiếu",
       "Thi tuyển môn Năng khiếu"
     ],
-    "cutoff_2026_summary": "15.00 – 24.60 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 24,60 (THPT 2026)",
     "code": "DDP",
     "ownership_type": "Công lập"
   },
@@ -2709,8 +2740,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT kết hợp Năng khiếu TDTT",
       "Thi tuyển môn Năng khiếu TDTT"
     ],
-    "cutoff_2026_summary": "19.21 – 27.04 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "19,21 – 27,04 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://dhspttdt.edu.vn",
     "code": "TDH",
     "ownership_type": "Công lập"
   },
@@ -2719,21 +2750,66 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Kỹ Thuật Công Nghệ Cần Thơ",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "256 Nguyễn Văn Cừ, An Hòa, Ninh Kiều, Cần Thơ",
+    "detailed_address_and_history": "Số 256 Nguyễn Văn Cừ, Phường Cái Khế, TP. Cần Thơ",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://ctuet.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "OFFICIAL_PORTAL",
     "latest_admission_methods": [
-      "Xét điểm thi tốt nghiệp THPT 2026",
-      "Xét học bạ THPT",
-      "Xét tuyển kết hợp học bạ và điểm thi THPT",
-      "Xét điểm ĐGNL / V-SAT 2026"
+      "Xét điểm thi tốt nghiệp THPT (Mã 100)",
+      "Xét học bạ THPT (Mã 200)",
+      "Xét tuyển kết hợp 70% học bạ + 30% THPT (Mã 407)",
+      "Xét điểm kỳ thi V-SAT (Mã 417)"
     ],
-    "cutoff_2026_summary": "15,11-23,05",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,11 – 23,05 (THPT 2026, 22 ngành)",
+    "cutoff_2025_summary": "15,00 – 23,50 (THPT 2025; đối chiếu đề án ctuet.edu.vn)",
     "code": "KCC",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công lập",
+    "official_total_programs": 22,
+    "official_program_unit": "ngành",
+    "official_scheme_year": 2026,
+    "official_thpt_combinations": [
+      "A00",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "B00",
+      "B03",
+      "B08",
+      "C00",
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "D01",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D14",
+      "D15",
+      "X01",
+      "X02",
+      "X05",
+      "X06",
+      "X07",
+      "X10",
+      "X12",
+      "X13",
+      "X14",
+      "X17",
+      "X21",
+      "X25",
+      "X26",
+      "X27",
+      "X70",
+      "X78"
+    ]
   },
   {
     "institution_code": "QHQ",
@@ -2772,14 +2848,14 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét kết quả thi tốt nghiệp THPT"
     ],
-    "cutoff_2026_summary": "23.50 – 26.80 đ (THPT)",
+    "cutoff_2026_summary": "20,00 – 24,20 (THPT 2026)",
     "code": "KCN",
     "ownership_type": "Công lập"
   },
   {
     "institution_code": "DCV",
     "official_name": "Trường Đại học Công nghiệp Vinh",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Nghệ An",
     "detailed_address_and_history": "Số 26 đường Nguyễn Thái Học, Lê Lợi, TP. Vinh, Nghệ An",
     "primary_sector": "KY_THUAT_CONG_NGHE",
@@ -2792,17 +2868,17 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét kết hợp / Đánh giá năng lực - tư duy"
     ],
-    "cutoff_2026_summary": "16.50 – 18.00 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 18,00 (THPT 2026)",
     "cutoff_2025_summary": "15-28,5 (điểm thi tốt nghiệp). 18-29 (học bạ)",
     "code": "DCV",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DVT",
     "official_name": "Đại Học Trà Vinh",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Vĩnh Long",
-    "detailed_address_and_history": "126 Nguyễn Thiện Thành, Khóm 4, Phường 5, TP. Trà Vinh",
+    "detailed_address_and_history": "126 Nguyễn Thiện Thành, Phường Hòa Thuận, Vĩnh Long",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://tuyensinh.tvu.edu.vn/dai-hoc-tra-vinh-cong-bo-phuong-an-tuyen-sinh-2026-tuyen-7-415-chi-tieu-qua-4-phuong-thuc/",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -2813,7 +2889,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi V-SAT",
       "Xét tuyển thẳng và ưu tiên xét tuyển"
     ],
-    "cutoff_2026_summary": "16.50 – 24.20 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 24,20 (THPT 2026)",
     "cutoff_2025_summary": "14-22 (điểm thi tốt nghiệp). 18-26,58 (học bạ)",
     "code": "DVT",
     "ownership_type": "Công lập"
@@ -2833,7 +2909,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp điểm thi THPT và chứng chỉ ngoại ngữ quốc tế"
     ],
     "cutoff_2026_summary": "19-24,85 (thi tốt nghiệp), 18-28,39 (học bạ), 601-868 (V-ACT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://tuyensinh.hcmuaf.edu.vn/",
     "code": "NLS",
     "ownership_type": "Công lập"
   },
@@ -2853,7 +2929,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét kết quả Đánh giá năng lực ĐHQG TP.HCM"
     ],
-    "cutoff_2026_summary": "23.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "22,45 – 24,80 (THPT 2026)",
     "code": "HVC",
     "ownership_type": "Công lập"
   },
@@ -2914,14 +2990,14 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ"
     ],
     "cutoff_2026_summary": "15,75-25,5",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://ou.edu.vn",
     "code": "MBS",
     "ownership_type": "Công lập"
   },
   {
     "institution_code": "FBU",
     "official_name": "Trường Đại Học Tài Chính Ngân Hàng Hà Nội",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hà Nội",
     "detailed_address_and_history": "Tiền Phong, Mê Linh, Hà Nội",
     "primary_sector": "KINH_TE_QUAN_TRI",
@@ -2934,9 +3010,9 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực HSA (PT 402)"
     ],
     "cutoff_2026_summary": "17-21,5",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://fbu.edu.vn",
     "code": "FBU",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "GTA",
@@ -2952,7 +3028,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển theo kết quả thi tốt nghiệp THPT",
       "Xét tuyển học bạ THPT"
     ],
-    "cutoff_2026_summary": "21.00 – 25.00 đ (THPT)",
+    "cutoff_2026_summary": "21,00 – 25,00 (THPT 2026)",
     "cutoff_2025_summary": "16-24,5",
     "code": "GTA",
     "ownership_type": "Công lập"
@@ -3013,8 +3089,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT kết hợp Năng khiếu TDTT",
       "Xét tuyển thẳng"
     ],
-    "cutoff_2026_summary": "15.00 – 23.25 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 23,25 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://ush.edu.vn",
     "code": "TDS",
     "ownership_type": "Công lập"
   },
@@ -3051,8 +3127,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT 2026",
       "Sử dụng/quy đổi chứng chỉ ngoại ngữ quốc tế trong xét tuyển"
     ],
-    "cutoff_2026_summary": "15.00 – 23.85 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 23,85 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vlute.edu.vn",
     "code": "VLU",
     "ownership_type": "Công lập"
   },
@@ -3090,8 +3166,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển theo kết quả thi THPT / hồ sơ chính quy 2026",
       "Xét quy đổi / cộng điểm chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "16.50 – 22.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,50 – 22,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hubt.edu.vn",
     "code": "DQK",
     "ownership_type": "Tư thục"
   },
@@ -3128,8 +3204,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp thi Năng khiếu TDTT",
       "Xét tuyển thẳng / Ưu tiên xét tuyển thành tích TDTT"
     ],
-    "cutoff_2026_summary": "22.30 – 23.37 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "22,30 – 23,37 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://upes.edu.vn",
     "code": "STS",
     "ownership_type": "Công lập"
   },
@@ -3148,7 +3224,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp chứng chỉ ngoại ngữ và cộng điểm khuyến khích"
     ],
     "cutoff_2026_summary": "15-24,73 (thi tốt nghiệp), 19,78-30 (học bạ), 503-878 (V-ACT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://ukh.edu.vn",
     "code": "UKH",
     "ownership_type": "Công lập"
   },
@@ -3169,7 +3245,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM",
       "Xét kết quả thi tốt nghiệp THPT"
     ],
-    "cutoff_2026_summary": "25.80 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "20,20 – 24,10 (THPT 2026)",
     "code": "DSK",
     "ownership_type": "Công lập"
   },
@@ -3189,7 +3265,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp Học bạ và Chứng chỉ quốc tế (PTXT 2.1)",
       "Cộng điểm khuyến khích chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "21,19 – 22,75 (THPT 2026)",
     "code": "NHB",
     "ownership_type": "Công lập"
   },
@@ -3207,7 +3283,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT (có quy đổi/cộng điểm IELTS)",
       "Xét học bạ kết hợp chứng chỉ quốc tế / Xét tuyển kết hợp"
     ],
-    "cutoff_2026_summary": "24.80 – 26.50 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 23,50 (THPT 2026)",
     "code": "DHI",
     "ownership_type": "Công lập"
   },
@@ -3283,7 +3359,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét tuyển kết hợp quy đổi chứng chỉ IELTS"
     ],
-    "cutoff_2026_summary": "24.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "19,20 – 20,50 (THPT 2026)",
     "code": "DHD",
     "ownership_type": "Công lập"
   },
@@ -3303,7 +3379,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực (ĐGNL)",
       "Sơ tuyển quân sự và sức khỏe đặc thù"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "23,47 – 23,96 (THPT 2026)",
     "code": "KGH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3345,7 +3421,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực (ĐGNL)",
       "Sơ tuyển quân sự bắt buộc"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "23,96 (THPT 2026)",
     "code": "HGH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3354,7 +3430,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Sĩ Quan Tăng - Thiết Giáp",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Phú Thọ",
-    "detailed_address_and_history": "Kim Long, Tam Dương, Vĩnh Phúc",
+    "detailed_address_and_history": "Xã Tam Dương, Phú Thọ",
     "primary_sector": "CONG_AN_QUAN_DOI",
     "official_scheme_or_cutoff_url": "https://sqttg.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3365,7 +3441,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực (ĐGNL)",
       "Sơ tuyển quân sự"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "24,05 (THPT 2026)",
     "code": "TGH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3406,8 +3482,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi Đánh giá năng lực",
       "Xét kết hợp chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "17.50 – 23.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "17,50 – 23,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://duytan.edu.vn",
     "code": "DDT",
     "ownership_type": "Tư thục"
   },
@@ -3416,20 +3492,25 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Nam Cần Thơ",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "168 Nguyễn Văn Cừ nối dài, An Bình, Ninh Kiều, Cần Thơ",
+    "detailed_address_and_history": "Số 168 Nguyễn Văn Cừ (nối dài), Phường An Bình, TP. Cần Thơ",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://nctu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "OFFICIAL_PORTAL",
     "latest_admission_methods": [
-      "Xét kết quả thi tốt nghiệp THPT 2026",
-      "Xét học bạ THPT",
-      "Xét kết hợp chứng chỉ quốc tế"
+      "Xét điểm thi tốt nghiệp THPT (Mã 100)",
+      "Xét học bạ THPT (Mã 200)",
+      "Xét điểm V-SAT / ĐGNL ĐHQG-HCM (Mã 417 / 402)",
+      "Xét tuyển kết hợp THPT và Học bạ (Mã 407)",
+      "Xét tuyển phương thức quốc tế / chứng chỉ (Mã 411)"
     ],
-    "cutoff_2026_summary": "15-22",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 22,00 (THPT 2026: Y khoa/RHM 22,0; Dược 20,0)",
+    "cutoff_2025_summary": "15,00 – 22,50 (THPT 2025; Y khoa/RHM 22,5; đối chiếu nctu.edu.vn)",
     "code": "DNC",
-    "ownership_type": "Tư thục"
+    "ownership_type": "Tư thục",
+    "official_total_programs": 49,
+    "official_program_unit": "ngành ĐH",
+    "official_scheme_year": 2026
   },
   {
     "institution_code": "HIU",
@@ -3455,7 +3536,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Tân Tạo",
     "institution_status": "PRIVATE",
     "verified_province_city": "Tây Ninh",
-    "detailed_address_and_history": "Đại lộ Đại học Tân Tạo, Tân Đức E.City, Đức Hòa, Long An",
+    "detailed_address_and_history": "Đại lộ Đại học Tân Tạo, Tân Đức E.City, xã Đức Hòa, Tây Ninh",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://ttu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3487,8 +3568,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét kết hợp thi Năng khiếu TDTT"
     ],
-    "cutoff_2026_summary": "21.00 – 27.63 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "21,00 – 27,63 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://upes3.edu.vn",
     "code": "TTD",
     "ownership_type": "Công lập"
   },
@@ -3508,7 +3589,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi V-SAT"
     ],
     "cutoff_2026_summary": "15-22 (thi tốt nghiệp), 18-24 (học bạ), 225-270 (V-SAT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://mku.edu.vn",
     "code": "DCL",
     "ownership_type": "Tư thục"
   },
@@ -3537,9 +3618,9 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "DPC",
     "official_name": "Trường Đại Học Phan Châu Trinh",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Đà Nẵng",
-    "detailed_address_and_history": "09 Nguyễn Gia Thiều, Điện Ngọc, Điện Bàn, Quảng Nam",
+    "detailed_address_and_history": "09 Nguyễn Gia Thiều, Phường Điện Bàn Đông, TP. Đà Nẵng",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://pctu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3550,10 +3631,10 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi Đánh giá năng lực",
       "Xét kết hợp chứng chỉ quốc tế (IELTS)"
     ],
-    "cutoff_2026_summary": "17.00 – 22.50 đ (THPT)",
+    "cutoff_2026_summary": "17,00 – 22,50 (THPT 2026)",
     "cutoff_2025_summary": "15-21,75 (điểm thi)",
     "code": "DPC",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "UKB",
@@ -3571,8 +3652,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét điểm Đánh giá năng lực / Đánh giá tư duy"
     ],
-    "cutoff_2026_summary": "15.00 – 22.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 22,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://ukb.edu.vn",
     "code": "UKB",
     "ownership_type": "Tư thục"
   },
@@ -3622,9 +3703,9 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "VTT",
     "official_name": "Trường Đại Học Võ Trường Toản",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "Quốc Lộ 1A, Tân Phú Thạnh, Châu Thành A, Hậu Giang",
+    "detailed_address_and_history": "Quốc lộ 1A, xã Thạnh Xuân, TP. Cần Thơ",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://vttu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3634,10 +3715,13 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "16.00 – 22.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 22,00 (THPT 2026, 8 ngành: Y khoa/RHM 22,0; Dược/Luật 20,0; CNTT/Kinh tế 15,0)",
+    "cutoff_2025_summary": "15,00 – 22,50 (THPT 2025; đối chiếu vttu.edu.vn)",
     "code": "VTT",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục",
+    "official_total_programs": 8,
+    "official_program_unit": "ngành",
+    "official_scheme_year": 2026
   },
   {
     "institution_code": "DAD",
@@ -3653,8 +3737,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét chứng chỉ ngoại ngữ quốc tế kết hợp thi THPT"
     ],
-    "cutoff_2026_summary": "16.00 – 22.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,00 – 22,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://donga.edu.vn",
     "code": "DAD",
     "ownership_type": "Tư thục"
   },
@@ -3663,7 +3747,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Sĩ Quan Công Binh - Đại học Ngô Quyền",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "229/88/22 Tuệ Tĩnh, Phú Cường, Thủ Dầu Một, Bình Dương",
+    "detailed_address_and_history": "229/88/22 Tuệ Tĩnh, Phường Thủ Dầu Một, TP. Hồ Chí Minh",
     "primary_sector": "CONG_AN_QUAN_DOI",
     "official_scheme_or_cutoff_url": "https://sqcb.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3674,7 +3758,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Sơ tuyển Tuyển sinh quân sự bắt buộc"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "24,00 (THPT 2026)",
     "code": "SNH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3694,7 +3778,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Sơ tuyển Tuyển sinh quân sự bắt buộc"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "24,20 (THPT 2026)",
     "code": "DCH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3755,7 +3839,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển điểm thi tốt nghiệp THPT (Phương thức 3)",
       "Sơ tuyển quân sự Bộ Quốc phòng"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "23,48 (THPT 2026)",
     "code": "PBH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -3775,7 +3859,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Phương thức xét tuyển tích hợp kết hợp điểm THPT (Phương thức 2)",
       "Xét tuyển tích hợp kết hợp ĐGNL ĐHQG TP.HCM hoặc V-SAT (Phương thức 2)"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "60,00 – 67,00 (Xét tuyển kết hợp 2026, thang 100)",
     "code": "KSV",
     "ownership_type": "Công lập"
   },
@@ -3805,7 +3889,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Việt Đức (Vietnamese-German University)",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "Đường Vành đai 4, Khu phố 4, Phường Thới Hòa, Bến Cát, Bình Dương",
+    "detailed_address_and_history": "Đường Vành đai 4, Khu phố 4, Phường Thới Hòa, TP. Hồ Chí Minh",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://vgu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3837,7 +3921,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét tuyển kết hợp học bạ THPT và điều kiện ưu tiên"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 21,50 (THPT 2026)",
     "code": "TLS",
     "ownership_type": "Công lập"
   },
@@ -3846,7 +3930,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Sao Đỏ",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hải Phòng",
-    "detailed_address_and_history": "Số 24 phố Thái Học 2, Phường Sao Đỏ, Chí Linh, Hải Dương",
+    "detailed_address_and_history": "Số 24 phố Thái Học 2, Phường Chu Văn An, TP. Hải Phòng",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://saodo.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3911,7 +3995,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Phân hiệu Đại học Nông Lâm TPHCM tại Ninh Thuận",
     "institution_status": "BRANCH_CAMPUS",
     "verified_province_city": "Khánh Hòa",
-    "detailed_address_and_history": "Thị trấn Ninh Phước, Ninh Thuận",
+    "detailed_address_and_history": "Xã Ninh Phước, Khánh Hòa",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://phnt.hcmuaf.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -3923,7 +4007,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG TP.HCM",
       "Xét kết hợp chứng chỉ tiếng Anh quốc tế"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 19,75 (THPT 2026)",
     "code": "NLN",
     "ownership_type": "Công lập"
   },
@@ -3932,21 +4016,25 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Tây Đô",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Cần Thơ",
-    "detailed_address_and_history": "68 đường Trần Chiên, Lê Bình, Cái Răng, Cần Thơ",
+    "detailed_address_and_history": "Số 68 Trần Chiên, KV Thạnh Mỹ, Phường Cái Răng, TP. Cần Thơ",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://tdu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "OFFICIAL_PORTAL",
     "latest_admission_methods": [
-      "Xét điểm thi tốt nghiệp THPT",
-      "Xét học bạ THPT",
-      "Xét điểm ĐGNL ĐHQG TP.HCM và V-SAT",
-      "Xét kết hợp học bạ và phỏng vấn"
+      "Xét điểm thi tốt nghiệp THPT (Mã 100)",
+      "Xét học bạ THPT (Mã 200)",
+      "Xét điểm ĐGNL ĐHQG-HCM (Mã 402)",
+      "Xét điểm thi V-SAT (Mã 417)",
+      "Xét tuyển thẳng & kết hợp phỏng vấn/chứng chỉ"
     ],
-    "cutoff_2026_summary": "15.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 20,00 (THPT 2026, 29 ngành; Học bạ 16,5–21,8; ĐGNL 500–600; V-SAT 225–270)",
     "cutoff_2025_summary": "16,5-21 (học bạ) - 15-19 (thi tốt nghiệp). 500-600/1200 (điểm thi đánh giá năng lực ĐH Quốc gia TP HCM). 225-270/450 (V-SAT)",
     "code": "DTD",
-    "ownership_type": "Tư thục"
+    "ownership_type": "Tư thục",
+    "official_total_programs": 29,
+    "official_program_unit": "ngành",
+    "official_scheme_year": 2026
   },
   {
     "institution_code": "DKC",
@@ -3984,8 +4072,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển học bạ THPT",
       "Xét kết hợp học bạ và chứng chỉ quốc tế (PT410)"
     ],
-    "cutoff_2026_summary": "15.50 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,50 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hdiu.edu.vn",
     "code": "DDU",
     "ownership_type": "Tư thục"
   },
@@ -4007,7 +4095,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng theo quy chế Bộ GD&ĐT"
     ],
     "cutoff_2026_summary": "15-20 (thi tốt nghiệp) 18-24 (học bạ) 600-700 (V-ACT) 225-270 (V-SAT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://lhu.edu.vn",
     "code": "DLH",
     "ownership_type": "Tư thục"
   },
@@ -4016,7 +4104,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Thành Đông",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hải Phòng",
-    "detailed_address_and_history": "Số 3 đường Vũ Công Đán, Tứ Minh, TP. Hải Dương",
+    "detailed_address_and_history": "Số 3 đường Vũ Công Đán, Phường Tứ Minh, TP. Hải Phòng",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://thanhdong.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4026,8 +4114,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển học bạ THPT",
       "Xét điểm thi tốt nghiệp THPT"
     ],
-    "cutoff_2026_summary": "15.50 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,50 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://thanhdong.edu.vn",
     "code": "DDB",
     "ownership_type": "Tư thục"
   },
@@ -4065,7 +4153,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT 2026",
       "Xét học bạ THPT"
     ],
-    "cutoff_2026_summary": "16.50 – 22.50 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 22,50 (THPT 2026)",
     "cutoff_2025_summary": "15,5-19 (điểm thi)",
     "code": "DYD",
     "ownership_type": "Tư thục"
@@ -4095,7 +4183,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Bình Dương",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "504 Đại lộ Bình Dương, Hiệp Thành, TP. Thủ Dầu Một, Bình Dương",
+    "detailed_address_and_history": "504 Đại lộ Bình Dương, Phường Phú Lợi, TP. Hồ Chí Minh",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://bdu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4104,8 +4192,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển đại học chính quy Khóa 29 (nguyện vọng hệ thống)",
       "Xét tuyển các đợt bổ sung năm 2026"
     ],
-    "cutoff_2026_summary": "16.00 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,00 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://bdu.edu.vn",
     "code": "DBD",
     "ownership_type": "Tư thục"
   },
@@ -4114,7 +4202,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Lương Thế Vinh",
     "institution_status": "PRIVATE",
     "verified_province_city": "Ninh Bình",
-    "detailed_address_and_history": "Phường Lộc Vượng, TP. Nam Định",
+    "detailed_address_and_history": "Phường Lộc Hạ, Ninh Bình",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://ltvu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4124,8 +4212,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển thí sinh tốt nghiệp trung cấp, cao đẳng, đại học"
     ],
-    "cutoff_2026_summary": "15.00 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://ltvu.edu.vn",
     "code": "DTV",
     "ownership_type": "Tư thục"
   },
@@ -4153,7 +4241,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Bà Rịa – Vũng Tàu",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "80 Trương Công Định, Phường 3, TP. Vũng Tàu",
+    "detailed_address_and_history": "Số 80 Trương Công Định, Phường 3, TP. Hồ Chí Minh",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://bvu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4165,8 +4253,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi đánh giá năng lực",
       "Xét tuyển tổng hợp"
     ],
-    "cutoff_2026_summary": "15.00 – 20.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 20,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://bvu.edu.vn",
     "code": "BVU",
     "ownership_type": "Tư thục"
   },
@@ -4206,8 +4294,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG-HCM",
       "Xét tuyển thẳng và ưu tiên xét tuyển"
     ],
-    "cutoff_2026_summary": "15.50 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,50 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://mit.vn",
     "code": "MIT",
     "ownership_type": "Tư thục"
   },
@@ -4227,7 +4315,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG-HCM",
       "Xét điểm thi V-SAT"
     ],
-    "cutoff_2026_summary": "19.00 – 22.50 đ (THPT · Top50 SchoolRank)",
+    "cutoff_2026_summary": "19,00 – 22,00 (THPT/SchoolRank 2026)",
     "cutoff_2025_summary": "21.00 – 22.50 đ (THPT · Top50 SchoolRank)",
     "code": "FPT",
     "extraProvinces": [
@@ -4235,7 +4323,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "TP. Đà Nẵng",
       "TP. Cần Thơ",
       "Gia Lai"
-        ],
+    ],
     "ownership_type": "Tư thục"
   },
   {
@@ -4243,7 +4331,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Kinh Tế Kỹ Thuật Bình Dương (BETU)",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "333 Thuận Giao 16, Thuận Giao, Thuận An, Bình Dương",
+    "detailed_address_and_history": "333 Thuận Giao 16, Phường Thuận Giao, TP. Hồ Chí Minh",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://ktkt.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4275,7 +4363,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG-HCM",
       "Xét điểm kỳ thi V-SAT"
     ],
-    "cutoff_2026_summary": "24.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "17,50 – 19,50 (THPT 2026)",
     "code": "UEF",
     "ownership_type": "Tư thục"
   },
@@ -4294,7 +4382,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "17,07 – 21,00 (THPT 2026)",
     "code": "HTY",
     "ownership_type": "Công lập"
   },
@@ -4303,7 +4391,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Tiền Giang",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Đồng Tháp",
-    "detailed_address_and_history": "119 Ấp Bắc, Phường 5, TP. Mỹ Tho, Tiền Giang",
+    "detailed_address_and_history": "119 Ấp Bắc, Phường Đạo Thạnh, Đồng Tháp",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://tgu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4314,8 +4402,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM / V-SAT",
       "Xét tuyển thẳng và ưu tiên xét tuyển"
     ],
-    "cutoff_2026_summary": "15.00 – 21.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 21,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://tgu.edu.vn",
     "code": "TTG",
     "ownership_type": "Công lập"
   },
@@ -4343,7 +4431,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Dầu Khí Việt Nam (PVU)",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "762 Cách Mạng Tháng Tám, Phường Long Toàn, TP. Bà Rịa",
+    "detailed_address_and_history": "Số 762 Cách Mạng Tháng Tám, Phường Long Toàn, TP. Hồ Chí Minh",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://pvu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4352,7 +4440,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển đại học hệ chính quy năm 2026",
       "Hệ đào tạo liên kết quốc tế 2+3 (PVU - NMT Hoa Kỳ)"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "21,50 – 22,50 (THPT 2026)",
     "code": "PVU",
     "ownership_type": "Công lập"
   },
@@ -4393,8 +4481,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét điểm ĐGNL, ĐGTD và V-SAT"
     ],
-    "cutoff_2026_summary": "17.50 – 21.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "17,50 – 21,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vuted.edu.vn",
     "code": "SKV",
     "ownership_type": "Công lập"
   },
@@ -4415,7 +4503,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL / Đánh giá tư duy",
       "Xét tuyển kết hợp môn năng khiếu"
     ],
-    "cutoff_2026_summary": "25.80 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 23,00 (THPT 2026)",
     "code": "CEA",
     "ownership_type": "Công lập"
   },
@@ -4436,7 +4524,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL và Đánh giá tư duy",
       "Xét tuyển kết hợp môn năng khiếu"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 20,50 (THPT 2026)",
     "code": "LNH",
     "ownership_type": "Công lập"
   },
@@ -4457,7 +4545,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp năng khiếu",
       "Xét tuyển thẳng theo quy chế Bộ GD&ĐT"
     ],
-    "cutoff_2026_summary": "15.00 – 20.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 20,00 (THPT 2026)",
     "cutoff_2025_summary": "15-17 (điểm thi tốt nghiệp). 17-19,5 (học bạ). 600/1200 (điểm thi đánh giá năng lực ĐH Quốc gia TP HCM)",
     "code": "DVH",
     "ownership_type": "Tư thục"
@@ -4467,7 +4555,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Quang Trung",
     "institution_status": "PRIVATE",
     "verified_province_city": "Gia Lai",
-    "detailed_address_and_history": "130 Trần Hưng Đạo, Hải Cảng, TP. Quy Nhơn, Bình Định",
+    "detailed_address_and_history": "130 Trần Hưng Đạo, Phường Quy Nhơn, Gia Lai",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://qtu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4476,7 +4564,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét tuyển kết hợp chứng chỉ IELTS"
     ],
-    "cutoff_2026_summary": "15.00 – 17.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 17,00 (THPT 2026)",
     "cutoff_2025_summary": "13-17 (điểm thi). 18-18,5 (học bạ)",
     "code": "DQT",
     "ownership_type": "Tư thục"
@@ -4507,7 +4595,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Phan Thiết",
     "institution_status": "PRIVATE",
     "verified_province_city": "Lâm Đồng",
-    "detailed_address_and_history": "225 Nguyễn Thông, Phú Hài, TP. Phan Thiết, Bình Thuận",
+    "detailed_address_and_history": "225 Nguyễn Thông, Phường Phú Thủy, Lâm Đồng",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://upt.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4518,7 +4606,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG TP.HCM",
       "Xét tuyển thẳng theo quy chế Bộ GD&ĐT"
     ],
-    "cutoff_2026_summary": "15.00 – 20.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 20,00 (THPT 2026)",
     "cutoff_2025_summary": "15-19 (học bạ) - 15-17 (điểm thi tốt nghiệp). 500-550/1200 (điểm thi đánh giá năng lực ĐH Quốc gia TP HCM)",
     "code": "DPT",
     "ownership_type": "Tư thục"
@@ -4528,7 +4616,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Trưng Vương",
     "institution_status": "PRIVATE",
     "verified_province_city": "Phú Thọ",
-    "detailed_address_and_history": "Kim Long, Tam Dương, Vĩnh Phúc",
+    "detailed_address_and_history": "Xã Tam Dương, Phú Thọ",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://tvu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4539,8 +4627,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét kết quả thi ĐGNL / ĐGTD"
     ],
-    "cutoff_2026_summary": "15.00 – 20.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 20,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://tvu.edu.vn",
     "code": "DVP",
     "ownership_type": "Tư thục"
   },
@@ -4549,7 +4637,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Điều Dưỡng Nam Định",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Ninh Bình",
-    "detailed_address_and_history": "257 Hàn Thuyên, Vị Xuyên, TP. Nam Định",
+    "detailed_address_and_history": "257 Hàn Thuyên, Phường Vị Xuyên, Ninh Bình",
     "primary_sector": "Y_DUOC_SUC_KHOE",
     "official_scheme_or_cutoff_url": "https://ndun.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4560,7 +4648,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và ưu tiên xét tuyển",
       "Xét kết quả thi ĐGNL ĐHQG Hà Nội (HSA)"
     ],
-    "cutoff_2026_summary": "19.00 – 19.50 đ (THPT)",
+    "cutoff_2026_summary": "19,00 – 19,50 (THPT 2026)",
     "cutoff_2025_summary": "15-21 (điểm thi tốt nghiệp). 19-25 (học bạ). 58-75/150 (điểm đánh giá năng lực ĐH Quốc gia Hà Nội)",
     "code": "YDD",
     "ownership_type": "Công lập"
@@ -4568,7 +4656,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "THU",
     "official_name": "Trường Đại học Y khoa Tokyo Việt Nam",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Hưng Yên",
     "detailed_address_and_history": "Khu đô thị Ecopark, Xuân Quan, Văn Giang, Hưng Yên",
     "primary_sector": "Y_DUOC_SUC_KHOE",
@@ -4584,7 +4672,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "cutoff_2026_summary": "Xét tuyển Hồ sơ năng lực / Học bạ & Phỏng vấn trực tiếp (Không lấy điểm chuẩn tổ hợp thi THPT)",
     "cutoff_2025_summary": "Xét tuyển Hồ sơ năng lực / Học bạ & Phỏng vấn trực tiếp (Không lấy điểm chuẩn tổ hợp thi THPT)",
     "code": "THU",
-    "ownership_type": "Công lập"
+    "ownership_type": "Quốc tế"
   },
   {
     "institution_code": "DCD",
@@ -4612,7 +4700,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Quốc Tế Miền Đông (EIU)",
     "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
-    "detailed_address_and_history": "Đường Nam Kỳ Khởi Nghĩa, Định Hòa, TP. Thủ Dầu Một, Bình Dương",
+    "detailed_address_and_history": "Đường Nam Kỳ Khởi Nghĩa, Phường Bình Dương, TP. Hồ Chí Minh",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://eiu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4643,7 +4731,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL (ĐHQG TP.HCM & ĐHQG Hà Nội)",
       "Xét tuyển kết hợp chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "18,50 – 22,00 (THPT 2026)",
     "code": "DDV",
     "ownership_type": "Công lập"
   },
@@ -4663,8 +4751,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng và ưu tiên xét tuyển",
       "Thi tuyển môn năng khiếu TDTT"
     ],
-    "cutoff_2026_summary": "18.37 – 27.25 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "18,37 – 27,25 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://upes1.edu.vn",
     "code": "TDB",
     "ownership_type": "Công lập"
   },
@@ -4685,7 +4773,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế",
       "Xét điểm ĐGNL ĐHQG TP.HCM"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "18,00 – 21,50 (THPT 2026)",
     "code": "DHE",
     "ownership_type": "Công lập"
   },
@@ -4694,7 +4782,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Thái Bình",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Hưng Yên",
-    "detailed_address_and_history": "Tân Bình, TP. Thái Bình",
+    "detailed_address_and_history": "Phường Trà Lý, Hưng Yên",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://tbu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4707,8 +4795,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết quả Đánh giá tư duy ĐHBK Hà Nội (TSA)",
       "Xét tuyển kết quả Đánh giá năng lực ĐHSP Hà Nội (SPT)"
     ],
-    "cutoff_2026_summary": "16.75 – 18.25 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,75 – 18,25 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://tbu.edu.vn",
     "code": "DTB",
     "ownership_type": "Công lập"
   },
@@ -4729,7 +4817,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Tiếp nhận học sinh hệ dự bị đại học"
     ],
     "cutoff_2026_summary": "15.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vaea.edu.vn",
     "code": "HVD",
     "ownership_type": "Công lập"
   },
@@ -4816,7 +4904,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp môn năng khiếu"
     ],
     "cutoff_2026_summary": "20,3-26,04",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://dnpu.edu.vn",
     "code": "DNU",
     "ownership_type": "Công lập"
   },
@@ -4837,7 +4925,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả ĐGNL ĐHQG TP.HCM",
       "Xét tuyển kết hợp"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "18,75 – 20,75 (THPT 2026)",
     "code": "LNS",
     "ownership_type": "Công lập"
   },
@@ -4857,7 +4945,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả ĐGNL ĐHQG TP.HCM",
       "Xét tuyển thẳng & ưu tiên xét tuyển thẳng"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 22,00 (THPT 2026)",
     "code": "DTM",
     "ownership_type": "Công lập"
   },
@@ -4899,7 +4987,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi ĐGNL HSA ĐHQG Hà Nội",
       "Xét kết hợp / quy đổi chứng chỉ IELTS"
     ],
-    "cutoff_2026_summary": "24.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 20,00 (THPT 2026)",
     "code": "CCM",
     "ownership_type": "Công lập"
   },
@@ -4929,7 +5017,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Phân hiệu Đại học Quốc gia TPHCM tại Bến Tre",
     "institution_status": "BRANCH_CAMPUS",
     "verified_province_city": "Vĩnh Long",
-    "detailed_address_and_history": "99A Quốc lộ 60, KP1, Phường Phú Tân, TP. Bến Tre",
+    "detailed_address_and_history": "99A Quốc lộ 60, KP1, Phường Phú Tân, Vĩnh Long",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://vnuhcm.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -4940,7 +5028,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi ĐGNL ĐHQG-HCM (V-ACT)",
       "Xét tuyển kết hợp học bạ và chứng chỉ ngoại ngữ"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "17,50 (THPT 2026)",
     "code": "QSP",
     "ownership_type": "Công lập"
   },
@@ -4979,7 +5067,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng",
       "Xét tuyển kết hợp / Quy đổi chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "24.80 – 26.50 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 21,00 (THPT 2026)",
     "code": "DTQ",
     "ownership_type": "Công lập"
   },
@@ -4998,14 +5086,14 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển điểm thi tốt nghiệp THPT",
       "Xét tuyển kết quả ĐGNL ĐHQG-HCM"
     ],
-    "cutoff_2026_summary": "24.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 18,00 (THPT 2026)",
     "code": "SIU",
     "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DCA",
     "official_name": "Trường Đại học Intracom (tiền thân Chu Văn An)",
-    "institution_status": "RENAMED_HISTORICAL",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Hưng Yên",
     "detailed_address_and_history": "Khu Đại học Phố Hiến, Tiên Lữ, Hưng Yên & Hà Nội",
     "primary_sector": "Y_DUOC_SUC_KHOE",
@@ -5019,20 +5107,20 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL / Đánh giá tư duy",
       "Xét tuyển kết hợp / Quy đổi chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "15.50 – 18.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,50 – 18,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://intracom.edu.vn",
     "code": "DCA",
     "extraProvinces": [
       "TP. Hà Nội"
-        ],
-    "ownership_type": "Công lập"
+    ],
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DLA",
     "official_name": "Trường Đại Học Kinh Tế Công Nghiệp Long An",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Tây Ninh",
-    "detailed_address_and_history": "Số 934 Quốc lộ 1A, Phường Khánh Hậu, TP. Tân An, Long An",
+    "detailed_address_and_history": "Số 934 Quốc lộ 1A, Phường Khánh Hậu, Tây Ninh",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://lae.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5044,10 +5132,10 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển thẳng Bộ GD&ĐT",
       "Quy đổi chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "15.00 – 18.56 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 18,56 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://lae.edu.vn",
     "code": "DLA",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DBH",
@@ -5064,8 +5152,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét kết hợp / Đánh giá năng lực"
     ],
-    "cutoff_2026_summary": "16.50 – 18.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,50 – 18,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://biu.edu.vn",
     "code": "DBH",
     "ownership_type": "Tư thục"
   },
@@ -5074,7 +5162,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Sư Phạm Kỹ Thuật Nam Định",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Ninh Bình",
-    "detailed_address_and_history": "Phù Nghĩa, Lộc Hạ, TP. Nam Định",
+    "detailed_address_and_history": "Phù Nghĩa, Phường Lộc Hạ, Ninh Bình",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://nute.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5085,8 +5173,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL (HSA, SPT) & ĐGTD (TSA)",
       "Xét tuyển thẳng Bộ GD&ĐT"
     ],
-    "cutoff_2026_summary": "17.80 – 20.20 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "17,80 – 20,20 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://nute.edu.vn",
     "code": "SKN",
     "ownership_type": "Công lập"
   },
@@ -5106,7 +5194,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Quy đổi chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 21,00 (THPT 2026)",
     "code": "NLG",
     "ownership_type": "Công lập"
   },
@@ -5124,7 +5212,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét tuyển Chương trình Tiên tiến Quốc tế (AEP) / Chứng chỉ IELTS"
     ],
-    "cutoff_2026_summary": "17.00 – 19.00 đ (THPT)",
+    "cutoff_2026_summary": "17,00 – 19,00 (THPT 2026)",
     "cutoff_2025_summary": "15 điểm (Mức chuẩn công bố)",
     "code": "DTN",
     "ownership_type": "Công lập"
@@ -5132,7 +5220,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "UMT",
     "official_name": "Trường Đại học Quản lý và công nghệ TPHCM (UMT)",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
     "detailed_address_and_history": "Đường 60-CL, Khu đô thị Cát Lái, Cát Lái, TP. Thủ Đức, TP.HCM",
     "primary_sector": "KINH_TE_QUAN_TRI",
@@ -5146,15 +5234,15 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi V-SAT",
       "Xét tuyển trình độ tương đương / Chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "16.50 – 18.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,50 – 18,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://umt.edu.vn",
     "code": "UMT",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DCQ",
     "official_name": "Trường Đại Học Công Nghệ và Quản Lý Hữu Nghị",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hà Nội",
     "detailed_address_and_history": "Lô 1-4, Cụm tiểu thủ công nghiệp Hai Bà Trưng, Hoàng Mai, Hà Nội",
     "primary_sector": "KINH_TE_QUAN_TRI",
@@ -5166,10 +5254,10 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT (6 học kỳ)",
       "Xét điểm Đánh giá năng lực"
     ],
-    "cutoff_2026_summary": "16.50 – 18.25 đ (THPT)",
+    "cutoff_2026_summary": "16,50 – 18,25 (THPT 2026)",
     "cutoff_2025_summary": "16 (điểm thi) - 20 (học bạ)",
     "code": "DCQ",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DHQ",
@@ -5188,7 +5276,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển kết hợp / Chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "18,75 – 19,50 (THPT 2026)",
     "code": "DHQ",
     "ownership_type": "Công lập"
   },
@@ -5231,14 +5319,14 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp chứng chỉ quốc tế / năng khiếu"
     ],
     "cutoff_2026_summary": "15-20 (thi tốt nghiệp) 18-22,5 (học bạ) 600-762 (V-ACT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hvuh.edu.vn",
     "code": "DHV",
     "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DVB",
     "official_name": "Trường Đại Học Kinh tế công nghệ Thái Nguyên",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Thái Nguyên",
     "detailed_address_and_history": "Tân Cương, TP. Thái Nguyên",
     "primary_sector": "KINH_TE_QUAN_TRI",
@@ -5249,15 +5337,15 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét học bạ THPT"
     ],
-    "cutoff_2026_summary": "16.25 – 17.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,25 – 17,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://tectn.edu.vn",
     "code": "DVB",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DPX",
     "official_name": "Trường Đại Học Phú Xuân",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Huế",
     "detailed_address_and_history": "176 Trần Phú, Phước Vĩnh, TP. Huế",
     "primary_sector": "KY_THUAT_CONG_NGHE",
@@ -5270,10 +5358,10 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL ĐHQG Hà Nội & ĐHQG TP.HCM",
       "Xét kết hợp chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "16.25 – 17.75 đ (THPT)",
+    "cutoff_2026_summary": "16,25 – 17,75 (THPT 2026)",
     "cutoff_2025_summary": "15 (điểm thi tốt nghiệp) - 18 (học bạ)",
     "code": "DPX",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "HPU",
@@ -5290,7 +5378,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển thẳng"
     ],
-    "cutoff_2026_summary": "21.00 – 24.50 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 16,00 (THPT 2026)",
     "code": "HPU",
     "ownership_type": "Tư thục"
   },
@@ -5310,8 +5398,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả ĐGNL ĐHQG TP.HCM",
       "Xét kết quả thi V-SAT"
     ],
-    "cutoff_2026_summary": "16.00 – 17.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,00 – 17,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://mtu.edu.vn",
     "code": "MTU",
     "ownership_type": "Công lập"
   },
@@ -5329,8 +5417,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét học bạ THPT"
     ],
-    "cutoff_2026_summary": "15.00 – 18.40 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 18,40 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://viu.edu.vn",
     "code": "VHD",
     "ownership_type": "Công lập"
   },
@@ -5350,7 +5438,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét học bạ THPT",
       "Xét tuyển kết hợp / Quy đổi chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 16,60 (THPT 2026)",
     "code": "LNA",
     "ownership_type": "Công lập"
   },
@@ -5359,7 +5447,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Học Viện Ngân Hàng (Phân Viện Phú Yên)",
     "institution_status": "BRANCH_CAMPUS",
     "verified_province_city": "Đắk Lắk",
-    "detailed_address_and_history": "441 Nguyễn Huệ, Phường 9, TP. Tuy Hòa, Phú Yên",
+    "detailed_address_and_history": "441 Nguyễn Huệ, Phường Tuy Hòa, Đắk Lắk",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://hvnh.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5369,7 +5457,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét tuyển kết hợp học bạ và Chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "15,00 (THPT 2026)",
     "code": "NHP",
     "ownership_type": "Công lập"
   },
@@ -5390,7 +5478,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM",
       "Xét điểm thi V-SAT"
     ],
-    "cutoff_2026_summary": "21.00 – 22.70 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 20,00 (THPT 2026)",
     "code": "UFA",
     "ownership_type": "Công lập"
   },
@@ -5431,7 +5519,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp"
     ],
     "cutoff_2026_summary": "15 (thi tốt nghiệp), 18 (học bạ), 54 (HSA), 38,92 (TSA)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://qui.edu.vn",
     "code": "DDM",
     "ownership_type": "Công lập"
   },
@@ -5440,7 +5528,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại Học Xây Dựng Miền Trung",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Đắk Lắk",
-    "detailed_address_and_history": "24 Nguyễn Du, Phường 7, TP. Tuy Hòa, Phú Yên",
+    "detailed_address_and_history": "24 Nguyễn Du, Phường Tuy Hòa, Đắk Lắk",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://muce.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5452,8 +5540,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực",
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ"
     ],
-    "cutoff_2026_summary": "16.25 – 18.25 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,25 – 18,25 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://muce.edu.vn",
     "code": "XDT",
     "ownership_type": "Công lập"
   },
@@ -5473,8 +5561,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM",
       "Xét tuyển kết hợp học bạ và điểm thi THPT"
     ],
-    "cutoff_2026_summary": "15.00 – 18.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "15,00 – 18,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://stu.edu.vn",
     "code": "DSG",
     "ownership_type": "Tư thục"
   },
@@ -5496,7 +5584,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực ĐHQG TP.HCM",
       "Xét tuyển kết hợp thi năng khiếu"
     ],
-    "cutoff_2026_summary": "17.50 – 21.00 đ (THPT)",
+    "cutoff_2026_summary": "18,75 – 20,75 (THPT 2026)",
     "code": "XDN",
     "ownership_type": "Công lập"
   },
@@ -5505,7 +5593,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Nông Lâm Bắc Giang",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "Bắc Ninh",
-    "detailed_address_and_history": "Thị trấn Bích Động, Việt Yên, Bắc Giang",
+    "detailed_address_and_history": "Phường Việt Yên, Bắc Ninh",
     "primary_sector": "KY_THUAT_CONG_NGHE",
     "official_scheme_or_cutoff_url": "https://bafu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5538,7 +5626,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm ĐGNL / ĐGTD",
       "Xét tuyển kết hợp thi năng khiếu (Giáo dục Thể chất)"
     ],
-    "cutoff_2026_summary": "15.00 – 26.00 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 26,00 (THPT 2026)",
     "cutoff_2025_summary": "15-28,09 (điểm thi tốt nghiệp). 18,9-28,29 (học bạ). 8,35-22,49 (điểm thi đánh giá năng lực ĐH Sư phạm Hà Nội)",
     "code": "TTB",
     "ownership_type": "Công lập"
@@ -5581,7 +5669,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi V-SAT",
       "Xét tuyển thẳng và dự bị đại học"
     ],
-    "cutoff_2026_summary": "22.30 – 24.00 đ (THPT)",
+    "cutoff_2026_summary": "16,00 – 23,75 (THPT 2026)",
     "code": "DTP",
     "ownership_type": "Công lập"
   },
@@ -5602,7 +5690,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển học bạ THPT"
     ],
     "cutoff_2026_summary": "15-27,34",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://daihoctantrao.edu.vn",
     "code": "TQU",
     "ownership_type": "Công lập"
   },
@@ -5611,7 +5699,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Trường Đại học Kiên Giang",
     "institution_status": "ACTIVE_INDEPENDENT",
     "verified_province_city": "An Giang",
-    "detailed_address_and_history": "320 Quốc lộ 61, Thị trấn Minh Lương, Châu Thành, Kiên Giang",
+    "detailed_address_and_history": "320 Quốc lộ 61, Xã Châu Thành, An Giang",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://vnkgu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5621,7 +5709,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Quy đổi / Cộng điểm chứng chỉ ngoại ngữ quốc tế"
     ],
     "cutoff_2026_summary": "15-28,55 (thi tốt nghiệp), 500-1131/1200 (thi đánh giá năng lực), 200-285 (V-SAT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vnkgu.edu.vn",
     "code": "TKG",
     "ownership_type": "Công lập"
   },
@@ -5639,7 +5727,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết quả thi tốt nghiệp THPT 2026",
       "Xét tuyển kết hợp thi tuyển môn năng khiếu"
     ],
-    "cutoff_2026_summary": "25.80 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "15,00 – 19,00 (THPT 2026)",
     "code": "DVD",
     "ownership_type": "Công lập"
   },
@@ -5648,7 +5736,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "official_name": "Phân hiệu Đại học Thái Nguyên tại Hà Giang",
     "institution_status": "BRANCH_CAMPUS",
     "verified_province_city": "Tuyên Quang",
-    "detailed_address_and_history": "Thành phố Hà Giang, Hà Giang",
+    "detailed_address_and_history": "Đường Nguyễn Trãi, Phường Minh Khai, Tuyên Quang",
     "primary_sector": "SU_PHAM_GIAO_DUC",
     "official_scheme_or_cutoff_url": "https://hagiang.tnu.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5662,7 +5750,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp điểm thi năng khiếu",
       "Xét tuyển học sinh dự bị đại học"
     ],
-    "cutoff_2026_summary": "22.30 – 24.00 đ (THPT)",
+    "cutoff_2026_summary": "19,45 – 25,69 (THPT 2026)",
     "code": "DTG",
     "ownership_type": "Công lập"
   },
@@ -5704,7 +5792,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét kết quả thi Đánh giá năng lực (ĐHQG & Bộ Quốc phòng)"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "Xem trường chủ quản / tiếp nhận theo Đề án chính thức",
     "code": "LBS",
     "ownership_type": "Công an / Quân đội"
   },
@@ -5723,8 +5811,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp thi năng khiếu và Ngữ văn",
       "Thi tuyển năng khiếu âm nhạc"
     ],
-    "cutoff_2026_summary": "20.00 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "20,00 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hocvienamnhachue.edu.vn",
     "code": "HVA",
     "ownership_type": "Công lập"
   },
@@ -5743,8 +5831,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Kết hợp thi tuyển năng khiếu và xét tuyển Ngữ văn",
       "Thi tuyển năng khiếu chuyên ngành"
     ],
-    "cutoff_2026_summary": "23.50 – 25.20 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "23,50 – 25,20 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://www.vnam.edu.vn/NewsDetail.aspx?ItemID=2044&lang=vn",
     "code": "NVH",
     "ownership_type": "Công lập"
   },
@@ -5763,8 +5851,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Kết hợp thi tuyển năng khiếu và xét học bạ Ngữ văn",
       "Thi tuyển năng khiếu âm nhạc"
     ],
-    "cutoff_2026_summary": "23.50 – 25.30 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "23,50 – 25,30 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hcmcons.vn",
     "code": "NVS",
     "ownership_type": "Công lập"
   },
@@ -5784,17 +5872,17 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi Đánh giá năng lực",
       "Xét chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "16.25 – 17.50 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,25 – 17,50 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vxut.edu.vn",
     "code": "DVX",
     "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DHH",
     "official_name": "Trường Đại Học Hà Hoa Tiên",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Ninh Bình",
-    "detailed_address_and_history": "Km 222+600 Quốc lộ 1A, Duy Minh, Duy Tiên, Hà Nam",
+    "detailed_address_and_history": "Km 222+600 Quốc lộ 1A, Phường Duy Tiên, Ninh Bình",
     "primary_sector": "KINH_TE_QUAN_TRI",
     "official_scheme_or_cutoff_url": "https://hahoatien.edu.vn",
     "verification_status": "VERIFIED_OFFICIAL",
@@ -5803,10 +5891,10 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Không tuyển sinh 2026 (Đình chỉ hoạt động)",
       "Tạm dừng xét học bạ và các phương thức khác"
     ],
-    "cutoff_2026_summary": "16.25 – 17.75 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "16,25 – 17,75 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hahoatien.edu.vn",
     "code": "DHH",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "MTC",
@@ -5842,7 +5930,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Kết hợp thi năng khiếu và môn điều kiện Ngữ văn"
     ],
     "cutoff_2026_summary": "16,5-23",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hcmufa.edu.vn",
     "code": "MTS",
     "ownership_type": "Công lập"
   },
@@ -5860,8 +5948,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Kết hợp thi tuyển năng khiếu và xét tuyển Ngữ văn",
       "Thi tuyển các môn năng khiếu mỹ thuật"
     ],
-    "cutoff_2026_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "29,13 – 32,10 (THPT & Năng khiếu 2026, thang 40)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://mythuatvietnam.edu.vn",
     "code": "MTH",
     "ownership_type": "Công lập"
   },
@@ -5880,7 +5968,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi tốt nghiệp THPT",
       "Xét tuyển cộng điểm khuyến khích chứng chỉ quốc tế"
     ],
-    "cutoff_2026_summary": "21.50 – 26.50 đ (THPT)",
+    "cutoff_2026_summary": "Xem trường chủ quản / tiếp nhận theo Đề án chính thức",
     "code": "YHT",
     "parent_code": "YHB",
     "ownership_type": "Công lập"
@@ -5904,7 +5992,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "code": "RMU",
     "extraProvinces": [
       "TP. Hà Nội"
-        ],
+    ],
     "ownership_type": "Quốc tế"
   },
   {
@@ -5939,15 +6027,15 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp học bạ THPT và thi năng khiếu",
       "Thi tuyển các môn năng khiếu chuyên ngành"
     ],
-    "cutoff_2026_summary": "21.80 – 23.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "21,80 – 23,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://skda.edu.vn",
     "code": "SKD",
     "ownership_type": "Công lập"
   },
   {
     "institution_code": "CIV",
     "official_name": "Học viện Công giáo Việt Nam",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hồ Chí Minh",
     "detailed_address_and_history": "25 đường số 9, Phường Bình Thọ, TP. Thủ Đức, TP.HCM",
     "primary_sector": "LUAT_HANH_CHINH",
@@ -5961,7 +6049,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "cutoff_2026_summary": "Thi tuyển riêng Tăng Ni sinh / Chủng sinh theo quy chế Giáo hội",
     "cutoff_2025_summary": "Thi tuyển riêng Tăng Ni sinh / Chủng sinh theo quy chế Giáo hội",
     "code": "CIV",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "ZNH",
@@ -5978,15 +6066,15 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp văn hóa và thi năng khiếu",
       "Thi tuyển môn năng khiếu chuyên ngành"
     ],
-    "cutoff_2026_summary": "18.98 – 27.25 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "18,98 – 27,25 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://vnq.edu.vn",
     "code": "ZNH",
-    "ownership_type": "Công lập"
+    "ownership_type": "Công an / Quân đội"
   },
   {
     "institution_code": "LCDF",
     "official_name": "Học viện Thiết kế và Thời trang London Hà Nội",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "TP. Hà Nội",
     "detailed_address_and_history": "98 Tô Ngọc Vân, Quảng An, Tây Hồ, Hà Nội",
     "primary_sector": "KIEN_TRUC_NGHE_THUAT_TDTT",
@@ -5998,9 +6086,9 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển hệ Dự bị Đại học (Foundation)",
       "Đánh giá Portfolio nghệ thuật và Phỏng vấn"
     ],
-    "cutoff_2026_summary": "22.50 – 23.80 đ (THPT)",
+    "cutoff_2026_summary": "15,00 (THPT 2026)",
     "code": "LCDF",
-    "ownership_type": "Công lập"
+    "ownership_type": "Quốc tế"
   },
   {
     "institution_code": "DNV",
@@ -6020,7 +6108,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực HSA/V-ACT",
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ quốc tế"
     ],
-    "cutoff_2026_summary": "23.50 – 26.20 đ (THPT)",
+    "cutoff_2026_summary": "Xem trường chủ quản / tiếp nhận theo Đề án chính thức",
     "code": "DNV",
     "ownership_type": "Công lập"
   },
@@ -6039,7 +6127,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm Đánh giá năng lực (ĐHQG / Bộ Quốc phòng)",
       "Xét điểm thi tốt nghiệp THPT 2026"
     ],
-    "cutoff_2026_summary": "24.50 – 27.50 đ (THPT)",
+    "cutoff_2026_summary": "17,00 – 25,46 (THPT 2026)",
     "code": "VPH",
     "ownership_type": "Công an / Quân đội"
   },
@@ -6057,8 +6145,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp học bạ THPT và thi Năng khiếu",
       "Thi tuyển môn Năng khiếu chuyên ngành"
     ],
-    "cutoff_2026_summary": "21.50 – 22.80 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "21,50 – 22,80 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://skdahcm.edu.vn",
     "code": "DSD",
     "ownership_type": "Công lập"
   },
@@ -6078,12 +6166,12 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét tuyển kết hợp chứng chỉ ngoại ngữ / tiêu chí phụ",
       "Xét điểm thi Đánh giá năng lực / Đánh giá tư duy"
     ],
-    "cutoff_2026_summary": "18.00 – 21.00 đ (THPT)",
-    "cutoff_2025_summary": "Chưa có trên bảng tổng hợp 200 trường — Tra cứu trực tiếp văn bản PDF Đề án tại website trường",
+    "cutoff_2026_summary": "18,00 – 21,00 (THPT 2026)",
+    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://eaut.edu.vn",
     "code": "DDA",
     "extraProvinces": [
       "TP. Hà Nội"
-        ],
+    ],
     "ownership_type": "Tư thục"
   },
   {
@@ -6109,7 +6197,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
   {
     "institution_code": "BMU",
     "official_name": "Trường Đại học Y Dược Buôn Ma Thuột",
-    "institution_status": "ACTIVE_INDEPENDENT",
+    "institution_status": "PRIVATE",
     "verified_province_city": "Đắk Lắk",
     "detailed_address_and_history": "298 Hà Huy Tập, Tân An, TP. Buôn Ma Thuột, Đắk Lắk",
     "primary_sector": "Y_DUOC_SUC_KHOE",
@@ -6125,7 +6213,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "cutoff_2026_summary": "18-22",
     "cutoff_2025_summary": "16-22 (điểm thi)",
     "code": "BMU",
-    "ownership_type": "Công lập"
+    "ownership_type": "Tư thục"
   },
   {
     "institution_code": "DDG",
@@ -6142,7 +6230,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết hợp học bạ THPT và thi Năng khiếu TDTT",
       "Xét tuyển thẳng theo Quy chế Bộ GD&ĐT"
     ],
-    "cutoff_2026_summary": "22.00 – 23.80 đ (THPT)",
+    "cutoff_2026_summary": "26,86 (THPT 2026)",
     "code": "DDG",
     "ownership_type": "Công lập"
   },

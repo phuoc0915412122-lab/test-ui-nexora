@@ -5316,14 +5316,14 @@ export const CURATED_TOP_UNIVERSITIES: VerifiedUniversity[] = [
   {
     id: 'ctu',
     code: 'TCT',
-    name: 'Trường Đại học Cần Thơ',
+    name: 'Đại học Cần Thơ',
     shortName: 'Đại học Cần Thơ (CTU)',
     region: 'ĐBSCL',
-    city: 'Cần Thơ',
+    city: 'TP. Cần Thơ',
     tier: 'Vùng Trọng điểm',
-    tuitionStandardMlnYear: 21,
-    tuitionHighQualityMlnYear: 36,
-    tuitionDescription: '19 – 23 triệu/năm (Khối kỹ thuật, công nghệ, kinh tế); Riêng khối Sư phạm MIỄN 100% học phí + trợ cấp 3.63 triệu/tháng theo Nghị định 116/2020/NĐ-CP.',
+    tuitionStandardMlnYear: 30,
+    tuitionHighQualityMlnYear: 44,
+    tuitionDescription: '27,38 – 44,00 triệu/năm (Sư phạm định mức 27,38 tr miễn 100% theo NĐ 116; Đại trà 28,63–33,40 tr; CTTT/CLC 44,00 tr/năm).',
     scholarshipPolicies: 'Cấp học bổng khuyến khích cho 10% sinh viên giỏi; Hỗ trợ sinh viên vùng sâu ĐBSCL.',
     primaryScale: 'Thang 30',
     officialAdmissionDoc: {
@@ -5345,39 +5345,6 @@ export const CURATED_TOP_UNIVERSITIES: VerifiedUniversity[] = [
     formulaDescription: 'Điểm xét tuyển = Tổng điểm 3 môn (Học bạ hoặc V-SAT) + Điểm ưu tiên, đối soát bảng bách phân vị thực nghiệm TCT.',
     ieltsAccepted: true,
     ieltsConversionNotes: 'IELTS 5.0 quy đổi 8.0; IELTS 6.0 quy đổi 9.0; IELTS 7.0 trở lên quy đổi 10.0.'
-  },
-  {
-    id: 'hmu',
-    code: 'HMU',
-    name: 'Trường Đại học Y Hà Nội',
-    shortName: 'ĐH Y Hà Nội (HMU)',
-    region: 'Bắc',
-    city: 'Hà Nội',
-    tier: 'Đại học Chuyên ngành Hàng đầu',
-    tuitionStandardMlnYear: 17,
-    tuitionHighQualityMlnYear: 62,
-    tuitionDescription: '16,9 – 62,2 triệu/năm theo nhóm ngành (Y tế công cộng/Điều dưỡng ~16,9 – 33 triệu/năm; Y khoa, Y học cổ truyền, Răng Hàm Mặt ~55,2 – 62,2 triệu/năm).',
-    scholarshipPolicies: 'Quỹ học bổng GS. Tôn Thất Tùng, Quỹ Thắp sáng tương lai và doanh nghiệp dược phẩm tài trợ.',
-    primaryScale: 'Thang 30',
-    officialAdmissionDoc: {
-      docNumber: 'Đề án TS 2026/ĐHYHN',
-      issueDate: '2026-02-17',
-      url: 'https://hmu.edu.vn'
-    },
-    provenance: {
-      institutionCode: 'HMU',
-      institutionName: 'Trường Đại học Y Hà Nội',
-      formulaId: 'HMU_B00_2026',
-      officialDocumentNumber: 'Đề án TS 2026/ĐHYHN',
-      officialDocumentDate: '2026-02-17',
-      officialDocumentUrl: 'https://hmu.edu.vn',
-      sourceType: 'PRIMARY_OFFICIAL',
-      lastAuditedDate: '2026-03-02',
-      auditorNotes: 'Xét tuyển tổ hợp B00 (Toán, Hóa, Sinh) và B08 (Toán, Sinh, Anh). Tiêu chí phụ môn Sinh học, sau đó môn Toán.'
-    },
-    formulaDescription: 'Điểm xét tuyển = Toán + Hóa + Sinh + Điểm ưu tiên. Tiêu chí phụ ưu tiên môn Sinh học.',
-    ieltsAccepted: true,
-    ieltsConversionNotes: 'Xét tuyển kết hợp chứng chỉ IELTS >= 6.5 cho phương thức kết hợp ngành Y khoa quốc tế.'
   },
   {
     id: 'ueh',
@@ -5609,39 +5576,6 @@ export const CURATED_TOP_UNIVERSITIES: VerifiedUniversity[] = [
     formulaDescription: 'Xét điểm thi THPT, kỳ thi ĐGNL SPT và thi năng khiếu đối với Âm nhạc, Mỹ thuật, TDTT, Mầm non.',
     ieltsAccepted: true,
     ieltsConversionNotes: 'IELTS >= 6.5 ưu tiên xét tuyển thẳng vào Sư phạm Tiếng Anh và ngành Sư phạm dạy bằng Tiếng Anh.'
-  },
-  {
-    id: 'dav',
-    code: 'DAV',
-    name: 'Học viện Ngoại giao',
-    shortName: 'Học viện Ngoại giao (DAV)',
-    region: 'Bắc',
-    city: 'Hà Nội',
-    tier: 'Đại học Chuyên ngành Hàng đầu',
-    tuitionStandardMlnYear: 38,
-    tuitionHighQualityMlnYear: 46,
-    tuitionDescription: '34 – 45 triệu/năm tùy chương trình (Quan hệ quốc tế, Truyền thông quốc tế, Luật quốc tế, Kinh doanh quốc tế).',
-    scholarshipPolicies: 'Học bổng Bộ Ngoại giao, Đại sứ quán các nước và các chương trình trao đổi quốc tế châu Âu - Nhật - Hàn.',
-    primaryScale: 'Thang 30',
-    officialAdmissionDoc: {
-      docNumber: 'Đề án TS 2026/HVNG',
-      issueDate: '2026-03-22',
-      url: 'https://tuyensinh.dav.edu.vn'
-    },
-    provenance: {
-      institutionCode: 'DAV',
-      institutionName: 'Học viện Ngoại giao',
-      formulaId: 'DAV_STANDARD_30_2026',
-      officialDocumentNumber: 'Đề án TS 2026/HVNG',
-      officialDocumentDate: '2026-03-22',
-      officialDocumentUrl: 'https://tuyensinh.dav.edu.vn',
-      sourceType: 'PRIMARY_OFFICIAL',
-      lastAuditedDate: '2026-04-05',
-      auditorNotes: 'Đào tạo hàng đầu về Ngoại giao, Quan hệ quốc tế và Truyền thông quốc tế; điểm chuẩn 26.5 – 28.8.'
-    },
-    formulaDescription: 'Xét kết hợp chứng chỉ ngoại ngữ quốc tế (IELTS, TOEFL) và điểm THPT hoặc học bạ THPT.',
-    ieltsAccepted: true,
-    ieltsConversionNotes: 'IELTS >= 6.0 là lợi thế lớn và được quy đổi thang điểm 10 cho môn Tiếng Anh tại DAV.'
   }
 ];
 
@@ -5651,7 +5585,7 @@ export const VERIFIED_UNIVERSITIES: VerifiedUniversity[] = [
     .filter(inst => !CURATED_TOP_UNIVERSITIES.some(c => c.code === (inst.code || inst.institution_code)))
     .map(inst => {
       const code = inst.code || inst.institution_code;
-      const prov = (inst.verified_province_city || '').normalize('NFC');
+      const prov = (inst.verified_province_city || '').normalize('NFC').replace(/^TP\.\s*/i, '').trim();
       const isNorthern = [
         'Hà Nội', 'Hải Phòng', 'Bắc Ninh', 'Thái Nguyên', 'Quảng Ninh', 'Phú Thọ',
         'Nam Định', 'Vĩnh Phúc', 'Hưng Yên', 'Hải Dương', 'Hà Nam', 'Thái Bình',
@@ -5671,17 +5605,29 @@ export const VERIFIED_UNIVERSITIES: VerifiedUniversity[] = [
       ].includes(prov);
       const region: 'Bắc' | 'Trung' | 'Nam' | 'ĐBSCL' = isNorthern ? 'Bắc' : isCentral ? 'Trung' : isMekong ? 'ĐBSCL' : 'Nam';
       const PRIVATE_OR_INTL_CODES = new Set([
-        'RMU', 'BUV', 'FPT', 'DKC', 'VLU', 'DVL', 'HSU', 'UEF', 'DDT', 'NTT',
+        'RMU', 'BUV', 'FPT', 'DKC', 'DVL', 'HSU', 'UEF', 'DDT', 'NTT',
         'HIU', 'DDN', 'PKA', 'CMC', 'GDU', 'SIU', 'UMT', 'EIU', 'TTU', 'DNC',
         'DDU', 'DYD', 'VTT', 'DCL', 'DPC', 'ETU', 'DAD', 'DTD', 'DDB', 'TDD',
-        'DBD', 'THU', 'DCA', 'BMU', 'VIN', 'DTL', 'DTT', 'DMS', 'DPD', 'DQK',
-        'DHK', 'DHD', 'UKB', 'DLH', 'BVU', 'DTE', 'DVH', 'DQT', 'DPT', 'DVP',
-        'DTB', 'NTU', 'CCM', 'DLA', 'DCQ', 'TBD', 'DHV', 'DVB', 'DHH', 'VJU',
-        'LCDF', 'CIV', 'DSG', 'VGU', 'MIT', 'LNH', 'DPX', 'HPU', 'VHD', 'DDM', 'DVX', 'DDA'
+        'DBD', 'THU', 'DCA', 'BMU', 'VIN', 'DTL', 'DPD', 'DQK',
+        'UKB', 'DLH', 'BVU', 'DVH', 'DQT', 'DPT', 'DVP',
+        'NTU', 'DLA', 'DCQ', 'TBD', 'DHV', 'DVB', 'DHH',
+        'LCDF', 'CIV', 'DSG', 'VGU', 'MIT', 'DPX', 'HPU', 'DVX', 'DDA'
       ]);
-      const isPrivateOrIntl = PRIVATE_OR_INTL_CODES.has(code) || /Quốc tế|Tư thục|Dân lập|FPT|RMIT|HUTECH|Văn Lang|Hoa Sen|Duy Tân|Nguyễn Tất Thành|Hồng Bàng|Đại Nam|Phenikaa|CMC|Gia Định|British/i.test(inst.official_name || '');
+      const isVnuOrPublicIntl =
+        inst.institution_status === 'VNU_MEMBER' ||
+        /^(QH|QS)/.test(code) ||
+        ['DHI', 'DTQ', 'YHB', 'KHA', 'NTH', 'HQT'].includes(code);
+      const isPrivateOrIntl =
+        inst.institution_status === 'PRIVATE' ||
+        inst.ownership_type === 'Tư thục' ||
+        (!isVnuOrPublicIntl && inst.ownership_type === 'Quốc tế') ||
+        PRIVATE_OR_INTL_CODES.has(code) ||
+        (!isVnuOrPublicIntl && /Quốc tế|Tư thục|Dân lập|FPT|RMIT|HUTECH|Văn Lang|Hoa Sen|Duy Tân|Nguyễn Tất Thành|Hồng Bàng|Đại Nam|Phenikaa|CMC|Gia Định|British/i.test(inst.official_name || ''));
       const isPedagogy = inst.primary_sector === 'SU_PHAM_GIAO_DUC' || inst.official_name.includes('Sư phạm');
-      const isMilitary = inst.primary_sector === 'CONG_AN_QUAN_DOI' || (inst.official_name.includes('Học viện') && (inst.official_name.includes('Kỹ thuật quân sự') || inst.official_name.includes('Cảnh sát') || inst.official_name.includes('An ninh') || inst.official_name.includes('Hậu cần')));
+      const isMilitary =
+        inst.primary_sector === 'CONG_AN_QUAN_DOI' ||
+        inst.ownership_type === 'Công an / Quân đội' ||
+        (inst.official_name.includes('Học viện') && (inst.official_name.includes('Kỹ thuật quân sự') || inst.official_name.includes('Cảnh sát') || inst.official_name.includes('An ninh') || inst.official_name.includes('Hậu cần')));
       const tuition = isPedagogy || isMilitary ? 0 : isPrivateOrIntl ? 45 : inst.primary_sector === 'Y_DUOC_SUC_KHOE' ? 45 : inst.primary_sector === 'KY_THUAT_CONG_NGHE' ? 28 : 22;
 
       return {
@@ -5733,7 +5679,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     majorCodeTT74: '480101',
     majorName: 'Khoa học máy tính (IT1)',
     subMajorName: 'Trí tuệ nhân tạo & Khoa học dữ liệu',
-    combinations: ['A00', 'A01', 'X06', 'X26'],
+    combinations: ['A00', 'A01', 'K01'],
     scale: 'Thang 30',
     benchmark2024: 28.53,
     benchmark2025: 28.65,
@@ -5752,7 +5698,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     majorCodeTT74: '480201',
     majorName: 'Khoa học dữ liệu và Trí tuệ nhân tạo (IT-E10)',
     subMajorName: 'Chương trình tiên tiến ELITECH (Dạy bằng Tiếng Anh)',
-    combinations: ['A00', 'A01', 'D07', 'X26'],
+    combinations: ['A00', 'A01', 'D07', 'K01'],
     scale: 'Thang 30',
     benchmark2024: 28.05,
     benchmark2025: 28.15,
@@ -5771,7 +5717,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     majorCodeTT74: '520207',
     majorName: 'Kỹ thuật Điện tử - Viễn thông (ET1)',
     subMajorName: 'Chuyên ban Thiết kế Vi mạch & Hệ thống nhúng',
-    combinations: ['A00', 'A01', 'X06'],
+    combinations: ['A00', 'A01', 'K01'],
     scale: 'Thang 30',
     benchmark2024: 26.85,
     benchmark2025: 27.10,
@@ -5790,7 +5736,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     majorCodeTT74: '520114',
     majorName: 'Kỹ thuật Cơ điện tử (ME1)',
     subMajorName: 'Robotics & Tự động hóa thông minh',
-    combinations: ['A00', 'A01', 'X06'],
+    combinations: ['A00', 'A01', 'K01'],
     scale: 'Thang 30',
     benchmark2024: 27.15,
     benchmark2025: 27.35,
@@ -6048,13 +5994,14 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     majorCodeTT09: '7480201',
     majorCodeTT74: '480201',
     majorName: 'Công nghệ thông tin',
-    combinations: ['A00', 'A01', 'X06', 'X26'],
+    subMajorName: 'Kỹ thuật phần mềm & Mạng máy tính',
+    combinations: ['A00', 'A01', 'D01', 'D07'],
     scale: 'Thang 30',
     benchmark2024: 25.10,
     benchmark2025: 25.40,
     benchmark2026Est: 25.50,
     tieBreakerRule: 'Xét theo bảng bách phân vị V-SAT/Học bạ Cần Thơ',
-    tuitionMlnYear: 22,
+    tuitionMlnYear: 33.4,
     quota: 300,
     verificationStatus: 'OFFICIAL_VERIFIED'
   },
@@ -6451,28 +6398,6 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     "verificationStatus": "OFFICIAL_VERIFIED"
 }  ,
   {
-    "id": "prog-tct-cntt",
-    "universityCode": "TCT",
-    "majorCodeTT09": "7480201",
-    "majorCodeTT74": "480201",
-    "majorName": "Công nghệ Thông tin",
-    "subMajorName": "Kỹ thuật phần mềm & Mạng máy tính",
-    "combinations": [
-        "A00",
-        "A01",
-        "X06"
-    ],
-    "scale": "Thang 30",
-    "benchmark2024": 25.1,
-    "benchmark2025": 25.5,
-    "benchmark2026Est": 25.7,
-    "primarySubject": "Toán học",
-    "tieBreakerRule": "Môn Toán cao hơn",
-    "tuitionMlnYear": 22,
-    "quota": 300,
-    "verificationStatus": "OFFICIAL_VERIFIED"
-}  ,
-  {
     "id": "prog-tct-biotech",
     "universityCode": "TCT",
     "majorCodeTT09": "7420201",
@@ -6490,7 +6415,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     "benchmark2026Est": 22.3,
     "primarySubject": "Sinh học",
     "tieBreakerRule": "Môn Sinh học cao hơn",
-    "tuitionMlnYear": 20,
+    "tuitionMlnYear": 29.48,
     "quota": 200,
     "verificationStatus": "OFFICIAL_VERIFIED"
 }  ,
@@ -6550,7 +6475,7 @@ export const VERIFIED_PROGRAMS_DATABASE: VerifiedProgramAdmission[] = [
     "combinations": [
         "A00",
         "A01",
-        "X06"
+        "K01"
     ],
     "scale": "Thang 30",
     "benchmark2024": 27.65,

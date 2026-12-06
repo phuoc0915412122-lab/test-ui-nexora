@@ -289,7 +289,11 @@ const INSTITUTION_TUITION_OVERRIDES_MLN: Record<string, number> = {
   NTT: 45,
   PKA: 36,
   DTU: 34,
-  DNC: 32,
+  DNC: 38,
+  DTD: 28,
+  VTT: 20,
+  YCT: 55,
+  KCC: 16.6,
   // Public / Autonomous university verified midpoints (prevents flat ~29tr across distinct campuses)
   QHI: 37,
   QSC: 36,
@@ -307,7 +311,7 @@ const INSTITUTION_TUITION_OVERRIDES_MLN: Record<string, number> = {
   GHA: 18,
   TLA: 20,
   GTA: 19,
-  TCT: 19,
+  TCT: 31,
   LPH: 31,
   LPS: 37,
   TMU: 26,
@@ -399,10 +403,11 @@ export function estimateSchoolProgramTuitionMln(
   anchorAvgMln?: number
 ): number {
   const code = String(inst?.institution_code || '').toUpperCase().trim();
-  const resolvedCode = majorCode || resolveStandard7DigitMajorCode(majorName || '', inst?.primary_sector);
+  const cleanMajorCode = String(majorCode || '').replace(new RegExp(`^${code}_+`), '').trim();
+  const resolvedCode = cleanMajorCode || resolveStandard7DigitMajorCode(majorName || '', inst?.primary_sector);
   const isPedagogy = isPedagogyMajorOrRecord(resolvedCode, majorName);
   if (isPedagogy) return 0;
-  if (inst?.primary_sector === 'CONG_AN_QUAN_DOI' || resolvedCode.startsWith('786') || code === 'ZNH') return 0;
+  if (inst?.primary_sector === 'CONG_AN_QUAN_DOI' || inst?.ownership_type === 'Công an / Quân đội' || resolvedCode.startsWith('786') || code === 'ZNH') return 0;
 
   const nmNorm = normalizeName(majorName || '');
   const isClcOrIntl = /\b(clc|ctclc|chat luong cao|tien tien|elitech|tieng anh|tang cuong|quoc te|pohe|nhat|pfiev|tai nang|isb)\b/.test(nmNorm);
@@ -454,7 +459,34 @@ export function estimateSchoolProgramTuitionMln(
   if (code === 'DDK') return isClcOrIntl ? 42 : 29;
   if (code === 'LPH') return isClcOrIntl ? 58 : 31;
   if (code === 'LPS') return isClcOrIntl ? 72 : 37;
-  if (code === 'TCT') return isClcOrIntl ? 38 : 22.8;
+  if (code === 'TCT') return isClcOrIntl ? 44 : 28.63;
+  if (code === 'YCT') {
+    if (nmNorm.includes('y khoa') || nmNorm.includes('rang ham mat')) return 71.1;
+    if (nmNorm.includes('duoc hoc') || nmNorm.includes('y hoc co truyen') || nmNorm.includes('y hoc du phong')) return 62.0;
+    if (nmNorm.includes('ky thuat')) return 55.0;
+    return 50.1;
+  }
+  if (code === 'KCC') {
+    if (nmNorm.includes('quan tri') || nmNorm.includes('tai chinh') || nmNorm.includes('ke toan') || nmNorm.includes('luat') || nmNorm.includes('ngon ngu') || nmNorm.includes('logistics') || nmNorm.includes('quan ly')) return 16.1;
+    return 17.2;
+  }
+  if (code === 'DNC') {
+    if (nmNorm.includes('y khoa') || nmNorm.includes('rang ham mat')) return 90.0;
+    if (nmNorm.includes('duoc hoc')) return 60.0;
+    if (nmNorm.includes('xet nghiem') || nmNorm.includes('hinh anh') || nmNorm.includes('dieu duong') || nmNorm.includes('y sinh')) return 45.0;
+    return isClcOrIntl ? 65.0 : 34.0;
+  }
+  if (code === 'DTD') {
+    if (nmNorm.includes('duoc hoc')) return 52.0;
+    if (nmNorm.includes('dieu duong') || nmNorm.includes('dinh duong') || nmNorm.includes('thu y')) return 40.0;
+    return 26.0;
+  }
+  if (code === 'VTT') {
+    if (nmNorm.includes('y khoa') || nmNorm.includes('rang ham mat')) return 64.6;
+    if (nmNorm.includes('duoc hoc')) return 44.6;
+    if (nmNorm.includes('luat')) return 12.1;
+    return 18.0;
+  }
   if (code === 'QSC') return isClcOrIntl ? 58 : 36;
   if (code === 'QHI') return isClcOrIntl ? 45 : 37;
 

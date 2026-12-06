@@ -16,7 +16,8 @@ export const SECTOR_RIASEC_VECTORS: Record<string, RiasecVector> = {
   XA_HOI_NHAN_VAN: [15, 42, 45, 45, 30, 25],
   KIEN_TRUC_NGHE_THUAT_TDTT: [38, 30, 50, 25, 28, 20],
   NONG_LAM_NGU_SINH_HOC: [48, 42, 20, 25, 22, 30],
-  CONG_AN_QUAN_DOI: [46, 36, 15, 35, 42, 45]
+  CONG_AN_QUAN_DOI: [46, 36, 15, 35, 42, 45],
+  DA_NGANH: [34, 42, 28, 36, 38, 38]
 };
 
 export const SECTOR_RIASEC_PROFILE_NOTE =

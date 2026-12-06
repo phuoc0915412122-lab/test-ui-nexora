@@ -3,6 +3,8 @@
  * Used across University Directory Cards, School Detail Tab 5, and Comparison Table.
  */
 
+import officialInstitutionTuitionFactsData from '../data/officialInstitutionTuitionFacts.json';
+
 export interface SchoolTuitionProfile {
   shortRange: string;
   standardDesc: string;
@@ -13,11 +15,43 @@ export interface SchoolTuitionProfile {
   color: string;
 }
 
+const OFFICIAL_TUITION_RANGE_BY_CODE = (() => {
+  const map = new Map<string, { minMln: number; maxMln: number; count: number }>();
+  const facts = ((officialInstitutionTuitionFactsData as any)?.facts || []) as Array<{
+    institutionCode?: string;
+    annualVnd?: number;
+  }>;
+  for (const row of facts) {
+    const raw = String(row.institutionCode || '').toUpperCase();
+    const match = raw.match(/\(([A-Z0-9]{2,5})\)/);
+    const code = (match ? match[1] : raw).trim();
+    const vnd = Number(row.annualVnd);
+    if (!code || !Number.isFinite(vnd) || vnd <= 0) continue;
+    const mln = Number((vnd / 1_000_000).toFixed(2));
+    const prev = map.get(code);
+    if (!prev) {
+      map.set(code, { minMln: mln, maxMln: mln, count: 1 });
+    } else {
+      prev.minMln = Math.min(prev.minMln, mln);
+      prev.maxMln = Math.max(prev.maxMln, mln);
+      prev.count += 1;
+    }
+  }
+  return map;
+})();
+
+const fmtMln = (n: number): string => n.toFixed(2).replace('.', ',');
+
 const PRIVATE_OR_INTL_CODES = new Set([
-  'BUV', 'RMU', 'VIN', 'VUN', 'FUV', 'FPT', 'UEF', 'HSU', 'HIU',
-  'DTH', 'DVL', 'DKC', 'NTT', 'PKA', 'DTU', 'DNC', 'DNU', 'DDT',
-  'EAU', 'DPX', 'DBH', 'DVB', 'DVP', 'DCQ', 'UMT', 'DHV', 'NTU',
-  'DTL', 'DPD', 'CMC', 'DNT', 'VJU',
+  'BUV', 'RMU', 'VIN', 'FPT', 'UEF', 'HSU', 'HIU',
+  'DVL', 'DKC', 'NTT', 'PKA', 'DNC', 'DDT',
+  'DPX', 'DBH', 'DVB', 'DVP', 'DCQ', 'UMT', 'DHV', 'NTU',
+  'DTL', 'DPD', 'CMC', 'DNT', 'VTT', 'FBU', 'DPC', 'THU',
+  'DCA', 'BMU', 'DLA', 'DHH', 'LCDF', 'CIV', 'DCV', 'DTD',
+  'DDN', 'GDU', 'SIU', 'EIU', 'TTU', 'DDU', 'DYD', 'DCL',
+  'ETU', 'DAD', 'DDB', 'TDD', 'DBD', 'DQK', 'UKB', 'DLH',
+  'BVU', 'DVH', 'DQT', 'DPT', 'TBD', 'DSG', 'VGU', 'MIT',
+  'HPU', 'DVX', 'DDA',
 ]);
 
 const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc: string; clcDesc: string }> = {
@@ -36,15 +70,10 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: 'Khoảng 815 triệu đồng / năm học (hệ đại học công bố trước học bổng tại VinUni; thực đóng sau học bổng thường ~250–450 triệu/năm).',
     clcDesc: 'Các suất học bổng Tài năng / Hỗ trợ tài chính hỗ trợ từ 35% đến 100% học phí.',
   },
-  FUV: {
-    shortRange: '460 – 500 triệu/năm',
-    standardDesc: '467 – 500 triệu đồng / năm học tại ĐH Fulbright Việt Nam (trước hỗ trợ tài chính; hỗ trợ tài chính xét theo hoàn cảnh gia đình).',
-    clcDesc: 'Sinh viên đủ điều kiện được xét cấp hỗ trợ tài chính hoàn toàn hoặc bán phần theo chính sách nhu cầu thực tế.',
-  },
   FPT: {
-    shortRange: '55 – 85 triệu/năm',
-    standardDesc: 'Khoảng 55 – 65 triệu đồng / năm học (gồm 3 học kỳ chuyên ngành/năm tại ĐH FPT, chưa tính học kỳ tiếng Anh chuẩn bị).',
-    clcDesc: '65 – 85 triệu đồng / năm học đối với các học kỳ chuyên ngành năm cuối hoặc học kỳ thực tập doanh nghiệp quốc tế.',
+    shortRange: '55 – 94,8 triệu/năm',
+    standardDesc: 'Khoảng 94,8 triệu/năm tại Hà Nội & TP.HCM (31,6 tr/kỳ); phân hiệu Cần Thơ & Đà Nẵng giảm 30% còn ~46,4–75,2 triệu/năm (15,48–25,06 tr/kỳ).',
+    clcDesc: 'Các học kỳ chuyên ngành năm cuối hoặc học kỳ thực tập doanh nghiệp quốc tế theo biểu phí từng phân hiệu ĐH FPT.',
   },
   KHA: {
     shortRange: '20 – 28 triệu/năm (CLC / Tiên tiến 41 – 68 tr)',
@@ -86,20 +115,40 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: '19,1 triệu/năm (Công tác xã hội, Tâm lý học); 31–42 triệu/năm (Điều dưỡng, Kỹ thuật y học); 55,2–62,2 triệu/năm (Y khoa) và 80 triệu/năm (Răng - Hàm - Mặt).',
     clcDesc: 'Điều dưỡng chương trình tiên tiến & Phân hiệu Thanh Hóa áp dụng theo biểu mức công bố chính thức ĐH Y Hà Nội.',
   },
-  HMU: {
-    shortRange: '19,1 – 80 triệu/năm',
-    standardDesc: '19,1 triệu/năm (Công tác xã hội, Tâm lý học); 31–42 triệu/năm (Điều dưỡng, Kỹ thuật y học); 55,2–62,2 triệu/năm (Y khoa) và 80 triệu/năm (Răng - Hàm - Mặt).',
-    clcDesc: 'Điều dưỡng chương trình tiên tiến & Phân hiệu Thanh Hóa áp dụng theo biểu mức công bố chính thức ĐH Y Hà Nội.',
-  },
   YDS: {
     shortRange: '30 – 84,7 triệu/năm',
     standardDesc: '30 – 46 triệu/năm (Điều dưỡng, KTYH); 55 – 84,7 triệu/năm (Dược học, Y khoa, RHM).',
     clcDesc: 'Một số chương trình Y khoa quốc tế tăng cường ngoại ngữ áp dụng theo đề án ĐH Y Dược TP.HCM.',
   },
   TCT: {
-    shortRange: '15 – 23 triệu/năm (CLC 35 – 42 tr, SP NĐ116)',
-    standardDesc: '15 – 23 triệu đồng / năm học tùy nhóm ngành hệ chuẩn tại ĐH Cần Thơ (Sư phạm miễn 100% NĐ 116).',
-    clcDesc: '35 – 42 triệu đồng / năm học (Chương trình Chất lượng cao CNTT, Kinh doanh quốc tế).',
+    shortRange: '27,38 – 44,00 triệu/năm (SP miễn 100% NĐ 116)',
+    standardDesc: '28,63 – 33,40 triệu đồng / năm học (Hệ đại trà theo bảng học phí CTU 2026–2027); riêng nhóm ngành Sư phạm (định mức 27,38 tr/năm) được miễn 100% theo Nghị định 116/2020/NĐ-CP.',
+    clcDesc: '44,00 triệu đồng / năm học (Chương trình Chất lượng cao / Tiên tiến tại Đại học Cần Thơ).',
+  },
+  YCT: {
+    shortRange: '50,14 – 71,05 triệu/năm',
+    standardDesc: '50,14 – 55,00 triệu/năm (Điều dưỡng, Hộ sinh, KTYH, YTCC); ~62,00 triệu/năm (Dược học); 65,00 – 71,05 triệu/năm (Y khoa & Răng - Hàm - Mặt) theo biểu phí 2026–2027.',
+    clcDesc: 'Chương trình Y khoa giảng dạy tăng cường tiếng Anh áp dụng theo biểu phí riêng của Trường ĐH Y Dược Cần Thơ.',
+  },
+  KCC: {
+    shortRange: '16,1 – 17,2 triệu/năm (620–660k/TC)',
+    standardDesc: '16,1 – 17,2 triệu đồng / năm học (~8,06 – 8,58 triệu/HK1; đơn giá 620–660 nghìn/tín chỉ, trung bình ~583 nghìn/TC theo biểu phí công lập CTUET).',
+    clcDesc: 'Các chương trình tăng cường thực hành kỹ thuật – công nghệ thu theo số tín chỉ đăng ký từng học kỳ.',
+  },
+  DNC: {
+    shortRange: '32 – 98 triệu/năm (Tư thục đa ngành & Y Dược)',
+    standardDesc: 'Trường tư thục: khối Kinh tế – Kỹ thuật – Luật khoảng 32 – 42 triệu/năm; Kỹ thuật XNYH/Hình ảnh ~45 triệu/năm; Dược học ~55 – 65 triệu/năm; Y khoa & Răng - Hàm - Mặt ~80 – 98 triệu/năm.',
+    clcDesc: 'Chương trình đào tạo bằng tiếng Anh / liên kết quốc tế (mã 411) thu theo biểu phí riêng của ĐH Nam Cần Thơ.',
+  },
+  DTD: {
+    shortRange: '24 – 58 triệu/năm (Tư thục đa ngành)',
+    standardDesc: 'Trường tư thục: khối Kinh tế – CNTT – Luật – Du lịch khoảng 24 – 32 triệu/năm; Điều dưỡng/Dinh dưỡng ~36 – 44 triệu/năm; Dược học ~48 – 58 triệu/năm.',
+    clcDesc: 'Hỗ trợ học bổng đầu vào 1,3 – 13 triệu đồng và học bổng địa phương tại Trường ĐH Tây Đô.',
+  },
+  VTT: {
+    shortRange: '12,1 – 64,6 triệu/năm (Tư thục)',
+    standardDesc: 'Trường tư thục công bố theo học kỳ: Luật/Kinh tế/CNTT từ 6,05 triệu/HK (~12,1 – 22 triệu/năm); Dược học 22,3 triệu/HK (~44,6 triệu/năm); Y khoa & Răng - Hàm - Mặt 32,3 triệu/HK (~64,6 triệu/năm).',
+    clcDesc: 'Biểu học phí từng học kỳ theo 8 ngành tuyển sinh chính thức tại Trường ĐH Võ Trường Toản.',
   },
   SPK: {
     shortRange: '29 – 34 triệu/năm (CLC 48 – 56 tr)',
@@ -126,14 +175,14 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: '34 – 41 triệu đồng / năm học (Hệ chuẩn ĐH Luật TP.HCM).',
     clcDesc: '68 – 78 triệu đồng / năm học (Lớp Chất lượng cao tăng cường ngoại ngữ).',
   },
-  DAV: {
+  HQT: {
     shortRange: '34 – 45 triệu/năm',
     standardDesc: '34 – 45 triệu đồng / năm học (Quan hệ quốc tế, Truyền thông, Luật quốc tế Học viện Ngoại giao).',
     clcDesc: 'Chương trình liên kết quốc tế tính riêng theo biểu phí hợp tác.',
   },
   DDP: {
     shortRange: '18 – 26 triệu/năm (Riêng Sư phạm NĐ 116)',
-    standardDesc: '18 – 26 triệu đồng / năm học (Kinh tế, CNTT, Kỹ thuật, Luật tại Phân hiệu ĐH Đà Nẵng - Kon Tum).',
+    standardDesc: '18 – 26 triệu đồng / năm học (Kinh tế, CNTT, Kỹ thuật, Luật tại Phân hiệu ĐH Đà Nẵng - Quảng Ngãi).',
     clcDesc: 'Riêng sinh viên các ngành Sư phạm (Giáo dục Tiểu học...) được miễn 100% học phí + hỗ trợ 3,63 tr/tháng theo NĐ 116.',
   },
 };
@@ -143,14 +192,17 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
   const sector = String(uni?.primary_sector || '');
   const name = String(uni?.official_name || '').toLowerCase();
   const city = String(uni?.verified_province_city || '').toLowerCase();
+  const ownership = String(uni?.ownership_type || '');
 
   const isVnuOrPublicForeignAffairs =
     uni?.institution_status === 'VNU_MEMBER' ||
     /^(QH|QS)/.test(code) ||
-    ['DHI', 'DTQ', 'YHB', 'KHA', 'NTH'].includes(code);
+    ['DHI', 'DTQ', 'YHB', 'KHA', 'NTH', 'HQT'].includes(code);
 
   const isPrivateOrIntl =
     uni?.institution_status === 'PRIVATE' ||
+    ownership === 'Tư thục' ||
+    (!isVnuOrPublicForeignAffairs && ownership === 'Quốc tế') ||
     PRIVATE_OR_INTL_CODES.has(code) ||
     (!isVnuOrPublicForeignAffairs && /quốc tế|tư thục|rmit|vinuni|fpt|fulbright|anh quốc/.test(name));
 
@@ -176,6 +228,21 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
     };
   }
 
+  // Strictly resolve from officialInstitutionTuitionFacts.json when present (e.g. QST, TCT)
+  const officialFactRange = OFFICIAL_TUITION_RANGE_BY_CODE.get(code);
+  if (officialFactRange) {
+    const rangeLabel = `${fmtMln(officialFactRange.minMln)} – ${fmtMln(officialFactRange.maxMln)} triệu/năm`;
+    return {
+      shortRange: rangeLabel,
+      standardDesc: `${rangeLabel} (tổng hợp trực tiếp từ ${officialFactRange.count} mã ngành chính thức 2026–2027 của trường).`,
+      clcDesc: 'Các chương trình tăng cường ngoại ngữ / Chất lượng cao / Tiên tiến theo mức công bố từng mã ngành.',
+      livingCostDesc,
+      isSpecial: false,
+      isPrivateOrIntl,
+      color: 'text-brand-deep bg-surface-tint border-brand-tint',
+    };
+  }
+
   if (sector === 'SU_PHAM_GIAO_DUC' || name.includes('sư phạm')) {
     return {
       shortRange: 'Miễn 100% học phí (NĐ 116 + 3,63tr/th)',
@@ -189,6 +256,7 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
   }
   if (
     sector === 'CONG_AN_QUAN_DOI' ||
+    ownership === 'Công an / Quân đội' ||
     name.includes('an ninh') ||
     name.includes('cảnh sát') ||
     name.includes('quân sự') ||
@@ -205,17 +273,6 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       color: 'text-brand-navy bg-surface-subhead border-brand-tint',
     };
   }
-  if (sector === 'Y_DUOC_SUC_KHOE' || name.includes('y dược') || name.includes('y khoa')) {
-    return {
-      shortRange: '30 – 85 triệu/năm',
-      standardDesc: '30 – 55 triệu đồng / năm học (Nhóm Điều dưỡng, KTYH, Y khoa chuẩn công lập).',
-      clcDesc: '55 – 85 triệu đồng / năm học (Y khoa/RHM tự chủ hoặc chương trình hợp tác quốc tế).',
-      livingCostDesc,
-      isSpecial: false,
-      isPrivateOrIntl,
-      color: 'text-[#92400E] bg-[#FEF3C7] border-[#FCD34D]',
-    };
-  }
   if (isPrivateOrIntl) {
     return {
       shortRange: '55 – 140+ triệu/năm',
@@ -225,6 +282,17 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
       isSpecial: false,
       isPrivateOrIntl: true,
       color: 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]',
+    };
+  }
+  if (sector === 'Y_DUOC_SUC_KHOE' || name.includes('y dược') || name.includes('y khoa')) {
+    return {
+      shortRange: '30 – 85 triệu/năm',
+      standardDesc: '30 – 55 triệu đồng / năm học (Nhóm Điều dưỡng, KTYH, Y khoa chuẩn công lập).',
+      clcDesc: '55 – 85 triệu đồng / năm học (Y khoa/RHM tự chủ hoặc chương trình hợp tác quốc tế).',
+      livingCostDesc,
+      isSpecial: false,
+      isPrivateOrIntl: false,
+      color: 'text-[#92400E] bg-[#FEF3C7] border-[#FCD34D]',
     };
   }
   if (sector === 'CNTT_BAN_DAN_AI' || sector === 'KY_THUAT_CONG_NGHE') {

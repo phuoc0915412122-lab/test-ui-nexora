@@ -19,7 +19,7 @@ export function resolveInstitutionCategoryBadge(uni: any): {
     return { categoryKey: 'BRANCH_CAMPUS', label: 'Phân hiệu' };
   }
   const code = String(uni?.code || uni?.institution_code || '').toUpperCase();
-  if (uni?.primary_sector === 'CONG_AN_QUAN_DOI') {
+  if (uni?.primary_sector === 'CONG_AN_QUAN_DOI' || uni?.ownership_type === 'Công an / Quân đội') {
     return { categoryKey: 'MILITARY_POLICE', label: 'Quân đội / Công an' };
   }
   if (
@@ -29,7 +29,12 @@ export function resolveInstitutionCategoryBadge(uni: any): {
   ) {
     return { categoryKey: 'PUBLIC', label: 'Thành viên ĐHQG' };
   }
-  if (uni?.institution_status === 'PRIVATE' || getVerifiedSchoolTuitionProfile(uni).isPrivateOrIntl) {
+  if (
+    uni?.institution_status === 'PRIVATE' ||
+    uni?.ownership_type === 'Tư thục' ||
+    uni?.ownership_type === 'Quốc tế' ||
+    getVerifiedSchoolTuitionProfile(uni).isPrivateOrIntl
+  ) {
     return { categoryKey: 'PRIVATE', label: 'Tư thục / Quốc tế' };
   }
   return { categoryKey: 'PUBLIC', label: 'Công lập' };
@@ -38,6 +43,7 @@ export function resolveInstitutionCategoryBadge(uni: any): {
 export function formatSectorName(sector?: string): string {
   if (!sector) return 'Đa ngành';
   const s = sector.toUpperCase();
+  if (s === 'DA_NGANH') return 'Đa ngành (Công nghệ – Nông nghiệp – Kinh tế – Sư phạm)';
   if (s === 'CNTT_BAN_DAN_AI') return 'Công nghệ thông tin, AI & Bán dẫn';
   if (s === 'CONG_AN_QUAN_DOI') return 'Công an & Quân đội';
   if (s === 'KIEN_TRUC_NGHE_THUAT_TDTT') return 'Kiến trúc, Nghệ thuật & Thể dục Thể thao';
@@ -54,7 +60,10 @@ export function formatSectorName(sector?: string): string {
   return sector.replace(/_/g, ' ');
 }
 
-export function formatInstitutionStatus(status?: string): string {
+export function formatInstitutionStatus(status?: string, ownershipType?: string): string {
+  if (ownershipType === 'Công an / Quân đội' && status === 'ACTIVE_INDEPENDENT') {
+    return 'Cơ sở Đào tạo Quân đội / Công an';
+  }
   switch (status) {
     case 'ACTIVE_INDEPENDENT':
       return 'Cơ sở Đào tạo Đại học Công lập';
