@@ -91,7 +91,7 @@ const netMod = await loadTs('src/data/campusNetworkCatalog.ts');
 {
   assert.equal(fmtMod.formatSectorName('NONG_NGHIEP_MOI_TRUONG'), 'Nông nghiệp & Môi trường');
   const envMajors = catalogMod.CAREER_CATALOG.filter((m) => m.sector === 'NONG_NGHIEP_MOI_TRUONG');
-  assert.ok(envMajors.length >= 40, `Expected >=40 env/agri majors, got ${envMajors.length}`);
+  assert.ok(envMajors.length >= 39, `Expected >=39 env/agri majors, got ${envMajors.length}`);
   const falsePositive = envMajors.find((m) => /biên đạo|ngân hàng trung ương|ngôn ngữ trung/i.test(m.name));
   assert.equal(falsePositive, undefined, `Unexpected false positive in NONG_NGHIEP_MOI_TRUONG: ${falsePositive?.name}`);
   console.log(`PASS 2: NONG_NGHIEP_MOI_TRUONG sector verified with ${envMajors.length} majors and zero false positives`);

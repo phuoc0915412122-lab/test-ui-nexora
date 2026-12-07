@@ -210,31 +210,35 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     schoolRecords.length === 0 ||
     school.institution_status === 'MERGED_HISTORICAL' ||
     school.institution_status === 'DUPLICATE_BRANCH_ROW';
-  const heroProgramsTitle = school.official_total_programs
-    ? `${school.official_total_programs} ${school.official_program_unit || 'ngành'}`
-    : schoolProgramSummary.baseMajorCount > 0
-      ? `${schoolProgramSummary.baseMajorCount} ngành lập bảng`
-      : isRedirectedOrEmpty
-        ? 'Chưa niêm yết'
-        : `Đề án ${ACTIVE_SEASON_YEAR}`;
-  const heroProgramsSubtext = school.official_total_programs
-    ? `PA ${school.official_scheme_year || 2026} · ${schoolProgramSummary.baseMajorCount} ngành lập bảng`
-    : schoolProgramSummary.baseMajorCount > 0
-      ? schoolProgramSummary.hasProgramVariants
-        ? `${schoolProgramSummary.programCount} chương trình đào tạo đối soát`
-        : `Dữ liệu đối soát ${ACTIVE_SEASON_YEAR}`
-      : isRedirectedOrEmpty
-        ? 'Xem trường tiếp nhận'
-        : `Theo đề án ${ACTIVE_SEASON_YEAR}`;
+  const heroProgramsTitle = matchingCampusFocus?.branchProgramCountLabel
+    ? matchingCampusFocus.branchProgramCountLabel
+    : school.official_total_programs
+      ? `${school.official_total_programs} ${school.official_program_unit || 'ngành'}`
+      : schoolProgramSummary.baseMajorCount > 0
+        ? `${schoolProgramSummary.baseMajorCount} ngành tiêu biểu`
+        : isRedirectedOrEmpty
+          ? 'Chưa niêm yết'
+          : `Đề án ${ACTIVE_SEASON_YEAR}`;
+  const heroProgramsSubtext = matchingCampusFocus?.branchProgramCountLabel
+    ? matchingCampusFocus.shortBranchLabel
+    : school.official_total_programs
+      ? `PA ${school.official_scheme_year || 2026} · ${schoolProgramSummary.baseMajorCount} ngành tra cứu trực tiếp`
+      : schoolProgramSummary.baseMajorCount > 0
+        ? schoolProgramSummary.hasProgramVariants
+          ? `${schoolProgramSummary.programCount} chương trình cập nhật`
+          : `Dữ liệu chính thức ${ACTIVE_SEASON_YEAR}`
+        : isRedirectedOrEmpty
+          ? 'Xem trường tiếp nhận'
+          : `Theo đề án ${ACTIVE_SEASON_YEAR}`;
 
   const tabs: Array<{ id: SchoolTabId; label: string }> = [
     { id: 'overview', label: '1. Tổng quan' },
     { id: 'majors', label: schoolProgramSummary.tabProgramsLabel },
-    { id: 'curriculum', label: '3. Học phần & Chương trình đào tạo' },
+    { id: 'curriculum', label: '3. Khung chương trình' },
     { id: 'scoring', label: '4. Cách tính điểm' },
     { id: 'cutoffs', label: '5. Điểm chuẩn' },
     { id: 'tuition', label: '6. Học phí & Học bổng' },
-    { id: 'campuses', label: '7. Cơ sở đào tạo' },
+    { id: 'campuses', label: '7. Cơ sở' },
     { id: 'campus_life', label: '8. Đời sống & Video' },
   ];
 
@@ -366,7 +370,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
           </div>
         )}
 
-        <div className="flex flex-nowrap items-center overflow-x-auto no-scrollbar border-b-2 border-hairline">
+        <div className="flex flex-wrap items-center border-b-2 border-hairline">
           {tabs.map((tab) => {
             const active = profileTab === tab.id;
             return (
@@ -374,7 +378,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setProfileTab(tab.id)}
-                className={`px-3.5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 border-b-[3px] -mb-[2px] cursor-pointer transition-colors ${
+                className={`px-3 py-2.5 text-xs font-bold whitespace-nowrap border-b-[3px] -mb-[2px] cursor-pointer transition-colors ${
                   active
                     ? 'border-brand text-brand-deep bg-surface-tint'
                     : 'border-transparent text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]'
@@ -613,7 +617,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             </div>
           </div>
 
-          <PortalTable dense title={`NGÀNH & CHƯƠNG TRÌNH TUYỂN SINH (${filteredSchoolRecords.length} BẢN GHI)`}>
+          <PortalTable dense title={`NGÀNH & CHƯƠNG TRÌNH TUYỂN SINH (${filteredSchoolRecords.length} MỤC)`}>
             <thead>
               <tr>
                 <th>Ngành / Chương trình</th>
@@ -629,7 +633,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
               {filteredSchoolRecords.map((r) => {
                 const threeYr = resolveThreeYearCutoffs(r, school);
                 const cellClass = (c: typeof threeYr.year2026) =>
-                  `text-right font-mono tabular-nums whitespace-nowrap ${
+                  `text-right tabular-nums whitespace-nowrap ${
                     c.kind === 'exact'
                       ? c.isLatest
                         ? 'font-extrabold text-brand-deep'

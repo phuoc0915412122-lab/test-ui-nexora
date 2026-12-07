@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'motion/react';
+import React from 'react';
 
 interface CountUpProps {
   value: number;
@@ -11,55 +10,25 @@ interface CountUpProps {
   locale?: string;
 }
 
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
 /**
- * Animated KPI number: counts from 0 to `value` the first time it is visible.
- * Renders the final value immediately when reduced motion is requested.
+ * Institutional KPI numeric renderer: displays exact audited target immediately
+ * with zero transient miscounts (27/28/65/1.030+) and zero layout jitter.
  */
 export const CountUp: React.FC<CountUpProps> = ({
   value,
-  duration = 1.4,
   decimals = 0,
   suffix = '',
   prefix = '',
   className,
   locale = 'vi-VN',
 }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px' });
-  const prefersReducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    const failsafe = window.setTimeout(() => setDisplay(value), 900);
-    return () => window.clearTimeout(failsafe);
-  }, [value]);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (prefersReducedMotion) {
-      setDisplay(value);
-      return;
-    }
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / (duration * 1000));
-      setDisplay(value * easeOutCubic(progress));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value, duration, prefersReducedMotion]);
-
-  const formatted = display.toLocaleString(locale, {
+  const formatted = value.toLocaleString(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
 
   return (
-    <span ref={ref} className={className}>
+    <span className={className}>
       {prefix}
       {formatted}
       {suffix}

@@ -244,7 +244,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
         </div>
       </div>
 
-      {/* Tầng 2: Bảng học phần chuẩn */}
+      {/* Tầng 2: Bảng học phần (chỉ hiển thị cho ngành có dữ liệu chính thức từ trường) */}
       {selectedMajor && (
         <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white">
           <div
@@ -258,91 +258,133 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
               <span className="px-2 py-0.5 rounded bg-white/15 border border-white/30 text-[11px] font-semibold">
                 {selectedMajor.sourceLabel}
               </span>
-              <div className="relative">
-                <Search className="w-3 h-3 absolute left-2 top-1/2 -translate-y-1/2 text-[#475569]" aria-hidden="true" />
-                <input
-                  type="text"
-                  value={courseSearch}
-                  onChange={(e) => setCourseSearch(e.target.value)}
-                  placeholder="Tìm mã / tên học phần..."
-                  className="pl-6 pr-2 py-1 rounded text-[11px] bg-white text-[#0F172A] border border-white/40 placeholder:text-[#64748B] w-44"
-                />
-              </div>
+              {selectedMajor.isOfficialCourseTable && selectedMajor.courses.length > 0 && (
+                <div className="relative">
+                  <Search className="w-3 h-3 absolute left-2 top-1/2 -translate-y-1/2 text-[#475569]" aria-hidden="true" />
+                  <input
+                    type="text"
+                    value={courseSearch}
+                    onChange={(e) => setCourseSearch(e.target.value)}
+                    placeholder="Tìm mã / tên học phần..."
+                    className="pl-6 pr-2 py-1 rounded text-[11px] bg-white text-[#0F172A] border border-white/40 placeholder:text-[#64748B] w-44"
+                  />
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="nx-portal-table">
-              <thead>
-                <tr>
-                  <th className="w-14 text-center border-r border-[#B8C4D0]">Stt</th>
-                  <th className="w-32 border-r border-[#B8C4D0]">Mã học phần</th>
-                  <th className="border-r border-[#B8C4D0]">Tên học phần</th>
-                  <th className="w-36 border-r border-[#B8C4D0]">Tiên quyết</th>
-                  <th className="w-24 text-center">Số tín chỉ</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredCourses.length === 0 ? (
+          {selectedMajor.isOfficialCourseTable && selectedMajor.courses.length > 0 ? (
+            <div className="overflow-x-auto">
+              <table className="nx-portal-table">
+                <thead>
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-[#475569] text-xs">
-                      Không tìm thấy học phần khớp &ldquo;{courseSearch}&rdquo;.
+                    <th className="w-14 text-center border-r border-[#B8C4D0]">Stt</th>
+                    <th className="w-32 border-r border-[#B8C4D0]">Mã học phần</th>
+                    <th className="border-r border-[#B8C4D0]">Tên học phần</th>
+                    <th className="w-36 border-r border-[#B8C4D0]">Tiên quyết</th>
+                    <th className="w-24 text-center">Số tín chỉ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredCourses.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-[#475569] text-xs">
+                        Không tìm thấy học phần khớp &ldquo;{courseSearch}&rdquo;.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredCourses.map((course, idx) => {
+                      const isSelectedCourse = activeCourseDetail?.code === course.code;
+                      return (
+                        <tr key={`${course.code}-${idx}`}>
+                          <td className="text-center font-mono text-[#475569] border-r border-[#D8DDE2] tabular-nums">
+                            {idx + 1}
+                          </td>
+                          <td className="font-mono font-semibold text-[#0F172A] border-r border-[#D8DDE2] whitespace-nowrap">
+                            {course.code}
+                          </td>
+                          <td className="border-r border-[#D8DDE2]">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setActiveCourseDetail((prev) => (prev?.code === course.code ? null : course))
+                              }
+                              style={{ color: accentColor }}
+                              className={`text-left font-medium hover:underline cursor-pointer inline-flex items-center gap-1.5 ${
+                                isSelectedCourse ? 'underline font-bold' : ''
+                              }`}
+                            >
+                              <span>{course.name}</span>
+                              <Info className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                            </button>
+                          </td>
+                          <td className="font-mono text-[11px] text-[#475569] border-r border-[#D8DDE2]">
+                            {course.prereq || '—'}
+                          </td>
+                          <td className="text-center font-mono font-semibold text-[#0F172A] tabular-nums">
+                            {course.credits}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+                <tfoot>
+                  <tr className="bg-surface-tint border-t-2 border-[#B8C4D0] text-xs font-bold text-[#0F172A]">
+                    <td colSpan={2} className="py-2.5 px-3">
+                      Tổng số học phần: <span className="font-mono tabular-nums">{filteredCourses.length}</span>
+                    </td>
+                    <td colSpan={2} className="py-2.5 px-3 text-[#475569] font-medium">
+                      Định mức toàn khóa: ~{selectedMajor.totalCreditsTarget} tín chỉ ({selectedMajor.programType})
+                    </td>
+                    <td className="py-2.5 px-3 text-center font-mono text-brand-deep tabular-nums">
+                      {displayedCreditsSum} TC
                     </td>
                   </tr>
-                ) : (
-                  filteredCourses.map((course, idx) => {
-                    const isSelectedCourse = activeCourseDetail?.code === course.code;
-                    return (
-                      <tr key={`${course.code}-${idx}`}>
-                        <td className="text-center font-mono text-[#475569] border-r border-[#D8DDE2] tabular-nums">
-                          {idx + 1}
-                        </td>
-                        <td className="font-mono font-semibold text-[#0F172A] border-r border-[#D8DDE2] whitespace-nowrap">
-                          {course.code}
-                        </td>
-                        <td className="border-r border-[#D8DDE2]">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActiveCourseDetail((prev) => (prev?.code === course.code ? null : course))
-                            }
-                            style={{ color: accentColor }}
-                            className={`text-left font-medium hover:underline cursor-pointer inline-flex items-center gap-1.5 ${
-                              isSelectedCourse ? 'underline font-bold' : ''
-                            }`}
-                          >
-                            <span>{course.name}</span>
-                            <Info className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
-                          </button>
-                        </td>
-                        <td className="font-mono text-[11px] text-[#475569] border-r border-[#D8DDE2]">
-                          {course.prereq || '—'}
-                        </td>
-                        <td className="text-center font-mono font-semibold text-[#0F172A] tabular-nums">
-                          {course.credits}
-                        </td>
-                      </tr>
-                    );
-                  })
+                </tfoot>
+              </table>
+            </div>
+          ) : (
+            <div className="p-5 sm:p-6 bg-white space-y-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC]">
+                  <div className="text-[11px] font-bold uppercase text-[#64748B]">Bậc &amp; Hệ đào tạo</div>
+                  <div className="font-bold text-sm text-brand-deep mt-0.5">
+                    Đại học chính quy · {selectedMajor.programType}
+                  </div>
+                </div>
+                <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC]">
+                  <div className="text-[11px] font-bold uppercase text-[#64748B]">Định mức tham khảo</div>
+                  <div className="font-bold text-sm text-[#0F172A] mt-0.5">
+                    ~{selectedMajor.totalCreditsTarget} tín chỉ (4 – 6 năm)
+                  </div>
+                </div>
+                <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC]">
+                  <div className="text-[11px] font-bold uppercase text-[#64748B]">Đơn vị chuyên môn</div>
+                  <div className="font-bold text-sm text-[#0F172A] mt-0.5">{selectedMajor.facultyName}</div>
+                </div>
+              </div>
+              <div className="p-4 rounded-[2px] border border-brand-tint bg-surface-tint flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-[#334155] leading-relaxed">
+                  Danh mục mã học phần chi tiết cho ngành <strong>{selectedMajor.majorName}</strong> chưa được nhà trường công bố dưới dạng bảng mở. Bạn vui lòng tra cứu trực tiếp khung chương trình chính thức trên cổng của trường.
+                </p>
+                {(selectedMajor.sourceUrl || curriculum.sourceUrl) && (
+                  <a
+                    href={selectedMajor.sourceUrl || curriculum.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-white font-bold whitespace-nowrap shrink-0"
+                    style={{ backgroundColor: accentColor }}
+                  >
+                    <span>Mở cổng đào tạo trường</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
                 )}
-              </tbody>
-              <tfoot>
-                <tr className="bg-surface-tint border-t-2 border-[#B8C4D0] text-xs font-bold text-[#0F172A]">
-                  <td colSpan={2} className="py-2.5 px-3">
-                    Tổng số học phần: <span className="font-mono tabular-nums">{filteredCourses.length}</span>
-                  </td>
-                  <td colSpan={2} className="py-2.5 px-3 text-[#475569] font-medium">
-                    Định mức toàn khóa: ~{selectedMajor.totalCreditsTarget} tín chỉ ({selectedMajor.programType})
-                  </td>
-                  <td className="py-2.5 px-3 text-center font-mono text-brand-deep tabular-nums">
-                    {displayedCreditsSum} TC
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+              </div>
+            </div>
+          )}
 
-          {activeCourseDetail && (
+          {selectedMajor.isOfficialCourseTable && activeCourseDetail && (
             <div className="p-3.5 bg-surface-tint border-t border-brand-tint flex items-start justify-between gap-3 text-xs text-[#0F172A]">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">

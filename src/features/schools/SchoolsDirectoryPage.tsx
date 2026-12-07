@@ -317,16 +317,16 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                     <span className={`px-2 py-0.5 rounded-[2px] border text-[11px] font-semibold ${tuition.color}`}>
                       {tuitionText}
                     </span>
-                    {progStats && (
+                    {(entry.branchProgramCountLabel || progStats) && (
                       <span className="px-2 py-0.5 rounded-[2px] bg-[#F8FAFC] border border-hairline text-[#475569] text-[11px] font-medium">
-                        {progStats.cardBadgeLabel}
+                        {entry.branchProgramCountLabel || progStats?.cardBadgeLabel}
                       </span>
                     )}
                   </div>
 
-                  {uni.cutoff_2026_summary && (
+                  {(entry.branchCutoffSummary || uni.cutoff_2026_summary) && (
                     <ExpandableText
-                      text={uni.cutoff_2026_summary}
+                      text={entry.branchCutoffSummary || uni.cutoff_2026_summary || ''}
                       maxLines={2}
                       charThreshold={110}
                       className="text-[11px] text-[#334155] leading-relaxed"

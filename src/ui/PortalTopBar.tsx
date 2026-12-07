@@ -1,7 +1,7 @@
 import React from 'react';
-import { Bookmark, Menu, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck } from 'lucide-react';
+import { Bookmark, Menu, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
+import { ACTIVE_SEASON_YEAR } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
 interface PortalTopBarProps {
@@ -29,7 +29,7 @@ const SECTION_LABEL_BY_ROUTE: Partial<Record<ViewRoute, string>> = {
   'ban-do': 'Tra cứu dữ liệu',
   'lich-thi': 'Tra cứu dữ liệu',
   'nguon-du-lieu': 'Tra cứu dữ liệu',
-  'thi-truong': 'Tư vấn & Chẩn đoán',
+  'thi-truong': 'Tra cứu dữ liệu',
   'tinh-diem': 'Công cụ',
   'so-sanh': 'Công cụ',
 };
@@ -42,7 +42,7 @@ export const PortalTopBar: React.FC<PortalTopBarProps> = ({
   onOpenMobile,
   onOpenSearch,
   onNavigate,
-  onOpenDataModal,
+  onOpenDataModal: _onOpenDataModal,
 }) => {
   const { zoomLevel, zoomIn, zoomOut, accentColor } = useTheme();
   const sectionLabel = SECTION_LABEL_BY_ROUTE[currentRoute] || 'Cổng thông tin';
@@ -153,15 +153,7 @@ export const PortalTopBar: React.FC<PortalTopBarProps> = ({
             </kbd>
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenDataModal}
-            aria-label="Kiểm tra phiên bản và đối soát dữ liệu"
-            className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded-[2px] border border-white/25 hover:bg-white/15 cursor-pointer"
-          >
-            <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-            <span className="font-mono tabular-nums text-[10px]">#{SYSTEM_UPDATE_COUNT}</span>
-          </button>
+
         </div>
       </div>
     </div>

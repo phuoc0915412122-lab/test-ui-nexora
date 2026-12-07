@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, MapPin, ShieldCheck } from 'lucide-react';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
+import { AUDITED_FORMULAS_LIBRARY } from '../../data/admissionsAuditedEngine';
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { ADMISSIONS_TIMELINE_2027 } from '../../data/admissionsSchedule2026';
 import { FEATURED_CAMPUSES } from '../../data/featuredCampuses';
@@ -51,7 +52,7 @@ function formatDayMonthBlock(isoDate: string): { day: string; month: string } {
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }) => {
   const [expandedClusterKeys, setExpandedClusterKeys] = useState<Record<string, boolean>>({});
-  const [activeCampusIndex, setActiveCampusIndex] = useState(0);
+  const [activeCampusIndex, setActiveCampusIndex] = useState<number>(-1);
   const [showStatsMore, setShowStatsMore] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
@@ -91,8 +92,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
         sectorName,
         items: items.slice().sort((a, b) => b.programCount - a.programCount),
       }))
-      .sort((a, b) => b.items.length - a.items.length)
-      .slice(0, 9);
+      .sort((a, b) => b.items.length - a.items.length);
   }, []);
 
   const showcaseCards: ShowcaseCardItem[] = useMemo(
@@ -122,8 +122,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
         eyebrow: 'BƯỚC 03 · ĐIỂM CHUẨN LỊCH SỬ',
         title: 'Thang 30, 40, 100 & Thang 10',
         description:
-          'Đối soát chính xác theo tổ hợp, năm và phân hiệu từng trường.',
-        metricLabel: `${AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} bản ghi`,
+          'Tra cứu chính xác theo tổ hợp, năm và phân hiệu từng trường.',
+        metricLabel: `${AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} chương trình`,
         ctaLabel: 'Xem Bảng Điểm chuẩn',
         onClick: () => onNavigate('diem-chuan'),
       },
@@ -149,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
         eyebrow: 'CHUẨN GDPT 2018',
         title: `Đối chiếu ${VERIFIED_COMBINATIONS_219.length} tổ hợp môn & chứng chỉ IELTS / SAT`,
         description:
-          'Tra cứu nhanh môn thi tự chọn lớp 12 phù hợp với 36 công thức tính điểm chuẩn Bộ GD&ĐT và ngưỡng sàn NĐ 116.',
+          `Tra cứu nhanh môn thi tự chọn lớp 12 phù hợp với ${AUDITED_FORMULAS_LIBRARY.length} công thức tính điểm chuẩn Bộ GD&ĐT và ngưỡng sàn NĐ 116.`,
         image: '/images/campuses/neu-building.jpg',
         imageAlt: 'Tòa nhà giảng đường đại học khối kinh tế',
         ctaLabel: 'Xem 350 Tổ hợp',
@@ -301,7 +301,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                   >
                     DANH BẠ QUỐC GIA CHÍNH QUY
                   </div>
-                  <div className="font-mono text-5xl sm:text-6xl font-extrabold tabular-nums">
+                  <div className="text-5xl sm:text-6xl font-extrabold tabular-nums">
                     <CountUp value={ACTIVE_PRIMARY_INSTITUTION_COUNT} />
                   </div>
                   <div className="text-base sm:text-lg font-extrabold text-white">
@@ -325,11 +325,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('diem-chuan')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
+                    <div className="text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
                       <CountUp value={AUDITED_MAJOR_METHOD_SCORING_DB.length} suffix="+" />
                     </div>
                     <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
-                      BẢN GHI NGÀNH XÉT TUYỂN
+                      DỮ LIỆU NGÀNH XÉT TUYỂN
                     </div>
                   </button>
 
@@ -339,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
                     <div
-                      className="font-mono text-4xl sm:text-5xl font-extrabold tabular-nums"
+                      className="text-4xl sm:text-5xl font-extrabold tabular-nums"
                       style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
                     >
                       <CountUp value={34} />
@@ -356,7 +356,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('to-hop')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
+                    <div className="text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
                       <CountUp value={VERIFIED_COMBINATIONS_219.length} />
                     </div>
                     <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
@@ -370,10 +370,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
                     <div
-                      className="font-mono text-4xl sm:text-5xl font-extrabold tabular-nums"
+                      className="text-4xl sm:text-5xl font-extrabold tabular-nums"
                       style={{ color: 'var(--nx-accent-slash, #0B66B2)' }}
                     >
-                      <CountUp value={36} />
+                      <CountUp value={AUDITED_FORMULAS_LIBRARY.length} />
                     </div>
                     <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
                       CÔNG THỨC QUY ĐỔI TT 06
@@ -645,7 +645,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                         <h3 className="text-xs font-extrabold text-[#0F172A] leading-snug">
                           {milestone.title}
                         </h3>
-                        <p className="text-[11px] text-[#475569] leading-relaxed line-clamp-2">
+                        <p className="text-[11px] text-[#475569] leading-relaxed">
                           {milestone.actionRequired}
                         </p>
                       </div>

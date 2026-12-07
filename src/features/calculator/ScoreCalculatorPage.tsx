@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Sparkles, Trash2 } from 'lucide-react';
 import { AUDITED_INSTITUTIONS_300, getAuditedInstitution } from '../../data/auditedInstitutionsData';
+import { AUDITED_FORMULAS_LIBRARY } from '../../data/admissionsAuditedEngine';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import {
@@ -168,20 +169,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
     [currentComboMeta, candidateInput]
   );
 
-  const [comboSlotScores, setComboSlotScores] = useState<[number | null, number | null, number | null]>(() => {
-    if (Array.isArray(savedCalcState?.comboSlotScores) && savedCalcState.comboSlotScores.length === 3) {
-      return [
-        typeof savedCalcState.comboSlotScores[0] === 'number' ? savedCalcState.comboSlotScores[0] : null,
-        typeof savedCalcState.comboSlotScores[1] === 'number' ? savedCalcState.comboSlotScores[1] : null,
-        typeof savedCalcState.comboSlotScores[2] === 'number' ? savedCalcState.comboSlotScores[2] : null,
-      ];
-    }
-    return [
-      resolvedSubjects[0]?.score ?? null,
-      resolvedSubjects[1]?.score ?? null,
-      resolvedSubjects[2]?.score ?? null,
-    ];
-  });
+  const [comboSlotScores, setComboSlotScores] = useState<[number | null, number | null, number | null]>(() => [
+    resolvedSubjects[0]?.score ?? null,
+    resolvedSubjects[1]?.score ?? null,
+    resolvedSubjects[2]?.score ?? null,
+  ]);
 
   const syncComboSlotsFromInput = (comboCode: string, input: ComprehensiveCandidateInput) => {
     const meta = VERIFIED_COMBINATIONS_219.find((c) => c.code === comboCode) || {
@@ -202,10 +194,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
     });
   };
 
-  const prevComboRef = useRef<string>(selectedComboCode);
+  const prevComboKeyRef = useRef<string>(`${selectedRecordId}::${selectedComboCode}`);
   useEffect(() => {
-    if (prevComboRef.current !== selectedComboCode) {
-      prevComboRef.current = selectedComboCode;
+    const nextKey = `${selectedRecordId}::${selectedComboCode}`;
+    if (prevComboKeyRef.current !== nextKey) {
+      prevComboKeyRef.current = nextKey;
       setComboSlotScores([
         resolvedSubjects[0]?.score ?? null,
         resolvedSubjects[1]?.score ?? null,
@@ -219,39 +212,24 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
         return next;
       });
     }
-  }, [selectedComboCode, resolvedSubjects]);
+  }, [selectedRecordId, selectedComboCode, resolvedSubjects]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const timer = window.setTimeout(() => {
       try {
-        const rawExisting = window.localStorage.getItem(CALCULATOR_STORAGE_KEY);
-        const existing = rawExisting ? JSON.parse(rawExisting) : {};
-        const safeExisting = existing && typeof existing === 'object' ? existing : {};
-        const prevInput = safeExisting.candidateInput || {};
-        const mergedCandidateInput = {
-          ...prevInput,
-          ...candidateInput,
-          thptScores: deepMergeScoreMap(prevInput.thptScores || {}, candidateInput.thptScores),
-          transcriptAvg6HK: deepMergeScoreMap(
-            prevInput.transcriptAvg6HK || {},
-            candidateInput.transcriptAvg6HK
-          ),
-        };
         window.localStorage.setItem(
           CALCULATOR_STORAGE_KEY,
           JSON.stringify({
-            ...safeExisting,
             selectedRecordId,
             selectedComboCode,
-            candidateInput: mergedCandidateInput,
-            comboSlotScores,
+            candidateInput,
           })
         );
       } catch {}
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [selectedRecordId, selectedComboCode, candidateInput, comboSlotScores]);
+  }, [selectedRecordId, selectedComboCode, candidateInput]);
 
   const handleClearCalculatorScores = () => {
     setCandidateInput(createEmptyCalculatorInput());
@@ -380,7 +358,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
-                  Bộ Kiểm Toán 36 Công Thức
+                  Kiểm tra {AUDITED_FORMULAS_LIBRARY.length} công thức
                 </button>
               </div>
               {calculatorTab === 'quick' && (
@@ -891,9 +869,11 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                 )}
 
                 {/* Priority, IELTS & CAND Controls */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#D8DDE2]">
-                  <div>
-                    <label className="block font-semibold text-[#475569] mb-1">Chứng chỉ IELTS (0–9.0):</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-[#D8DDE2] items-end">
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1 whitespace-nowrap truncate">
+                      IELTS (0–9.0):
+                    </label>
                     <input
                       type="text"
                       inputMode="decimal"
@@ -904,11 +884,13 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                           setCandidateInput((prev) => ({ ...prev, ieltsScore: val }))
                         )
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
+                      className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm font-semibold tabular-nums"
                     />
                   </div>
-                  <div>
-                    <label className="block font-semibold text-[#475569] mb-1">Điểm cộng / Khuyến khích (0–3.0):</label>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1 whitespace-nowrap truncate">
+                      Điểm cộng (0–3.0):
+                    </label>
                     <input
                       type="text"
                       inputMode="decimal"
@@ -919,17 +901,19 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                           setCandidateInput((prev) => ({ ...prev, rawIncentiveBonus: val ?? 0 }))
                         )
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
+                      className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm font-semibold tabular-nums"
                     />
                   </div>
-                  <div>
-                    <label className="block font-semibold text-[#475569] mb-1">Khu vực ưu tiên:</label>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1 whitespace-nowrap truncate">
+                      Khu vực ưu tiên:
+                    </label>
                     <select
                       value={candidateInput.priorityRegionCode}
                       onChange={(e) =>
                         setCandidateInput((prev) => ({ ...prev, priorityRegionCode: e.target.value as any }))
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white"
+                      className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm"
                     >
                       <option value="KV1">KV1 (+0.75đ)</option>
                       <option value="KV2-NT">KV2-NT (+0.50đ)</option>
@@ -937,14 +921,16 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       <option value="KV3">KV3 (+0.00đ)</option>
                     </select>
                   </div>
-                  <div>
-                    <label className="block font-semibold text-[#475569] mb-1">Đối tượng ưu tiên:</label>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-semibold text-[#475569] mb-1 whitespace-nowrap truncate">
+                      Đối tượng ưu tiên:
+                    </label>
                     <select
                       value={candidateInput.priorityObjectCode}
                       onChange={(e) =>
                         setCandidateInput((prev) => ({ ...prev, priorityObjectCode: e.target.value as any }))
                       }
-                      className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] bg-white"
+                      className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm"
                     >
                       <option value="NONE">Không có (0.00)</option>
                       <option value="DT_01">ĐT 01–03 (UT1: +2.0đ)</option>
@@ -994,7 +980,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         <div className="text-[11px] font-bold uppercase text-[#475569]">
                           Điểm Xét Tuyển Chính Thức
                         </div>
-                        <div className="text-4xl font-extrabold font-mono text-brand-deep mt-1 tabular-nums">
+                        <div className="text-4xl font-extrabold text-brand-deep mt-1 tabular-nums">
                           {isCalculated ? finalScore.toFixed(2) : '--'}
                         </div>
                       </div>
@@ -1002,19 +988,19 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       <div className="border border-hairline rounded-[2px] bg-[#F8FAFC] divide-y divide-hairline">
                         <div className="flex justify-between px-3 py-2">
                           <span>Điểm nền ({selectedComboCode}):</span>
-                          <span className="font-mono font-bold tabular-nums">
+                          <span className="font-bold tabular-nums">
                             {isCalculated ? result.rawScore.toFixed(2) : '--'}
                           </span>
                         </div>
                         <div className="flex justify-between px-3 py-2">
                           <span>Điểm thưởng / CCNN:</span>
-                          <span className="font-mono font-bold text-[#166534] tabular-nums">
+                          <span className="font-bold text-[#166534] tabular-nums">
                             {isCalculated ? `+${result.bonusEffective.toFixed(2)}` : '--'}
                           </span>
                         </div>
                         <div className="flex justify-between px-3 py-2">
                           <span>Ưu tiên thực nhận (TT 06):</span>
-                          <span className="font-mono font-bold text-brand-deep tabular-nums">
+                          <span className="font-bold text-brand-deep tabular-nums">
                             {isCalculated ? `+${result.effectivePriority.toFixed(3)}` : '--'}
                           </span>
                         </div>
@@ -1023,7 +1009,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       <div className="p-3 rounded-[2px] border border-hairline bg-[#F8FAFC] space-y-1.5">
                         <div className="flex justify-between">
                           <span className="font-semibold">Điểm chuẩn tham chiếu:</span>
-                          <span className="font-mono font-bold tabular-nums">
+                          <span className="font-bold tabular-nums">
                             {cutoffVal !== null ? `${cutoffVal}đ` : 'Chưa có'}
                           </span>
                         </div>
@@ -1038,7 +1024,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         <div className="flex justify-between">
                           <span className="font-semibold">Chênh lệch:</span>
                           <span
-                            className={`font-mono font-bold tabular-nums ${
+                            className={`font-bold tabular-nums ${
                               diff === null ? 'text-[#475569]' : diff >= 0 ? 'text-[#166534]' : 'text-[#991B1B]'
                             }`}
                           >

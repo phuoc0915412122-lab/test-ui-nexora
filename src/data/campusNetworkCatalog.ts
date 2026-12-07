@@ -18,6 +18,8 @@ export interface CampusProfileEntry {
   tuitionMidpointMln: number;
   tuitionText: string;
   tuitionNote: string;
+  branchCutoffSummary?: string;
+  branchProgramCountLabel?: string;
   isPrimary: boolean;
   officialUrl?: string;
   tuitionUrl?: string;
@@ -53,6 +55,8 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 58.0,
       tuitionText: '~46,4–75,2 tr/năm (15,48–25,06 tr/kỳ · Giảm 30% ĐBSCL)',
       tuitionNote: '39 chuyên ngành · Áp dụng ưu đãi giảm 30% học phí ĐBSCL tại Phân hiệu Cần Thơ (15,48–25,06 tr/kỳ); ngưỡng sàn 18,0 / 21,0đ.',
+      branchCutoffSummary: '19,00 – 22,00 (THPT / SchoolRank 2026 — Phân hiệu Cần Thơ)',
+      branchProgramCountLabel: '39 chuyên ngành tại Cần Thơ',
       isPrimary: false,
       officialUrl: 'https://cantho.fpt.edu.vn/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-can-tho/'
@@ -85,6 +89,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 66.4,
       tuitionText: '~62–66,4 tr/năm (Ưu đãi 30% khu vực Miền Trung)',
       tuitionNote: 'Phân hiệu Đà Nẵng áp dụng ưu đãi học phí 30% so với cơ sở Hà Nội/TP.HCM.',
+      branchProgramCountLabel: 'Đào tạo phân hiệu Đà Nẵng',
       isPrimary: false,
       officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-da-nang/'
@@ -101,6 +106,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 52.0,
       tuitionText: '~46,4–66,4 tr/năm (Ưu đãi 30%–50% phân hiệu AI Quy Nhơn)',
       tuitionNote: 'Hỗ trợ học bổng AI/Miền Trung 30%–50% tùy chương trình tại Quy Nhơn.',
+      branchProgramCountLabel: 'Đào tạo AI & CNTT Quy Nhơn',
       isPrimary: false,
       officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-quy-nhon/'
@@ -220,7 +226,9 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionRangeAnnualMln: [22, 26],
       tuitionMidpointMln: 24,
       tuitionText: '~22–26 tr/năm (Cơ sở Quảng Ninh)',
-      tuitionNote: 'Điểm chuẩn cơ sở Quảng Ninh cạnh tranh nhẹ hơn trụ sở Hà Nội.',
+      tuitionNote: 'Điểm chuẩn cơ sở Quảng Ninh năm 2025 & 2026 đều ở mức 23,0 điểm.',
+      branchCutoffSummary: '23,00 (THPT 2026 & 2025 — Cơ sở Quảng Ninh)',
+      branchProgramCountLabel: '3 chương trình tại Quảng Ninh',
       isPrimary: false
     }
   ],
@@ -445,6 +453,8 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 28.63,
       tuitionText: '28,63–30,07 tr/năm (Ngành học tại Cơ sở Hòa An)',
       tuitionNote: 'Tuyển sinh mã ngành riêng hậu tố H (CNTT, Ngôn ngữ Anh, QTKD, Luật, Du lịch, Kinh tế nông nghiệp).',
+      branchCutoffSummary: 'Theo mã ngành hậu tố H của Đại học Cần Thơ',
+      branchProgramCountLabel: 'Nhóm ngành hậu tố H (Hòa An)',
       isPrimary: false
     },
     {
@@ -459,6 +469,8 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionMidpointMln: 29.2,
       tuitionText: '28,63–33,40 tr/năm (Ngành học tại Khu Sóc Trăng)',
       tuitionNote: 'Tuyển sinh mã ngành riêng hậu tố S (Kế toán, Luật, Logistics & Quản lý chuỗi cung ứng, Du lịch).',
+      branchCutoffSummary: 'Theo mã ngành hậu tố S của Đại học Cần Thơ',
+      branchProgramCountLabel: 'Nhóm ngành hậu tố S (Sóc Trăng)',
       isPrimary: false
     }
   ],

@@ -208,9 +208,9 @@ function computeSoftAccentRgba(hex: string, alpha = 0.1): string {
 
 function buildSwatches(palette: AcademicThemePreset): ColorSwatchItem[] {
   return [
-    { name: 'Thanh trên & Footer', hex: palette.topbarBg, role: 'topbar-footer' },
-    { name: `${palette.name} (đậm)`, hex: palette.deepHex, role: 'primary' },
-    { name: palette.name, hex: palette.hex, role: 'accent' },
+    { name: 'Nền thanh tiêu đề', hex: palette.topbarBg, role: 'topbar-footer' },
+    { name: `${palette.name} (nhấn đậm)`, hex: palette.deepHex, role: 'primary' },
+    { name: `${palette.name} (nhấn chính)`, hex: palette.hex, role: 'accent' },
     { name: 'Nền trắng', hex: '#FFFFFF', role: 'bg-primary' },
     { name: 'Dải tiện ích', hex: palette.stripBg, role: 'bg-strip' },
     { name: 'Chữ chính', hex: '#0F172A', role: 'text-primary' },

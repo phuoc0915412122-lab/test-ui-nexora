@@ -26,6 +26,7 @@ import {
   ACTIVE_PRIMARY_INSTITUTION_COUNT,
 } from '../utils/campusDirectoryEntries';
 import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
+import { AUDITED_FORMULAS_LIBRARY } from '../data/admissionsAuditedEngine';
 import type { ViewRoute } from '../utils/router';
 
 interface PortalSidebarProps {
@@ -63,20 +64,20 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     label: 'Tư vấn & Chẩn đoán',
     items: [
       {
-        key: 'counselor',
-        label: 'Cố vấn tuyển sinh',
-        desc: 'Holland · MBTI · gợi ý trường',
-        icon: Compass,
-        route: 'co-van',
-        match: ['co-van'],
-      },
-      {
         key: 'home',
         label: 'Trang chủ cổng',
         desc: `Mùa tuyển sinh ${ACTIVE_SEASON_YEAR}`,
         icon: Sparkles,
         route: 'home',
         match: ['home'],
+      },
+      {
+        key: 'counselor',
+        label: 'Cố vấn tuyển sinh',
+        desc: 'Holland · MBTI · gợi ý trường',
+        icon: Compass,
+        route: 'co-van',
+        match: ['co-van'],
       },
     ],
   },
@@ -156,7 +157,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
       {
         key: 'schedule',
         label: 'Lịch thi & hồ sơ',
-        desc: '14 kỳ thi · đếm ngược UTC+7',
+        desc: '14 kỳ thi · đếm ngược giờ Việt Nam',
         icon: Calendar,
         route: 'lich-thi',
         match: ['lich-thi'],
@@ -177,7 +178,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
       {
         key: 'calculator',
         label: 'Máy tính điểm',
-        desc: '36 công thức · 7 ngoại ngữ',
+        desc: `${AUDITED_FORMULAS_LIBRARY.length} công thức · 7 ngoại ngữ`,
         icon: GraduationCap,
         route: 'tinh-diem',
         match: ['tinh-diem'],
@@ -316,9 +317,6 @@ export const PortalSidebar: React.FC<PortalSidebarProps> = ({
           {!isCompact && (
             <div className="mt-3 flex items-center justify-between gap-2 text-[10px] font-semibold text-white/75">
               <span>Mùa tuyển sinh {ACTIVE_SEASON_YEAR}</span>
-              <span className="px-1.5 py-0.5 rounded-[2px] bg-black/25 border border-white/20 font-mono tabular-nums">
-                #{SYSTEM_UPDATE_COUNT}
-              </span>
             </div>
           )}
         </div>
@@ -455,19 +453,16 @@ export const PortalSidebar: React.FC<PortalSidebarProps> = ({
           <button
             type="button"
             onClick={onOpenDataModal}
-            aria-label={`Đối soát dữ liệu #${SYSTEM_UPDATE_COUNT}`}
-            title={isCompact ? `Đối soát dữ liệu #${SYSTEM_UPDATE_COUNT}` : undefined}
+            aria-label={`Kiểm tra dữ liệu #${SYSTEM_UPDATE_COUNT}`}
+            title={isCompact ? `Kiểm tra dữ liệu #${SYSTEM_UPDATE_COUNT}` : undefined}
             className={`w-full inline-flex items-center px-2.5 py-1.5 rounded-[2px] text-[11px] font-semibold text-[#475569] hover:bg-[#F8FAFC] cursor-pointer ${
               isCompact ? 'justify-center' : 'justify-between gap-2'
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              {!isCompact && <span>Đối soát dữ liệu</span>}
+              {!isCompact && <span>Kiểm tra dữ liệu</span>}
             </span>
-            {!isCompact && (
-              <span className="font-mono tabular-nums text-[10px]">#{SYSTEM_UPDATE_COUNT}</span>
-            )}
           </button>
 
           {isCompact ? (

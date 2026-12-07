@@ -342,7 +342,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét kết quả thi ĐGNL ĐH Sư phạm Hà Nội (402_SPT)",
       "Xét tuyển thẳng, ưu tiên xét tuyển và dự bị đại học"
     ],
-    "cutoff_2026_summary": "18-25,1",
+    "cutoff_2026_summary": "18,00 – 25,10 (Y khoa 25,10; Điều dưỡng 20,80)",
     "cutoff_2025_summary": "17-24,6",
     "code": "YTB",
     "ownership_type": "Công lập"
@@ -404,8 +404,8 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Xét điểm thi tốt nghiệp THPT",
       "Xét học bạ THPT"
     ],
-    "cutoff_2026_summary": "18-25,1",
-    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://hpmu.edu.vn",
+    "cutoff_2026_summary": "18,00 – 25,10 (Y khoa 25,10; RHM 24,75)",
+    "cutoff_2025_summary": "19,00 – 24,80",
     "code": "YPB",
     "ownership_type": "Công lập"
   },
@@ -5952,7 +5952,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
       "Thi tuyển các môn năng khiếu mỹ thuật"
     ],
     "cutoff_2026_summary": "29,13 – 32,10 (THPT & Năng khiếu 2026, thang 40)",
-    "cutoff_2025_summary": "Đối chiếu Đề án tuyển sinh chính thức tại https://mythuatvietnam.edu.vn",
+    "cutoff_2025_summary": "28,50 – 31,80 (thang 40)",
     "code": "MTH",
     "ownership_type": "Công lập"
   },

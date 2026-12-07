@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { Check, Copy, GraduationCap, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import {
   ACTIVE_CAMPUS_COUNT,
   ACTIVE_PRIMARY_INSTITUTION_COUNT,
 } from '../utils/campusDirectoryEntries';
-import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
+import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
 interface PortalFooterProps {
@@ -24,6 +23,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
 }) => {
   const { activeSwatches, footerBgColor } = useTheme();
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [showSwatches, setShowSwatches] = useState(false);
   const activeMapCampusCount = ACTIVE_CAMPUS_COUNT;
 
   const handleCopyHex = async (hex: string) => {
@@ -174,10 +174,10 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               <li>• {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; Học viện · {activeMapCampusCount} Cơ sở đào tạo</li>
               <li>
                 • {VERIFIED_COMBINATIONS_219.length} Tổ hợp môn ·{' '}
-                {AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} Bản ghi ngành
+                {AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} Chương trình xét tuyển
               </li>
               <li>• 34 Tỉnh/Thành (NQ 202/2025/QH15)</li>
-              <li>• Cập nhật #{SYSTEM_UPDATE_COUNT} ({SYSTEM_LAST_UPDATED})</li>
+              <li>• Mùa tuyển sinh {ACTIVE_SEASON_YEAR} · Cập nhật {SYSTEM_LAST_UPDATED}</li>
             </ul>
             <div className="pt-1 flex flex-wrap gap-2">
               <button
@@ -200,38 +200,61 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
           </div>
         </div>
 
-        {/* Dynamic Active Color Swatch Bar (Click-to-Copy HEX) */}
+        {/* Dynamic Active Color Swatch Bar (Compact Toggle + Click-to-Copy HEX) */}
         <div className="mt-7 pt-5 border-t border-white/20 flex flex-col md:flex-row md:items-center justify-between gap-3 text-[11px]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-white">Bảng màu đang sử dụng:</span>
-            {activeSwatches.map((sw) => {
-              const isCopied = copiedHex === sw.hex;
-              return (
-                <button
-                  key={sw.role}
-                  type="button"
-                  onClick={() => handleCopyHex(sw.hex)}
-                  title={`Sao chép mã màu ${sw.name}: ${sw.hex}`}
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[2px] bg-black/25 border border-white/25 hover:border-white text-white cursor-pointer transition-colors"
-                >
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => setShowSwatches((prev) => !prev)}
+              aria-expanded={showSwatches}
+              className="inline-flex items-center gap-2 text-white/95 hover:text-white cursor-pointer"
+            >
+              <span className="font-bold text-white">Bảng màu đang sử dụng:</span>
+              <span className="inline-flex items-center gap-1" aria-hidden="true">
+                {activeSwatches.slice(0, 4).map((sw) => (
                   <span
-                    className="w-3 h-3 rounded-[1px] border border-white/60 shrink-0"
+                    key={sw.role}
+                    className="w-3 h-3 rounded-full border-2 border-white/80"
                     style={{ backgroundColor: sw.hex }}
-                    aria-hidden="true"
                   />
-                  <span className="text-white/85">{sw.name}</span>
-                  <span className="font-mono font-bold text-white">{sw.hex}</span>
-                  {isCopied ? (
-                    <span className="inline-flex items-center gap-0.5 text-[#86EFAC] font-bold">
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                      <span>Đã chép</span>
-                    </span>
-                  ) : (
-                    <Copy className="w-3 h-3 text-white/70" aria-hidden="true" />
-                  )}
-                </button>
-              );
-            })}
+                ))}
+              </span>
+              <span className="text-[10.5px] font-semibold underline text-white/80">
+                {showSwatches ? 'Thu gọn' : 'Xem mã màu'}
+              </span>
+            </button>
+            {showSwatches && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {activeSwatches.map((sw) => {
+                  const isCopied = copiedHex === sw.hex;
+                  return (
+                    <button
+                      key={sw.role}
+                      type="button"
+                      onClick={() => handleCopyHex(sw.hex)}
+                      title={`Sao chép mã màu ${sw.name}: ${sw.hex}`}
+                      className="inline-flex items-center gap-1.5 px-2 py-1 rounded-[2px] bg-black/25 border border-white/25 hover:border-white text-white cursor-pointer transition-colors"
+                    >
+                      <span
+                        className="w-3 h-3 rounded-[1px] border-2 border-white/80 shrink-0"
+                        style={{ backgroundColor: sw.hex }}
+                        aria-hidden="true"
+                      />
+                      <span className="text-white/85">{sw.name}</span>
+                      <span className="font-mono font-bold text-white">{sw.hex}</span>
+                      {isCopied ? (
+                        <span className="inline-flex items-center gap-0.5 text-[#86EFAC] font-bold">
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                          <span>Đã chép</span>
+                        </span>
+                      ) : (
+                        <Copy className="w-3 h-3 text-white/70" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <div className="text-white/85 shrink-0">
             © {ACTIVE_SEASON_YEAR} NEXORA · Cổng Thông Tin Tuyển Sinh Đại Học Việt Nam

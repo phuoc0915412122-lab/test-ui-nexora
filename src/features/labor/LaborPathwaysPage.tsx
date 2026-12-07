@@ -3,7 +3,6 @@ import { Clock, ExternalLink, GraduationCap, ShieldCheck, TrendingUp, Wallet } f
 import { ALTERNATIVE_PATHS_DATA, LABOR_MARKET_SIGNALS } from '../../data/mockData';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { Reveal } from '../../ui/motion/Reveal';
-import { ExpandableText } from '../../ui/ExpandableText';
 
 interface LaborPathwaysPageProps {
   onOpenAIConsult: (query: string) => void;
@@ -35,17 +34,17 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
             <div className="text-[11px] font-bold text-[#475569] uppercase">
               Thất nghiệp độ tuổi lao động (GSO Q2/2026)
             </div>
-            <div className="text-2xl font-extrabold font-mono text-brand-deep tabular-nums">2,23%</div>
+            <div className="text-2xl font-extrabold text-brand-deep tabular-nums">2,23%</div>
             <p className="text-[#475569]">Mức thấp ổn định trong nhóm lao động phổ thông toàn quốc.</p>
           </div>
           <div className="p-4 bg-[#FEF3C7] space-y-1 text-[#92400E]">
             <div className="text-[11px] font-bold uppercase">Thất nghiệp thanh niên 15–24 tuổi</div>
-            <div className="text-2xl font-extrabold font-mono tabular-nums">8,67%</div>
+            <div className="text-2xl font-extrabold tabular-nums">8,67%</div>
             <p>Gấp gần 4 lần tỷ lệ chung do lệch kỹ năng thực hành với nhu cầu doanh nghiệp.</p>
           </div>
           <div className="p-4 space-y-1">
             <div className="text-[11px] font-bold text-[#475569] uppercase">Thanh niên nhóm NEET</div>
-            <div className="text-2xl font-extrabold font-mono text-brand-deep tabular-nums">1,4 triệu</div>
+            <div className="text-2xl font-extrabold text-brand-deep tabular-nums">1,4 triệu</div>
             <p className="text-[#475569]">Khẳng định vai trò của phân luồng hướng nghiệp sớm.</p>
           </div>
         </div>
@@ -57,7 +56,7 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
               <TrendingUp className="w-4 h-4" aria-hidden="true" />
               <span>Mô phỏng quỹ đạo thu nhập theo năm kinh nghiệm (2026–2030)</span>
             </div>
-            <span className="px-3 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-bold tabular-nums">
+            <span className="px-3 py-1 rounded-[2px] bg-brand-deep text-white font-bold tabular-nums">
               {experienceYears} năm kinh nghiệm: {salaryRange}
             </span>
           </div>
@@ -95,12 +94,9 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
             <ShieldCheck className="w-4 h-4" aria-hidden="true" />
             <span>Tóm tắt Quyết định 522/QĐ-TTg của Thủ tướng Chính phủ</span>
           </div>
-          <ExpandableText
-            text="Theo Quyết định 522/QĐ-TTg về Giáo dục hướng nghiệp và phân luồng học sinh phổ thông, học sinh THPT được định hướng vào Giáo dục nghề nghiệp (Trung cấp, Cao đẳng thực hành 70%) với chính sách miễn/giảm học phí theo Nghị định 238/2025/NĐ-CP và quyền liên thông liên cấp lên Đại học chính quy ngay khi tốt nghiệp."
-            maxLines={2}
-            charThreshold={140}
-            className="text-[#334155] leading-relaxed"
-          />
+          <p className="text-[#334155] leading-relaxed">
+            Theo Quyết định 522/QĐ-TTg về Giáo dục hướng nghiệp và phân luồng học sinh phổ thông, học sinh THPT được định hướng vào Giáo dục nghề nghiệp (Trung cấp, Cao đẳng thực hành 70%) với chính sách miễn/giảm học phí theo Nghị định 238/2025/NĐ-CP và quyền liên thông liên cấp lên Đại học chính quy ngay khi tốt nghiệp.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -141,14 +137,14 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
                 <Clock className="w-4 h-4 text-brand" aria-hidden="true" />
                 <div>
                   <div className="text-[11px] text-[#475569]">Thời lượng khóa</div>
-                  <div className="font-mono font-extrabold text-sm">{activePath.durationMonths} tháng</div>
+                  <div className="font-extrabold text-sm tabular-nums">{activePath.durationMonths} tháng</div>
                 </div>
               </div>
               <div className="p-3 flex items-center gap-2">
                 <Wallet className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
                 <div>
                   <div className="text-[11px] text-[#475569]">Chi phí toàn khóa</div>
-                  <div className="font-mono font-extrabold text-sm">~{activePath.estimatedCostMln} triệu</div>
+                  <div className="font-extrabold text-sm tabular-nums">~{activePath.estimatedCostMln} triệu</div>
                 </div>
               </div>
             </div>
@@ -165,14 +161,7 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
 
             <div className="space-y-2">
               <div className="font-bold text-[#0F172A]">Cơ sở đào tạo tiêu biểu:</div>
-              <div className="flex flex-wrap gap-1.5">
-                {activePath.keyProgramsInVN.map((k) => (
-                  <span key={k} className="px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
-                    {k}
-                  </span>
-                ))}
-              </div>
-              {activePath.programLinks && (
+              {activePath.programLinks && activePath.programLinks.length > 0 ? (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {activePath.programLinks.map((lk) => (
                     <a
@@ -185,6 +174,14 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
                       <span>{lk.name}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {activePath.keyProgramsInVN.map((k) => (
+                    <span key={k} className="px-2.5 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-semibold">
+                      {k}
+                    </span>
                   ))}
                 </div>
               )}

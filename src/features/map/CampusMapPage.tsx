@@ -469,10 +469,10 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
+    <div id="nx-campus-map-root" className="max-w-7xl mx-auto px-3 sm:px-6 pt-8 pb-6 sm:py-8 space-y-5 text-xs text-[#0F172A] scroll-mt-14">
       <SectionHeader
         as="h1"
-        title="BẢN ĐỒ 314 CƠ SỞ ĐẠI HỌC VIỆT NAM (34 TỈNH/THÀNH & QUẦN ĐẢO)"
+        title={`BẢN ĐỒ ${defaultItems.length} CƠ SỞ ĐẠI HỌC VIỆT NAM (34 TỈNH/THÀNH & QUẦN ĐẢO)`}
         subtitle="Hỗ trợ tìm kiếm theo tên trường, phân hiệu, ngành học, 34 tỉnh/thành mới và tên tỉnh cũ (Bình Định, Sóc Trăng, Thừa Thiên Huế...)."
         rightSlot={
           <button

@@ -102,7 +102,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
         <tbody>
           {primarySources.slice(0, visibleSourceCount).map((s) => (
             <tr key={s.source_id}>
-              <td className="font-mono font-bold text-brand-deep max-w-[140px] break-words">{s.source_id}</td>
+              <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
               <td className="max-w-[160px] break-words">{s.issuing_organization}</td>
               <td className="font-bold text-[#0F172A] max-w-[200px] break-words">{s.document_title}</td>
               <td className="font-mono whitespace-nowrap">{s.publication_date}</td>
@@ -149,7 +149,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
           <tbody>
             {secondarySources.map((s) => (
               <tr key={s.source_id}>
-                <td className="font-mono font-bold text-brand-deep max-w-[140px] break-words">{s.source_id}</td>
+                <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
                 <td className="max-w-[160px] break-words">{s.issuing_organization}</td>
                 <td className="max-w-[260px] break-words">{s.document_title} — {s.exact_evidence_supported}</td>
                 <td className="font-mono whitespace-nowrap">{s.publication_date}</td>

@@ -201,7 +201,7 @@ export function resolveStandard7DigitMajorCode(majorName: string, _sector?: stri
   const directRules: Array<[string[], string]> = [
     [['tri tue nhan tao'], '7480107'],
     [['khoa hoc du lieu'], '7480109'],
-    [['an toan thong tin', 'an ninh mang'], '7480202'],
+    [['an toan thong tin', 'an ninh mang', 'an toan khong gian mang'], '7480202'],
     [['khoa hoc may tinh'], '7480101'],
     [['ky thuat phan mem'], '7480103'],
     [['he thong thong tin'], '7480104'],
@@ -252,6 +252,8 @@ export function resolveStandard7DigitMajorCode(majorName: string, _sector?: stri
     [['xay dung dang', 'chinh quyen'], '7310202'],
     [['thu y'], '7640101'],
     [['nuoi trong thuy san'], '7620301'],
+    [['benh hoc thuy san'], '7620302'],
+    [['bao ve thuc vat'], '7620112'],
     [['lam nghiep'], '7620201'],
     [['nong hoc', 'khoa hoc cay trong'], '7620109'],
     [['chan nuoi'], '7620105'],
@@ -737,10 +739,16 @@ for (const [nameKey, records] of admissionsByMajor) {
   const program7Match = records
     .map((r) => String(r.program_id || '').match(/(?:_|^)(\d{7})(?:$|_)/)?.[1])
     .find(Boolean);
-  const directStd = seedCodeByName.get(nameKey) || resolveStandard7DigitMajorCode(rawName, inferredSector);
-  const stdCode = directStd || (program7Match && !catalogByCanonicalKey.has(program7Match) ? program7Match : '');
   const baseKey = baseNormalizeName(rawName);
-  const canonicalKey = stdCode || ('NAME:' + (baseKey || nameKey));
+  const directStd =
+    seedCodeByName.get(nameKey) ||
+    seedCodeByName.get(baseKey) ||
+    resolveStandard7DigitMajorCode(rawName, inferredSector);
+  const existingByBaseName = baseKey
+    ? [...catalogByCanonicalKey.entries()].find(([, m]) => baseNormalizeName(m.name) === baseKey)?.[0]
+    : undefined;
+  const stdCode = directStd || program7Match || '';
+  const canonicalKey = existingByBaseName || stdCode || ('NAME:' + (baseKey || nameKey));
 
   let major = catalogByCanonicalKey.get(canonicalKey);
   if (!major) {
@@ -1039,7 +1047,14 @@ export function getMajorAdmissionRecords(
   majorName: string,
   comboCode?: string | null
 ): MajorMethodScoringRecord[] {
-  const records = getMatchedDbRecords(majorName);
+  const queryInput = /^\d{4}\s*·\s*Đề án/i.test(String(majorName || ''))
+    ? ''
+    : majorName;
+  const resolved = !queryInput || /^UNMAPPED-/i.test(String(majorName || ''))
+    ? resolveCatalogMajorByKey(majorName)
+    : null;
+  const effectiveQuery = resolved ? (resolved.isOfficialCode ? resolved.codeTT09 : resolved.name) : queryInput;
+  const records = getMatchedDbRecords(effectiveQuery);
   if (!comboCode) return records;
   const normalizedCombo = comboCode.trim().toUpperCase();
   return records.filter((record) =>

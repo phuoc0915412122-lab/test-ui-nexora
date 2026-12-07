@@ -1299,7 +1299,7 @@ try {
       header81Src.includes('NEXORA 2026') ||
       !header81Src.includes('ACTIVE_SEASON_YEAR') ||
       home81Src.includes('CHỈ TIÊU ĐÃ KIỂM TOÁN') ||
-      !home81Src.includes('BẢN GHI NGÀNH XÉT TUYỂN') ||
+      !home81Src.includes('DỮ LIỆU NGÀNH XÉT TUYỂN') ||
       !appSrc.includes('<MotionConfig')
     ) {
       fail(`#82 regression: check failed (missingX02=${candX02Missing.join(',')}, logSector=${logisticsProspect.sectorTitle}, x02Len=${x02Block.length}, x02Match=${/CSH|ANS|CSS/i.test(x02Block)}, header26=${header81Src.includes('NEXORA 2026')}, motion=${appSrc.includes('<MotionConfig')})`);
@@ -1705,7 +1705,7 @@ try {
       tctCur.faculties.length < 3 ||
       !tctCur.allMajors.some(m => m.sourceLabel === 'Chính thức từ trường' && m.courses.length >= 10) ||
       !bkaCur.allMajors.some(m => m.sourceLabel === 'Chính thức từ trường') ||
-      !otherCur.allMajors.some(m => m.sourceLabel === 'Khung chuẩn nhóm ngành Bộ GD&ĐT') ||
+      !otherCur.allMajors.some(m => m.sourceLabel === 'Theo đề án tuyển sinh trường' && !m.isOfficialCourseTable && m.courses.length === 0) ||
       !indexHtmlSrc.includes('<title>NEXORA | Cổng Tra Cứu Tuyển Sinh Đại Học Việt Nam</title>') ||
       indexHtmlSrc.includes('204 tổ hợp môn') ||
       indexCssSrc.includes('!important') ||
@@ -1714,7 +1714,7 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 92')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 94')
     ) {
       fail('#87/#88/#89/#90/#91/#92 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {

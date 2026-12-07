@@ -397,9 +397,9 @@ export const AuditedAdmissionsSuite: React.FC = () => {
         <div className="flex flex-nowrap overflow-x-auto no-scrollbar">
           {[
             { id: 'profile', label: '1. Hồ sơ năng lực', icon: UserCheck },
-            { id: 'calculator', label: '2. Tính điểm xét tuyển & 6 ngoại ngữ', icon: Calculator },
+            { id: 'calculator', label: '2. Tính điểm xét tuyển & 7 ngoại ngữ', icon: Calculator },
             { id: 'aspirations', label: `3. Tối ưu Nguyện vọng 1–15 (${aspirations.length})`, icon: Layers },
-            { id: 'sources', label: '4. Minh bạch 36 công thức', icon: Database },
+            { id: 'sources', label: `4. Minh bạch ${AUDITED_FORMULAS_LIBRARY.length} công thức`, icon: Database },
           ].map((m) => {
             const Icon = m.icon;
             const active = activeModule === m.id;
@@ -753,7 +753,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                 <div className="text-[11px] font-bold uppercase text-[#475569]">
                   Điểm xét tuyển chính thức
                 </div>
-                <div className="text-4xl font-extrabold font-mono text-brand-deep mt-1 tabular-nums">
+                <div className="text-4xl font-extrabold text-brand-deep mt-1 tabular-nums">
                   {calcResult?.isCalculated ? calcResult.officialAdmissionsScore.toFixed(2) : '--'}
                 </div>
                 <div className="text-[11px] text-[#475569] mt-1">

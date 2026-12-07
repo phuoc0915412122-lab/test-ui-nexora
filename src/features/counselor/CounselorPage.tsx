@@ -45,7 +45,7 @@ export const CounselorPage: React.FC<CounselorPageProps> = ({
       {/* Compact, clean masthead — brings the 5-step wizard straight into focus */}
       <section
         aria-label="Cố vấn tuyển sinh"
-        className="w-full text-white border-b-[3px] border-brand"
+        className="w-full text-white border-b-[3px] border-brand no-print"
         style={{ backgroundColor: 'var(--nx-topbar-bg, #003B7A)' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">

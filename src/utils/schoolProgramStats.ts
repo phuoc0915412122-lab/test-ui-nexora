@@ -84,24 +84,24 @@ export function summarizeSchoolPrograms(records: readonly MajorMethodScoringReco
   let overviewScaleText = '';
 
   if (programCount === 0) {
-    cardBadgeLabel = 'Chưa có bản ghi';
+    cardBadgeLabel = 'Theo đề án trường';
     tabProgramsLabel = '2. Ngành tuyển sinh (0)';
-    overviewScaleText = 'Đang cập nhật dữ liệu ngành đối soát 2026.';
+    overviewScaleText = 'Đang cập nhật dữ liệu ngành tuyển sinh 2026.';
   } else if (hasProgramVariants) {
     cardBadgeLabel = `${baseMajorCount} ngành · ${programCount} chương trình`;
-    tabProgramsLabel = `2. Ngành & Chương trình (${baseMajorCount} ngành · ${programCount} chương trình)`;
-    overviewScaleText = `Dữ liệu đối soát 2026: ${baseMajorCount} ngành gốc (${programCount} chương trình/chuyên ngành · ${recordCount} bản ghi phương thức; xem đủ danh mục tại Đề án chính thức của trường)`;
+    tabProgramsLabel = `2. Ngành & Chương trình (${baseMajorCount} ngành · ${programCount} CT)`;
+    overviewScaleText = `Dữ liệu 2026: ${baseMajorCount} ngành (${programCount} chương trình theo ${recordCount} phương thức; xem đủ danh mục tại Đề án chính thức của trường)`;
   } else if (usesProgramCodes) {
     cardBadgeLabel = `${programCount} chương trình`;
     tabProgramsLabel = `2. Chương trình tuyển sinh (${programCount})`;
-    overviewScaleText = `Dữ liệu đối soát 2026: ${programCount} chương trình/mã xét tuyển tiêu biểu (${recordCount} bản ghi phương thức; xem đủ danh mục tại Đề án chính thức của trường)`;
+    overviewScaleText = `Dữ liệu 2026: ${programCount} chương trình/mã xét tuyển tiêu biểu (${recordCount} phương thức công bố; xem đủ danh mục tại Đề án chính thức của trường)`;
   } else {
-    cardBadgeLabel = `${baseMajorCount} ngành đối soát`;
+    cardBadgeLabel = `${baseMajorCount} ngành tiêu biểu`;
     tabProgramsLabel = `2. Ngành tuyển sinh (${baseMajorCount})`;
     overviewScaleText =
       recordCount > baseMajorCount
-        ? `Dữ liệu đối soát 2026: ${baseMajorCount} ngành tiêu biểu (${recordCount} bản ghi phương thức; xem đủ danh mục tại Đề án chính thức của trường)`
-        : `Dữ liệu đối soát 2026: ${baseMajorCount} ngành tiêu biểu đã đối soát (xem đủ danh mục tại Đề án chính thức của trường)`;
+        ? `Dữ liệu 2026: ${baseMajorCount} ngành tiêu biểu (${recordCount} phương thức công bố; xem đủ danh mục tại Đề án chính thức của trường)`
+        : `Dữ liệu 2026: ${baseMajorCount} ngành tiêu biểu đã cập nhật (xem đủ danh mục tại Đề án chính thức của trường)`;
   }
 
   return {

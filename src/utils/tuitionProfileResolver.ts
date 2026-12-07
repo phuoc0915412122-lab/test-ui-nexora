@@ -125,6 +125,66 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: '30 – 46 triệu/năm (Điều dưỡng, KTYH); 55 – 84,7 triệu/năm (Dược học, Y khoa, RHM).',
     clcDesc: 'Một số chương trình Y khoa quốc tế tăng cường ngoại ngữ áp dụng theo đề án ĐH Y Dược TP.HCM.',
   },
+  YPB: {
+    shortRange: '35 – 65 triệu/năm',
+    standardDesc: '35 – 48 triệu/năm (Điều dưỡng, KTYH); 48 – 60 triệu/năm (Y học cổ truyền, Y học dự phòng); 58 – 65 triệu/năm (Y khoa, Răng - Hàm - Mặt, Dược học tại ĐH Y Dược Hải Phòng).',
+    clcDesc: 'Học bổng khuyến khích học tập & hỗ trợ sinh viên vùng khó khăn theo quy định Trường ĐH Y Dược Hải Phòng.',
+  },
+  YTB: {
+    shortRange: '42 – 55,5 triệu/năm',
+    standardDesc: '42 triệu/năm (Điều dưỡng, Kỹ thuật xét nghiệm y học, Y học dự phòng); 55,5 triệu/năm (Y khoa, Dược học, Y học cổ truyền tại ĐH Y Dược Thái Bình).',
+    clcDesc: 'Mức thu áp dụng thống nhất hệ đại học chính quy năm học 2026–2027 tại Trường ĐH Y Dược Thái Bình.',
+  },
+  HYD: {
+    shortRange: '27,6 – 55,2 triệu/năm',
+    standardDesc: '27,6 – 41,8 triệu/năm (Điều dưỡng); ~55,2 triệu/năm (Y khoa, Dược học, Y học cổ truyền tại Học viện Y - Dược học cổ truyền Việt Nam).',
+    clcDesc: 'Theo lộ trình học phí tự chủ và khung trần Nghị định 238/2025/NĐ-CP.',
+  },
+  QHY: {
+    shortRange: '27,6 – 62 triệu/năm',
+    standardDesc: '27,6 triệu/năm (Điều dưỡng); ~55 – 62 triệu/năm (Y khoa, Răng - Hàm - Mặt, Dược học, Kỹ thuật hình ảnh/XNYH tại Trường ĐH Y Dược - ĐHQGHN).',
+    clcDesc: 'Áp dụng học bổng ĐHQGHN và chính sách hỗ trợ học tập khối Sức khỏe.',
+  },
+  YDN: {
+    shortRange: '31,1 – 42 triệu/năm',
+    standardDesc: '31,1 – 36 triệu/năm (Điều dưỡng, Phục hồi chức năng, KTYH); ~41 – 42 triệu/năm (Y khoa, Dược học tại ĐH Kỹ thuật Y - Dược Đà Nẵng).',
+    clcDesc: 'Trường công lập tự chủ nhóm 2 khu vực Miền Trung.',
+  },
+  DTY: {
+    shortRange: '27,6 – 55,2 triệu/năm',
+    standardDesc: '27,6 – 38 triệu/năm (Điều dưỡng, KTYH, YHDP); ~48 – 55,2 triệu/năm (Y khoa, Răng - Hàm - Mặt, Dược học tại ĐH Y Dược - ĐH Thái Nguyên).',
+    clcDesc: 'Hỗ trợ học bổng vùng Trung du & Miền núi phía Bắc.',
+  },
+  DHY: {
+    shortRange: '30,4 – 55,2 triệu/năm',
+    standardDesc: '30,4 – 41 triệu/năm (Điều dưỡng, Hộ sinh, KTYH, YTCC); ~48 – 55,2 triệu/năm (Y khoa, RHM, Dược học, YHCT tại ĐH Y Dược - ĐH Huế).',
+    clcDesc: 'Áp dụng chính sách miễn/giảm và học bổng sinh viên Y khoa Huế.',
+  },
+  DDY: {
+    shortRange: '27,6 – 55,2 triệu/năm',
+    standardDesc: '27,6 – 38 triệu/năm (Điều dưỡng, KTYH); ~48 – 55,2 triệu/năm (Y khoa, Dược học, RHM tại Trường Y Dược - ĐH Đà Nẵng).',
+    clcDesc: 'Đơn vị thành viên của Đại học Đà Nẵng.',
+  },
+  TMU: {
+    shortRange: '24 – 27,9 triệu/năm (IPOP / Song bằng 38,5 – 49,5 tr)',
+    standardDesc: '24 – 27,9 triệu đồng / năm học (Chương trình chuẩn ĐH Thương mại theo Đề án tuyển sinh chính thức).',
+    clcDesc: '38,5 – 49,5 triệu đồng / năm học (Chương trình Định hướng nghề nghiệp quốc tế IPOP & Song bằng quốc tế).',
+  },
+  HTC: {
+    shortRange: '25 – 28 triệu/năm (CLC / Định hướng CCQT 50 – 55 tr)',
+    standardDesc: '25 – 28 triệu đồng / năm học (Chương trình chuẩn Học viện Tài chính).',
+    clcDesc: '50 – 55 triệu đồng / năm học (Chương trình chất lượng cao định hướng chứng chỉ quốc tế ACCA/ICAEW/CFA).',
+  },
+  NHH: {
+    shortRange: '25 – 28 triệu/năm (CLC / Liên kết 40 – 60 tr)',
+    standardDesc: '25 – 28 triệu đồng / năm học (Chương trình chuẩn Học viện Ngân hàng).',
+    clcDesc: '40 – 60 triệu đồng / năm học (Chương trình Chất lượng cao & Cử nhân quốc tế liên kết).',
+  },
+  MHN: {
+    shortRange: '21 – 26 triệu/năm',
+    standardDesc: '21 – 26 triệu đồng / năm học tính theo số tín chỉ đăng ký (Trường ĐH Mở Hà Nội).',
+    clcDesc: 'Các ngành Ngôn ngữ, CNTT, Luật, Thiết kế công nghiệp thu theo đơn giá tín chỉ từng khối.',
+  },
   TCT: {
     shortRange: '27,38 – 44,00 triệu/năm (SP miễn 100% NĐ 116)',
     standardDesc: '28,63 – 33,40 triệu đồng / năm học (Hệ đại trà theo bảng học phí CTU 2026–2027); riêng nhóm ngành Sư phạm (định mức 27,38 tr/năm) được miễn 100% theo Nghị định 116/2020/NĐ-CP.',

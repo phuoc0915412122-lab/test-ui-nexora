@@ -31,7 +31,8 @@ export interface CurriculumMajorProgram {
   facultyName: string;
   programType: string;
   totalCreditsTarget: number;
-  sourceLabel: 'Chính thức từ trường' | 'Khung chuẩn nhóm ngành Bộ GD&ĐT';
+  sourceLabel: 'Chính thức từ trường' | 'Theo đề án tuyển sinh trường';
+  isOfficialCourseTable?: boolean;
   sourceUrl?: string;
   moetGroupCode?: string;
   courses: CurriculumCourse[];
@@ -112,8 +113,35 @@ function inferMoet4Prefix(majorCode: string, majorName: string): string {
   return 'DEFAULT';
 }
 
-function inferFacultyFromMajor(majorName: string, template: CatalogTemplateJson): { facultyId: string; facultyName: string } {
+function inferFacultyFromMajor(
+  majorName: string,
+  template: CatalogTemplateJson,
+  schoolCode?: string
+): { facultyId: string; facultyName: string } {
   const norm = normalizeKey(majorName);
+  const codeUpper = String(schoolCode || '').toUpperCase();
+
+  if (codeUpper === 'BKA') {
+    if (/(cong nghe thong tin|khoa hoc may tinh|ky thuat may tinh|phan mem|tri tue nhan tao|an toan|du lieu|it e10|it1|it2)/.test(norm)) {
+      return { facultyId: 'BKA_SOICT', facultyName: 'Trường Công nghệ Thông tin và Truyền thông (SOICT)' };
+    }
+    if (/(dien|dien tu|tu dong|vi mach|nano|et1|et2|ee2|ee e8)/.test(norm)) {
+      return { facultyId: 'BKA_SEEE', facultyName: 'Trường Điện - Điện tử (SEEE)' };
+    }
+    if (/(co khi|o to|nhiet|co dien tu|hang khong|me1|te1)/.test(norm)) {
+      return { facultyId: 'BKA_SME', facultyName: 'Trường Cơ khí (SME)' };
+    }
+    if (/(hoa|sinh|thuc pham|my pham|moi truong|ch e20|bf)/.test(norm)) {
+      return { facultyId: 'BKA_SCLS', facultyName: 'Trường Hóa và Khoa học sự sống (SCLS)' };
+    }
+    if (/(kinh te|quan tri|tai chinh|ke toan|logistics|thuong mai|em e17)/.test(norm)) {
+      return { facultyId: 'BKA_SEM', facultyName: 'Trường Kinh tế (SEM)' };
+    }
+    if (/(tam ly|su pham|giao duc|ed5)/.test(norm)) {
+      return { facultyId: 'BKA_FED', facultyName: 'Khoa Khoa học và Công nghệ Giáo dục (FED)' };
+    }
+  }
+
   if (/(cong nghe thong tin|khoa hoc may tinh|phan mem|tri tue nhan tao|an toan|du lieu)/.test(norm)) {
     return { facultyId: 'FAC_CNTT', facultyName: 'Khoa Công nghệ thông tin' };
   }
@@ -152,29 +180,12 @@ function inferFacultyFromMajor(majorName: string, template: CatalogTemplateJson)
 
 function inferProgramTypeLabel(majorName: string): string {
   const norm = normalizeKey(majorName);
+  if (/(^| )([a-z]{1,3} e[0-9]+|elitech)( |$)/.test(norm) || /(tien tien|tt)/.test(norm)) {
+    return 'Chương trình ELITECH / Tiên tiến';
+  }
   if (/(chat luong cao|clc)/.test(norm)) return 'Chất lượng cao';
-  if (/(tien tien|tt)/.test(norm)) return 'Chương trình Tiên tiến';
   if (/(tieng anh|quoc te|lien ket)/.test(norm)) return 'Giảng dạy Tiếng Anh / Quốc tế';
   return 'Chương trình chuẩn';
-}
-
-function personalizeMoetCourses(baseCourses: CurriculumCourse[], majorName: string, majorCode: string): CurriculumCourse[] {
-  const shortCode = majorCode && /^\d{4,}$/.test(majorCode) ? majorCode.slice(-3) : 'HP';
-  return baseCourses.map((c, idx) => {
-    if (c.code.endsWith('302') || c.code.endsWith('499') || idx === baseCourses.length - 2) {
-      return {
-        ...c,
-        code: `${c.code.replace(/[0-9]+$/, '')}${shortCode}${idx + 1}`,
-        name:
-          idx === baseCourses.length - 1
-            ? `Khóa luận / Đồ án tốt nghiệp ngành ${majorName}`
-            : c.name.includes('chuyên ngành')
-            ? `${c.name} — ${majorName}`
-            : c.name,
-      };
-    }
-    return c;
-  });
 }
 
 const curriculumCache = new Map<string, InstitutionCurriculumModel>();
@@ -207,6 +218,7 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
           programType: m.programType || 'Chương trình chuẩn',
           totalCreditsTarget: m.totalCreditsTarget || 135,
           sourceLabel: 'Chính thức từ trường',
+          isOfficialCourseTable: true,
           sourceUrl: officialEntry.sourceUrl,
           courses: m.courses,
         };
@@ -248,7 +260,7 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
 
     const prefix4 = inferMoet4Prefix(majorCode, cleanName);
     const template = catalogData.moetGroupTemplates[prefix4] || catalogData.moetGroupTemplates.DEFAULT;
-    const { facultyId, facultyName } = inferFacultyFromMajor(cleanName, template);
+    const { facultyId, facultyName } = inferFacultyFromMajor(cleanName, template, schoolCode);
     const normFacKey = normalizeFacultyDisplayKey(facultyName);
 
     let facGroup = facultyMap.get(facultyId) || facultyByNormalizedName.get(normFacKey);
@@ -258,6 +270,8 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
       facultyByNormalizedName.set(normFacKey, facGroup);
     }
 
+    const isPreschool = majorCode === '7140201' || /mam non/i.test(normName);
+
     facGroup.majors.push({
       majorCode,
       majorName: cleanName,
@@ -265,10 +279,11 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
       facultyName: facGroup.facultyName,
       programType: inferProgramTypeLabel(cleanName),
       totalCreditsTarget: prefix4 === '7720' ? 180 : prefix4 === '7520' || prefix4 === '7480' ? 145 : 132,
-      sourceLabel: 'Khung chuẩn nhóm ngành Bộ GD&ĐT',
+      sourceLabel: 'Theo đề án tuyển sinh trường',
+      isOfficialCourseTable: false,
       sourceUrl: instMeta?.official_scheme_or_cutoff_url,
-      moetGroupCode: template.groupName,
-      courses: personalizeMoetCourses(template.courses, cleanName, majorCode),
+      moetGroupCode: isPreschool ? 'Nhóm ngành Giáo dục Mầm non (mã 7140201)' : template.groupName,
+      courses: [],
     });
   }
 
@@ -286,10 +301,11 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
           facultyName: defTemplate.facultyFallback,
           programType: 'Chương trình chuẩn',
           totalCreditsTarget: 132,
-          sourceLabel: 'Khung chuẩn nhóm ngành Bộ GD&ĐT',
+          sourceLabel: 'Theo đề án tuyển sinh trường',
+          isOfficialCourseTable: false,
           sourceUrl,
           moetGroupCode: defTemplate.groupName,
-          courses: defTemplate.courses,
+          courses: [],
         },
       ],
     });

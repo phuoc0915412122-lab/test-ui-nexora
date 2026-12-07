@@ -485,7 +485,16 @@
   }
 }
 
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
 @media print {
+  body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
   .no-print {
     display: none;
   }

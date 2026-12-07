@@ -28,7 +28,10 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
   const [visibleCount, setVisibleCount] = useState(50);
   const major = useMemo(() => resolveCatalogMajorByKey(majorCodeOrKey), [majorCodeOrKey]);
   const records = useMemo(
-    () => (major ? getMajorAdmissionRecords(major.codeTT09 || major.name) : []),
+    () =>
+      major
+        ? getMajorAdmissionRecords(major.isOfficialCode && /^\d{7}$/.test(major.codeTT09) ? major.codeTT09 : major.name)
+        : [],
     [major]
   );
 

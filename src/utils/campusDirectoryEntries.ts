@@ -37,6 +37,8 @@ export interface CampusDirectoryEntry {
   tuitionRangeAnnualMln?: [number, number];
   tuitionMidpointMln?: number;
   tuitionTextOverride?: string;
+  branchCutoffSummary?: string;
+  branchProgramCountLabel?: string;
   officialUrl: string;
   tuitionUrl?: string;
   provinceAliasNote?: string;
@@ -128,6 +130,8 @@ function projectInstitutionCampuses(inst: Institution): CampusDirectoryEntry[] {
       tuitionRangeAnnualMln: campus.tuitionRangeAnnualMln,
       tuitionMidpointMln: campus.tuitionMidpointMln,
       tuitionTextOverride: campus.tuitionText,
+      branchCutoffSummary: campus.branchCutoffSummary,
+      branchProgramCountLabel: campus.branchProgramCountLabel,
       officialUrl: campus.officialUrl || inst.official_scheme_or_cutoff_url,
       tuitionUrl: campus.tuitionUrl,
     };
@@ -159,58 +163,83 @@ export function filterCampusDirectoryEntries(params: {
   const locKey = loc && loc !== 'All' && loc !== 'ALL' ? normalizeProvinceKey(loc) : '';
   const regionFilter = params.region && params.region !== 'ALL' ? params.region : null;
 
-  return all
-    .filter((entry) => {
-      const u = entry.institution;
-      if (
-        !params.includeMergedOrDuplicate &&
-        (u.institution_status === 'MERGED_HISTORICAL' ||
-          u.institution_status === 'DUPLICATE_BRANCH_ROW')
-      ) {
-        return false;
-      }
-      if (params.sector && params.sector !== 'All' && params.sector !== 'ALL') {
-        if (u.primary_sector !== params.sector) return false;
-      }
-      if (params.statusCategory && params.statusCategory !== 'All' && params.statusCategory !== 'ALL') {
-        const badge = resolveInstitutionCategoryBadge(u);
-        if (badge.categoryKey !== params.statusCategory) return false;
-      }
-      if (regionFilter) {
-        if (entry.region !== regionFilter) return false;
-      }
-      if (locKey) {
-        const entryProvKey = normalizeProvinceKey(entry.province);
-        const matchLoc =
-          entryProvKey === locKey ||
-          entryProvKey.includes(locKey) ||
-          locKey.includes(entryProvKey) ||
-          (locAlias?.province34 ? normalizeProvinceKey(locAlias.province34) === entryProvKey : false);
-        if (!matchLoc) return false;
-      }
-      if (qNorm) {
-        const aliases = getSearchAliasesForCode(entry.institutionCode);
-        const haystack = removeVietnameseTones(
-          [
-            entry.institutionCode,
-            entry.acronym || '',
-            ...aliases,
-            entry.branchBadge || '',
-            entry.displayName,
-            u.official_name,
-            entry.province,
-            entry.address,
-          ].join(' ')
-        );
-        const matchText = haystack.includes(qNorm);
-        const matchQueryAlias =
-          queryAlias.matched &&
-          queryAlias.province34 &&
-          normalizeProvinceKey(entry.province) === normalizeProvinceKey(queryAlias.province34);
-        if (!matchText && !matchQueryAlias) return false;
-      }
-      return true;
-    })
+  const filteredRaw = all.filter((entry) => {
+    const u = entry.institution;
+    if (
+      !params.includeMergedOrDuplicate &&
+      (u.institution_status === 'MERGED_HISTORICAL' ||
+        u.institution_status === 'DUPLICATE_BRANCH_ROW')
+    ) {
+      return false;
+    }
+    if (params.sector && params.sector !== 'All' && params.sector !== 'ALL') {
+      if (u.primary_sector !== params.sector) return false;
+    }
+    if (params.statusCategory && params.statusCategory !== 'All' && params.statusCategory !== 'ALL') {
+      const badge = resolveInstitutionCategoryBadge(u);
+      if (badge.categoryKey !== params.statusCategory) return false;
+    }
+    if (regionFilter) {
+      if (entry.region !== regionFilter) return false;
+    }
+    if (locKey) {
+      const entryProvKey = normalizeProvinceKey(entry.province);
+      const matchLoc =
+        entryProvKey === locKey ||
+        entryProvKey.includes(locKey) ||
+        locKey.includes(entryProvKey) ||
+        (locAlias?.province34 ? normalizeProvinceKey(locAlias.province34) === entryProvKey : false);
+      if (!matchLoc) return false;
+    }
+    return true;
+  });
+
+  const isVnuEntry = (entry: CampusDirectoryEntry) =>
+    entry.institution.institution_status === 'VNU_MEMBER' ||
+    /^(QH|QS)/.test(entry.institutionCode);
+
+  const buildPrimaryHaystack = (entry: CampusDirectoryEntry) => {
+    const aliases = getSearchAliasesForCode(entry.institutionCode);
+    const vnuAliases: string[] = [];
+    if (isVnuEntry(entry)) {
+      vnuAliases.push('dai hoc quoc gia', 'dhqg', 'vnu');
+      if (/^QH/.test(entry.institutionCode)) vnuAliases.push('dai hoc quoc gia ha noi', 'dhqg ha noi');
+      if (/^QS/.test(entry.institutionCode)) vnuAliases.push('dai hoc quoc gia tp ho chi minh', 'dhqg tphcm');
+    }
+    return removeVietnameseTones(
+      [
+        entry.institutionCode,
+        entry.acronym || '',
+        ...aliases,
+        ...vnuAliases,
+        entry.branchBadge || '',
+        entry.displayName,
+        entry.institution.official_name,
+        entry.province,
+      ].join(' ')
+    );
+  };
+
+  let matchedEntries = filteredRaw;
+  if (qNorm) {
+    const primaryMatches = filteredRaw.filter((entry) => {
+      const matchPrimary = buildPrimaryHaystack(entry).includes(qNorm);
+      const matchQueryAlias =
+        queryAlias.matched &&
+        queryAlias.province34 &&
+        normalizeProvinceKey(entry.province) === normalizeProvinceKey(queryAlias.province34);
+      return matchPrimary || matchQueryAlias;
+    });
+    if (primaryMatches.length > 0) {
+      matchedEntries = primaryMatches;
+    } else {
+      matchedEntries = filteredRaw.filter((entry) =>
+        removeVietnameseTones(entry.address).includes(qNorm)
+      );
+    }
+  }
+
+  return matchedEntries
     .map((entry) => {
       const aliasNote =
         locAlias?.isLegacyAlias && locAlias.note

@@ -28,13 +28,13 @@ export const ThreeCardShowcase: React.FC<ThreeCardShowcaseProps> = ({
   className = '',
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(Math.min(1, Math.max(0, cards.length - 1)));
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   if (!cards || cards.length === 0) return null;
 
   const total = cards.length;
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
+  const goPrev = () => setActiveIndex((prev) => (prev <= 0 ? total - 1 : prev - 1));
+  const goNext = () => setActiveIndex((prev) => (prev < 0 ? 0 : (prev + 1) % total));
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowLeft') {
@@ -77,8 +77,8 @@ export const ThreeCardShowcase: React.FC<ThreeCardShowcaseProps> = ({
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
           </button>
-          <span className="font-mono text-[11px] font-bold text-[#475569] tabular-nums px-1">
-            0{activeIndex + 1} / 0{total}
+          <span className="text-[11px] font-bold text-[#475569] tabular-nums px-1">
+            {activeIndex >= 0 ? `0${activeIndex + 1} / 0${total}` : `0${total} mục`}
           </span>
           <button
             type="button"
@@ -97,7 +97,7 @@ export const ThreeCardShowcase: React.FC<ThreeCardShowcaseProps> = ({
           return (
             <motion.div
               key={card.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{

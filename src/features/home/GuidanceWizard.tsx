@@ -81,6 +81,7 @@ import { StepTransition } from '../../ui/StepTransition';
 import { HollandHexagonRadar } from '../shared/HollandHexagonRadar';
 import { RiasecAssessment } from '../shared/RiasecAssessment';
 import { DossierReviewPanel } from '../counselor/DossierReviewPanel';
+import { PrintDossierSheet } from '../counselor/PrintDossierSheet';
 import { FuturePanoramaReportView } from './FuturePanoramaReportView';
 
 export type GuidanceStepKey =
@@ -99,7 +100,7 @@ const GUIDANCE_STEPS: Array<{ id: GuidanceStepKey; num: string; title: string; s
   { id: 'step-personality', num: '02', title: 'Tính cách', sub: 'MBTI · 4 trục / 12 câu / 16 nhóm' },
   { id: 'step-interests', num: '03', title: 'Sở thích', sub: 'Định hướng · giá trị nghề' },
   { id: 'step-scores', num: '04', title: 'Điểm', sub: 'Học bạ 6 HK · năng khiếu' },
-  { id: 'step-review', num: '05', title: 'Tổng hợp & cấp hồ sơ', sub: 'Xác nhận trước khi chẩn đoán' },
+  { id: 'step-review', num: '05', title: 'Tổng hợp & hồ sơ', sub: 'Xác nhận trước khi chẩn đoán' },
 ];
 
 interface StepEntryOption {
@@ -437,23 +438,6 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     const n = parseFloat(expectedScoreInput.replace(',', '.'));
     return Number.isFinite(n) && n >= 0 && n <= 30 ? n : null;
   }, [expectedScoreInput]);
-
-  // Strict MOET TT 06/2026 Eligibility Evaluation
-  const activeComboObj = useMemo(
-    () => VERIFIED_COMBINATIONS_219.find((c) => c.code === selectedComboCode),
-    [selectedComboCode]
-  );
-
-  const moetEligibility = useMemo(
-    () =>
-      evaluateMoetEligibility({
-        scores: latestSubjectScores,
-        aptitudeScores,
-        comboSubjects: activeComboObj?.subjects,
-        explicitComboScore: parsedExpectedScore,
-      }),
-    [latestSubjectScores, aptitudeScores, activeComboObj, parsedExpectedScore]
-  );
 
   // Persist dossier changes
   useEffect(() => {
@@ -817,7 +801,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       }
 
       if (aiRes.success && Array.isArray(aiRes.diagnosis?.recommendations) && aiRes.diagnosis.recommendations.length > 0) {
-        const mergedRecs = aiRes.diagnosis.recommendations.slice(0, 9).map((rec, idx) => {
+        const rawMerged = aiRes.diagnosis.recommendations.slice(0, 9).map((rec, idx) => {
           const recName = String(rec.name || '').trim();
           const recLower = recName.toLowerCase();
           const matchedEntry =
@@ -835,7 +819,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           return {
             key,
             name: matchedEntry?.name || recName || 'Ngành đào tạo',
-            codeTT09: rec.codeTT09 || matchedEntry?.codeTT09 || cat?.codeTT09 || 'Đang cập nhật',
+            codeTT09: rec.codeTT09 || matchedEntry?.codeTT09 || cat?.codeTT09 || '',
             reason: rec.reason || 'Phù hợp năng lực và sở thích đã khai báo.',
             combos: cat?.admissionsCombos?.length
               ? cat.admissionsCombos
@@ -848,10 +832,53 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 : Math.max(70, 93 - idx * 3),
           };
         });
-        if (mergedRecs.length > 0) {
-          setRecommendedMajors(mergedRecs);
+
+        // Strict combo filter: drop majors that don't accept any of the candidate's scored combinations
+        const comboMatchedRecs =
+          availableComboSet.size > 0 && !hasAnyApt
+            ? rawMerged.filter((rec) => rec.combos.some((c) => availableComboSet.has(c)))
+            : rawMerged;
+        const mergedRecs = [...comboMatchedRecs];
+        if (availableComboSet.size > 0 && !hasAnyApt && mergedRecs.length < 6) {
+          const seenKeys = new Set(mergedRecs.map((m) => m.key));
+          const localTopUp = rankMajorsByEvidence(
+            activePool.map((c) => ({
+              codeTT09: c.codeTT09,
+              codeTT74: c.codeTT74,
+              name: c.name,
+              sector: c.sector,
+              targetJobs: c.targetJobs,
+              admissionsCombos: c.admissionsCombos || [],
+            })),
+            effectiveProfile && hasRiasecProfileVariation(effectiveProfile) ? effectiveProfile : null,
+            `${careerInterests} ${careerStrengths}`.trim()
+          );
+          for (let i = 0; i < localTopUp.length && mergedRecs.length < 6; i++) {
+            const item = localTopUp[i];
+            const matchedEntry = CAREER_CATALOG.find(
+              (c) => c.codeTT09 === item.codeTT09 && c.name === item.name
+            );
+            const key = matchedEntry ? getSelectableMajorKey(matchedEntry) : `${item.codeTT09}__${item.name}`;
+            if (seenKeys.has(key)) continue;
+            const cat = resolveCatalogMajorByKey(key);
+            const combos = cat?.admissionsCombos || item.admissionsCombos || [];
+            if (!combos.some((c) => availableComboSet.has(c))) continue;
+            seenKeys.add(key);
+            mergedRecs.push({
+              key,
+              name: item.name,
+              codeTT09: item.codeTT09 || cat?.codeTT09 || '',
+              reason: item.explanation || 'Phù hợp tổ hợp điểm và thiên hướng đã khai báo.',
+              combos,
+              matchScore: item.interestSimilarityIndex ?? Math.max(68, 90 - i * 3),
+            });
+          }
+        }
+        const finalMergedRecs = mergedRecs.length > 0 ? mergedRecs.slice(0, 6) : rawMerged.slice(0, 6);
+        if (finalMergedRecs.length > 0) {
+          setRecommendedMajors(finalMergedRecs);
           if (!selectedMajorKey) {
-            setSelectedMajorKey(mergedRecs[0].key);
+            setSelectedMajorKey(finalMergedRecs[0].key);
           }
         }
         setDiagnosisSource(isDeterministicFallback ? 'local' : 'ai');
@@ -882,7 +909,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           return {
             key,
             name: item.name,
-            codeTT09: item.codeTT09 || cat?.codeTT09 || 'Đang cập nhật',
+            codeTT09: item.codeTT09 || cat?.codeTT09 || '',
             reason: item.explanation || 'Phù hợp năng lực và sở thích đã khai báo.',
             combos: cat?.admissionsCombos || item.admissionsCombos || ['A00', 'D01'],
             matchScore: item.interestSimilarityIndex ?? Math.max(68, 91 - idx * 3),
@@ -911,7 +938,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   // Step 2: Valid combinations for selected major
   const validCombosForMajor = useMemo(() => {
     if (!currentMajor) return [];
-    const recs = getMajorAdmissionRecords(currentMajor.codeTT09 || currentMajor.name);
+    const recs = getMajorAdmissionRecords(
+      currentMajor.isOfficialCode && /^\d{7}$/.test(currentMajor.codeTT09)
+        ? currentMajor.codeTT09
+        : currentMajor.name
+    );
     const dataCombos = Array.from(new Set(recs.flatMap((r) => r.subject_combinations || []))).sort();
     return dataCombos.length > 0
       ? dataCombos
@@ -957,6 +988,38 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       .sort((a, b) => (b.total ?? -1) - (a.total ?? -1));
   }, [currentMajor, validCombosForMajor, latestSubjectScores, aptitudeScores]);
 
+  const effectiveComboCode = useMemo(() => {
+    if (selectedComboCode && validCombosForMajor.includes(selectedComboCode)) {
+      return selectedComboCode;
+    }
+    return evaluatedCombos[0]?.code || validCombosForMajor[0] || '';
+  }, [selectedComboCode, validCombosForMajor, evaluatedCombos]);
+
+  useEffect(() => {
+    if (!currentMajor) return;
+    const nextDefault = evaluatedCombos[0]?.code || validCombosForMajor[0] || '';
+    if (nextDefault && (!selectedComboCode || !validCombosForMajor.includes(selectedComboCode))) {
+      setSelectedComboCode(nextDefault);
+    }
+  }, [currentMajor, validCombosForMajor, evaluatedCombos, selectedComboCode]);
+
+  // Strict MOET TT 06/2026 Eligibility Evaluation
+  const activeComboObj = useMemo(
+    () => VERIFIED_COMBINATIONS_219.find((c) => c.code === effectiveComboCode),
+    [effectiveComboCode]
+  );
+
+  const moetEligibility = useMemo(
+    () =>
+      evaluateMoetEligibility({
+        scores: latestSubjectScores,
+        aptitudeScores,
+        comboSubjects: activeComboObj?.subjects,
+        explicitComboScore: parsedExpectedScore,
+      }),
+    [latestSubjectScores, aptitudeScores, activeComboObj, parsedExpectedScore]
+  );
+
   // Step 3: Manual "Gợi ý trường phù hợp" trigger
   const handleFetchUniversityRecs = async () => {
     if (!currentMajor) return;
@@ -973,13 +1036,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     try {
       const candidateScore =
         parsedExpectedScore ??
-        evaluatedCombos.find((c) => c.code === selectedComboCode)?.total ??
+        evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total ??
         gradebookSummary.grade12ComboScore;
 
       const res = await requestGeminiUniversityRecommendations({
         majorName: currentMajor.name,
         majorCode: currentMajor.codeTT09,
-        comboCode: selectedComboCode || validCombosForMajor[0] || 'A00',
+        comboCode: effectiveComboCode || validCombosForMajor[0] || 'A00',
         candidateScore: candidateScore > 0 ? candidateScore : undefined,
         scores: latestSubjectScores,
         aptitudeScores,
@@ -1084,7 +1147,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const buildOrRefreshPanorama = async (useDeepSeek = false) => {
     const score =
       parsedExpectedScore ??
-      evaluatedCombos.find((c) => c.code === selectedComboCode)?.total ??
+      evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total ??
       gradebookSummary.grade12ComboScore;
     const params = {
       studentName,
@@ -1099,7 +1162,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       selectedProvince: selectedProvinceFilter || undefined,
       chosenMajorName: currentMajor?.name || 'Công nghệ thông tin',
       chosenMajorCode: currentMajor?.codeTT09,
-      chosenComboCode: selectedComboCode || validCombosForMajor[0] || 'A00',
+      chosenComboCode: effectiveComboCode || validCombosForMajor[0] || 'A00',
       chosenScore: score > 0 ? score : 24,
       chosenSchoolName: selectedSchoolName || undefined,
       chosenSchoolCode: selectedSchoolCode || undefined,
@@ -1154,8 +1217,49 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     [currentMajor]
   );
 
+  const printScoreText =
+    parsedExpectedScore !== null
+      ? `${parsedExpectedScore}đ/30`
+      : evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total != null
+        ? `${evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total}đ/30`
+        : gradebookSummary.grade12ComboScore > 0
+          ? `${gradebookSummary.grade12ComboScore}đ/30`
+          : 'Chưa nhập';
+
+  const completedStepsCount = [
+    hollandLoaded,
+    personalityLoaded,
+    interestsLoaded,
+    scoresLoaded,
+    Boolean(dossierCode),
+  ].filter(Boolean).length;
+
   return (
-    <section aria-label="Cổng Chẩn đoán 5 bước chọn ngành và trường" className="space-y-6">
+    <>
+      <PrintDossierSheet
+        studentName={studentName}
+        gradeLevel={gradeLevel}
+        dossierCode={dossierCode}
+        issuedAt={dossierIssuedAt}
+        hollandCode={formatCanonicalHollandCode(riasecScores, 3)}
+        mbtiCode={mbtiCode}
+        mbtiTitle={mbtiMeta?.title}
+        majorName={currentMajor?.name}
+        majorCodeTT09={currentMajor?.codeTT09}
+        comboCode={effectiveComboCode}
+        projectedScoreText={printScoreText}
+        targetJob={selectedTargetJob}
+        eligibleForUniversity={moetEligibility.eligibleForUniversity}
+        eligibilityNote={
+          moetEligibility.eligibleForUniversity
+            ? 'Đủ điều kiện tham gia xét tuyển theo Thông tư 06/2026/TT-BGDĐT.'
+            : moetEligibility.warningMessage
+        }
+        recommendedMajors={recommendedMajors}
+        schoolRecs={schoolRecs}
+        panoramaReport={panoramaReport}
+      />
+      <section aria-label="Cổng Chẩn đoán 5 bước chọn ngành và trường" className="space-y-6 no-print">
       <SectionHeader
         title="CỔNG CỐ VẤN TUYỂN SINH · 5 BƯỚC ĐỊNH HƯỚNG"
         subtitle="Holland → Tính cách → Sở thích → Điểm THPT / Học bạ → Tổng hợp & Gợi ý 6 trường phù hợp."
@@ -1165,8 +1269,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
                 Đã nạp:{' '}
-                <span className="font-mono tabular-nums">
-                  {[hollandLoaded, personalityLoaded, interestsLoaded, scoresLoaded].filter(Boolean).length}/4
+                <span className="tabular-nums">
+                  {completedStepsCount}/5
                 </span>{' '}
                 bước
               </span>
@@ -1330,11 +1434,12 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {activeTab === 'step-holland' && hollandMethod === null && (
         <StepEntryPrompt
           title="Bước 1 · Mật mã Holland (RIASEC)"
-          subtitle="Chọn 1 trong 3 thẻ. Bạn có thể đổi cách nhập bất cứ lúc nào."
+          subtitle="Chọn 1 trong 2 cách để đo 6 trục sở thích nghề nghiệp, hoặc bấm Bỏ qua ở thanh trên."
+          columns={2}
           options={[
             {
               key: 'quiz',
-              eyebrow: 'Lá bài 01 · Chuẩn O*NET',
+              eyebrow: 'Lựa chọn 01 · Chuẩn O*NET',
               title: '60 câu hỏi Holland',
               desc: 'Khảo sát 60 câu để đo 6 nhóm R-I-A-S-E-C.',
               cta: 'Mở 60 câu hỏi',
@@ -1343,21 +1448,12 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             },
             {
               key: 'manual',
-              eyebrow: 'Lá bài 02 · Nhanh 15 giây',
+              eyebrow: 'Lựa chọn 02 · Nhanh 15 giây',
               title: 'Tự chỉnh trên lục giác',
               desc: 'Kéo trực tiếp 6 đỉnh 0–100 trên biểu đồ theo cảm nhận.',
               cta: 'Kéo lục giác',
               icon: Compass,
               onSelect: () => setHollandMethod('manual'),
-            },
-            {
-              key: 'skip',
-              eyebrow: 'Lá bài 03 · Tùy chọn',
-              title: 'Bỏ qua bước này',
-              desc: 'Chuyển thẳng sang bước 2 chọn nhóm tính cách MBTI.',
-              cta: 'Bỏ qua sang bước 2',
-              icon: ArrowRight,
-              onSelect: () => goToStep('step-personality'),
             },
           ]}
         />
@@ -1367,7 +1463,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       {activeTab === 'step-personality' && personalityMethod === null && (
         <StepEntryPrompt
           title="Bước 2 · Xác định nhóm tính cách MBTI"
-          subtitle="Chọn 1 trong 3 thẻ. Sở thích và điểm số đã tách sang bước riêng."
+          subtitle="Chọn 1 trong 3 cách. Bạn có thể quay lại hoặc bỏ qua bằng thanh điều hướng bên trên."
           options={[
             {
               key: 'axes',
@@ -1397,21 +1493,6 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               onSelect: () => setPersonalityMethod('pick16'),
             },
           ]}
-          footnote={
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10.5px] text-[#64748B]">
-                Bỏ qua được nếu bạn muốn chốt ngành bằng điểm số và sở thích.
-              </span>
-              <button
-                type="button"
-                onClick={() => goToStep('step-interests')}
-                className="inline-flex items-center gap-1 text-[10.5px] font-bold text-brand hover:underline cursor-pointer"
-              >
-                Bỏ qua bước này
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </button>
-            </div>
-          }
         />
       )}
 
@@ -2165,7 +2246,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                             </span>
                           </div>
                           <div className="text-[11px] font-mono text-[#475569]">
-                            Mã TT 09: {maj.codeTT09} · Tổ hợp: {maj.combos.slice(0, 4).join(', ')}
+                            {/^\d{7}$/.test(maj.codeTT09) ? `Mã TT 09: ${maj.codeTT09} · ` : ''}
+                            Tổ hợp: {maj.combos.slice(0, 4).join(', ')}
                           </div>
                           <p className="text-[11px] text-[#334155] line-clamp-2">{maj.reason}</p>
                         </div>
@@ -2230,7 +2312,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   </label>
                   <select
                     id="nx-wizard-combo-select"
-                    value={selectedComboCode || evaluatedCombos[0]?.code || ''}
+                    value={effectiveComboCode}
                     onChange={(e) => setSelectedComboCode(e.target.value)}
                     className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs font-bold"
                   >
@@ -2290,7 +2372,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
                 {evaluatedCombos.map((c) => {
-                  const isSelected = selectedComboCode === c.code;
+                  const isSelected = effectiveComboCode === c.code;
                   return (
                     <button
                       key={c.code}
@@ -2337,7 +2419,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 </h3>
                 <p className="text-[#475569] mt-0.5">
                   Ngành: <strong>{currentMajor?.name || 'Chưa chọn'}</strong> · Tổ hợp:{' '}
-                  <strong>{selectedComboCode || 'Tự động'}</strong>
+                  <strong>{effectiveComboCode || 'Tự động'}</strong>
                 </p>
               </div>
               <button
@@ -2488,6 +2570,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         <tr>
                           <th>Tầng</th>
                           <th>Trường Đại học</th>
+                          <th>Tổ hợp</th>
                           <th>Điểm chuẩn</th>
                           <th>Học phí</th>
                           <th>Thao tác</th>
@@ -2519,9 +2602,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                 <div className="font-bold text-brand-deep">
                                   [{sch.code}] {sch.name}
                                 </div>
-                                <div className="text-[11px] text-[#475569]">{sch.city} · {sch.fitReason}</div>
                               </td>
-                              <td className="font-mono font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
+                              <td className="font-mono font-bold text-brand-deep whitespace-nowrap">
+                                {sch.appliedCombo || effectiveComboCode || '—'}
+                              </td>
+                              <td className="font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
                                 {sch.benchmark > 0 ? sch.benchmark : 'Theo đề án'}
                               </td>
                               <td className="text-[#334155] whitespace-nowrap">
@@ -2602,7 +2687,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           selectedSchoolCode={selectedSchoolCode}
           selectedSchoolName={selectedSchoolName}
           selectedMajorName={currentMajor?.name}
-          selectedComboCode={selectedComboCode}
+          selectedComboCode={effectiveComboCode}
           selectedTargetJob={selectedTargetJob}
           gradeLevel={gradeLevel}
           selectedWorkValues={selectedWorkValues}
@@ -2638,14 +2723,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 ? 'Đã lưu dữ liệu ở bước này trên máy. Bấm Bước tiếp để chuyển sang phần sau.'
                 : 'Chưa có dữ liệu ở bước này? Có thể bỏ qua và bổ sung sau — hồ sơ vẫn được lưu trên máy.'}
             </span>
-            <div className="flex flex-col items-end gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={advanceNextStep}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-surface-tint text-[#475569] text-[11px] font-bold cursor-pointer"
-              >
-                Bỏ qua bước này →
-              </button>
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={advanceNextStep}
@@ -2658,6 +2736,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         );
       })()}
       </StepTransition>
-    </section>
+      </section>
+    </>
   );
 };

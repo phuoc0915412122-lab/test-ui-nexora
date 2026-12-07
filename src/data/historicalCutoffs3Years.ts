@@ -226,6 +226,9 @@ export function resolveThreeYearCutoffs(
     scaleMax
   );
   const hasExact2025 = score2025 !== null;
+  const hasClean2025Summary = Boolean(
+    inst?.cutoff_2025_summary && !/https?:\/\/|đối chiếu đề án/i.test(inst.cutoff_2025_summary)
+  );
   const year2025: CutoffYearCell = hasExact2025
     ? {
         display: formatScoreNumber(score2025),
@@ -236,8 +239,8 @@ export function resolveThreeYearCutoffs(
         display: '—',
         kind: 'missing',
         isLatest: false,
-        note: inst?.cutoff_2025_summary
-          ? `Chưa có điểm riêng ngành 2025 · Khung trường 2025: ${inst.cutoff_2025_summary}`
+        note: hasClean2025Summary
+          ? `Chưa có điểm riêng ngành 2025 · Khung trường 2025: ${inst?.cutoff_2025_summary}`
           : 'Chưa có điểm riêng ngành 2025',
       };
 
@@ -273,7 +276,15 @@ export function resolveThreeYearCutoffs(
 export function resolveSchoolThreeYearSummary(institution?: Institution | null): SchoolThreeYearSummary {
   const code = normalizeInstCode(institution?.institution_code || institution?.code);
   const summary2024 = SCHOOL_2024_SUMMARY.get(code) || 'Chưa có dữ liệu chi tiết 2024';
-  const summary2025 = institution?.cutoff_2025_summary || 'Chưa có dữ liệu tổng hợp 2025';
-  const summary2026 = institution?.cutoff_2026_summary || 'Chưa có dữ liệu tổng hợp 2026';
+  const raw2025 = institution?.cutoff_2025_summary || '';
+  const summary2025 =
+    raw2025 && !/https?:\/\/|đối chiếu đề án/i.test(raw2025)
+      ? raw2025
+      : 'Theo đề án tuyển sinh chính thức của trường';
+  const raw2026 = institution?.cutoff_2026_summary || '';
+  const summary2026 =
+    raw2026 && !/https?:\/\/|đối chiếu đề án/i.test(raw2026)
+      ? raw2026
+      : 'Theo đề án tuyển sinh chính thức của trường';
   return { summary2024, summary2025, summary2026 };
 }

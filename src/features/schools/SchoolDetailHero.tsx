@@ -101,7 +101,11 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   const displayProvince = campusFocus?.province || school.verified_province_city || 'Việt Nam';
   const displayAddress = campusFocus?.address || school.detailed_address_and_history || '';
   const resolvedCutoff =
-    cutoffSummary || school.cutoff_2026_summary || school.cutoff_2025_summary || 'Theo đề án trường';
+    campusFocus?.branchCutoffSummary ||
+    cutoffSummary ||
+    school.cutoff_2026_summary ||
+    school.cutoff_2025_summary ||
+    'Theo đề án trường';
 
   const [slides, setSlides] = useState<SchoolPhotoSlide[]>([]);
   const [slidesLoading, setSlidesLoading] = useState(true);
@@ -215,6 +219,8 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
 
   useEffect(() => {
     if (!remoteImgUrl || loadedSlides[activeIndex] || failedSlides[activeIndex]) return;
+    // Never mark local curated assets (/images/...) as failed on slow load timeout
+    if (remoteImgUrl.startsWith('/')) return;
     const timer = window.setTimeout(() => {
       setFailedSlides((prev) => (prev[activeIndex] ? prev : { ...prev, [activeIndex]: true }));
     }, 3000);
@@ -249,8 +255,15 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           <div className="flex items-start gap-1.5 text-[11px] text-white/85">
             <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              {displayProvince}
-              {displayAddress ? ` · ${displayAddress}` : ''}
+              {(() => {
+                if (!displayAddress) return displayProvince;
+                const addrLow = displayAddress.toLowerCase();
+                const provClean = displayProvince.replace(/^TP\.\s*/i, '').trim().toLowerCase();
+                if (addrLow.includes(displayProvince.toLowerCase()) || (provClean && addrLow.includes(provClean))) {
+                  return displayAddress;
+                }
+                return `${displayProvince} · ${displayAddress}`;
+              })()}
             </span>
           </div>
         </div>
@@ -293,18 +306,24 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           {hasAnyRealPhoto ? (
             <>
               <div className="relative aspect-[16/10] w-full rounded-[2px] overflow-hidden border border-[#B8C4D0] bg-surface-tint">
-                {!loadedSlides[activeIndex] && (
+                {!(loadedSlides[activeIndex] || remoteImgUrl!.startsWith('/')) && (
                   <div className="absolute inset-0 flex items-center justify-center bg-[#F8FAFC] text-[11px] font-semibold text-[#475569]">
                     Đang tải ảnh khuôn viên {ribbonCode}...
                   </div>
                 )}
                 <img
+                  key={remoteImgUrl!}
+                  ref={(el) => {
+                    if (el && el.complete && el.naturalWidth > 0 && !loadedSlides[activeIndex]) {
+                      setLoadedSlides((prev) => ({ ...prev, [activeIndex]: true }));
+                    }
+                  }}
                   src={remoteImgUrl!}
                   alt={currentSlide?.caption || fullName}
                   onLoad={() => setLoadedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
                   onError={() => setFailedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
                   className={`relative z-[1] w-full h-full object-cover transition-opacity duration-300 ${
-                    loadedSlides[activeIndex] ? 'opacity-100' : 'opacity-0'
+                    loadedSlides[activeIndex] || remoteImgUrl!.startsWith('/') ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
 
@@ -409,19 +428,19 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 border border-hairline rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-white">
             <div className="p-3 bg-surface-tint">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Ngành &amp; Chương trình đào tạo</div>
-              <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
+              <div className="text-base font-extrabold text-brand-deep mt-0.5 tabular-nums">
                 {programsTitle ||
                   (school.official_total_programs
                     ? `${school.official_total_programs} ${school.official_program_unit || 'ngành'}`
                     : majorCount > 0
-                      ? `${majorCount} ngành lập bảng`
+                      ? `${majorCount} ngành niêm yết`
                       : 'Chưa niêm yết')}
               </div>
               {quotaSummary && <div className="text-[10px] text-[#475569] mt-0.5">{quotaSummary}</div>}
             </div>
             <div className="p-3">
               <div className="text-[10px] font-bold uppercase text-[#475569]">Tổ hợp xét</div>
-              <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
+              <div className="text-base font-extrabold text-brand-deep mt-0.5 tabular-nums">
                 {uniqueCombinations.length > 0 ? `${uniqueCombinations.length} tổ hợp` : 'Chưa niêm yết'}
               </div>
               <div className="text-[10px] text-[#475569] mt-0.5 leading-snug" title={uniqueCombinations.join(', ')}>
