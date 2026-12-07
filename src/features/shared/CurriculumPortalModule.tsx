@@ -147,7 +147,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
           >
             {filteredSchools.map((s) => (
               <option key={s.code} value={s.code}>
-                [{s.code}] {s.name} ({s.city}){s.hasOfficial ? ' · CTĐT chính thức' : ''}
+                [{s.code}] {s.name} ({s.city}){s.hasOfficial ? ' · Chương trình đào tạo chính thức' : ''}
               </option>
             ))}
           </select>
@@ -278,13 +278,14 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                   <th className="w-14 text-center border-r border-[#B8C4D0]">Stt</th>
                   <th className="w-32 border-r border-[#B8C4D0]">Mã học phần</th>
                   <th className="border-r border-[#B8C4D0]">Tên học phần</th>
-                  <th className="w-28 text-center">Số tín chỉ</th>
+                  <th className="w-36 border-r border-[#B8C4D0]">Tiên quyết</th>
+                  <th className="w-24 text-center">Số tín chỉ</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredCourses.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="py-6 text-center text-[#475569] text-xs">
+                    <td colSpan={5} className="py-6 text-center text-[#475569] text-xs">
                       Không tìm thấy học phần khớp &ldquo;{courseSearch}&rdquo;.
                     </td>
                   </tr>
@@ -314,6 +315,9 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                             <Info className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
                           </button>
                         </td>
+                        <td className="font-mono text-[11px] text-[#475569] border-r border-[#D8DDE2]">
+                          {course.prereq || '—'}
+                        </td>
                         <td className="text-center font-mono font-semibold text-[#0F172A] tabular-nums">
                           {course.credits}
                         </td>
@@ -327,7 +331,7 @@ export const CurriculumPortalModule: React.FC<CurriculumPortalModuleProps> = ({
                   <td colSpan={2} className="py-2.5 px-3">
                     Tổng số học phần: <span className="font-mono tabular-nums">{filteredCourses.length}</span>
                   </td>
-                  <td className="py-2.5 px-3 text-[#475569] font-medium">
+                  <td colSpan={2} className="py-2.5 px-3 text-[#475569] font-medium">
                     Định mức toàn khóa: ~{selectedMajor.totalCreditsTarget} tín chỉ ({selectedMajor.programType})
                   </td>
                   <td className="py-2.5 px-3 text-center font-mono text-brand-deep tabular-nums">

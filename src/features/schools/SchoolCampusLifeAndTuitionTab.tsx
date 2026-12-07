@@ -19,7 +19,6 @@ import {
   buildSchoolCampusLifeProfile,
   type PerMajorSemesterTuitionRow,
 } from '../../data/schoolCampusLifeProfiles';
-import { getStoredDeepSeekKey } from '../../services/geminiService';
 
 interface LiveCampusLifeResponse {
   success: boolean;
@@ -157,12 +156,10 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
     setIsResearching(true);
     setLiveError('');
     try {
-      const deepSeekKey = getStoredDeepSeekKey();
       const resp = await fetch('/api/admissions/research-school-profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(deepSeekKey ? { 'x-deepseek-api-key': deepSeekKey } : {}),
         },
         body: JSON.stringify({
           institutionCode: school.code,
@@ -206,7 +203,7 @@ export const SchoolCampusLifeAndTuitionTab: React.FC<{
           ) : (
             <>
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Tra cứu bổ sung bằng DeepSeek</span>
+              <span>Tra cứu bổ sung bằng Groq AI</span>
             </>
           )}
         </button>

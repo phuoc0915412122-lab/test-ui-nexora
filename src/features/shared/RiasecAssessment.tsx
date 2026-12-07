@@ -63,7 +63,7 @@ export const RiasecAssessment: React.FC<RiasecAssessmentProps> = ({
 
   useEffect(() => {
     const profile = scoreRiasecAnswers(answers);
-    callbackRef.current(profile.isComplete ? profile : null);
+    callbackRef.current(profile.answeredCount > 0 ? profile : null);
     progressCallbackRef.current?.({
       answeredCount: profile.answeredCount,
       totalCount: RIASEC_QUESTIONS.length,

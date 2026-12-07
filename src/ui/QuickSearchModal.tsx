@@ -5,6 +5,11 @@ import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
 import { CAREER_CATALOG } from '../services/careerCatalog';
 import { removeVietnameseTones } from '../services/unifiedSearchEngine';
+import {
+  getPrimaryAcronym,
+  getSearchAliasesForCode,
+  resolveAcronymExactMatchScore,
+} from '../data/universityAcronyms';
 import type { ViewRoute } from '../utils/router';
 
 interface QuickSearchModalProps {
@@ -44,12 +49,24 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
         majors: CAREER_CATALOG.slice(0, 5),
       };
     }
-    const schools = AUDITED_INSTITUTIONS_300.filter(
-      (u) =>
+    const schools = AUDITED_INSTITUTIONS_300.filter((u) => {
+      const aliasesText = removeVietnameseTones(getSearchAliasesForCode(u.code).join(' '));
+      return (
         u.code.toLowerCase().includes(q) ||
+        aliasesText.includes(q) ||
         removeVietnameseTones(u.official_name).includes(q) ||
         removeVietnameseTones(u.verified_province_city || '').includes(q)
-    ).slice(0, 6);
+      );
+    })
+      .sort((a, b) => {
+        const sa = resolveAcronymExactMatchScore(q, a.code);
+        const sb = resolveAcronymExactMatchScore(q, b.code);
+        if (sb !== sa) return sb - sa;
+        const pa = getPrimaryAcronym(a.code) ? 1 : 0;
+        const pb = getPrimaryAcronym(b.code) ? 1 : 0;
+        return pb - pa;
+      })
+      .slice(0, 6);
 
     const combos = VERIFIED_COMBINATIONS_219.filter(
       (c) =>
@@ -113,7 +130,7 @@ export const QuickSearchModal: React.FC<QuickSearchModalProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nhập tên trường (BKA, TCT, CTUMP), mã tổ hợp (A00, D01, X06) hoặc ngành (Y khoa, CNTT)..."
+              placeholder="Nhập tên trường (CTU, HUST, NEU, FTU, UEH), tổ hợp (A00, D01, X06) hoặc ngành (Y khoa, CNTT)..."
               className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#B8C4D0] rounded-[2px] text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>

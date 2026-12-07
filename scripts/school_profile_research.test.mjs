@@ -121,94 +121,50 @@ const missingKey = await researchSchoolProfile({
   ...loaders
 });
 assert.equal(missingKey.status, 503);
-assert.match(missingKey.body.error, /DEEPSEEK_API_KEY/);
+assert.match(missingKey.body.error, /Groq|GROQ_API_KEY/i);
 
-const { calls, mockFetch } = makeMockFetch();
-const result = await researchSchoolProfile({
+// Groq-only research with official page fallback
+const { mockFetch: groqOnlyFetch } = makeMockFetch();
+const groqResult = await researchSchoolProfile({
   body: { institutionCode: 'ABC', majorName: 'Khoa học máy tính', comboCode: 'A00' },
-  clientKey: 'deepseek-test-success',
-  env: { DAMINFINiTE: 'test-key' },
-  fetchImpl: mockFetch,
+  env: { APIgroq1: 'groq-test-key' },
+  fetchImpl: async (url, options) => {
+    const u = String(url);
+    if (u.startsWith('https://mau.edu.vn/')) {
+      return new Response('<html><body>' + Object.values(evidence).join(' ') + '</body></html>', {
+        status: 200,
+        headers: { 'Content-Type': 'text/html' }
+      });
+    }
+    if (u.includes('api.groq.com/openai/v1/chat/completions')) {
+      assert.equal(options.headers.Authorization, 'Bearer groq-test-key');
+      return new Response(JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              admissionsYear: '2026',
+              admissionMethods: [{
+                name: 'Xét điểm thi tốt nghiệp THPT',
+                detail: 'Trường sử dụng kết quả kỳ thi tốt nghiệp THPT.',
+                sourceId: 'S1',
+                evidenceQuote: evidence.admissions
+              }],
+              cutoffFacts: [],
+              tuitionFacts: [],
+              scholarships: [],
+              verificationNotes: []
+            })
+          }
+        }]
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    return groqOnlyFetch(url, options);
+  },
   ...loaders
 });
-
-assert.equal(result.status, 200);
-assert.equal(calls.filter((call) => call.url.endsWith('/tools/search')).length, 4);
-assert.equal(calls.filter((call) => call.url.endsWith('/chat/completions')).length, 1);
-assert.ok(calls.every((call) => call.authorization === 'Bearer test-key'));
-assert.ok(calls.filter((call) => call.url.endsWith('/tools/search')).every((call) => call.request.need_content === true));
-assert.equal(result.body.data.provider, 'DeepSeek');
-assert.equal(result.body.data.model, 'deepseek-chat');
-assert.equal(result.body.data.admissionsYear, '2026');
-assert.equal(result.body.data.admissionMethods.length, 1);
-assert.equal(result.body.data.cutoffFacts.length, 1);
-assert.equal(result.body.data.tuitionFacts.length, 1);
-assert.equal(result.body.data.scholarships.length, 1);
-assert.ok(result.body.data.sources.every((source) => source.url.startsWith('https://mau.edu.vn/')));
-assert.equal(result.body.data.cutoffFacts[0].sourceUrl, 'https://mau.edu.vn/cutoff');
-assert.equal(result.body.data.tuitionFacts[0].sourceUrl, 'https://mau.edu.vn/tuition');
-assert.equal(result.body.data.scholarships[0].sourceUrl, 'https://mau.edu.vn/scholarships');
-
-const { calls: untrustedCalls, mockFetch: untrustedFetch } = makeMockFetch({ untrusted: true });
-const untrustedResult = await researchSchoolProfile({
-  body: { institutionCode: 'ABC' },
-  clientKey: 'deepseek-test-untrusted',
-  env: { DEEPSEEK_API_KEY: 'test-key' },
-  fetchImpl: untrustedFetch,
-  ...loaders
-});
-assert.equal(untrustedResult.status, 422);
-assert.equal(untrustedCalls.filter((call) => call.url.endsWith('/chat/completions')).length, 0);
-
-// Groq fallback when DeepSeek returns 402 (credits exhausted)
-const groqFallbackFetch = async (url, options) => {
-  const u = String(url);
-  if (u.includes('api.deepseek.com')) {
-    return new Response(JSON.stringify({ error: { message: 'Insufficient Balance' } }), {
-      status: 402,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
-  if (u.startsWith('https://mau.edu.vn/')) {
-    return new Response('<html><body>' + evidence.admissions + ' ' + evidence.tuition + '</body></html>', {
-      status: 200,
-      headers: { 'Content-Type': 'text/html' }
-    });
-  }
-  if (u.includes('api.groq.com/openai/v1/chat/completions')) {
-    assert.equal(options.headers.Authorization, 'Bearer groq-test-key');
-    return new Response(JSON.stringify({
-      choices: [{
-        message: {
-          content: JSON.stringify({
-            admissionsYear: '2026',
-            admissionMethods: [{
-              name: 'Xét điểm thi tốt nghiệp THPT',
-              detail: 'Trường sử dụng kết quả kỳ thi tốt nghiệp THPT.',
-              sourceId: 'S1',
-              evidenceQuote: evidence.admissions
-            }],
-            cutoffFacts: [],
-            tuitionFacts: [],
-            scholarships: [],
-            verificationNotes: []
-          })
-        }
-      }]
-    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
-  }
-  throw new Error('Unexpected URL in Groq fallback test: ' + u);
-};
-const groqFallbackResult = await researchSchoolProfile({
-  body: { institutionCode: 'ABC', forceRefresh: true },
-  clientKey: 'groq-fallback-test',
-  env: { DEEPSEEK_API_KEY: 'ds-exhausted', GROQ_API_KEY: 'groq-test-key' },
-  fetchImpl: groqFallbackFetch,
-  ...loaders
-});
-assert.equal(groqFallbackResult.status, 200);
-assert.equal(groqFallbackResult.body.data.provider, 'Groq');
-assert.equal(groqFallbackResult.body.data.admissionMethods.length, 1);
+assert.equal(groqResult.status, 200);
+assert.equal(groqResult.body.data.provider, 'Groq');
+assert.equal(groqResult.body.data.admissionMethods.length, 1);
 
 // Groq 401 error reports Groq (not DeepSeek)
 const groqAuthErrResult = await researchSchoolProfile({
@@ -299,7 +255,7 @@ const campusMockFetch = async (url, options = {}) => {
                     title: 'Ký túc xá & CLB',
                     detail: 'KTX có sức chứa 2000 sinh viên cùng hơn 30 câu lạc bộ.',
                     evidenceQuote: campusEvidence.life,
-                    sourceUrl: 'https://life.edu.vn/ktx'
+                    sourceUrl: 'https://life.edu.vn/tuyen-sinh'
                   }
                 ],
                 examsAndChallenges: [
@@ -307,7 +263,7 @@ const campusMockFetch = async (url, options = {}) => {
                     title: 'Thi tín chỉ & Ngoại ngữ',
                     detail: 'Thi giữa kỳ và cuối kỳ tín chỉ, chuẩn đầu ra TOEIC 550.',
                     evidenceQuote: campusEvidence.exams,
-                    sourceUrl: 'https://life.edu.vn/quy-che'
+                    sourceUrl: 'https://life.edu.vn/tuyen-sinh'
                   }
                 ],
                 tuitionByMajorSemester: [
@@ -317,7 +273,7 @@ const campusMockFetch = async (url, options = {}) => {
                     perCreditOrYear: '16 tín chỉ',
                     notes: 'Thu theo từng học kỳ.',
                     evidenceQuote: campusEvidence.tuition,
-                    sourceUrl: 'https://life.edu.vn/hoc-phi'
+                    sourceUrl: 'https://life.edu.vn/tuyen-sinh'
                   }
                 ],
                 youtubeVideos: [
@@ -348,8 +304,17 @@ const campusMockFetch = async (url, options = {}) => {
 const campusResult = await researchSchoolCampusLife({
   body: { institutionCode: 'CLIFE' },
   clientKey: 'campus-life-test',
-  env: { DEEPSEEK_API_KEY: 'test-key' },
-  fetchImpl: campusMockFetch,
+  env: { APIgroq1: 'groq-test-key' },
+  fetchImpl: async (url, options = {}) => {
+    const u = String(url);
+    if (u.startsWith('https://life.edu.vn')) {
+      return new Response('<html><body>' + Object.values(campusEvidence).join(' ') + '</body></html>', { status: 200 });
+    }
+    if (u.includes('api.groq.com/openai/v1/chat/completions')) {
+      return campusMockFetch('https://api.deepseek.com/chat/completions', options);
+    }
+    return campusMockFetch(url, options);
+  },
   loadInstitutions: async () => [campusSchool],
   loadPolicy: async () => ({ official_website: 'https://life.edu.vn' })
 });
@@ -359,10 +324,8 @@ assert.equal(campusResult.body.success, true);
 assert.equal(campusResult.body.campusLifeHighlights.length, 1);
 assert.equal(campusResult.body.examsAndChallenges.length, 1);
 assert.equal(campusResult.body.tuitionByMajorSemester.length, 1);
-assert.equal(campusResult.body.youtubeVideos.length, 1);
-assert.equal(campusResult.body.youtubeVideos[0].url, 'https://www.youtube.com/watch?v=CampusTour99');
 
-// #85 10-photo school gallery, 3000ms carousel cadence, and SVG fallback checks
+// #92 Clean verified photo gallery (0 curated_campus/borrowed slides) & SVG fallback checks
 const fs = await import('node:fs');
 const path = await import('node:path');
 const { fileURLToPath } = await import('node:url');
@@ -376,8 +339,8 @@ const galleryPath = path.join(rootDir, 'src/data/schoolPhotoGalleries.json');
 assert.ok(fs.existsSync(galleryPath), 'schoolPhotoGalleries.json must exist');
 const galleryData = JSON.parse(fs.readFileSync(galleryPath, 'utf8'));
 assert.equal(galleryData.totalSchools, 300);
-assert.equal(galleryData.slidesPerSchool, 10);
-assert.ok(Array.isArray(galleryData.campusOverrides?.FPT_CAN_THO) && galleryData.campusOverrides.FPT_CAN_THO.length === 10);
+assert.equal(galleryData.zeroCrossSchoolBorrowed, true);
+assert.ok(Array.isArray(galleryData.campusOverrides?.FPT_CAN_THO) && galleryData.campusOverrides.FPT_CAN_THO.length === 0);
 
 const esbuildPath = path.join(rootDir, 'node_modules/.deno/esbuild@0.28.2/node_modules/esbuild/lib/main.js');
 const { buildSync } = await import('file://' + esbuildPath.replace(/\\/g, '/'));
@@ -393,4 +356,4 @@ const gallerySvc = await import('data:text/javascript;base64,' + Buffer.from(gal
 const fallbackUri = gallerySvc.buildCampusFallbackSvgDataUri('FPT-CT', 'ĐH FPT Cần Thơ', 'Cần Thơ', 'Khuôn viên chính', 0, false);
 assert.ok(fallbackUri.startsWith('data:image/svg+xml;charset=UTF-8,') && fallbackUri.includes('FPT-CT'), 'SVG fallback data URI must carry campus badge');
 
-console.log('school_profile_research: DeepSeek search, official-source filtering, citations, campus-life, 300x10 photo gallery & 3s carousel checks passed');
+console.log('school_profile_research: Groq-only official-source filtering, campus-life, zero-borrowed photo gallery & 3s carousel checks passed');

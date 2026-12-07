@@ -58,6 +58,10 @@
   --nx-footer-bg: var(--nx-blue-900);
   --nx-hero-start: #002855;
   --nx-hero-end: var(--nx-blue-800);
+  --nx-hero-highlight: #7DD3FC;
+  --nx-hero-subtle: #BAE6FD;
+  --nx-accent-secondary: #0369A1;
+  --nx-accent-slash: #0B66B2;
   --nx-hero-scrim-start: rgba(0, 32, 72, 0.92);
   --nx-hero-scrim-mid: rgba(0, 59, 122, 0.74);
   --nx-hero-scrim-end: rgba(0, 74, 153, 0.32);
@@ -382,6 +386,15 @@
 .nx-portal-table tbody td {
   padding: 0.6rem 0.75rem;
   vertical-align: top;
+}
+
+.nx-portal-table-compact {
+  font-size: 0.75rem;
+}
+
+.nx-portal-table-compact thead th,
+.nx-portal-table-compact tbody td {
+  padding: 0.45rem 0.5rem;
 }
 
 /* Leaflet Campus Map Styles */

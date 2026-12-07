@@ -11,12 +11,18 @@ export const GROQ_ENV_KEY_NAMES = Object.freeze([
   'APIgroq1',
   'APIgroq2',
   'APIgroq3',
+  'APIgroq4',
+  'APIgroq5',
   'GROQ_API_KEY_1',
   'GROQ_API_KEY_2',
   'GROQ_API_KEY_3',
+  'GROQ_API_KEY_4',
+  'GROQ_API_KEY_5',
   'APIGROQ1',
   'APIGROQ2',
-  'APIGROQ3'
+  'APIGROQ3',
+  'APIGROQ4',
+  'APIGROQ5'
 ]);
 
 export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';

@@ -4,6 +4,10 @@ import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 import { FEATURED_CAMPUSES, type FeaturedCampus } from '../../data/featuredCampuses';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+} from '../../utils/campusDirectoryEntries';
 
 /** Rotation order: top-tier Hà Nội schools interleaved with the Cần Thơ campuses. */
 const HERO_SLIDE_ORDER = ['BKA', 'TCT', 'KHA', 'DNC', 'NTH', 'YCT'];
@@ -140,9 +144,7 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
                     {currentSlide.code}
                   </span>
                   <span className="text-sm font-bold text-white">{currentSlide.name}</span>
-                  <span className="text-[11px] text-white/65">
-                    Ảnh khuôn viên đang cập nhật — không dùng ảnh của trường khác
-                  </span>
+                  <span className="text-[11px] text-white/75">{currentSlide.city}</span>
                 </div>
               )}
             </motion.div>
@@ -159,30 +161,42 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
           aria-hidden="true"
         />
 
-        {/* Spacious Centered Editorial Lockup */}
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-10 sm:py-14 flex flex-col justify-between gap-8">
-          <div className="max-w-3xl mx-auto text-center space-y-4">
+        {/* Centered FPTU-inspired Editorial Lockup (minimal copy, bold typography) */}
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-16 flex flex-col justify-between gap-8">
+          <div className="max-w-4xl mx-auto text-center space-y-5">
             <motion.div
               {...entrance}
-              transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/90"
+              transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/25 text-[11px] font-bold uppercase tracking-[0.16em] text-white"
             >
-              Hệ thống dữ liệu đối soát tuyển sinh đại học {ACTIVE_SEASON_YEAR}
+              <span
+                className="w-2 h-2"
+                style={{ backgroundColor: 'var(--nx-hero-highlight, #7DD3FC)' }}
+                aria-hidden="true"
+              />
+              <span>TUYỂN SINH ĐẠI HỌC CHÍNH QUY {ACTIVE_SEASON_YEAR}</span>
             </motion.div>
             <motion.h1
               {...entrance}
-              transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold text-4xl sm:text-6xl tracking-[0.14em] text-white leading-none"
+              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.02]"
             >
-              NEXORA
+              NEXORA{' '}
+              <span style={{ color: 'var(--nx-hero-highlight, #7DD3FC)' }}>VIỆT NAM</span>
             </motion.h1>
-            <div className="mx-auto h-[3px] w-24 bg-white" aria-hidden="true" />
+            <div
+              className="font-mono text-xs sm:text-sm font-extrabold tracking-[0.35em] select-none"
+              style={{ color: 'var(--nx-hero-highlight, #7DD3FC)' }}
+              aria-hidden="true"
+            >
+              /////////////////
+            </div>
             <motion.p
               {...entrance}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-lg font-medium text-white/95 leading-relaxed max-w-2xl mx-auto"
+              transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-xl font-bold text-white/95 max-w-2xl mx-auto"
             >
-              Cổng Tra Cứu Tuyển Sinh Đại Học &amp; Chương Trình Đào Tạo Việt Nam — 300 trường ĐH, 317+ cơ sở đào tạo tại 34 tỉnh/thành mới, 350 tổ hợp GDPT 2018 và 36 công thức chuẩn Bộ GD&amp;ĐT.
+              {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; Học viện · {ACTIVE_CAMPUS_COUNT} Cơ sở đào tạo · 34 Tỉnh/Thành · 350 Tổ hợp
             </motion.p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -190,10 +204,10 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
                 <button
                   type="button"
                   onClick={onStartWizard}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[2px] text-xs sm:text-sm font-bold text-white bg-brand hover:opacity-95 cursor-pointer transition-opacity"
-                  style={{ backgroundColor: accentColor }}
+                  className="inline-flex items-center gap-1.5 px-6 py-3 rounded-[2px] text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#0F172A] hover:opacity-95 cursor-pointer transition-opacity"
+                  style={{ backgroundColor: 'var(--nx-hero-highlight, #7DD3FC)' }}
                 >
-                  <span>Bắt đầu Chẩn đoán 4 bước</span>
+                  <span>Bắt đầu Chẩn đoán 5 bước</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
@@ -201,9 +215,9 @@ export const HeroUniversityBanner: React.FC<HeroUniversityBannerProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSchools}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[2px] border border-white/85 bg-black/30 hover:bg-white hover:text-brand-navy text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 px-6 py-3 rounded-[2px] border border-white/85 bg-black/30 hover:bg-white hover:text-brand-navy text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors"
                 >
-                  <span>Danh bạ 300 Trường ĐH</span>
+                  <span>Danh bạ {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; Học viện</span>
                 </button>
               )}
             </div>

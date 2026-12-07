@@ -571,6 +571,38 @@ function detectLegacyProvinceNotice(rawQuery: string): string | undefined {
   return `Ánh xạ địa danh cũ (NQ 202/2025/QH15): ${notes.join(' · ')}.`;
 }
 
+const LEGACY_SUBPROVINCE_KEYWORDS: Array<{ triggers: string[]; campusTokens: string[] }> = [
+  { triggers: ['binh dinh', 'quy nhon'], campusTokens: ['binh dinh', 'quy nhon', 'an phu thinh', 'dqn', 'fpt qn', 'fpt_quy_nhon'] },
+  { triggers: ['kon tum'], campusTokens: ['kon tum', 'ddp'] },
+  { triggers: ['ha nam', 'phu ly'], campusTokens: ['ha nam', 'phu ly', 'nam cao', 'sph_ha_nam'] },
+  { triggers: ['nam dinh'], campusTokens: ['nam dinh', 'dkk_nam_dinh'] },
+  { triggers: ['thai binh'], campusTokens: ['thai binh', 'ytb', 'dtb'] },
+  { triggers: ['hai duong'], campusTokens: ['hai duong', 'chi linh', 'dhl', 'dkt'] },
+  { triggers: ['bac giang'], campusTokens: ['bac giang', 'dbg'] },
+  { triggers: ['ba ria', 'vung tau'], campusTokens: ['ba ria', 'vung tau', 'bvu', 'pvu'] },
+  { triggers: ['binh duong'], campusTokens: ['binh duong', 'tdm', 'eiu', 'vgu', 'dbd'] },
+  { triggers: ['soc trang'], campusTokens: ['soc trang'] },
+  { triggers: ['hau giang'], campusTokens: ['hau giang', 'vtt'] },
+];
+
+function filterLegacySubProvinceCampuses(
+  candidates: CampusCoordinateEntry[],
+  rawQuery: string
+): CampusCoordinateEntry[] {
+  const qNorm = removeVietnameseTones(rawQuery);
+  if (!qNorm || candidates.length <= 1) return candidates;
+  for (const rule of LEGACY_SUBPROVINCE_KEYWORDS) {
+    if (rule.triggers.some((t) => qNorm.includes(t))) {
+      const matched = candidates.filter((c) => {
+        const cText = removeVietnameseTones(`${c.campusId} ${c.institutionCode} ${c.campusName} ${c.address}`);
+        return rule.campusTokens.some((tok) => cText.includes(tok));
+      });
+      if (matched.length > 0) return matched;
+    }
+  }
+  return candidates;
+}
+
 function doesCampusMatchLocations(campus: CampusCoordinateEntry, locations: string[]): boolean {
   if (!locations || locations.length === 0) return true;
   const cProvKey = normalizeProvinceKey(campus.province);
@@ -734,11 +766,9 @@ async function parseCampusQueryWithAI(
     return { parsed: localParsed, usedFallback: false };
   }
 
-  const deepseekKey = getStoredDeepSeekKey();
-  const geminiKey = getStoredApiKey();
   const groqKey = getStoredGroqKey();
 
-  if (!deepseekKey && !geminiKey && !groqKey) {
+  if (!groqKey) {
     return {
       parsed: localParsed,
       usedFallback: true,
@@ -751,17 +781,6 @@ async function parseCampusQueryWithAI(
     const promptMsg = [{ role: 'user', content: `Phân tích truy vấn bản đồ trường đại học: "${rawQuery}"` }];
 
     const aiPromise = (async () => {
-      if (deepseekKey) {
-        const res = await callDirectDeepSeekAPI(deepseekKey, promptMsg, CAMPUS_MAP_SYSTEM_PROMPT, 'deepseek-chat', {
-          responseJson: true,
-          timeoutMs: 9000
-        });
-        return res.text;
-      }
-      if (geminiKey) {
-        const res = await callDirectGeminiAPI(geminiKey, promptMsg, CAMPUS_MAP_SYSTEM_PROMPT, 'gemini-2.5-flash-lite');
-        return res.text;
-      }
       const res = await callDirectGroqAPI(groqKey, promptMsg, CAMPUS_MAP_SYSTEM_PROMPT);
       return res.text;
     })();
@@ -895,7 +914,10 @@ export async function resolveCampusMapSearch(
 
   // TRƯỜNG HỢP 1B: CHỈ CÓ VỊ TRÍ / ĐỊA ĐIỂM
   if (parsed.intent === 'location_only' && normalizedLocations.length > 0) {
-    const candidates = activeCampuses.filter((c) => doesCampusMatchLocations(c, normalizedLocations));
+    const candidates = filterLegacySubProvinceCampuses(
+      activeCampuses.filter((c) => doesCampusMatchLocations(c, normalizedLocations)),
+      trimmed
+    );
     if (candidates.length === 0) {
       return {
         status: 'empty',
@@ -978,9 +1000,13 @@ export async function resolveCampusMapSearch(
   }
 
   // TRƯỜNG HỢP 3: KẾT HỢP CẢ VỊ TRÍ VÀ NGÀNH / NHÓM NGÀNH
-  const intersectedItems: CampusMapResultItem[] = activeCampuses
-    .filter((c) => majorMatchedByCode.has(c.institutionCode) && doesCampusMatchLocations(c, normalizedLocations))
-    .map((c) => ({
+  const rawLocationMajorCandidates = activeCampuses.filter(
+    (c) => majorMatchedByCode.has(c.institutionCode) && doesCampusMatchLocations(c, normalizedLocations)
+  );
+  const intersectedItems: CampusMapResultItem[] = filterLegacySubProvinceCampuses(
+    rawLocationMajorCandidates,
+    trimmed
+  ).map((c) => ({
       ...c,
       matchedMajors: majorMatchedByCode.get(c.institutionCode) || [],
       matchReason: `${c.province} · ${(majorMatchedByCode.get(c.institutionCode) || []).slice(0, 2).join(', ')}`

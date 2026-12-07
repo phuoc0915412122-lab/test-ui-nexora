@@ -1,7 +1,18 @@
 import curriculumCatalogRaw from '../data/curriculumCatalog.json';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
-import { resolveCatalogMajorByKey } from './careerCatalog';
+import { resolveCatalogMajorByKey, resolveStandard7DigitMajorCode } from './careerCatalog';
+
+const normalizeFacultyDisplayKey = (name: string): string =>
+  String(name || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(/[–—\-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .trim();
 
 export interface CurriculumCourse {
   code: string;
@@ -179,6 +190,7 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
   const sourceUrl = officialEntry?.sourceUrl || instMeta?.official_scheme_or_cutoff_url;
 
   const facultyMap = new Map<string, CurriculumFacultyGroup>();
+  const facultyByNormalizedName = new Map<string, CurriculumFacultyGroup>();
   const seenMajorKeys = new Set<string>();
 
   // 1. Nạp dữ liệu chính thức từ trường (nếu nằm trong danh sách trường trọng điểm đã trích xuất khung CTĐT)
@@ -199,11 +211,13 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
           courses: m.courses,
         };
       });
-      facultyMap.set(fac.facultyId, {
+      const facObj: CurriculumFacultyGroup = {
         facultyId: fac.facultyId,
         facultyName: fac.facultyName,
         majors: majorsList,
-      });
+      };
+      facultyMap.set(fac.facultyId, facObj);
+      facultyByNormalizedName.set(normalizeFacultyDisplayKey(fac.facultyName), facObj);
     }
   }
 
@@ -218,10 +232,14 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
     if (!normName || seenMajorKeys.has(normName)) continue;
 
     const resolvedCatalog = resolveCatalogMajorByKey(cleanName);
+    const std7 = resolveStandard7DigitMajorCode(cleanName, instMeta?.primary_sector);
+    const prog7 = String(rec.program_id || '').match(/(?:_|^)(\d{7})(?:$|_)/)?.[1];
     const majorCode =
       resolvedCatalog?.codeTT09 && /^\d{7}$/.test(resolvedCatalog.codeTT09)
         ? resolvedCatalog.codeTT09
-        : rec.program_id || 'Chính quy';
+        : /^\d{7}$/.test(std7)
+          ? std7
+          : prog7 || rec.program_id || 'Chính quy';
 
     if (/^\d{7}$/.test(majorCode) && seenMajorKeys.has(majorCode) && !officialEntry) {
       // keep additional specialized tracks unless duplicate name
@@ -231,18 +249,20 @@ export function getInstitutionCurriculum(rawSchoolCode: string): InstitutionCurr
     const prefix4 = inferMoet4Prefix(majorCode, cleanName);
     const template = catalogData.moetGroupTemplates[prefix4] || catalogData.moetGroupTemplates.DEFAULT;
     const { facultyId, facultyName } = inferFacultyFromMajor(cleanName, template);
+    const normFacKey = normalizeFacultyDisplayKey(facultyName);
 
-    let facGroup = facultyMap.get(facultyId);
+    let facGroup = facultyMap.get(facultyId) || facultyByNormalizedName.get(normFacKey);
     if (!facGroup) {
       facGroup = { facultyId, facultyName, majors: [] };
       facultyMap.set(facultyId, facGroup);
+      facultyByNormalizedName.set(normFacKey, facGroup);
     }
 
     facGroup.majors.push({
       majorCode,
       majorName: cleanName,
-      facultyId,
-      facultyName,
+      facultyId: facGroup.facultyId,
+      facultyName: facGroup.facultyName,
       programType: inferProgramTypeLabel(cleanName),
       totalCreditsTarget: prefix4 === '7720' ? 180 : prefix4 === '7520' || prefix4 === '7480' ? 145 : 132,
       sourceLabel: 'Khung chuẩn nhóm ngành Bộ GD&ĐT',

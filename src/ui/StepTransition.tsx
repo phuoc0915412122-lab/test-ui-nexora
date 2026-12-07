@@ -53,7 +53,7 @@ export const StepTransition: React.FC<StepTransitionProps> = ({
 
   return (
     <div className={`relative overflow-hidden ${className}`.trim()}>
-      <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+      <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.div
           key={stepId}
           custom={direction}

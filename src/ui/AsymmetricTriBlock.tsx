@@ -79,8 +79,9 @@ export const AsymmetricTriBlock: React.FC<AsymmetricTriBlockProps> = ({
           <div className="space-y-1.5">
             <span
               className={`inline-block text-[10px] font-extrabold uppercase tracking-[0.12em] ${
-                hasPhoto ? 'text-[#FED7AA]' : 'text-brand'
+                hasPhoto ? '' : 'text-brand'
               }`}
+              style={hasPhoto ? { color: 'var(--nx-hero-subtle, #BAE6FD)' } : undefined}
             >
               {item.eyebrow}
             </span>

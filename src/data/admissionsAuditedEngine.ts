@@ -1053,6 +1053,46 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     verification_status: 'VERIFIED_OFFICIAL'
   },
   {
+    source_id: 'SRC_01D_TT09_2022_MAJORS',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Bộ Giáo dục & Đào tạo',
+    document_title: 'Thông tư số 09/2022/TT-BGDĐT Danh mục thống kê ngành đào tạo của giáo dục đại học (mã 7 chữ số)',
+    direct_url: 'https://moet.gov.vn/',
+    publication_date: '2022-06-06',
+    exact_evidence_supported: 'Chuẩn hóa hệ thống mã ngành 7 chữ số theo 24 lĩnh vực đào tạo bậc đại học dùng để đối chiếu CTĐT và tổ hợp xét tuyển.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_01E_NQ202_2025_PROVINCES',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Quốc hội Việt Nam',
+    document_title: 'Nghị quyết số 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh (34 tỉnh/thành mới)',
+    direct_url: 'https://chinhphu.vn/',
+    publication_date: '2025-06-12',
+    exact_evidence_supported: 'Chuẩn hóa bản đồ 34 đơn vị hành chính cấp tỉnh (hiệu lực 01/07/2025) và ánh xạ địa danh cũ phục vụ tra cứu trường & bản đồ cơ sở.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_01F_ND238_2025_TUITION',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Chính phủ Việt Nam',
+    document_title: 'Nghị định số 238/2025/NĐ-CP quy định khung trần học phí giáo dục đại học công lập 2025–2028',
+    direct_url: 'https://vanban.chinhphu.vn/',
+    publication_date: '2025-09-03',
+    exact_evidence_supported: 'Khung trần học phí 8 khối ngành (chưa tự chủ, tự chủ mức 1 ×2, tự chủ mức 2 ×2,5) áp dụng cho năm học 2026–2027.',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
+    source_id: 'SRC_01G_ND116_2020_PEDAGOGY',
+    tier: 'TIER_1_GOVERNMENT',
+    issuing_organization: 'Chính phủ Việt Nam',
+    document_title: 'Nghị định số 116/2020/NĐ-CP chính sách hỗ trợ tiền đóng học phí, chi phí sinh hoạt đối với sinh viên sư phạm',
+    direct_url: 'https://vanban.chinhphu.vn/',
+    publication_date: '2020-09-25',
+    exact_evidence_supported: 'Miễn 100% học phí và hỗ trợ 3,63 triệu đồng/tháng cho sinh viên ngành đào tạo giáo viên (chỉ phân bổ nhóm ngành 71402).',
+    verification_status: 'VERIFIED_OFFICIAL'
+  },
+  {
     source_id: 'SRC_02_BCA_CA2026',
     tier: 'TIER_1_GOVERNMENT',
     issuing_organization: 'Bộ Công an - Cục Đào tạo',

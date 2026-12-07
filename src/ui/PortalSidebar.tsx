@@ -15,16 +15,22 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  TrendingUp,
   Wallet,
   X,
   type LucideIcon,
 } from 'lucide-react';
 import { PRESET_ACCENT_COLORS, useTheme } from '../context/ThemeContext';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+} from '../utils/campusDirectoryEntries';
 import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
 interface PortalSidebarProps {
   currentRoute: ViewRoute;
+  nganhTab?: 'catalog' | 'curriculum';
   savedCount: number;
   mobileOpen: boolean;
   collapsed?: boolean;
@@ -79,8 +85,8 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
     items: [
       {
         key: 'schools',
-        label: 'Danh bạ trường ĐH',
-        desc: '300 trường · 317+ cơ sở',
+        label: 'Danh bạ trường Đại học',
+        desc: `${ACTIVE_PRIMARY_INSTITUTION_COUNT} trường · ${ACTIVE_CAMPUS_COUNT} cơ sở`,
         icon: Building2,
         route: 'truong',
         match: ['truong', 'truong-detail'],
@@ -133,11 +139,19 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
       },
       {
         key: 'map',
-        label: 'Bản đồ cơ sở ĐH',
-        desc: '317+ cơ sở · alias tỉnh cũ',
+        label: 'Bản đồ cơ sở Đại học',
+        desc: `${ACTIVE_CAMPUS_COUNT} cơ sở · tên tỉnh cũ`,
         icon: MapPin,
         route: 'ban-do',
         match: ['ban-do'],
+      },
+      {
+        key: 'pathways',
+        label: 'Lao động & Phân luồng',
+        desc: 'Cao đẳng · nghề · định hướng',
+        icon: TrendingUp,
+        route: 'thi-truong',
+        match: ['thi-truong'],
       },
       {
         key: 'schedule',
@@ -163,7 +177,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
       {
         key: 'calculator',
         label: 'Máy tính điểm',
-        desc: 'F01–F36 · 6 ngoại ngữ',
+        desc: '36 công thức · 7 ngoại ngữ',
         icon: GraduationCap,
         route: 'tinh-diem',
         match: ['tinh-diem'],
@@ -183,6 +197,7 @@ const SIDEBAR_GROUPS: SidebarGroup[] = [
 
 export const PortalSidebar: React.FC<PortalSidebarProps> = ({
   currentRoute,
+  nganhTab = 'catalog',
   savedCount,
   mobileOpen,
   collapsed = false,
@@ -264,7 +279,7 @@ export const PortalSidebar: React.FC<PortalSidebarProps> = ({
                     NEXORA
                   </span>
                   <span className="block mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white/80">
-                    Cổng tuyển sinh ĐH
+                    Cổng tuyển sinh Đại học
                   </span>
                 </span>
               )}
@@ -326,7 +341,12 @@ export const PortalSidebar: React.FC<PortalSidebarProps> = ({
               <ul className="space-y-0.5">
                 {group.items.map((item) => {
                   const Icon = item.icon;
-                  const active = item.match.includes(currentRoute);
+                  const active =
+                    item.key === 'curriculum'
+                      ? currentRoute === 'nganh' && nganhTab === 'curriculum'
+                      : item.key === 'majors'
+                        ? (currentRoute === 'nganh' && nganhTab !== 'curriculum') || currentRoute === 'nganh-detail'
+                        : item.match.includes(currentRoute);
                   return (
                     <li key={item.key}>
                       <button

@@ -6,7 +6,12 @@ import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase'
 import { ADMISSIONS_TIMELINE_2027 } from '../../data/admissionsSchedule2026';
 import { FEATURED_CAMPUSES } from '../../data/featuredCampuses';
 import { CAREER_CATALOG, getSelectableMajorKey } from '../../services/careerCatalog';
-import { getAllCampusDirectoryEntries } from '../../utils/campusDirectoryEntries';
+import {
+  ACTIVE_BRANCH_CODE_COUNT,
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+  EXTRA_SHARED_CODE_CAMPUS_COUNT,
+} from '../../utils/campusDirectoryEntries';
 import { resolveMajorSectorGroupLabel } from '../../utils/tuitionDurationHelper';
 import { getMilestoneRealtimeBadge } from '../../utils/scheduleHelpers';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
@@ -47,8 +52,10 @@ function formatDayMonthBlock(isoDate: string): { day: string; month: string } {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }) => {
   const [expandedClusterKeys, setExpandedClusterKeys] = useState<Record<string, boolean>>({});
   const [activeCampusIndex, setActiveCampusIndex] = useState(0);
+  const [showStatsMore, setShowStatsMore] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  const totalCampusCount = useMemo(() => getAllCampusDirectoryEntries().length, []);
+  const totalCampusCount = ACTIVE_CAMPUS_COUNT;
 
   const featuredMilestones = useMemo(() => {
     const withStatus = ADMISSIONS_TIMELINE_2027.map((m) => ({
@@ -92,30 +99,30 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
     () => [
       {
         id: 'wizard-34',
-        eyebrow: 'BƯỚC 01 · TƯ VẤN CÁ NHÂN HÓA',
-        title: 'Chẩn đoán nguyện vọng theo 34 Tỉnh/Thành & 5 Vùng',
+        eyebrow: 'BƯỚC 01 · CỐ VẤN 5 BƯỚC',
+        title: 'Chẩn đoán nguyện vọng 34 Tỉnh/Thành',
         description:
-          'Lọc toàn quốc hoặc từng tỉnh sau sáp nhập NQ 202/2025, kết hợp học lực, tổ hợp môn GDPT 2018 và ngân sách gia đình để đề xuất chiến lược AN TOÀN – KHẢ THI – ĐỘT PHÁ.',
+          'Lọc toàn quốc hoặc từng tỉnh sau sáp nhập, đối chiếu học bạ/THPT và ngân sách.',
         metricLabel: '34 Tỉnh/Thành mới',
-        ctaLabel: 'Mở Chẩn đoán 4 bước',
+        ctaLabel: 'Mở Chẩn đoán 5 bước',
         onClick: () => onNavigate('co-van'),
       },
       {
         id: 'tuition-full-course',
-        eyebrow: 'BƯỚC 02 · TÀI CHÍNH MINH BẠCH',
-        title: 'Tra cứu Học phí 317+ Cơ sở & Cả Niên Khóa',
+        eyebrow: 'BƯỚC 02 · HỌC PHÍ & HỌC BỔNG',
+        title: `Học phí ${totalCampusCount} Cơ sở & Cả Niên Khóa`,
         description:
-          'Bấm vào từng trường hoặc phân hiệu để mở bảng học phí theo từng khối ngành: chi phí 1 năm học, tổng học phí cả khóa (3–6 năm) và tùy chọn cộng sinh hoạt phí.',
+          'Bấm chọn từng trường để xem học phí từng khối ngành, cả khóa học và học bổng.',
         metricLabel: `${totalCampusCount} cơ sở đào tạo`,
-        ctaLabel: 'Tra cứu Học phí toàn khóa',
+        ctaLabel: 'Tra cứu Học phí & Học bổng',
         onClick: () => onNavigate('hoc-phi'),
       },
       {
         id: 'cutoffs-10-100',
-        eyebrow: 'BƯỚC 03 · ĐỐI SOÁT ĐIỂM CHUẨN',
-        title: 'Điểm chuẩn Thang 30, 40, 100 & Thang 10 (BUV / RMU)',
+        eyebrow: 'BƯỚC 03 · ĐIỂM CHUẨN LỊCH SỬ',
+        title: 'Thang 30, 40, 100 & Thang 10',
         description:
-          'Đối soát chính xác theo từng phân hiệu tỉnh/thành, phân biệt rõ điểm ĐGNL, THPT và thang 10 quốc tế cùng link Đề án / Cổng tuyển sinh chuẩn hóa.',
+          'Đối soát chính xác theo tổ hợp, năm và phân hiệu từng trường.',
         metricLabel: `${AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} bản ghi`,
         ctaLabel: 'Xem Bảng Điểm chuẩn',
         onClick: () => onNavigate('diem-chuan'),
@@ -222,8 +229,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
           <div className="flex items-stretch">
             <div className="shrink-0 flex items-center gap-1.5 px-3 sm:px-5 py-2.5 bg-brand-deep text-white text-[10px] font-extrabold uppercase tracking-[0.1em]">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">300 Trường ĐH đối soát</span>
-              <span className="sm:hidden">300 ĐH</span>
+              <span className="hidden sm:inline">{ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; Học viện đối soát</span>
+              <span className="sm:hidden">{ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường</span>
             </div>
             <Marquee items={tickerSchools} speedSeconds={56} className="flex-1 py-2.5 px-3" />
           </div>
@@ -231,22 +238,51 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
       </Reveal>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-16 sm:space-y-20">
-        {/* Band 3: FPT-Style Centered Editorial Header + Asymmetric Stats Grid */}
+        {/* Band 3: FPT-Style Centered Editorial Header + Minimal Stats Grid */}
         <section aria-labelledby="home-stats-heading" className="space-y-8">
           <Reveal>
             <div className="max-w-3xl mx-auto text-center space-y-2.5">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">
-                HỆ SINH THÁI DỮ LIỆU CHÍNH QUY {ACTIVE_SEASON_YEAR}
+              <div
+                className="text-[11px] font-extrabold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
+              >
+                DỮ LIỆU CHÍNH QUY {ACTIVE_SEASON_YEAR}
               </div>
               <h2
                 id="home-stats-heading"
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-deep uppercase leading-tight"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-brand-deep uppercase leading-tight"
               >
-                QUY MÔ ĐỐI SOÁT TOÀN DIỆN HỆ THỐNG ĐẠI HỌC VIỆT NAM
+                QUY MÔ HỆ THỐNG{' '}
+                <span style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}>ĐẠI HỌC VIỆT NAM</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Chuẩn hóa theo Quy chế tuyển sinh mới nhất, Nghị định 238/2025 về khung trần học phí và Danh bạ 34 Tỉnh/Thành sau sáp nhập NQ 202/2025.
-              </p>
+              <div
+                className="font-mono text-xs font-extrabold tracking-[0.3em]"
+                style={{ color: 'var(--nx-accent-slash, #0B66B2)' }}
+                aria-hidden="true"
+              >
+                /////////
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowStatsMore((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline cursor-pointer"
+              >
+                <span>{showStatsMore ? 'Thu gọn chi tiết quy chuẩn' : 'Xem thêm căn cứ pháp lý'}</span>
+                {showStatsMore ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </button>
+              {showStatsMore && (
+                <div className="space-y-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                  <p>
+                    Chuẩn hóa theo Thông tư 06/2026/TT-BGDĐT, Thông tư 09/2022 &amp; TT 74/2026, Nghị định 238/2025/NĐ-CP và 34 Tỉnh/Thành NQ 202/2025/QH15.
+                  </p>
+                  <p className="text-xs text-[#334155]">
+                    Cơ cấu dữ liệu: <strong>{ACTIVE_PRIMARY_INSTITUTION_COUNT}</strong> Trường &amp; Học viện chính quy (gồm trường/khoa thành viên ĐHQG &amp; Đại học Vùng) +{' '}
+                    <strong>{ACTIVE_BRANCH_CODE_COUNT}</strong> phân hiệu có mã tuyển sinh riêng +{' '}
+                    <strong>{EXTRA_SHARED_CODE_CAMPUS_COUNT}</strong> cơ sở/khu vực dùng chung mã ={' '}
+                    <strong>{totalCampusCount} cơ sở đang tuyển sinh</strong> (không tính 2 mã cũ đã sáp nhập/trùng).
+                  </p>
+                </div>
+              )}
             </div>
           </Reveal>
 
@@ -259,26 +295,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                 className="lg:col-span-4 p-6 sm:p-8 bg-brand-deep text-white text-left flex flex-col justify-between gap-5 cursor-pointer hover:opacity-95 transition-opacity"
               >
                 <div className="space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
+                  <div
+                    className="text-[11px] font-bold uppercase tracking-[0.14em]"
+                    style={{ color: 'var(--nx-hero-highlight, #7DD3FC)' }}
+                  >
                     DANH BẠ QUỐC GIA CHÍNH QUY
                   </div>
-                  <div className="font-mono text-4xl sm:text-5xl font-extrabold tabular-nums">
-                    <CountUp value={300} />
+                  <div className="font-mono text-5xl sm:text-6xl font-extrabold tabular-nums">
+                    <CountUp value={ACTIVE_PRIMARY_INSTITUTION_COUNT} />
                   </div>
-                  <div className="text-sm sm:text-base font-bold text-white">
-                    Trường Đại học &amp; Học viện trên 34 Tỉnh/Thành
+                  <div className="text-base sm:text-lg font-extrabold text-white">
+                    Trường &amp; Học viện · {totalCampusCount} Cơ sở
                   </div>
-                  <p className="text-xs text-white/85 leading-relaxed">
-                    Mở rộng thành <strong>{totalCampusCount} cơ sở đào tạo độc lập</strong>, tách rõ từng phân hiệu tỉnh/thành (FPT 5 cơ sở, CMC, RMU, KTS, KMA...).
-                  </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FED7AA]">
-                  <span>Khám phá 300 Trường &amp; Phân hiệu</span>
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider"
+                  style={{ color: 'var(--nx-hero-subtle, #BAE6FD)' }}
+                >
+                  <span>Mở danh bạ {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </button>
 
-              {/* 4 Supporting Metric Blocks */}
+              {/* 4 Supporting Metric Blocks (large KPIs, concise labels) */}
               <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
                 <div className="divide-y divide-hairline">
                   <button
@@ -286,15 +325,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('diem-chuan')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-brand-deep tabular-nums">
+                    <div className="font-mono text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
                       <CountUp value={AUDITED_MAJOR_METHOD_SCORING_DB.length} suffix="+" />
                     </div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
                       BẢN GHI NGÀNH XÉT TUYỂN
                     </div>
-                    <p className="text-xs text-[#475569]">
-                      Điểm chuẩn, phương thức, thang điểm 30/40/100/10 và đường dẫn đề án đối soát.
-                    </p>
                   </button>
 
                   <button
@@ -302,15 +338,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('ban-do')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-brand-deep tabular-nums">
+                    <div
+                      className="font-mono text-4xl sm:text-5xl font-extrabold tabular-nums"
+                      style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
+                    >
                       <CountUp value={34} />
                     </div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
                       TỈNH/THÀNH MỚI (NQ 202/2025)
                     </div>
-                    <p className="text-xs text-[#475569]">
-                      Hỗ trợ tra cứu song song tên tỉnh mới và tỉnh cũ (Cần Thơ, Bình Định, Thừa Thiên Huế...).
-                    </p>
                   </button>
                 </div>
 
@@ -320,15 +356,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('to-hop')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-brand-deep tabular-nums">
+                    <div className="font-mono text-4xl sm:text-5xl font-extrabold text-brand-deep tabular-nums">
                       <CountUp value={VERIFIED_COMBINATIONS_219.length} />
                     </div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
                       TỔ HỢP MÔN GDPT 2018
                     </div>
-                    <p className="text-xs text-[#475569]">
-                      Đối chiếu môn bắt buộc + tự chọn lớp 12 vào đúng tổ hợp xét tuyển của từng trường.
-                    </p>
                   </button>
 
                   <button
@@ -336,15 +369,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     onClick={() => onNavigate('tinh-diem')}
                     className="w-full p-6 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer space-y-1.5"
                   >
-                    <div className="font-mono text-3xl sm:text-4xl font-extrabold text-brand-deep tabular-nums">
+                    <div
+                      className="font-mono text-4xl sm:text-5xl font-extrabold tabular-nums"
+                      style={{ color: 'var(--nx-accent-slash, #0B66B2)' }}
+                    >
                       <CountUp value={36} />
                     </div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand">
-                      CÔNG THỨC QUY ĐỔI CHUẨN TT 06
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-brand">
+                      CÔNG THỨC QUY ĐỔI TT 06
                     </div>
-                    <p className="text-xs text-[#475569]">
-                      Tính điểm THPT, học bạ, ĐGNL và cộng điểm ưu tiên khu vực/đối tượng theo TT 06/2026.
-                    </p>
                   </button>
                 </div>
               </div>
@@ -362,19 +395,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
         {/* Band 5: Simplified Centered FPT-Style Major Cluster Columns */}
         <section aria-labelledby="home-clusters-heading" className="space-y-8">
           <Reveal>
-            <div className="max-w-3xl mx-auto text-center space-y-3">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">
+            <div className="max-w-3xl mx-auto text-center space-y-2.5">
+              <div
+                className="text-[11px] font-extrabold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
+              >
                 DANH MỤC NGÀNH CHUẨN TT 09 &amp; TT 74
               </div>
               <h2
                 id="home-clusters-heading"
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-deep uppercase leading-tight"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-brand-deep uppercase leading-tight"
               >
-                CÁC KHỐI NGÀNH ĐÀO TẠO ĐẠI HỌC CHÍNH QUY
+                CÁC KHỐI NGÀNH{' '}
+                <span style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}>ĐÀO TẠO CHÍNH QUY</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                Phân nhóm trực quan từ {CAREER_CATALOG.length} mã ngành cấp IV — bấm trực tiếp vào tên ngành để xem tổ hợp môn, trường đào tạo và khung chương trình.
-              </p>
+              <div
+                className="font-mono text-xs font-extrabold tracking-[0.3em]"
+                style={{ color: 'var(--nx-accent-slash, #0B66B2)' }}
+                aria-hidden="true"
+              >
+                /////////
+              </div>
             </div>
           </Reveal>
 
@@ -411,7 +452,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                                   {major.name}
                                 </span>
                                 <span className="shrink-0 font-mono text-[10px] font-bold text-[#475569] bg-[#F8FAFC] border border-hairline px-1.5 py-0.5 rounded-[2px]">
-                                  {major.isOfficialCode ? major.codeTT09 : `${major.institutionCodes.length} trường`}
+                                  {major.codeTT09}
                                 </span>
                               </button>
                             </li>
@@ -455,13 +496,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
             })}
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('nganh')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border border-brand bg-surface-tint hover:bg-brand hover:text-white text-brand-deep font-bold text-xs cursor-pointer transition-colors"
             >
               <span>Xem đầy đủ {CAREER_CATALOG.length} mã ngành &amp; Chương trình đào tạo</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('thi-truong')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] border border-hairline bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-bold text-xs cursor-pointer transition-colors"
+            >
+              <span>Xu hướng Lao động &amp; Phân luồng 2027</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -474,25 +523,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
           items={triBlockItems}
         />
 
-        {/* Band 7: Interactive 8-Campus Expandable Strip */}
+        {/* Band 7: Unclipped 4-Column Campus Showcase Grid */}
         <Reveal>
           <section aria-labelledby="home-campuses-heading" className="space-y-6">
             <div className="max-w-3xl mx-auto text-center space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-brand">
-                ĐẠI HỌC ĐẦU NGÀNH &amp; PHÂN HIỆU TIÊU BIỂU
+              <div
+                className="text-[11px] font-extrabold uppercase tracking-[0.16em]"
+                style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
+              >
+                ĐẠI HỌC ĐẦU NGÀNH &amp; PHÂN HIỆU
               </div>
               <h2
                 id="home-campuses-heading"
                 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-deep uppercase"
               >
-                TRƯỜNG NỔI BẬT TOÀN QUỐC &amp; CẦN THƠ
+                TRƯỜNG NỔI BẬT{' '}
+                <span style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}>TOÀN QUỐC &amp; CẦN THƠ</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569]">
-                Chọn hoặc di chuột qua từng cơ sở để xem thông tin nhanh và mở thẳng hồ sơ 8 mục (bao gồm mục Lý do nên chọn trường).
-              </p>
             </div>
 
-            <div className="flex flex-col lg:flex-row border border-hairline rounded-[2px] overflow-hidden bg-white">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-hairline rounded-[2px] bg-white">
               {campusStrip.map((campus, idx) => {
                 const isActive = activeCampusIndex === idx;
                 return (
@@ -500,49 +550,36 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
                     key={campus.key}
                     onMouseEnter={() => setActiveCampusIndex(idx)}
                     onFocusCapture={() => setActiveCampusIndex(idx)}
-                    className={`relative border-b lg:border-b-0 lg:border-r last:border-b-0 last:border-r-0 border-hairline transition-all duration-300 ${
-                      isActive ? 'lg:flex-[2.4] bg-surface-tint' : 'lg:flex-1 bg-white hover:bg-[#F8FAFC]'
+                    className={`border-b border-r border-hairline transition-colors ${
+                      isActive ? 'bg-surface-tint' : 'bg-white hover:bg-[#F8FAFC]'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectSchool(campus.code, campus.campusId)}
-                      className="w-full h-full p-5 text-left flex flex-col justify-between gap-4 cursor-pointer"
+                      className="w-full h-full p-5 text-left flex flex-col justify-between gap-3 cursor-pointer"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-xs">
+                          <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-xs whitespace-nowrap shrink-0">
                             {campus.campusId ? campus.shortName : campus.code}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#475569]">
-                            <MapPin className="w-3 h-3 text-brand" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#475569] shrink-0">
+                            <MapPin
+                              className="w-3 h-3"
+                              style={{ color: 'var(--nx-accent-secondary, #0369A1)' }}
+                              aria-hidden="true"
+                            />
                             <span>{campus.city}</span>
                           </span>
                         </div>
                         <h3 className="font-extrabold text-sm text-[#0F172A] leading-snug">
                           {campus.name}
                         </h3>
-                        {isActive && (
-                          <p className="text-xs text-[#334155] leading-relaxed">
-                            {campus.tag}
-                          </p>
-                        )}
                       </div>
 
-                      {campus.image && isActive && (
-                        <div className="h-28 w-full rounded-[2px] overflow-hidden border border-hairline bg-[#0F172A]">
-                          <img
-                            src={campus.image}
-                            alt={`Khuôn viên ${campus.name}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
-
                       <div className="pt-2 border-t border-hairline flex items-center justify-between text-[11px] font-bold text-brand-deep">
-                        <span>{campus.campusId ? 'Mở hồ sơ phân hiệu' : 'Xem hồ sơ 8 mục'}</span>
+                        <span>{campus.campusId ? 'Mở hồ sơ phân hiệu' : 'Xem hồ sơ trường'}</span>
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </div>
                     </button>
@@ -630,6 +667,69 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectSchool }
             </div>
           </section>
         </Reveal>
+
+        {/* Band 9: Concise FPTU-Style FAQ Accordion */}
+        <section aria-labelledby="home-faq-heading" className="space-y-4 pb-4">
+          <div className="max-w-3xl mx-auto text-center space-y-1.5">
+            <div
+              className="text-[11px] font-extrabold uppercase tracking-[0.16em]"
+              style={{ color: 'var(--nx-accent-slash, #0B66B2)' }}
+            >
+              GIẢI ĐÁP NHANH
+            </div>
+            <h2
+              id="home-faq-heading"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-deep uppercase"
+            >
+              CÂU HỎI THƯỜNG GẶP
+            </h2>
+          </div>
+
+          <div className="max-w-4xl mx-auto border border-hairline rounded-[2px] divide-y divide-hairline bg-white">
+            {[
+              {
+                q: 'Điểm sàn xét tuyển Đại học 2026–2027 theo TT 06/2026 quy định thế nào?',
+                a: 'Tổng 3 môn đạt tối thiểu 15,00/30 (không môn nào ≤ 1,0đ), tối đa 15 nguyện vọng; riêng nhóm Sư phạm & Công an áp dụng ngưỡng riêng.',
+              },
+              {
+                q: 'Tra cứu trường theo 34 tỉnh mới hay 63 tỉnh cũ?',
+                a: 'Cả hai: bạn có thể chọn 34 tỉnh mới theo NQ 202/2025 hoặc gõ tên tỉnh cũ (VD: Bình Định, Hà Nam, Sóc Trăng) để lọc chính xác cơ sở.',
+              },
+              {
+                q: 'Làm sao phân biệt học phí cả khóa và học bổng từng trường?',
+                a: 'Vào mục Học phí hoặc trang chi tiết trường (tab Học phí & Học bổng) để xem học phí từng khối ngành, chi phí toàn khóa và link nộp học bổng chính thức.',
+              },
+              {
+                q: 'Khi nào nên dùng Bộ câu hỏi 10 câu để so sánh trường?',
+                a: 'Sau khi lưu 2+ trường vào Bảng so sánh, bấm "Bộ câu hỏi để so sánh" để Groq AI chấm điểm phù hợp theo nhà ở, ngân sách và hồ sơ Holland/MBTI.',
+              },
+            ].map((item, idx) => {
+              const open = openFaqIdx === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(open ? null : idx)}
+                    aria-expanded={open}
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left font-bold text-xs sm:text-sm text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    {open ? (
+                      <ChevronUp className="w-4 h-4 text-brand shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#64748B] shrink-0" />
+                    )}
+                  </button>
+                  {open && (
+                    <div className="px-5 pb-4 text-xs text-[#475569] leading-relaxed">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

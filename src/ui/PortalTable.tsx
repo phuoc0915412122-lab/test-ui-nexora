@@ -5,6 +5,7 @@ interface PortalTableProps {
   rightSlot?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  dense?: boolean;
 }
 
 export const PortalTable: React.FC<PortalTableProps> = ({
@@ -12,6 +13,7 @@ export const PortalTable: React.FC<PortalTableProps> = ({
   rightSlot,
   children,
   className = '',
+  dense = false,
 }) => {
   return (
     <div className={`border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white ${className}`.trim()}>
@@ -24,7 +26,9 @@ export const PortalTable: React.FC<PortalTableProps> = ({
         </div>
       )}
       <div className="overflow-x-auto">
-        <table className="nx-portal-table">{children}</table>
+        <table className={`nx-portal-table ${dense ? 'nx-portal-table-compact' : ''}`.trim()}>
+          {children}
+        </table>
       </div>
     </div>
   );

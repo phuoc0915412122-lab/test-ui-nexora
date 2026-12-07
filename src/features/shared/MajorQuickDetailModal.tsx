@@ -140,7 +140,7 @@ export const MajorQuickDetailModal: React.FC<MajorQuickDetailModalProps> = ({
           <div className="p-3.5 rounded-[2px] bg-[#F8FAFC] border border-hairline space-y-1.5">
             <div className="font-bold text-brand-deep flex items-center gap-1.5">
               <BookOpen className="w-4 h-4" aria-hidden="true" />
-              <span>Công thức tính điểm ({record.formula_id})</span>
+              <span>Cách tính điểm xét tuyển</span>
             </div>
             <p className="font-mono text-xs text-[#0F172A]">
               {formatFormulaDisplay(record.formula_expression)}

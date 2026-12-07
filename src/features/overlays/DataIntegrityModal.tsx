@@ -30,7 +30,7 @@ export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, 
     {
       domain: 'Điểm chuẩn & Học phí các trường',
       source:
-        'Đề án tuyển sinh chính thức công bố của từng trường ĐH & CĐ năm 2024–2027 · NĐ 238/2025 & NĐ 60/2025/NĐ-CP',
+        'Đề án tuyển sinh chính thức công bố của từng trường Đại học & Cao đẳng năm 2024–2027 · NĐ 238/2025 & NĐ 60/2025/NĐ-CP',
       status: 'Đã xác minh theo đề án',
       type: 'Thông báo chính thức từ cơ sở đào tạo',
     },
@@ -134,7 +134,7 @@ export const DataIntegrityModal: React.FC<DataIntegrityModalProps> = ({ isOpen, 
               <Database className="w-3.5 h-3.5" aria-hidden="true" />
               <span>CẤU TRÚC BẢN GHI DỮ LIỆU CHUẨN HÓA (DATA SCHEMA):</span>
             </div>
-            <code className="text-[11px] font-mono text-[#0F172A] block leading-relaxed break-all">
+            <code className="text-[11px] font-mono text-[#0F172A] block leading-relaxed break-words">
               data_id · entity_id · field_name · value · unit · geographic_scope · time_period · published_at · verified_at · source_url · source_type · methodology · confidence_status
             </code>
           </div>

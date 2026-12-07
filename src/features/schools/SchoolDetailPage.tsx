@@ -39,10 +39,19 @@ import {
 import { getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
 import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+} from '../../utils/campusDirectoryEntries';
+import {
+  resolveSchoolThreeYearSummary,
+  resolveThreeYearCutoffs,
+} from '../../data/historicalCutoffs3Years';
 import { PortalTable } from '../../ui/PortalTable';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
 import { AIMajorSchoolAssistant } from '../shared/AIMajorSchoolAssistant';
 import { MajorQuickDetailModal } from '../shared/MajorQuickDetailModal';
+import { Reveal } from '../../ui/motion/Reveal';
 import { CurriculumPortalModule } from '../shared/CurriculumPortalModule';
 import { SchoolDetailHero } from './SchoolDetailHero';
 import {
@@ -91,11 +100,13 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
   const [majorSearchQuery, setMajorSearchQuery] = useState(initialMajorSearch);
   const [selectedComboFilter, setSelectedComboFilter] = useState('ALL');
   const [cutoffsVisibleCount, setCutoffsVisibleCount] = useState(24);
+  const [showAllScholarships, setShowAllScholarships] = useState(false);
   const [modalRecord, setModalRecord] = useState<any | null>(null);
 
   useEffect(() => {
     setSelectedComboFilter('ALL');
     setCutoffsVisibleCount(24);
+    setShowAllScholarships(false);
     setModalRecord(null);
     if (initialMajorSearch) {
       setMajorSearchQuery(initialMajorSearch);
@@ -174,8 +185,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         <EmptyStateBanner
           variant="error"
           title={`Không tìm thấy hồ sơ trường mã "${schoolCode}"`}
-          description="Mã trường này chưa có trong danh bạ 300 cơ sở đào tạo chính quy."
-          actionLabel="Quay lại danh sách 300 trường"
+          description={`Mã trường này chưa có trong danh bạ ${ACTIVE_PRIMARY_INSTITUTION_COUNT} trường & ${ACTIVE_CAMPUS_COUNT} cơ sở đào tạo chính quy.`}
+          actionLabel={`Quay lại danh sách ${ACTIVE_PRIMARY_INSTITUTION_COUNT} trường`}
           onAction={onBack}
         />
       </div>
@@ -210,7 +221,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     ? `PA ${school.official_scheme_year || 2026} · ${schoolProgramSummary.baseMajorCount} ngành lập bảng`
     : schoolProgramSummary.baseMajorCount > 0
       ? schoolProgramSummary.hasProgramVariants
-        ? `${schoolProgramSummary.programCount} CTĐT đối soát`
+        ? `${schoolProgramSummary.programCount} chương trình đào tạo đối soát`
         : `Dữ liệu đối soát ${ACTIVE_SEASON_YEAR}`
       : isRedirectedOrEmpty
         ? 'Xem trường tiếp nhận'
@@ -219,12 +230,12 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
   const tabs: Array<{ id: SchoolTabId; label: string }> = [
     { id: 'overview', label: '1. Tổng quan' },
     { id: 'majors', label: schoolProgramSummary.tabProgramsLabel },
-    { id: 'curriculum', label: 'Học phần & CTĐT' },
-    { id: 'scoring', label: '3. Cách tính điểm' },
-    { id: 'cutoffs', label: '4. Điểm chuẩn' },
-    { id: 'tuition', label: '5. Học phí' },
-    { id: 'campuses', label: '6. Cơ sở đào tạo' },
-    { id: 'campus_life', label: '7. Đời sống & Video' },
+    { id: 'curriculum', label: '3. Học phần & Chương trình đào tạo' },
+    { id: 'scoring', label: '4. Cách tính điểm' },
+    { id: 'cutoffs', label: '5. Điểm chuẩn' },
+    { id: 'tuition', label: '6. Học phí & Học bổng' },
+    { id: 'campuses', label: '7. Cơ sở đào tạo' },
+    { id: 'campus_life', label: '8. Đời sống & Video' },
   ];
 
   return (
@@ -236,7 +247,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
           className="inline-flex items-center gap-1.5 font-bold text-brand-deep hover:underline cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Quay lại danh sách 300 trường</span>
+          <span>Quay lại danh sách {ACTIVE_PRIMARY_INSTITUTION_COUNT} trường</span>
         </button>
         <span className="font-mono text-[11px] text-[#475569]">
           Hồ sơ trường chính quy · Mã {resolvedSchoolCode}
@@ -244,29 +255,31 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
       </div>
 
       {/* 2-Col Hero with 3000ms 10-photo Carousel */}
-      <SchoolDetailHero
-        school={school}
-        campusFocus={matchingCampusFocus}
-        majorCount={schoolProgramSummary.baseMajorCount || schoolRecords.length}
-        programsTitle={heroProgramsTitle}
-        uniqueCombinations={heroThptCombos}
-        cutoffSummary={school.cutoff_2026_summary || school.cutoff_2025_summary}
-        tuitionSummary={
-          matchingCampusFocus ? matchingCampusFocus.tuitionText : tuitionProfile.shortRange
-        }
-        quotaSummary={heroProgramsSubtext}
-        scholarshipSummary={firstScholarship}
-        dormSummary={dormHighlightTitle}
-        isSaved={isSaved}
-        onToggleSave={onToggleSave}
-        onOpenCalculator={() =>
-          onCalculateScore(schoolRecords[0]?.record_id || '')
-        }
-        onCompareSchool={onCompareSchool}
-        isLight
-        sectorLabel={formatSectorName(school.primary_sector)}
-        statusLabel={`${formatInstitutionStatus(school.institution_status, school.ownership_type)} · Mã cơ sở ${resolvedSchoolCode}`}
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SchoolDetailHero
+          school={school}
+          campusFocus={matchingCampusFocus}
+          majorCount={schoolProgramSummary.baseMajorCount || schoolRecords.length}
+          programsTitle={heroProgramsTitle}
+          uniqueCombinations={heroThptCombos}
+          cutoffSummary={school.cutoff_2026_summary || school.cutoff_2025_summary}
+          tuitionSummary={
+            matchingCampusFocus ? matchingCampusFocus.tuitionText : tuitionProfile.shortRange
+          }
+          quotaSummary={heroProgramsSubtext}
+          scholarshipSummary={firstScholarship}
+          dormSummary={dormHighlightTitle}
+          isSaved={isSaved}
+          onToggleSave={onToggleSave}
+          onOpenCalculator={() =>
+            onCalculateScore(schoolRecords[0]?.record_id || '')
+          }
+          onCompareSchool={onCompareSchool}
+          isLight
+          sectorLabel={formatSectorName(school.primary_sector)}
+          statusLabel={`${formatInstitutionStatus(school.institution_status, school.ownership_type)} · Mã cơ sở ${resolvedSchoolCode}`}
+        />
+      </Reveal>
 
       {/* Alerts & Flat 8-Tab Underline Bar */}
       <div className="space-y-3">
@@ -387,7 +400,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             {CAND_INSTITUTION_CODES.has(normalizeCandInstitutionCode(school.code)) && (
               <div className="p-3 rounded-[2px] bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] space-y-1">
                 <div className="font-bold">Điều kiện bắt buộc khối Công an nhân dân (CAND):</div>
-                <div>• Đạt Sơ tuyển CAND tại Công an địa phương trước kỳ thi &amp; đặt NV1 vào trường CAND.</div>
+                <div>• Đạt Sơ tuyển CAND tại Công an địa phương trước kỳ thi &amp; đặt Nguyện vọng 1 vào trường CAND.</div>
                 <div>• Phân vùng tuyển sinh Phía Bắc / Phía Nam; điểm chuẩn tách riêng Nam / Nữ.</div>
               </div>
             )}
@@ -692,27 +705,75 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         </div>
       )}
 
-      {/* TAB 5: HISTORICAL CUTOFFS */}
-      {profileTab === 'cutoffs' && (
+      {/* TAB 5: HISTORICAL CUTOFFS (3 CONSECUTIVE YEARS: 2024 · 2025 · 2026) */}
+      {profileTab === 'cutoffs' && (() => {
+        const threeYearSummary = resolveSchoolThreeYearSummary(school);
+        return (
         <div className="space-y-4">
-          <PortalTable title={`ĐIỂM CHUẨN LỊCH SỬ (${schoolRecords.length} BẢN GHI)`}>
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-[2px] divide-y md:divide-y-0 md:divide-x divide-hairline bg-white">
+            <div className="p-3.5">
+              <div className="text-[10px] font-bold uppercase text-[#475569]">Tổng hợp năm 2024</div>
+              <div className="font-mono font-bold text-[#0F172A] mt-0.5">{threeYearSummary.summary2024}</div>
+            </div>
+            <div className="p-3.5">
+              <div className="text-[10px] font-bold uppercase text-[#475569]">Tổng hợp năm 2025</div>
+              <div className="font-mono font-bold text-brand-deep mt-0.5">{threeYearSummary.summary2025}</div>
+            </div>
+            <div className="p-3.5 bg-surface-tint">
+              <div className="text-[10px] font-bold uppercase text-[#475569]">Tổng hợp năm 2026</div>
+              <div className="font-mono font-extrabold text-brand-deep mt-0.5">{threeYearSummary.summary2026}</div>
+            </div>
+          </div>
+
+          <PortalTable title={`ĐIỂM CHUẨN 3 NĂM LIÊN TIẾP 2024 – 2026 (${schoolRecords.length} BẢN GHI)`}>
             <thead>
               <tr>
                 <th>Ngành / Chương trình</th>
                 <th>Phương thức</th>
                 <th>Thang điểm</th>
-                <th className="text-right">Điểm chuẩn</th>
+                <th className="text-right">Điểm 2024</th>
+                <th className="text-right">Điểm 2025</th>
+                <th className="text-right">Điểm 2026</th>
                 <th className="text-right">Nam / Nữ (CAND)</th>
               </tr>
             </thead>
             <tbody>
-              {schoolRecords.slice(0, cutoffsVisibleCount).map((r) => (
+              {schoolRecords.slice(0, cutoffsVisibleCount).map((r) => {
+                const threeYr = resolveThreeYearCutoffs(r, school);
+                return (
                 <tr key={r.record_id}>
                   <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                   <td>{formatAdmissionMethod(r.method_id)}</td>
                   <td>Thang {r.scale_max || 30}</td>
-                  <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
-                    {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
+                  <td
+                    title={threeYr.year2024.note}
+                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                      threeYr.year2024.kind === 'exact'
+                        ? 'font-bold text-[#0F172A]'
+                        : 'text-[11px] text-[#64748B]'
+                    }`}
+                  >
+                    {threeYr.year2024.display}
+                  </td>
+                  <td
+                    title={threeYr.year2025.note}
+                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                      threeYr.year2025.kind === 'exact'
+                        ? 'font-bold text-[#0F172A]'
+                        : 'text-[11px] text-[#64748B]'
+                    }`}
+                  >
+                    {threeYr.year2025.display}
+                  </td>
+                  <td
+                    title={threeYr.year2026.note}
+                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                      threeYr.year2026.kind === 'exact'
+                        ? 'font-extrabold text-brand-deep'
+                        : 'text-[11px] text-[#64748B]'
+                    }`}
+                  >
+                    {threeYr.year2026.display}
                   </td>
                   <td className="text-right font-mono text-[11px] text-[#475569]">
                     {typeof r.cutoff_male === 'number' || typeof r.cutoff_female === 'number'
@@ -720,7 +781,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                       : 'Chung'}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </PortalTable>
           {schoolRecords.length > cutoffsVisibleCount && (
@@ -735,7 +797,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             </div>
           )}
         </div>
-      )}
+        );
+      })()}
 
       {/* TAB 6: TUITION */}
       {profileTab === 'tuition' && (
@@ -768,21 +831,66 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
 
           {enrichedPolicy && enrichedPolicy.scholarships.length > 0 && (
             <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
-              <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline">
+              <div className="px-5 py-3 bg-[#F8FAFC] border-b border-hairline flex flex-wrap items-center justify-between gap-2">
                 <h4 className="font-extrabold text-sm text-brand-deep flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  <span>Chính sách Học bổng &amp; Hỗ trợ tài chính</span>
+                  <span>Học bổng, Cách nộp &amp; Trang đăng ký ({enrichedPolicy.scholarships.length} gói)</span>
                 </h4>
+                {enrichedPolicy.scholarships.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllScholarships((prev) => !prev)}
+                    className="text-xs font-bold text-brand hover:underline cursor-pointer"
+                  >
+                    {showAllScholarships
+                      ? 'Thu gọn học bổng'
+                      : `Xem thêm ${enrichedPolicy.scholarships.length - 2} gói học bổng`}
+                  </button>
+                )}
               </div>
               <div className="overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-2 -mr-[1px] -mb-[1px]">
-                {enrichedPolicy.scholarships.map((s, idx) => (
-                  <div key={`${s.name}-${idx}`} className="p-4 border-r border-b border-hairline space-y-1">
-                    <div className="font-bold text-brand-deep">{s.name}</div>
-                    <div className="font-mono font-bold text-[#166534]">{s.value_summary}</div>
-                    <p className="text-[11px] text-[#334155]">{s.eligibility}</p>
-                  </div>
-                ))}
+                  {(showAllScholarships
+                    ? enrichedPolicy.scholarships
+                    : enrichedPolicy.scholarships.slice(0, 2)
+                  ).map((s, idx) => {
+                    const targetScholUrl =
+                      s.scholarship_url || enrichedPolicy.source_url || school.official_scheme_or_cutoff_url;
+                    return (
+                      <div key={`${s.name}-${idx}`} className="p-4 border-r border-b border-hairline space-y-2">
+                        <div className="font-bold text-sm text-brand-deep">{s.name}</div>
+                        <div className="font-mono font-bold text-[#166534] bg-[#DCFCE7] border border-[#86EFAC] inline-block px-2 py-0.5 rounded-[2px]">
+                          {s.value_summary}
+                        </div>
+                        <p className="text-[11px] text-[#334155]">
+                          <strong>Điều kiện:</strong> {s.eligibility}
+                        </p>
+                        {s.how_to_apply && (
+                          <p className="text-[11px] text-[#334155]">
+                            <strong>Cách nộp:</strong> {s.how_to_apply}
+                          </p>
+                        )}
+                        <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          {s.submission_method && (
+                            <span className="px-2 py-0.5 rounded-[2px] bg-[#F8FAFC] border border-hairline font-semibold text-[#475569]">
+                              Phương thức: {s.submission_method}
+                            </span>
+                          )}
+                          {targetScholUrl && (
+                            <a
+                              href={targetScholUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-bold text-brand hover:underline"
+                            >
+                              <span>Trang học bổng trường</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

@@ -26,6 +26,9 @@ export interface ScholarshipItem {
   name: string;
   value_summary: string;
   eligibility: string;
+  how_to_apply?: string;
+  submission_method?: string;
+  scholarship_url?: string;
   academic_year: string;
 }
 

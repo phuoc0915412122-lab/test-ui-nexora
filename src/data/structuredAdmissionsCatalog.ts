@@ -334,16 +334,40 @@ const ELECTIVE_COMBO_MAPPING: Array<{
 }> = [
   { code: 'A01', name: 'Toán – Vật lý – Tiếng Anh', subjects: ['math', 'physics', 'english'] },
   { code: 'A00', name: 'Toán – Vật lý – Hóa học', subjects: ['math', 'physics', 'chemistry'] },
+  { code: 'A02', name: 'Toán – Vật lý – Sinh học', subjects: ['math', 'physics', 'biology'] },
+  { code: 'A03', name: 'Toán – Vật lý – Lịch sử', subjects: ['math', 'physics', 'history'] },
+  { code: 'A04', name: 'Toán – Vật lý – Địa lý', subjects: ['math', 'physics', 'geography'] },
+  { code: 'A05', name: 'Toán – Hóa học – Lịch sử', subjects: ['math', 'chemistry', 'history'] },
+  { code: 'A06', name: 'Toán – Hóa học – Địa lý', subjects: ['math', 'chemistry', 'geography'] },
+  { code: 'A07', name: 'Toán – Lịch sử – Địa lý', subjects: ['math', 'history', 'geography'] },
+  { code: 'A08', name: 'Toán – Lịch sử – GDKT&PL', subjects: ['math', 'history', 'economicLegal'] },
+  { code: 'A09', name: 'Toán – Địa lý – GDKT&PL', subjects: ['math', 'geography', 'economicLegal'] },
+  { code: 'A10', name: 'Toán – Vật lý – GDKT&PL', subjects: ['math', 'physics', 'economicLegal'] },
   { code: 'D01', name: 'Toán – Ngữ văn – Tiếng Anh', subjects: ['math', 'literature', 'english'] },
   { code: 'D07', name: 'Toán – Hóa học – Tiếng Anh', subjects: ['math', 'chemistry', 'english'] },
+  { code: 'D08', name: 'Toán – Sinh học – Tiếng Anh', subjects: ['math', 'biology', 'english'] },
+  { code: 'D11', name: 'Ngữ văn – Vật lý – Tiếng Anh', subjects: ['literature', 'physics', 'english'] },
+  { code: 'D12', name: 'Ngữ văn – Hóa học – Tiếng Anh', subjects: ['literature', 'chemistry', 'english'] },
+  { code: 'D13', name: 'Ngữ văn – Sinh học – Tiếng Anh', subjects: ['literature', 'biology', 'english'] },
+  { code: 'X01', name: 'Toán – Ngữ văn – GDKT&PL', subjects: ['math', 'literature', 'economicLegal'] },
+  { code: 'X02', name: 'Toán – Ngữ văn – Tin học', subjects: ['math', 'literature', 'informatics'] },
   { code: 'X06', name: 'Toán – Vật lý – Tin học', subjects: ['math', 'physics', 'informatics'] },
   { code: 'X26', name: 'Toán – Tin học – Tiếng Anh', subjects: ['math', 'informatics', 'english'] },
   { code: 'B00', name: 'Toán – Hóa học – Sinh học', subjects: ['math', 'chemistry', 'biology'] },
+  { code: 'B01', name: 'Toán – Sinh học – Lịch sử', subjects: ['math', 'biology', 'history'] },
+  { code: 'B02', name: 'Toán – Sinh học – Địa lý', subjects: ['math', 'biology', 'geography'] },
+  { code: 'B03', name: 'Toán – Sinh học – Ngữ văn', subjects: ['math', 'biology', 'literature'] },
+  { code: 'B04', name: 'Toán – Sinh học – GDKT&PL', subjects: ['math', 'biology', 'economicLegal'] },
   { code: 'B08', name: 'Toán – Sinh học – Tiếng Anh', subjects: ['math', 'biology', 'english'] },
   { code: 'C01', name: 'Ngữ văn – Toán – Vật lý', subjects: ['literature', 'math', 'physics'] },
   { code: 'C02', name: 'Ngữ văn – Toán – Hóa học', subjects: ['literature', 'math', 'chemistry'] },
   { code: 'C03', name: 'Ngữ văn – Toán – Lịch sử', subjects: ['literature', 'math', 'history'] },
   { code: 'C04', name: 'Ngữ văn – Toán – Địa lý', subjects: ['literature', 'math', 'geography'] },
+  { code: 'C05', name: 'Ngữ văn – Vật lý – Hóa học', subjects: ['literature', 'physics', 'chemistry'] },
+  { code: 'C08', name: 'Ngữ văn – Hóa học – Sinh học', subjects: ['literature', 'chemistry', 'biology'] },
+  { code: 'C14', name: 'Ngữ văn – Toán – GDKT&PL', subjects: ['literature', 'math', 'economicLegal'] },
+  { code: 'C19', name: 'Ngữ văn – Lịch sử – GDKT&PL', subjects: ['literature', 'history', 'economicLegal'] },
+  { code: 'C20', name: 'Ngữ văn – Địa lý – GDKT&PL', subjects: ['literature', 'geography', 'economicLegal'] },
   { code: 'D09', name: 'Toán – Lịch sử – Tiếng Anh', subjects: ['math', 'history', 'english'] },
   { code: 'D10', name: 'Toán – Địa lý – Tiếng Anh', subjects: ['math', 'geography', 'english'] },
   { code: 'D14', name: 'Ngữ văn – Lịch sử – Tiếng Anh', subjects: ['literature', 'history', 'english'] },
@@ -498,16 +522,18 @@ export function analyzeSemesterGradebook(
     });
   }
 
-  // Strictly constrain optimal combo suggestions to Math + Literature + declared 2 Electives
-  const graduationPool = new Set(['math', 'literature', electiveSubjects[0], electiveSubjects[1]].filter(Boolean));
+  // Evaluate all combinations fully scored by the student (direct pool matches win ties cleanly)
+  const graduationPool = new Set(['math', 'literature', 'english', electiveSubjects[0], electiveSubjects[1]].filter(Boolean));
   const poolCombos = ELECTIVE_COMBO_MAPPING.filter(c =>
     c.subjects.every(s => graduationPool.has(s))
   );
-  const candidateCombos = poolCombos.filter(c =>
-    c.subjects.every(s => typeof grade12Map[s] === 'number')
+  const directPoolCodeSet = new Set(poolCombos.map(c => c.code));
+  const allScoredCombos = ELECTIVE_COMBO_MAPPING.filter(c =>
+    c.subjects.every(s => typeof grade12Map[s] === 'number' && grade12Map[s] > 0)
   );
+  const candidateCombos = allScoredCombos;
 
-  // Fallback combo purely within declared electives if poolCombos had no pre-mapped triple (never jump to undeclared subjects)
+  // Fallback combo purely within declared electives if no 3-subject combo has full scores yet
   const fallbackDeclaredCombo = poolCombos[0] || (
     electiveSubjects[0] && electiveSubjects[1]
       ? {
@@ -524,7 +550,9 @@ export function analyzeSemesterGradebook(
     const [s1, s2, s3] = combo.subjects;
     if (typeof grade12Map[s1] === 'number' && typeof grade12Map[s2] === 'number' && typeof grade12Map[s3] === 'number') {
       const sum12 = Number((grade12Map[s1] + grade12Map[s2] + grade12Map[s3]).toFixed(2));
-      if (sum12 > best12Score) {
+      const isBetterScore = sum12 > best12Score;
+      const isTieWithPoolPreference = sum12 === best12Score && directPoolCodeSet.has(combo.code) && !directPoolCodeSet.has(chosenCombo.code);
+      if (isBetterScore || isTieWithPoolPreference) {
         best12Score = sum12;
         chosenCombo = combo;
       }

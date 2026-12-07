@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Clock, ExternalLink, GraduationCap, ShieldCheck, TrendingUp, Wallet } from 'lucide-react';
 import { ALTERNATIVE_PATHS_DATA, LABOR_MARKET_SIGNALS } from '../../data/mockData';
 import { SectionHeader } from '../../ui/SectionHeader';
+import { Reveal } from '../../ui/motion/Reveal';
 import { ExpandableText } from '../../ui/ExpandableText';
 
 interface LaborPathwaysPageProps {
@@ -21,11 +22,13 @@ export const LaborPathwaysPage: React.FC<LaborPathwaysPageProps> = ({ onOpenAICo
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-8 text-xs text-[#0F172A]">
       {/* Part 1: Labor Market Observatory */}
       <section className="space-y-4">
-        <SectionHeader
-          as="h1"
-          title="ĐÀI QUAN SÁT THỊ TRƯỜNG LAO ĐỘNG & LỘ TRÌNH PHÂN LUỒNG (ĐỀ ÁN 522)"
-          subtitle="Số liệu thống kê chính thức Cục Thống kê Việt Nam (GSO Quý II/2026) và lộ trình thay thế Cao đẳng Thực hành – Liên thông ĐH."
-        />
+        <Reveal distance={10} duration={0.26}>
+          <SectionHeader
+            as="h1"
+            title="ĐÀI QUAN SÁT THỊ TRƯỜNG LAO ĐỘNG & LỘ TRÌNH PHÂN LUỒNG (ĐỀ ÁN 522)"
+            subtitle="Số liệu thống kê chính thức Cục Thống kê Việt Nam (GSO Quý II/2026) và lộ trình thay thế Cao đẳng Thực hành – Liên thông Đại học."
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 border border-hairline rounded-[2px] bg-white divide-y md:divide-y-0 md:divide-x divide-hairline">
           <div className="p-4 space-y-1">

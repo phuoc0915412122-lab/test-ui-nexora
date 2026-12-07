@@ -3,7 +3,7 @@
  * Tự động đồng bộ số lần cập nhật trên thanh trạng thái hệ thống
  */
 export const ACTIVE_SEASON_YEAR = 2027;
-export const SYSTEM_UPDATE_COUNT = 91;
-export const SYSTEM_LAST_UPDATED = '06/12/2026';
+export const SYSTEM_UPDATE_COUNT = 92;
+export const SYSTEM_LAST_UPDATED = '07/12/2026';
 export const SYSTEM_STATUS_TEXT =
-  'Cập nhật #91: Thay Thang 1200 bằng Thang 10 (50 bản ghi BUV & RMU) + cột Cơ sở/Tỉnh; Tra cứu học phí toàn bộ 317+ cơ sở với chi tiết từng ngành & cả niên khóa học (3–6 năm); Chẩn đoán 4 bước thêm Cả nước & 34 Tỉnh/Thành mới; Phân tách độc lập phân hiệu đa cơ sở (FPT 5 cơ sở, CMC, KMA, RMU...) & sửa 5 parent_code; Chuẩn hóa phân loại link Đề án/Cổng TS & gắn Danh bạ Bộ GD&ĐT; Bố cục trang chủ rộng kiểu học thuật, thanh bên thu gọn & thêm 2 màu Cam/Hồng.';
+  'Cập nhật #92: Giao diện ít chữ tham khảo ĐH FPT Tuyển sinh; Chỉ dùng Groq AI (5 khóa dự phòng APIgroq1–5); Lọc sạch ảnh mượn chéo 300 trường; Hoàn thiện Học bổng & link nộp từng trường; Chẩn đoán 5 bước tách riêng THPT & Học bạ, gợi ý đúng 6 trường (5+1 sở thích/tính cách), sửa 34 lỗi QA & bộ 10 câu tự luận So sánh trường.';

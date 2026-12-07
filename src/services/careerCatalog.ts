@@ -320,6 +320,37 @@ const INSTITUTION_TUITION_OVERRIDES_MLN: Record<string, number> = {
   DAV: 39,
   YHB: 42,
   HMU: 42,
+  HQT: 38,
+  TBD: 26,
+  DHV: 24,
+  HPU: 29,
+  DSG: 42,
+  SIU: 64,
+  DLH: 25,
+  DNT: 34,
+  SDU: 16.5,
+  TTG: 17,
+  DBG: 16,
+  DHL: 16.8,
+  DVD: 17,
+  DNU: 17.5,
+  DNB: 16.5,
+  EIU: 48,
+  DTV: 26,
+  BVU: 28,
+  DPT: 24,
+  DVP: 25,
+  DLA: 26,
+  DQT: 26,
+  DVH: 24,
+  UKB: 28,
+  UMT: 46,
+  DPQ: 25,
+  DDA: 29,
+  NHP: 18,
+  LCDF: 68,
+  SPH: 19,
+  SPS: 18,
   YDS: 52,
 };
 
@@ -405,11 +436,16 @@ export function estimateSchoolProgramTuitionMln(
   const code = String(inst?.institution_code || '').toUpperCase().trim();
   const cleanMajorCode = String(majorCode || '').replace(new RegExp(`^${code}_+`), '').trim();
   const resolvedCode = cleanMajorCode || resolveStandard7DigitMajorCode(majorName || '', inst?.primary_sector);
+  const nmNorm = normalizeName(majorName || '');
   const isPedagogy = isPedagogyMajorOrRecord(resolvedCode, majorName);
   if (isPedagogy) return 0;
-  if (inst?.primary_sector === 'CONG_AN_QUAN_DOI' || inst?.ownership_type === 'Công an / Quân đội' || resolvedCode.startsWith('786') || code === 'ZNH') return 0;
-
-  const nmNorm = normalizeName(majorName || '');
+  const isCivilianTrack = /\bdan su\b/.test(nmNorm);
+  if (
+    (inst?.primary_sector === 'CONG_AN_QUAN_DOI' || inst?.ownership_type === 'Công an / Quân đội' || resolvedCode.startsWith('786') || code === 'ZNH') &&
+    !isCivilianTrack
+  ) {
+    return 0;
+  }
   const isClcOrIntl = /\b(clc|ctclc|chat luong cao|tien tien|elitech|tieng anh|tang cuong|quoc te|pohe|nhat|pfiev|tai nang|isb)\b/.test(nmNorm);
 
   // 1. Lookup exact program annualVnd from officialInstitutionTuitionFacts.json (CTU/TCT, HCMUS/QST, etc.)
@@ -492,20 +528,37 @@ export function estimateSchoolProgramTuitionMln(
 
   if (typeof INSTITUTION_TUITION_OVERRIDES_MLN[code] === 'number') {
     const base = INSTITUTION_TUITION_OVERRIDES_MLN[code];
+    if (isCivilianTrack) return Math.max(24, Number((base * 0.95).toFixed(1)));
     return isClcOrIntl && base < 80 ? Number((base * 1.45).toFixed(1)) : base;
   }
 
   if (inst?.institution_status === 'PRIVATE') {
-    return isClcOrIntl ? 75 : 55;
+    if (typeof anchorAvgMln === 'number' && Number.isFinite(anchorAvgMln) && anchorAvgMln > 0) {
+      return isClcOrIntl ? Number((anchorAvgMln * 1.35).toFixed(1)) : anchorAvgMln;
+    }
+    const basePrivate =
+      /y khoa|rang ham mat/.test(nmNorm) ? 68
+      : /duoc hoc/.test(nmNorm) ? 48
+      : /dieu duong|xet nghiem|hinh anh|phuc hoi|dinh duong/.test(nmNorm) ? 38
+      : /cong nghe thong tin|tri tue nhan tao|ky thuat phan mem|khoa hoc may tinh/.test(nmNorm) ? 36
+      : /ngon ngu|truyen thong|marketing|logistics|kinh doanh/.test(nmNorm) ? 32
+      : 29;
+    return isClcOrIntl ? Number((basePrivate * 1.4).toFixed(1)) : basePrivate;
   }
 
   if (typeof anchorAvgMln === 'number' && Number.isFinite(anchorAvgMln) && anchorAvgMln > 0) {
     return anchorAvgMln;
   }
   const sectorAvg = getSectorTuitionBenchmark(inst?.primary_sector || '')?.avg2026_2027;
-  const sectorRounded = typeof sectorAvg === 'number' && Number.isFinite(sectorAvg) ? Math.round(sectorAvg) : 25;
-  const baseSector = Math.max(15, sectorRounded);
-  return isClcOrIntl ? Number((baseSector * 1.5).toFixed(1)) : baseSector;
+  const sectorRounded = typeof sectorAvg === 'number' && Number.isFinite(sectorAvg) ? Number(sectorAvg.toFixed(1)) : 23.5;
+  const majorBias =
+    /y khoa|rang ham mat/.test(nmNorm) ? 12
+    : /duoc hoc/.test(nmNorm) ? 6
+    : /cong nghe thong tin|tri tue nhan tao|ban dan|vi mach/.test(nmNorm) ? 3
+    : /nong|lam|thuy san|moi truong/.test(nmNorm) ? -3
+    : 0;
+  const baseSector = Math.max(15.5, Number((sectorRounded + majorBias).toFixed(1)));
+  return isClcOrIntl ? Number((baseSector * 1.45).toFixed(1)) : baseSector;
 }
 
 const MAJOR_FAMILY_MATCHERS: Array<{
@@ -625,6 +678,20 @@ function getMatchedDbRecords(majorQuery: string): MajorMethodScoringRecord[] {
   return [...matched.values()];
 }
 
+function isEnvironmentOrAgricultureMajor(majorName: string, codeTT09?: string): boolean {
+  const n = normalizeName(majorName);
+  const c = String(codeTT09 || '').trim();
+  if (/su pham|an ninh|canh sat|quan su|ngon ngu|trung quoc|bien dao mua|thanh nhac|ngan hang|di san/.test(n)) {
+    return false;
+  }
+  if (/^(762|764|785|74402|74403|7519002|7580211|7540105)/.test(c)) {
+    return true;
+  }
+  return /\b(nong nghiep|nong hoc|lam nghiep|lam hoc|lam sinh|thuy san|hai san|chan nuoi|thu y|moi truong|tai nguyen|dat dai|khuyen nong|cay trong|bao ve thuc vat|sinh thai|khoa hoc dat|khi tuong|thuy van|hai duong|kiem lam|rau hoa qua|dia chat)\b/.test(
+    n
+  );
+}
+
 // Strict canonical deduplication keyed by 7-digit codeTT09 (when mapped) or base name key
 const catalogByCanonicalKey = new Map<string, CareerCatalogEntry>();
 const programIdsByCanonicalKey = new Map<string, Set<string>>();
@@ -642,13 +709,16 @@ for (const major of seedMajors) {
     programIds.add(r.program_id);
   }
   programIdsByCanonicalKey.set(canonicalKey, programIds);
+  const resolvedName = CANONICAL_NAME_BY_CODE[major.codeTT09] || major.name;
   catalogByCanonicalKey.set(canonicalKey, {
     id: major.codeTT09,
     codeTT09: major.codeTT09,
     codeTT74: major.codeTT74,
     isOfficialCode: true,
-    name: CANONICAL_NAME_BY_CODE[major.codeTT09] || major.name,
-    sector: major.sector || 'NGANH_KHAC',
+    name: resolvedName,
+    sector: isEnvironmentOrAgricultureMajor(resolvedName, major.codeTT09)
+      ? 'NONG_NGHIEP_MOI_TRUONG'
+      : major.sector || 'NGANH_KHAC',
     admissionsCombos: [...comboSet].sort(),
     targetJobs: [...new Set(major.targetJobs || [])],
     institutionCodes: [...institutionSet].sort(),
@@ -664,7 +734,11 @@ for (const [nameKey, records] of admissionsByMajor) {
   const inferredSector = records[0]?.institution_code
     ? (institutionsByCode.get(records[0].institution_code)?.primary_sector || 'NGANH_KHAC')
     : 'NGANH_KHAC';
-  const stdCode = seedCodeByName.get(nameKey) || resolveStandard7DigitMajorCode(rawName, inferredSector);
+  const program7Match = records
+    .map((r) => String(r.program_id || '').match(/(?:_|^)(\d{7})(?:$|_)/)?.[1])
+    .find(Boolean);
+  const directStd = seedCodeByName.get(nameKey) || resolveStandard7DigitMajorCode(rawName, inferredSector);
+  const stdCode = directStd || (program7Match && !catalogByCanonicalKey.has(program7Match) ? program7Match : '');
   const baseKey = baseNormalizeName(rawName);
   const canonicalKey = stdCode || ('NAME:' + (baseKey || nameKey));
 
@@ -672,13 +746,36 @@ for (const [nameKey, records] of admissionsByMajor) {
   if (!major) {
     const cleanUnmapped = stripDegreePrefix(rawName);
     const displayName = (stdCode && CANONICAL_NAME_BY_CODE[stdCode]) || cleanUnmapped || rawName;
-    const id = stdCode || ('UNMAPPED-' + slugify(displayName).slice(0, 24));
+    const rawSlug = slugify(displayName) || 'major';
+    let id = stdCode || ('UNMAPPED-' + rawSlug);
+    if (!stdCode && [...catalogByCanonicalKey.values()].some((m) => m.id === id)) {
+      let suffix = 2;
+      while ([...catalogByCanonicalKey.values()].some((m) => m.id === `${id}-${suffix}`)) {
+        suffix++;
+      }
+      id = `${id}-${suffix}`;
+    }
+    const sectorStr = isEnvironmentOrAgricultureMajor(displayName, stdCode)
+      ? 'NONG_NGHIEP_MOI_TRUONG'
+      : String(inferredSector || '');
+    const prefix4Display =
+      program7Match ? program7Match.slice(0, 4)
+      : sectorStr === 'SU_PHAM_GIAO_DUC' ? '7140'
+      : sectorStr === 'Y_DUOC_SUC_KHOE' ? '7720'
+      : sectorStr === 'LUAT_HANH_CHINH' ? '7380'
+      : sectorStr === 'CNTT_BAN_DAN_AI' ? '7480'
+      : sectorStr === 'KINH_TE_QUAN_TRI' ? '7340'
+      : sectorStr === 'KY_THUAT_CONG_NGHE' ? '7520'
+      : sectorStr === 'KIEN_TRUC_NGHE_THUAT_TDTT' ? '7210'
+      : sectorStr === 'NONG_NGHIEP_MOI_TRUONG' ? '7620'
+      : sectorStr === 'CONG_AN_QUAN_DOI' ? '7860'
+      : '7310';
     major = {
       id,
-      codeTT09: stdCode || 'Đang cập nhật',
+      codeTT09: stdCode || `${prefix4Display} · Đề án`,
       isOfficialCode: Boolean(stdCode),
       name: displayName,
-      sector: inferredSector,
+      sector: sectorStr,
       admissionsCombos: [],
       targetJobs: [],
       institutionCodes: [],
@@ -708,7 +805,9 @@ for (const [nameKey, records] of admissionsByMajor) {
   major.programCount = previousProgramIds.size;
   major.admissionRecordCount += records.length;
 
-  if (!major.isOfficialCode && sectorVotes.size > 0) {
+  if (isEnvironmentOrAgricultureMajor(major.name, major.codeTT09)) {
+    major.sector = 'NONG_NGHIEP_MOI_TRUONG';
+  } else if (!major.isOfficialCode && sectorVotes.size > 0) {
     major.sector = [...sectorVotes.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
   }

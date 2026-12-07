@@ -1,6 +1,9 @@
 import { ACTIVE_SEASON_YEAR } from '../config/systemVersion';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
-import type { ComprehensiveCandidateInput } from '../services/admissionsCalculationEngine';
+import {
+  executeAdmissionsCalculation,
+  type ComprehensiveCandidateInput,
+} from '../services/admissionsCalculationEngine';
 
 export const PEDAGOGY_TITLE_REGEX =
   /sư phạm|giáo dục mầm non|giáo dục tiểu học|giáo dục thể chất|giáo dục đặc biệt|giáo dục công dân|giáo dục quốc phòng/i;
@@ -339,6 +342,80 @@ export interface RankedThptComboRecommendation {
   subjects: string[];
   total: number;
   bestRank: number;
+  formulaApplied?: string;
+}
+
+/**
+ * Recommends Top 3 highest-scoring 3-subject combinations from entered THPT + Aptitude scores.
+ * Applies active formula weighting (`selectedRecord.formula_id`) when provided and calculable.
+ */
+export function findTop3CombinationsForCandidate(
+  candidateInput: ComprehensiveCandidateInput,
+  selectedRecord?: {
+    formula_id: string;
+    institution_code: string;
+    audited_official_scale: Parameters<typeof executeAdmissionsCalculation>[3];
+    scale_max: number;
+  } | null
+): RankedThptComboRecommendation[] {
+  const groupedByTuple = new Map<string, RankedThptComboRecommendation>();
+  const cleanInput: ComprehensiveCandidateInput = {
+    ...candidateInput,
+    comboSubjectScores: undefined,
+  };
+
+  for (const c of VERIFIED_COMBINATIONS_219) {
+    if (c.isLegacy2006 || c.subjects.length !== 3 || /^([KQ]|CA)/i.test(c.code)) continue;
+    const resolved = resolvedComboSubjectList(c.subjects, cleanInput);
+    if (resolved.some((item) => item.field === 'btbca100' || item.score === null)) continue;
+
+    let total =
+      Math.round(resolved.reduce((acc, item) => acc + (item.score ?? 0), 0) * 100) / 100;
+    let formulaApplied: string | undefined;
+
+    if (selectedRecord) {
+      const calc = executeAdmissionsCalculation(
+        selectedRecord.formula_id,
+        selectedRecord.institution_code,
+        cleanInput,
+        selectedRecord.audited_official_scale,
+        selectedRecord.scale_max,
+        c.code
+      );
+      if (calc.isCalculated && calc.hasRequiredInputs && calc.officialAdmissionsScore !== null) {
+        total = Math.round(calc.officialAdmissionsScore * 100) / 100;
+        formulaApplied = selectedRecord.formula_id;
+      }
+    }
+
+    const sig = resolved.map((item) => item.field).sort().join('|');
+    const rank = c.popularRank ?? 999;
+    const existing = groupedByTuple.get(sig);
+    if (!existing) {
+      groupedByTuple.set(sig, {
+        code: c.code,
+        codes: [c.code],
+        subjects: [...c.subjects],
+        total,
+        bestRank: rank,
+        formulaApplied,
+      });
+    } else if (!existing.codes.includes(c.code)) {
+      if (total > existing.total || (total === existing.total && rank < existing.bestRank)) {
+        existing.code = c.code;
+        existing.total = total;
+        existing.bestRank = rank;
+        existing.formulaApplied = formulaApplied;
+        existing.codes.unshift(c.code);
+      } else {
+        existing.codes.push(c.code);
+      }
+    }
+  }
+
+  return Array.from(groupedByTuple.values())
+    .sort((a, b) => (b.total !== a.total ? b.total - a.total : a.bestRank - b.bestRank))
+    .slice(0, 3);
 }
 
 /**

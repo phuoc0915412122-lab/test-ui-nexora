@@ -70,7 +70,7 @@ export interface SchoolDetailHeroProps {
 const SOURCE_LABELS: Record<SchoolPhotoSlide['sourceType'], string> = {
   wikimedia: 'Wikimedia Commons',
   official_edu: 'Cổng trường .edu.vn',
-  curated_campus: 'Tư liệu ĐH Việt Nam',
+  curated_campus: 'Tư liệu Đại học Việt Nam',
   svg_fallback: 'Thẻ tư liệu số',
 };
 
@@ -103,9 +103,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   const resolvedCutoff =
     cutoffSummary || school.cutoff_2026_summary || school.cutoff_2025_summary || 'Theo đề án trường';
 
-  const [slides, setSlides] = useState<SchoolPhotoSlide[]>(() =>
-    buildFallbackSlides(ribbonCode, fullName, displayProvince, true)
-  );
+  const [slides, setSlides] = useState<SchoolPhotoSlide[]>([]);
   const [slidesLoading, setSlidesLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({});
@@ -125,7 +123,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
     setActiveIndex(0);
     setLoadedSlides({});
     setFailedSlides({});
-    setSlides(buildFallbackSlides(ribbonCode, fullName, displayProvince, true));
+    setSlides([]);
 
     loadSchoolPhotoGallery(resolvedCode, campusFocus?.campusId, fullName, displayProvince)
       .then((loaded) => {
@@ -135,7 +133,7 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
       })
       .catch(() => {
         if (!alive) return;
-        setSlides(buildFallbackSlides(ribbonCode, fullName, displayProvince, true));
+        setSlides([]);
         setSlidesLoading(false);
       });
 
@@ -204,19 +202,6 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
   };
 
   const currentSlide = slides[activeIndex] || slides[0];
-  const fallbackSvgUri = useMemo(
-    () =>
-      buildCampusFallbackSvgDataUri(
-        ribbonCode,
-        fullName,
-        displayProvince,
-        currentSlide?.caption || '',
-        activeIndex,
-        true
-      ),
-    [ribbonCode, fullName, displayProvince, currentSlide?.caption, activeIndex]
-  );
-
   const remoteImgUrl =
     !slidesLoading &&
     currentSlide?.url &&
@@ -224,12 +209,15 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
     !failedSlides[activeIndex]
       ? currentSlide.url
       : null;
+  const effectiveUrl = campusFocus?.officialUrl || school.official_scheme_or_cutoff_url;
+  const linkMeta = effectiveUrl ? classifyAdmissionsLink(effectiveUrl, school.url_type) : null;
+  const hasAnyRealPhoto = slides.length > 0 && Boolean(remoteImgUrl);
 
   useEffect(() => {
     if (!remoteImgUrl || loadedSlides[activeIndex] || failedSlides[activeIndex]) return;
     const timer = window.setTimeout(() => {
       setFailedSlides((prev) => (prev[activeIndex] ? prev : { ...prev, [activeIndex]: true }));
-    }, 3500);
+    }, 3000);
     return () => window.clearTimeout(timer);
   }, [remoteImgUrl, activeIndex, loadedSlides, failedSlides]);
 
@@ -292,9 +280,9 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
         </div>
       </div>
 
-      {/* 2-Column Body: Carousel Left + KPIs & Actions Right */}
+      {/* 2-Column Body: Verified Campus Photos OR Clean Academic Emblem Card + KPIs */}
       <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left: 10-Photo 3000ms Carousel */}
+        {/* Left: Verified Campus Photo or Clean Emblem Card (Zero cross-school photos) */}
         <div
           className="lg:col-span-5 space-y-2"
           onMouseEnter={() => setIsHoverPaused(true)}
@@ -302,81 +290,125 @@ export const SchoolDetailHero: React.FC<SchoolDetailHeroProps> = ({
           onFocus={() => setIsFocusPaused(true)}
           onBlur={() => setIsFocusPaused(false)}
         >
-          <div className="relative aspect-[16/10] w-full rounded-[2px] overflow-hidden border border-[#B8C4D0] bg-surface-tint">
-            <img
-              src={fallbackSvgUri}
-              alt={currentSlide?.caption || fullName}
-              className="w-full h-full object-cover"
-            />
-            {remoteImgUrl && (
-              <img
-                src={remoteImgUrl}
-                alt={currentSlide?.caption || fullName}
-                onLoad={() => setLoadedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
-                onError={() => setFailedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-                  loadedSlides[activeIndex] ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            )}
-
-            {/* Controls Overlay */}
-            <div className="absolute inset-x-0 bottom-0 p-2 bg-brand-navy/90 text-white flex items-center justify-between gap-2 text-[11px]">
-              <div className="truncate font-medium">
-                {activeIndex + 1}/{slides.length} · {currentSlide?.caption || fullName}
-              </div>
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => goToSlide(activeIndex - 1)}
-                  aria-label="Ảnh trước"
-                  className="p-1 rounded hover:bg-white/20 cursor-pointer"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsManualPaused((p) => !p)}
-                  aria-label={isManualPaused ? 'Tiếp tục trình chiếu ảnh' : 'Tạm dừng trình chiếu ảnh'}
-                  className="p-1 rounded hover:bg-white/20 cursor-pointer"
-                >
-                  {isManualPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goToSlide(activeIndex + 1)}
-                  aria-label="Ảnh tiếp theo"
-                  className="p-1 rounded hover:bg-white/20 cursor-pointer"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between text-[11px] text-[#475569]">
-            <span>Nguồn ảnh: {SOURCE_LABELS[currentSlide?.sourceType || 'svg_fallback']}</span>
-            <div className="flex gap-1">
-              {slides.slice(0, 10).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => goToSlide(idx)}
-                  aria-label={`Xem ảnh ${idx + 1}`}
-                  className={`w-2 h-2 rounded-full cursor-pointer ${
-                    idx === activeIndex ? 'bg-brand' : 'bg-[#CBD5E1]'
+          {hasAnyRealPhoto ? (
+            <>
+              <div className="relative aspect-[16/10] w-full rounded-[2px] overflow-hidden border border-[#B8C4D0] bg-surface-tint">
+                {!loadedSlides[activeIndex] && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#F8FAFC] text-[11px] font-semibold text-[#475569]">
+                    Đang tải ảnh khuôn viên {ribbonCode}...
+                  </div>
+                )}
+                <img
+                  src={remoteImgUrl!}
+                  alt={currentSlide?.caption || fullName}
+                  onLoad={() => setLoadedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
+                  onError={() => setFailedSlides((prev) => ({ ...prev, [activeIndex]: true }))}
+                  className={`relative z-[1] w-full h-full object-cover transition-opacity duration-300 ${
+                    loadedSlides[activeIndex] ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
-              ))}
+
+                <div className="absolute inset-x-0 bottom-0 p-2 bg-brand-navy/90 text-white flex items-center justify-between gap-2 text-[11px]">
+                  <div className="truncate font-medium">
+                    {activeIndex + 1}/{slides.length} · {currentSlide?.caption || fullName}
+                  </div>
+                  {slides.length > 1 && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeIndex - 1)}
+                        aria-label="Ảnh trước"
+                        className="p-1 rounded hover:bg-white/20 cursor-pointer"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setIsManualPaused((p) => !p)}
+                        aria-label={isManualPaused ? 'Tiếp tục trình chiếu ảnh' : 'Tạm dừng trình chiếu ảnh'}
+                        className="p-1 rounded hover:bg-white/20 cursor-pointer"
+                      >
+                        {isManualPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => goToSlide(activeIndex + 1)}
+                        aria-label="Ảnh tiếp theo"
+                        className="p-1 rounded hover:bg-white/20 cursor-pointer"
+                      >
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] text-[#475569]">
+                <span>Nguồn ảnh: {SOURCE_LABELS[currentSlide?.sourceType || 'official_edu']}</span>
+                {slides.length > 1 && (
+                  <div className="flex gap-1">
+                    {slides.slice(0, 10).map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => goToSlide(idx)}
+                        aria-label={`Xem ảnh ${idx + 1}`}
+                        className={`w-2 h-2 rounded-full cursor-pointer ${
+                          idx === activeIndex ? 'bg-brand' : 'bg-[#CBD5E1]'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="aspect-[16/10] w-full rounded-[2px] border border-[#B8C4D0] bg-[#F8FAFC] p-5 flex flex-col justify-between">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-3 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-sm tracking-wide">
+                  {ribbonCode}
+                </span>
+                <span className="px-2 py-0.5 rounded-[2px] border border-brand-tint bg-surface-tint text-[10.5px] font-bold text-brand-deep uppercase">
+                  Hồ sơ chính quy
+                </span>
+              </div>
+              <div className="space-y-1.5 my-auto py-2">
+                <div className="flex items-center gap-2 text-brand-deep">
+                  <Building2 className="w-6 h-6 shrink-0" aria-hidden="true" />
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A] leading-snug line-clamp-2">
+                    {fullName}
+                  </h2>
+                </div>
+                <p className="text-xs font-semibold text-[#475569] flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 shrink-0 text-brand" aria-hidden="true" />
+                  <span>{displayProvince}</span>
+                </p>
+              </div>
+              <div className="pt-2.5 border-t border-hairline flex items-center justify-between gap-2 text-[11px]">
+                <span className="text-[#475569] font-medium truncate">
+                  {sectorLabel || statusLabel || 'Chưa có ảnh riêng đã xác minh'}
+                </span>
+                {effectiveUrl && linkMeta && (
+                  <a
+                    href={effectiveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-brand-deep hover:underline shrink-0"
+                  >
+                    <span>{linkMeta.label}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Right: 4 KPIs + Summaries + 3 Primary Actions */}
         <div className="lg:col-span-7 space-y-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 border border-hairline rounded-[2px] divide-y sm:divide-y-0 sm:divide-x divide-hairline bg-white">
             <div className="p-3 bg-surface-tint">
-              <div className="text-[10px] font-bold uppercase text-[#475569]">Ngành &amp; CTĐT</div>
+              <div className="text-[10px] font-bold uppercase text-[#475569]">Ngành &amp; Chương trình đào tạo</div>
               <div className="text-base font-extrabold text-brand-deep font-mono mt-0.5 tabular-nums">
                 {programsTitle ||
                   (school.official_total_programs

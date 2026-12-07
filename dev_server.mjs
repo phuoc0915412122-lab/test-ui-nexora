@@ -7,7 +7,12 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleCounselorChatRequest, handleCounselorStatusRequest, handleDossierAnalysisRequest } from './scripts/counselor_backend.mjs';
+import {
+  handleCompareSchoolsRequest,
+  handleCounselorChatRequest,
+  handleCounselorStatusRequest,
+  handleDossierAnalysisRequest
+} from './scripts/counselor_backend.mjs';
 import { researchSchoolCampusLife, researchSchoolProfile } from './scripts/school_profile_research.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -185,6 +190,32 @@ async function start() {
             success: false,
             code: 'SERVER_ERROR',
             error: err.message || 'Lỗi xử lý phân tích hồ sơ AI'
+          }));
+        }
+      });
+      return;
+    }
+
+    // Compare Schools Essay Evaluator Endpoint
+    if (url === '/api/ai/counselor/compare' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', async () => {
+        try {
+          const parsed = JSON.parse(body || '{}');
+          const result = await handleCompareSchoolsRequest({
+            body: parsed,
+            headers: req.headers,
+            env: process.env
+          });
+          res.writeHead(result.status, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(result.data));
+        } catch (err) {
+          res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({
+            success: false,
+            code: 'SERVER_ERROR',
+            error: err.message || 'Lỗi phân tích so sánh trường'
           }));
         }
       });

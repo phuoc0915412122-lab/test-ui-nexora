@@ -190,6 +190,61 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     standardDesc: '18 – 26 triệu đồng / năm học (Kinh tế, CNTT, Kỹ thuật, Luật tại Phân hiệu ĐH Đà Nẵng - Quảng Ngãi).',
     clcDesc: 'Riêng sinh viên các ngành Sư phạm (Giáo dục Tiểu học...) được miễn 100% học phí + hỗ trợ 3,63 tr/tháng theo NĐ 116.',
   },
+  SPH: {
+    shortRange: 'Sư phạm miễn 100% (NĐ 116) · Ngoài SP 18 – 24 tr',
+    standardDesc: 'Ngành Sư phạm miễn 100% học phí + hỗ trợ 3,63 tr/tháng (Nghị định 116/2020/NĐ-CP). Các ngành ngoài Sư phạm (CNTT, Tâm lý học, Công tác XH...) áp dụng 18 – 24 triệu/năm.',
+    clcDesc: 'Chương trình dạy học bằng tiếng Anh / liên kết: ~24 – 32 triệu/năm (đối với khối ngoài sư phạm).',
+  },
+  SPS: {
+    shortRange: 'Sư phạm miễn 100% (NĐ 116) · Ngoài SP 17 – 23 tr',
+    standardDesc: 'Ngành Sư phạm miễn 100% học phí + hỗ trợ 3,63 tr/tháng (NĐ 116). Ngành ngoài Sư phạm (Ngôn ngữ, CNTT, Du lịch, Tâm lý...) thu ~17 – 23 triệu/năm.',
+    clcDesc: 'Các học phần tự chọn hoặc giáo dục quốc phòng thu riêng theo quy định niên khóa.',
+  },
+  TDM: {
+    shortRange: '18 – 28 triệu/năm (Sư phạm miễn NĐ 116)',
+    standardDesc: 'Ngành Kinh tế, CNTT, Kỹ thuật, Ngoại ngữ thu theo tín chỉ ~18 – 28 triệu/năm. Chỉ tiêu Sư phạm được ngân sách cấp bù theo NĐ 116.',
+    clcDesc: 'Thu theo thực tế số tín chỉ đăng ký từng học kỳ (Trường ĐH Thủ Dầu Một).',
+  },
+  HNM: {
+    shortRange: '16 – 24 triệu/năm (Sư phạm miễn NĐ 116)',
+    standardDesc: 'Ngành ngoài Sư phạm (CNTT, Logistics, Du lịch, Luật) ~16 – 24 triệu/năm. Các ngành đào tạo giáo viên áp dụng miễn học phí NĐ 116.',
+    clcDesc: 'Hỗ trợ học bổng khuyến khích học tập theo từng học kỳ tại Trường ĐH Thủ đô Hà Nội.',
+  },
+  TBD: {
+    shortRange: '24 – 32 triệu/năm (Tư thục)',
+    standardDesc: 'Khoảng 24 – 32 triệu đồng / năm học theo tín chỉ ngành Kinh tế, CNTT, Du lịch, Luật tại Trường ĐH Thái Bình Dương.',
+    clcDesc: 'Chương trình tăng cường tiếng Anh thực hành & doanh nghiệp tính theo số tín chỉ đăng ký.',
+  },
+  DHV: {
+    shortRange: '22 – 30 triệu/năm (Tư thục)',
+    standardDesc: 'Khoảng 22 – 30 triệu đồng / năm học (Kinh tế, CNTT, Ngôn ngữ, Luật) tại Trường ĐH Hùng Vương TP.HCM.',
+    clcDesc: 'Chính sách học bổng đầu vào & miễn giảm theo quy định tuyển sinh 2026–2027.',
+  },
+  HPU: {
+    shortRange: '26 – 35 triệu/năm (Tư thục)',
+    standardDesc: 'Khoảng 26 – 35 triệu đồng / năm học tại Trường ĐH Quản lý và Công nghệ Hải Phòng.',
+    clcDesc: 'Các học phần chuẩn bị nghề nghiệp và tiếng Anh tăng cường thu theo tín chỉ.',
+  },
+  DSG: {
+    shortRange: '36 – 48 triệu/năm (Tư thục)',
+    standardDesc: 'Khoảng 36 – 48 triệu đồng / năm học (Kỹ thuật, Kiến trúc, CNTT, Kinh tế) tại Trường ĐH Công nghệ Sài Gòn.',
+    clcDesc: 'Thu theo biểu phí tín chỉ công bố đầu năm học và định hướng kỹ năng thực hành.',
+  },
+  SIU: {
+    shortRange: '58 – 138 triệu/năm (Tư thục / Quốc tế)',
+    standardDesc: 'Chương trình giảng dạy bằng tiếng Việt: ~58 – 68 triệu/năm tại Trường ĐH Quốc tế Sài Gòn (SIU).',
+    clcDesc: 'Chương trình giảng dạy 100% bằng tiếng Anh: ~122 – 138 triệu/năm (kèm học bổng 25–100%).',
+  },
+  DLH: {
+    shortRange: '23 – 42 triệu/năm (Tư thục)',
+    standardDesc: 'Khối Kinh tế, CNTT, Ngôn ngữ ~23 – 28 triệu/năm; riêng ngành Dược học ~36 – 42 triệu/năm tại Trường ĐH Lạc Hồng.',
+    clcDesc: 'Hỗ trợ học bổng khuyến học và giảm học phí theo mức điểm thi THPT.',
+  },
+  KQH: {
+    shortRange: 'Quân sự: Miễn 100% · Dân sự: 24 – 36 tr/năm',
+    standardDesc: 'Hệ Quân sự được Bộ Quốc phòng bao cấp 100% học phí & ăn ở. Hệ Dân sự (nếu mở chỉ tiêu) thu 24 – 36 triệu/năm theo khung tự chủ.',
+    clcDesc: 'Hệ quân sự sinh hoạt nội trú theo điều lệnh quân đội.',
+  },
 };
 
 export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile {
@@ -248,17 +303,6 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
     };
   }
 
-  if (sector === 'SU_PHAM_GIAO_DUC' || name.includes('sư phạm')) {
-    return {
-      shortRange: 'Miễn 100% học phí (NĐ 116 + 3,63tr/th)',
-      standardDesc: 'Miễn 100% học phí và cấp bù 3,63 triệu/tháng cho ngành Sư phạm (Nghị định 116/2020/NĐ-CP).',
-      clcDesc: 'Ngành ngoài sư phạm áp dụng mức 16 – 24 triệu/năm theo khung trần Nghị định 238/2025/NĐ-CP.',
-      livingCostDesc,
-      isSpecial: true,
-      isPrivateOrIntl: false,
-      color: 'text-[#166534] bg-[#DCFCE7] border-[#86EFAC]',
-    };
-  }
   if (
     sector === 'CONG_AN_QUAN_DOI' ||
     ownership === 'Công an / Quân đội' ||
@@ -269,25 +313,47 @@ export function getVerifiedSchoolTuitionProfile(uni: any): SchoolTuitionProfile 
     name.includes('hậu cần')
   ) {
     return {
-      shortRange: 'Bao cấp 100% ăn ở & học phí',
-      standardDesc: 'Ngân sách Nhà nước / Bộ Công an / Bộ Quốc phòng bao cấp 100% học phí và sinh hoạt phí.',
-      clcDesc: 'Hệ dân sự (nếu mở tuyển) thu theo biểu phí riêng của cơ sở đào tạo.',
+      shortRange: 'Miễn 100% · Ngân sách Bộ Quốc phòng / Bộ Công an',
+      standardDesc: 'Ngân sách Nhà nước / Bộ Công an / Bộ Quốc phòng bao cấp 100% học phí và quân trang, sinh hoạt phí (không thuộc diện NĐ 116).',
+      clcDesc: 'Hệ dân sự (tại các học viện có chỉ tiêu dân sự) thu theo biểu phí riêng từng ngành (24 – 36 triệu/năm).',
       livingCostDesc: 'Sinh hoạt nội trú tập trung tại đơn vị đào tạo theo điều lệnh.',
       isSpecial: true,
       isPrivateOrIntl: false,
       color: 'text-brand-navy bg-surface-subhead border-brand-tint',
     };
   }
-  if (isPrivateOrIntl) {
+  if (sector === 'SU_PHAM_GIAO_DUC' || (name.includes('sư phạm') && !name.includes('kỹ thuật'))) {
     return {
-      shortRange: '55 – 140+ triệu/năm',
-      standardDesc: '55 – 85 triệu đồng / năm học (ĐH ngoài công lập hoặc chương trình song ngữ).',
-      clcDesc: '120 – 320 triệu đồng / năm học (Chương trình 100% tiếng Anh / Bằng quốc tế trực tiếp).',
+      shortRange: 'Sư phạm miễn 100% (NĐ 116) · Ngoài SP 16 – 24 tr',
+      standardDesc: 'Ngành Sư phạm được miễn 100% học phí và hỗ trợ 3,63 triệu/tháng (Nghị định 116/2020/NĐ-CP).',
+      clcDesc: 'Ngành ngoài sư phạm tại cùng trường áp dụng mức 16 – 24 triệu/năm theo khung trần Nghị định 238/2025/NĐ-CP.',
       livingCostDesc,
-      isSpecial: false,
-      isPrivateOrIntl: true,
-      color: 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]',
+      isSpecial: true,
+      isPrivateOrIntl: false,
+      color: 'text-[#166534] bg-[#DCFCE7] border-[#86EFAC]',
     };
+  }
+  if (isPrivateOrIntl) {
+    const isIntlFlagship = ownership === 'Quốc tế' || /quốc tế|rmit|vinuni|fulbright|anh quốc/.test(name);
+    return isIntlFlagship
+      ? {
+          shortRange: '110 – 350+ triệu/năm (Quốc tế)',
+          standardDesc: '110 – 180 triệu đồng / năm học (Chương trình song ngữ / chuẩn quốc tế).',
+          clcDesc: '220 – 450 triệu đồng / năm học (Chương trình 100% tiếng Anh / Bằng quốc tế trực tiếp).',
+          livingCostDesc,
+          isSpecial: false,
+          isPrivateOrIntl: true,
+          color: 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]',
+        }
+      : {
+          shortRange: '28 – 58 triệu/năm (Ngoài công lập)',
+          standardDesc: '28 – 48 triệu đồng / năm học tùy nhóm ngành Kinh tế, Kỹ thuật, CNTT hoặc Sức khỏe.',
+          clcDesc: '55 – 95 triệu đồng / năm học đối với chương trình Y khoa, Răng - Hàm - Mặt hoặc song ngữ.',
+          livingCostDesc,
+          isSpecial: false,
+          isPrivateOrIntl: true,
+          color: 'text-[#0F172A] bg-[#F1F5F9] border-[#B8C4D0]',
+        };
   }
   if (sector === 'Y_DUOC_SUC_KHOE' || name.includes('y dược') || name.includes('y khoa')) {
     return {

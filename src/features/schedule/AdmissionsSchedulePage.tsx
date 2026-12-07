@@ -28,6 +28,7 @@ import {
   getVietnamTodayIso,
 } from '../../utils/scheduleHelpers';
 import { SectionHeader } from '../../ui/SectionHeader';
+import { Reveal } from '../../ui/motion/Reveal';
 
 const PHASE_FILTER_OPTIONS: ReadonlyArray<{ id: 'ALL' | MilestonePhase; label: string }> = [
   { id: 'ALL', label: 'Tất cả giai đoạn' },
@@ -69,37 +70,39 @@ export const AdmissionsSchedulePage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`LỊCH THI, KỲ THI RIÊNG & HỒ SƠ TUYỂN SINH ${activeYear}`}
-        subtitle={`Đếm ngược theo múi giờ Việt Nam (Asia/Ho_Chi_Minh · Hôm nay: ${vietnamToday}), 14 kỳ thi riêng/chứng chỉ và xuất lịch .ics.`}
-        rightSlot={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-[2px] border border-[#B8C4D0] bg-white overflow-hidden divide-x divide-[#B8C4D0]">
-              {([2027, 2026] as const).map((y) => (
-                <button
-                  key={y}
-                  type="button"
-                  onClick={() => setActiveYear(y)}
-                  className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
-                    activeYear === y ? 'bg-brand text-white' : 'text-[#0F172A] hover:bg-surface-tint'
-                  }`}
-                >
-                  Mùa tuyển sinh {y}
-                </button>
-              ))}
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`LỊCH THI, KỲ THI RIÊNG & HỒ SƠ TUYỂN SINH ${activeYear}`}
+          subtitle={`Đếm ngược theo múi giờ Việt Nam (Asia/Ho_Chi_Minh · Hôm nay: ${vietnamToday}), 14 kỳ thi riêng/chứng chỉ và xuất lịch .ics.`}
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex rounded-[2px] border border-[#B8C4D0] bg-white overflow-hidden divide-x divide-[#B8C4D0]">
+                {([2027, 2026] as const).map((y) => (
+                  <button
+                    key={y}
+                    type="button"
+                    onClick={() => setActiveYear(y)}
+                    className={`px-3 py-1.5 font-bold text-xs cursor-pointer ${
+                      activeYear === y ? 'bg-brand text-white' : 'text-[#0F172A] hover:bg-surface-tint'
+                    }`}
+                  >
+                    Mùa tuyển sinh {y}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => downloadTimelineIcs(activeYear, filteredTimeline)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white font-bold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Xuất lịch (.ics)</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => downloadTimelineIcs(activeYear, filteredTimeline)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white font-bold cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Xuất lịch (.ics)</span>
-            </button>
-          </div>
-        }
-      />
+          }
+        />
+      </Reveal>
 
       {/* 4 Sub-Tabs: Flat Underlined Institutional Navigation */}
       <div className="flex flex-nowrap overflow-x-auto no-scrollbar border-b-2 border-hairline">
@@ -221,11 +224,13 @@ export const AdmissionsSchedulePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {separateExams.map((ex) => (
             <div key={ex.id} className="rounded-[2px] border border-hairline bg-white p-4 space-y-2.5">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-extrabold text-brand-deep">{ex.name}</h3>
-                <span className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold text-[11px] shrink-0">
-                  {ex.feeInfo}
-                </span>
+              <div className="space-y-1.5">
+                <h3 className="text-sm font-extrabold text-brand-deep leading-snug">{ex.name}</h3>
+                <div>
+                  <span className="inline-block px-2 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold text-[11px]">
+                    {ex.feeInfo}
+                  </span>
+                </div>
               </div>
               <p className="text-[#334155] leading-relaxed">{ex.whatIsIt}</p>
               <div className="p-2.5 rounded-[2px] bg-[#F8FAFC] border border-hairline text-[11px] space-y-1">

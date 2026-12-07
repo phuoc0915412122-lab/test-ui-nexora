@@ -7,7 +7,8 @@ import {
   CAREER_CATALOG,
   getMajorAdmissionRecords,
   normalizeRecordCutoffToScale30,
-  estimateSchoolProgramTuitionMln
+  estimateSchoolProgramTuitionMln,
+  isPedagogyMajorOrRecord
 } from './careerCatalog';
 import { SECTOR_RIASEC_VECTORS } from '../data/riasecSectorProfiles';
 import { correlateRiasecProfiles, correlationToSimilarityIndex } from './assessment/recommendationEngine';
@@ -207,7 +208,10 @@ export const setStoredPacingDelay = (ms: number): void => {
   } catch {}
 };
 
+export const GROQ_ONLY_AI_MODE = true;
+
 export const getStoredAiProvider = (): 'gemini' | 'groq' | 'deepseek' => {
+  if (GROQ_ONLY_AI_MODE) return 'groq';
   try {
     const saved = localStorage.getItem(LOCAL_AI_PROVIDER_STORAGE);
     if (saved === 'deepseek' && getStoredDeepSeekKey()) return 'deepseek';
@@ -219,12 +223,12 @@ export const getStoredAiProvider = (): 'gemini' | 'groq' | 'deepseek' => {
     if (getStoredApiKey()) return 'gemini';
     if (getStoredGroqKey()) return 'groq';
   } catch {}
-  return 'gemini';
+  return 'groq';
 };
 
 export const setStoredAiProvider = (p: 'gemini' | 'groq' | 'deepseek'): void => {
   try {
-    localStorage.setItem(LOCAL_AI_PROVIDER_STORAGE, p);
+    localStorage.setItem(LOCAL_AI_PROVIDER_STORAGE, GROQ_ONLY_AI_MODE ? 'groq' : p);
   } catch {}
 };
 
@@ -232,23 +236,25 @@ const LOCAL_DIAGNOSIS_PROVIDER_STORAGE = 'nexora_diagnosis_provider';
 
 export type DiagnosisProvider = 'auto' | 'groq' | 'deepseek';
 
-/** Provider used for the automatic dossier diagnosis (defaults to 'auto': prefers Groq, falls back to DeepSeek). */
+/** Provider used for the automatic dossier diagnosis (temporarily locked to Groq 5-key pool). */
 export const getDiagnosisProvider = (): DiagnosisProvider => {
+  if (GROQ_ONLY_AI_MODE) return 'groq';
   try {
     const saved = localStorage.getItem(LOCAL_DIAGNOSIS_PROVIDER_STORAGE);
     if (saved === 'deepseek') return 'deepseek';
     if (saved === 'groq') return 'groq';
     if (saved === 'auto') return 'auto';
   } catch {}
-  return 'auto';
+  return 'groq';
 };
 
 export const setDiagnosisProvider = (provider: DiagnosisProvider): void => {
+  const effective = GROQ_ONLY_AI_MODE ? 'groq' : provider;
   try {
-    localStorage.setItem(LOCAL_DIAGNOSIS_PROVIDER_STORAGE, provider);
+    localStorage.setItem(LOCAL_DIAGNOSIS_PROVIDER_STORAGE, effective);
   } catch {}
   try {
-    window.dispatchEvent(new CustomEvent('nexora_diagnosis_provider_changed', { detail: { provider } }));
+    window.dispatchEvent(new CustomEvent('nexora_diagnosis_provider_changed', { detail: { provider: effective } }));
   } catch {}
 };
 
@@ -1475,12 +1481,8 @@ export const sendAIChatMessage = async (
       modelUsed: 'MOET TT 06/2026 Eligibility Guard'
     };
   }
-  const isSupreme = options?.isSupremeMode ?? getStoredSupremeMode();
-  const selectedModel = options?.selectedModel || getStoredSelectedModel();
-  const provider = options?.provider || getStoredAiProvider();
-  const geminiApiKey = getStoredApiKey();
   const groqApiKey = getStoredGroqKey();
-  const deepseekApiKey = getStoredDeepSeekKey();
+  const isSupreme = options?.isSupremeMode !== false;
 
   let systemPrompt = isSupreme ? SUPREME_CAREER_COUNSELOR_PROMPT : STANDARD_CAREER_COUNSELOR_PROMPT;
   if (profile) {
@@ -1497,50 +1499,18 @@ export const sendAIChatMessage = async (
   // 0. Retrieve grounded empirical context directly from verified local DB (avoids dead /api/ai/career-query 404/HTML calls)
   const webContext = retrieveRelevantWebData(lastMsg, options?.dossierContext);
   if (webContext) {
-    systemPrompt += `\n\n${webContext}\nBẮT BUỘC: Chỉ trích dẫn đúng trường, ngành, tổ hợp và điểm chuẩn trong khay dữ liệu ở trên; trả lời súc tích, không lặp lại khối Hồ sơ đã lưu.`;
+    systemPrompt += `\n\n${webContext}\nBẮT BUỘC: Chỉ trích dẫn đúng trường, ngành, tổ hợp và điểm chuẩn trong khay dữ liệu ở trên; trả lời súc tích, không lặp lại khối Hồ sơ đã lưu. Lưu ý ĐHQG TP.HCM KHÔNG có "Đại học Công nghệ – ĐHQG TP.HCM" (hãy dùng QSC ĐH CNTT hoặc QSB ĐH Bách khoa).`;
   }
 
-  // 1. Direct DeepSeek API (Client-side, runs whenever DeepSeek is chosen or has configured key without Gemini/Groq)
-  if (deepseekApiKey && (provider === 'deepseek' || (!geminiApiKey && !groqApiKey))) {
+  // 1. Direct Groq API (Client-side, Groq-only mode)
+  if (groqApiKey) {
     try {
-      const result = await callDirectDeepSeekAPI(deepseekApiKey, messages, systemPrompt, 'deepseek-chat');
-      if (result.text && result.text.trim()) {
-        return {
-          reply: result.text,
-          sources: [{ title: 'DeepSeek Chat (V3) AI Engine & CSDL Tuyển sinh Nexora 2026', url: 'https://www.deepseek.com' }],
-          modelUsed: `deepseek-chat (DeepSeek V3) ${isSupreme ? '⚡ MODE SUPREME (Grounded)' : ''}`
-        };
-      }
-    } catch (err: any) {
-      console.warn('Direct DeepSeek API call failed:', err);
-    }
-  }
-
-  // 2. Direct Google Gemini REST API (Client-side, 0 latency, Vercel-ready)
-  if (provider === 'gemini' && geminiApiKey) {
-    try {
-      const result = await callDirectGeminiAPI(geminiApiKey, messages, systemPrompt, selectedModel);
-      if (result.text && result.text.trim()) {
-        return {
-          reply: result.text,
-          sources: result.sources || [],
-          modelUsed: `${selectedModel} ${isSupreme ? '⚡ MODE SUPREME (Grounded)' : ''}`
-        };
-      }
-    } catch (err: any) {
-      console.warn('Direct Gemini API call failed:', err);
-    }
-  }
-
-  // 2b. Direct Groq API (Client-side)
-  if (provider === 'groq' && groqApiKey) {
-    try {
-      const result = await callDirectGroqAPI(groqApiKey, messages, systemPrompt, 'llama-3.3-70b-versatile');
+      const result = await callDirectGroqAPI(groqApiKey, messages, systemPrompt, 'openai/gpt-oss-120b');
       if (result.text && result.text.trim()) {
         return {
           reply: result.text,
           sources: [],
-          modelUsed: `llama-3.3-70b-versatile (Groq) ${isSupreme ? '⚡ MODE SUPREME (Grounded)' : ''}`
+          modelUsed: `openai/gpt-oss-120b (Groq) ${isSupreme ? '⚡ MODE SUPREME (Grounded)' : ''}`
         };
       }
     } catch (err: any) {
@@ -1548,9 +1518,9 @@ export const sendAIChatMessage = async (
     }
   }
 
-  // 3. Try Vercel Serverless Counselor Chat (/api/ai/counselor/chat -> uses DEEPSEEK_API_KEY / DAMINFINITE / GEMINI_API_KEY on server)
+  // 2. Try Vercel Serverless Counselor Chat (/api/ai/counselor/chat -> Groq 5-key pool)
   const chatController = new AbortController();
-  const chatTimer = setTimeout(() => chatController.abort(), 14000);
+  const chatTimer = setTimeout(() => chatController.abort(), 16000);
   try {
     const serverRes = await fetch('/api/ai/counselor/chat', {
       method: 'POST',
@@ -1574,8 +1544,8 @@ export const sendAIChatMessage = async (
       if (data?.success && replyText) {
         return {
           reply: replyText,
-          sources: [{ title: `NEXORA Server AI (${data.provider || 'deepseek'})`, url: 'https://www.deepseek.com' }],
-          modelUsed: `${data.modelUsed || 'deepseek-chat'} (${data.provider || 'server'})`
+          sources: [],
+          modelUsed: `${data.modelUsed || 'openai/gpt-oss-120b'} (${data.provider || 'groq'})`
         };
       }
     }
@@ -1584,14 +1554,10 @@ export const sendAIChatMessage = async (
     // Offline or serverless not configured, proceed to grounded/local fallback
   }
 
-  // 4. Fallback to Local Smart Advisor Engine
+  // 3. Fallback to Local Smart Advisor Engine
   const localReply = buildSmartAdvisorReply(lastMsg, options?.dossierContext);
-  const supremeNotice = !geminiApiKey && !groqApiKey && !deepseekApiKey
-    ? `\n\n*(Cần nhập API Key ở mục "Kết nối AI" nếu muốn hội thoại AI tự do; hiện đang dùng dữ liệu đối soát nội bộ.)*`
-    : '';
-
   return {
-    reply: localReply + supremeNotice,
+    reply: localReply,
     sources: [],
     modelUsed: 'NEXORA Smart Local Engine'
   };
@@ -1693,6 +1659,64 @@ async function parseAnalyzeServerError(res: Response): Promise<AnalyzeServerFail
   };
 }
 
+const APTITUDE_ONLY_NAME_RE =
+  /biên đạo múa|thanh nhạc|âm nhạc|nhạc cụ|hội họa|điêu khắc|mỹ thuật|sân khấu|diễn viên|đạo diễn|thể dục thể thao|huấn luyện thể thao|giáo dục thể chất/i;
+
+export function isAptitudeOnlyMajor(major: {
+  name?: string;
+  admissionsCombos?: string[];
+  sector?: string;
+}): boolean {
+  const combos = Array.isArray(major.admissionsCombos)
+    ? major.admissionsCombos.filter(Boolean)
+    : [];
+  if (combos.length > 0 && combos.every((c) => /^[HVNMTROS]/i.test(c))) {
+    return true;
+  }
+  if (APTITUDE_ONLY_NAME_RE.test(String(major.name || ''))) {
+    return combos.length === 0 || combos.every((c) => /^[HVNMTROS]/i.test(c));
+  }
+  return false;
+}
+
+export function computeAvailableComboScores(
+  scores: Record<string, number | '' | undefined> = {},
+  aptitudeScores: Record<string, number | '' | undefined> = {}
+): Record<string, number> {
+  const merged: Record<string, number> = {};
+  for (const [k, v] of Object.entries({ ...scores, ...aptitudeScores })) {
+    if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+      merged[k] = v;
+    }
+  }
+  if (merged.economicLegal === undefined && merged.civics !== undefined) {
+    merged.economicLegal = merged.civics;
+  }
+  const hasAnyApt = Object.entries(aptitudeScores).some(
+    ([, v]) => typeof v === 'number' && Number.isFinite(v) && v > 0
+  );
+  const result: Record<string, number> = {};
+  for (const [combo, reqSubjs] of Object.entries(COMBINATION_SUBJECTS_MAP)) {
+    if (!hasAnyApt && /^[HVNMTROS]/i.test(combo)) continue;
+    if (!reqSubjs || reqSubjs.length === 0) continue;
+    let sum = 0;
+    let ok = true;
+    for (const s of reqSubjs) {
+      const val = merged[s];
+      if (typeof val !== 'number' || !Number.isFinite(val)) {
+        ok = false;
+        break;
+      }
+      sum += val;
+    }
+    if (ok && sum > 0) {
+      const scaled = reqSubjs.length === 3 ? sum : (sum / reqSubjs.length) * 3;
+      result[combo] = Number(scaled.toFixed(2));
+    }
+  }
+  return result;
+}
+
 export async function requestGeminiDossierDiagnosis(params: {
   scores: Record<string, number | '' | undefined>;
   aptitudeScores?: Record<string, number | '' | undefined>;
@@ -1720,14 +1744,8 @@ export async function requestGeminiDossierDiagnosis(params: {
   errorProvider?: string;
   modelUsed?: string;
 }> {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return {
-      success: false,
-      error: 'Thiết bị đang ngoại tuyến (Offline). Đã chuyển tức thì sang bộ phân tích dự phòng cục bộ.'
-    };
-  }
-
-  const apiKey = (params.customApiKey && params.customApiKey.trim()) || getStoredApiKey();
+  // Always attempt Groq backend first rather than trusting flaky browser navigator.onLine heuristics.
+  const apiKey = '';
 
   // Combine scores
   const allScores = { ...params.scores, ...(params.aptitudeScores || {}) };
@@ -2200,74 +2218,26 @@ USER_REQUEST:
     };
   };
 
-  // 0. Try Direct DeepSeek API first if DeepSeek key is configured on client
-  const clientDeepSeekKey = getDiagnosisProvider() === 'deepseek' ? getStoredDeepSeekKey() : '';
-  if (clientDeepSeekKey) {
+  // 0. Try Direct Groq API if user stored a personal Groq key (Groq-only mode)
+  const directGroqKey = getStoredGroqKey();
+  if (directGroqKey) {
     try {
-      const dsRes = await callDirectDeepSeekAPI(
-        clientDeepSeekKey,
+      const gRes = await callDirectGroqAPI(
+        directGroqKey,
         [{ role: 'user', content: userPrompt }],
         systemPrompt,
-        'deepseek-chat',
-        { responseJson: true, timeoutMs: 38000 }
+        'openai/gpt-oss-120b'
       );
-      const normalized = normalizeDiagnosisResponse(dsRes.text || '', 'DeepSeek-V3 Live AI');
+      const normalized = normalizeDiagnosisResponse(gRes.text || '', 'Groq GPT-OSS-120B');
       if (normalized && normalized.diagnosis && (normalized.diagnosis.recommendations?.length || 0) > 0) {
         return normalized;
       }
     } catch (err) {
-      console.warn('Direct DeepSeek major diagnosis call failed, trying fallbacks...', err);
+      console.warn('Direct Groq major diagnosis call failed, trying server pool...', err);
     }
   }
 
-  // Keys to try (custom key first)
-  const customKey = (params.customApiKey && params.customApiKey.trim()) || getStoredApiKey();
-  const keysToTry: string[] = [];
-  if (customKey) keysToTry.push(customKey);
-  if (DEFAULT_GEMINI_KEY && !keysToTry.includes(DEFAULT_GEMINI_KEY)) {
-    keysToTry.push(DEFAULT_GEMINI_KEY);
-  }
-
-  // 1. Try Direct Gemini API across available keys and models
-  for (const currentKey of keysToTry) {
-    const candidateModels = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-    for (const model of candidateModels) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey.trim()}`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            generationConfig: {
-              temperature: 0.4,
-              maxOutputTokens: 2500,
-              responseMimeType: 'application/json',
-              thinkingConfig: { thinkingBudget: 0 }
-            }
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          const data = await response.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const normalized = normalizeDiagnosisResponse(rawText, model);
-          if (normalized) return normalized;
-        }
-      } catch (err) {
-        console.warn(`Model ${model} call failed, trying next...`, err);
-        continue;
-      }
-    }
-  }
-
-  // 2. Try the serverless admissions endpoint (uses APIKDS / DEEPSEEK_API_KEY on Vercel)
+  // 1. Try the serverless admissions endpoint (uses Groq 5-key pool APIgroq1..APIgroq5)
   let serverFailure: { code?: string; message?: string; provider?: string } | null = null;
   try {
     const proxyController = new AbortController();
@@ -2304,60 +2274,111 @@ USER_REQUEST:
         const seedCatalog = ((seedData as any).majorCatalogLevelIV || []) as any[];
         const cleanCatalogTag = (v: string) => String(v || '').replace(/\s*\([^)]*ngoài danh mục[^)]*\)/gi, '').trim();
         const fixEngCaps = (v: string) => String(v || '').replace(/(^|[\s,(/:–-])tiếng Anh\b/g, '$1Tiếng Anh');
-        const normalizedProxyRecs = rawList.map((r: any, idx: number) => {
-          const cleanName = cleanCatalogTag(r.name || 'Ngành đào tạo');
-          const cleanLower = cleanName.toLowerCase();
-          const rawCode = String(r.codeTT09 || '').trim();
-          const matchedSeed =
-            seedCatalog.find((c: any) =>
-              (rawCode && c.codeTT09 === rawCode) ||
-              c.name.toLowerCase() === cleanLower
-            ) ||
-            seedCatalog.find((c: any) =>
-              cleanLower.length >= 4 &&
-              (cleanLower.includes(c.name.toLowerCase()) || c.name.toLowerCase().includes(cleanLower)) &&
-              !(cleanLower === 'toán học' && c.name.toLowerCase().includes('sư phạm'))
-            );
-          const resolvedCode = /^\d{7}$/.test(rawCode) ? rawCode : (matchedSeed?.codeTT09 || '');
-          const isOfficialCode = /^\d{7}$/.test(resolvedCode);
-          const rawCombos = Array.isArray(r.suitableCombos) && r.suitableCombos.length > 0
-            ? r.suitableCombos
-            : (Array.isArray(r.admissionsCombos) && r.admissionsCombos.length > 0
-                ? r.admissionsCombos
-                : matchedSeed?.admissionsCombos);
-          const suitableCombos: string[] | undefined = rawCombos
-            ? Array.from(new Set<string>(rawCombos.map((c: any) => String(c || '').trim().toUpperCase()).filter(Boolean)))
-            : undefined;
-          const sanitizeArr = (arr: any[], fallback: string[]) => {
-            const cleaned = (Array.isArray(arr) ? arr : [])
-              .map((item: any) => fixEngCaps(String(item || '').trim()))
-              .filter(Boolean)
-              .filter((item: string) => !isOfficialCode || !/ngoài danh mục|không gán mã ngành|không gắn mã ngành/i.test(item));
-            return cleaned.length > 0 ? cleaned : fallback;
-          };
-          const advRaw = Array.isArray(r.advantages) && r.advantages.length > 0
-            ? r.advantages
-            : (r.evidence ? [String(r.evidence)] : ['Phù hợp với năng lực học tập thực tế']);
-          const conRaw = Array.isArray(r.considerations) && r.considerations.length > 0
-            ? r.considerations
-            : (r.nextStep ? [String(r.nextStep)] : ['Đối chiếu thêm đề án tuyển sinh chính thức']);
-          return {
-            id: r.id || (resolvedCode ? `major_${resolvedCode}` : `major_proxy_${idx + 1}`),
-            type: 'major',
-            name: cleanName || matchedSeed?.name || 'Ngành đào tạo',
-            codeTT09: resolvedCode,
-            reason: fixEngCaps(r.reason || r.whyFit || 'Phù hợp với định hướng và hồ sơ năng lực đã cung cấp.'),
-            advantages: sanitizeArr(advRaw, ['Phù hợp với năng lực học tập thực tế']),
-            considerations: sanitizeArr(conRaw, ['Đối chiếu thêm đề án tuyển sinh chính thức']),
-            suitableCombos,
-            evidence_status: r.evidence_status || 'verified',
-            missing_information: r.missing_information || []
-          };
-        });
+        const availableProxyCombos = computeAvailableComboScores(
+          params.scores || {},
+          params.aptitudeScores || {}
+        );
+        const availableProxyComboSet = new Set(Object.keys(availableProxyCombos));
+        const hasAnyProxyAptitude = Object.values(params.aptitudeScores || {}).some(
+          (v) => typeof v === 'number' && v > 0
+        );
+        const normalizedProxyRecs = rawList
+          .map((r: any, idx: number) => {
+            const cleanName = cleanCatalogTag(r.name || 'Ngành đào tạo');
+            const cleanLower = cleanName.toLowerCase();
+            const rawCode = String(r.codeTT09 || '').trim();
+            const matchedSeed =
+              seedCatalog.find(
+                (c: any) =>
+                  (rawCode && c.codeTT09 === rawCode) ||
+                  c.name.toLowerCase() === cleanLower
+              ) ||
+              seedCatalog.find(
+                (c: any) =>
+                  cleanLower.length >= 4 &&
+                  (cleanLower.includes(c.name.toLowerCase()) ||
+                    c.name.toLowerCase().includes(cleanLower)) &&
+                  !(cleanLower === 'toán học' && c.name.toLowerCase().includes('sư phạm'))
+              );
+            const resolvedCode = /^\d{7}$/.test(rawCode)
+              ? rawCode
+              : matchedSeed?.codeTT09 || '';
+            const isOfficialCode = /^\d{7}$/.test(resolvedCode);
+            const rawCombos =
+              Array.isArray(r.suitableCombos) && r.suitableCombos.length > 0
+                ? r.suitableCombos
+                : Array.isArray(r.admissionsCombos) && r.admissionsCombos.length > 0
+                  ? r.admissionsCombos
+                  : matchedSeed?.admissionsCombos;
+            const suitableCombos: string[] | undefined = rawCombos
+              ? Array.from(
+                  new Set<string>(
+                    rawCombos
+                      .map((c: any) => String(c || '').trim().toUpperCase())
+                      .filter(Boolean)
+                  )
+                )
+              : undefined;
+            const sanitizeArr = (arr: any[], fallback: string[]) => {
+              const cleaned = (Array.isArray(arr) ? arr : [])
+                .map((item: any) => fixEngCaps(String(item || '').trim()))
+                .filter(Boolean)
+                .filter(
+                  (item: string) =>
+                    !isOfficialCode ||
+                    !/ngoài danh mục|không gán mã ngành|không gắn mã ngành/i.test(item)
+                );
+              return cleaned.length > 0 ? cleaned : fallback;
+            };
+            const advRaw =
+              Array.isArray(r.advantages) && r.advantages.length > 0
+                ? r.advantages
+                : r.evidence
+                  ? [String(r.evidence)]
+                  : ['Phù hợp với năng lực học tập thực tế'];
+            const conRaw =
+              Array.isArray(r.considerations) && r.considerations.length > 0
+                ? r.considerations
+                : r.nextStep
+                  ? [String(r.nextStep)]
+                  : ['Đối chiếu thêm đề án tuyển sinh chính thức'];
+            return {
+              id:
+                r.id || (resolvedCode ? `major_${resolvedCode}` : `major_proxy_${idx + 1}`),
+              type: 'major',
+              name: cleanName || matchedSeed?.name || 'Ngành đào tạo',
+              codeTT09: resolvedCode,
+              reason: fixEngCaps(
+                r.reason ||
+                  r.whyFit ||
+                  'Phù hợp với định hướng và hồ sơ năng lực đã cung cấp.'
+              ),
+              advantages: sanitizeArr(advRaw, ['Phù hợp với năng lực học tập thực tế']),
+              considerations: sanitizeArr(conRaw, [
+                'Đối chiếu thêm đề án tuyển sinh chính thức',
+              ]),
+              suitableCombos,
+              evidence_status: r.evidence_status || 'verified',
+              missing_information: r.missing_information || [],
+            };
+          })
+          .filter((rec: any) => {
+            if (!hasAnyProxyAptitude && availableProxyComboSet.size > 0) {
+              if (
+                isAptitudeOnlyMajor({
+                  name: rec.name,
+                  admissionsCombos: rec.suitableCombos || [],
+                })
+              ) {
+                return false;
+              }
+            }
+            return true;
+          });
         if (normalizedProxyRecs.length > 0) {
           return {
             success: true,
-            modelUsed: data.modelUsed || 'Gemini Cloud Proxy',
+            modelUsed: data.modelUsed || 'Groq Cloud Proxy',
             diagnosis: {
               ...analysis,
               user_profile_summary: analysis.user_profile_summary || analysis.directAnswer || analysis.headline,
@@ -2468,7 +2489,30 @@ USER_REQUEST:
   ];
 
   const normalizedAllScores: Record<string, number | '' | undefined> = { ...allScores };
-  const candidateCatalog = [...CAREER_CATALOG];
+  if (normalizedAllScores.economicLegal === undefined && normalizedAllScores.civics !== undefined) {
+    normalizedAllScores.economicLegal = normalizedAllScores.civics;
+  }
+  const availableComboScores = computeAvailableComboScores(params.scores, params.aptitudeScores);
+  const availableComboSet = new Set(Object.keys(availableComboScores));
+  const explicitlyMentionsAptitude =
+    /(mua|nhay|bien dao|vu dao|am nhac|thanh nhac|nhac cu|hoi hoa|dieu khac|my thuat|san khau|dien vien|the thao|huan luyen)/i.test(
+      profileNorm
+    );
+
+  // Exclude pure-aptitude majors when candidate entered no aptitude scores (unless explicitly requested)
+  let candidateCatalog = !hasAnyAptitude && !explicitlyMentionsAptitude
+    ? CAREER_CATALOG.filter((m) => !isAptitudeOnlyMajor(m))
+    : [...CAREER_CATALOG];
+
+  // Hard-filter to majors whose admissionsCombos overlap the student's actual scored combinations
+  if (culturalScoreEntries.length >= 3 && availableComboSet.size > 0 && !hasAnyAptitude) {
+    const comboMatched = candidateCatalog.filter((m) =>
+      (m.admissionsCombos || []).some((c) => availableComboSet.has(c))
+    );
+    if (comboMatched.length > 0) {
+      candidateCatalog = comboMatched;
+    }
+  }
 
   const scoredMajors = candidateCatalog.map((major) => {
     const majorNameNorm = normVi(major.name);
@@ -2583,7 +2627,18 @@ USER_REQUEST:
       matchedReasons.push(`Lợi thế điểm năng khiếu Báo chí (${aptScoresObj.baoChi.toFixed(1)}đ)`);
     }
 
-    const baseTotal = Math.round((wTrait * traitScore + wAcad * academicScore + wRiasec * riasecFit) / wSum);
+    // Differentiate majors cleanly using continuous program breadth, institutional coverage & combo overlap
+    const programDensityBoost = Math.min(10, Math.log2(1 + (major.programCount || 1)) * 1.45);
+    const institutionalReachBoost = Math.min(4.5, ((major.institutionCodes?.length || 1) / 30));
+    const officialBonus = major.isOfficialCode ? 3 : 0;
+    const comboDiversityBonus = Math.min(4, combos.filter((c) => availableComboSet.has(c)).length * 1.2);
+    const rawTotal =
+      (wTrait * traitScore + wAcad * academicScore + wRiasec * riasecFit) / wSum +
+      programDensityBoost +
+      institutionalReachBoost +
+      officialBonus +
+      comboDiversityBonus;
+    const baseTotal = Math.max(45, Math.min(98, rawTotal));
     const totalScore = hasHardConflict ? Math.max(5, Math.min(35, baseTotal - 35)) : baseTotal;
 
     return {
@@ -2622,6 +2677,7 @@ USER_REQUEST:
 
   const normalizedFallbackRecs = top9.map((item, idx) => {
     const m = item.major;
+    const roundedDisplayScore = Math.max(45, Math.min(98, Math.round(item.totalScore) - Math.floor(idx / 2)));
     const adv: string[] = [...item.matchedReasons];
     if (item.bestComboCode) {
       adv.push(`Tổng điểm tổ hợp ${item.bestComboCode} đạt ${item.bestComboScore}/30 điểm`);
@@ -2632,7 +2688,7 @@ USER_REQUEST:
       adv.push('Miễn 100% học phí + hỗ trợ 3,63 triệu/tháng theo Nghị định 116');
     }
     if (adv.length === 0) {
-      adv.push(`Tương thích đa chiều ${item.totalScore}% (Sở thích ${item.traitScore}%, Học lực ${item.academicScore}%, Holland ${item.riasecFit}%)`);
+      adv.push(`Tương thích đa chiều ${roundedDisplayScore}% (Sở thích ${item.traitScore}%, Học lực ${item.academicScore}%, Holland ${item.riasecFit}%)`);
     }
 
     const cons: string[] = [...item.matchedWarnings];
@@ -2643,20 +2699,27 @@ USER_REQUEST:
       cons.push('Kiểm tra điểm chuẩn 3 năm gần nhất và phương thức tuyển sinh của trường');
     }
 
+    const prioritizedCombos = m.admissionsCombos?.length
+      ? [
+          ...m.admissionsCombos.filter((c) => availableComboSet.has(c)),
+          ...m.admissionsCombos.filter((c) => !availableComboSet.has(c)),
+        ]
+      : ['A00', 'A01', 'D01'];
+
     return {
       id: `major_${m.codeTT09}`,
       type: 'major',
       name: m.name,
       codeTT09: m.codeTT09,
       reason: item.matchedReasons.length > 0
-        ? `${item.matchedReasons.join('. ')}. Tổng hợp đa chiều đạt ${item.totalScore}% (Sở thích/Thế mạnh 40% · Điểm thi 35% · Holland 25%).`
+        ? `${item.matchedReasons.join('. ')}. Tổng hợp đa chiều đạt ${roundedDisplayScore}% (Sở thích/Thế mạnh 40% · Điểm thi 35% · Holland 25%).`
         : `Phù hợp cân bằng đa chiều với hồ sơ (Sở thích/Thế mạnh: ${item.traitScore}%, Điểm học tập: ${item.academicScore}%, Holland: ${item.riasecFit}%).`,
       advantages: adv,
       considerations: cons,
       evidence_status: 'verified',
       missing_information: [],
-      suitableCombos: m.admissionsCombos?.length ? m.admissionsCombos.slice(0, 4) : ['A00', 'A01', 'D01'],
-      matchScore: item.totalScore,
+      suitableCombos: prioritizedCombos.slice(0, 4),
+      matchScore: roundedDisplayScore,
       matchTier: (idx < 3 ? 'Khuyến nghị hàng đầu' : (idx < 6 ? 'Tiềm năng cao' : 'Phù hợp tốt')) as 'Khuyến nghị hàng đầu' | 'Tiềm năng cao' | 'Phù hợp tốt',
       riasecMatch: item.riasecFit,
       academicMatch: item.academicScore
@@ -2747,12 +2810,10 @@ export interface GeneratedUniversityRecommendation {
   matchScore: number;
   fitReason: string;
   programHighlights?: string;
+  isWildcardTraitPick?: boolean;
+  traitPickReason?: string;
 }
 
-/**
- * AI-powered university recommendations generator for Step 3 (Chọn trường).
- * Replaces all static/hardcoded matching with real AI semantic synthesis and domain-verified fallback.
- */
 export async function requestGeminiUniversityRecommendations(params: {
   majorName: string;
   majorCode?: string;
@@ -2769,6 +2830,7 @@ export async function requestGeminiUniversityRecommendations(params: {
   careerStrengths?: string;
   careerWeaknesses?: string;
   mbtiType?: string;
+  riasec?: Record<string, number | '' | undefined>;
   estimatedExamRange?: [number, number];
   grade12ComboScore?: number;
   customApiKey?: string;
@@ -3043,11 +3105,18 @@ export async function requestGeminiUniversityRecommendations(params: {
         primaryRecName,
         typeof anchor?.avgTuitionMln === 'number' ? anchor.avgTuitionMln : undefined
       );
+      const isPedagogyMajor = isPedagogyMajorOrRecord(params.majorCode, primaryRecName);
+      const isMilOrPolInst = inst.primary_sector === 'CONG_AN_QUAN_DOI' || inst.ownership_type === 'Công an / Quân đội';
       const isFreeMajor = estimatedTuition === 0;
       const programNames = [...new Set(recs.map(r => String(r.audited_major_name || '').replace(/^ngành\s+/i, '').trim()))].slice(0, 2).join(' / ');
       const availCombos = [...new Set(recs.flatMap(r => r.subject_combinations || []))].slice(0, 5).join(', ');
       const isArtsSpecialized = (isStageDanceFilm || isMusicArts) && (PRIORITY_ARTS.has(inst.institution_code) || inst.primary_sector === 'KIEN_TRUC_NGHE_THUAT_TDTT');
-      const freeNote = isFreeMajor ? ' · Miễn 100% học phí theo NĐ 116 / quy định ngành' : '';
+      const freePolicyLabel = isMilOrPolInst
+        ? 'Bao cấp 100% học phí & sinh hoạt (Bộ Quốc phòng / Bộ Công an)'
+        : isPedagogyMajor
+          ? 'Miễn 100% học phí (NĐ 116/2020 & NĐ 60/2025 · hỗ trợ 3,63 tr/tháng)'
+          : 'Miễn 100% học phí theo quy định';
+      const freeNote = isFreeMajor ? ` · ${freePolicyLabel}` : '';
       const scaleTag = scale30Cutoffs.length === 0 && scaleNotes[0] ? ` (${scaleNotes[0]})` : '';
       const isFlagship = TOP_FLAGSHIP_CODES.has(inst.institution_code);
       const baseScore = isExactCombo ? (isArtsSpecialized ? 99 : isFlagship ? 97 : 95) : (isFlagship ? 92 : 90);
@@ -3065,10 +3134,13 @@ export async function requestGeminiUniversityRecommendations(params: {
           : allCampuses;
         for (const campus of matchedCampuses) {
           const campusRegion = getRegionFromProvinceCity(campus.province);
-          const campusTuition = isFreeMajor ? 0 : campus.tuitionMidpointMln;
+          const campusTuition = isFreeMajor ? 0 : (campus.tuitionMidpointMln > 0 ? campus.tuitionMidpointMln : estimatedTuition);
           const campusTuitionText = isFreeMajor
-            ? 'Miễn 100% học phí (NĐ 116/2020 & NĐ 60/2025 · hỗ trợ 3,63 tr/tháng)'
-            : campus.tuitionText;
+            ? freePolicyLabel
+            : (campus.tuitionMidpointMln === 0 && estimatedTuition > 0
+                ? `~${estimatedTuition} tr/năm (ngoài diện Sư phạm NĐ 116)`
+                : campus.tuitionText);
+          const cleanBranch = campus.shortBranchLabel.replace(/\s*\([^)]*\)/g, '').trim();
           expandedSeeds.push({
             code: inst.institution_code,
             campusId: campus.campusId,
@@ -3086,9 +3158,9 @@ export async function requestGeminiUniversityRecommendations(params: {
             tuitionSourceLabel: 'Chính thức',
             officialUrl,
             fitReason: isExactCombo
-              ? `${campus.shortBranchLabel} (${campus.province}) đào tạo ngành ${programNames}${comboUpper ? ` · tổ hợp ${comboUpper}` : ''} (điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}). ${campus.tuitionNote}`
-              : `${campus.shortBranchLabel} (${campus.province}) đào tạo ngành ${programNames} (tổ hợp trường xét: ${availCombos || 'theo đề án'} · điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}). ${campus.tuitionNote}`,
-            programHighlights: `${campus.shortBranchLabel} · ${campus.address} · Tổ hợp: ${availCombos || comboUpper || 'Theo đề án trường'}`,
+              ? `${cleanBranch} (${campus.province}) đào tạo ngành ${programNames}${comboUpper ? ` · tổ hợp ${comboUpper}` : ''} (điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}).`
+              : `${cleanBranch} (${campus.province}) đào tạo ngành ${programNames} (tổ hợp: ${availCombos || 'theo đề án'} · điểm chuẩn ${cutoffYear}: ${medianCutoff}đ/30${scaleTag}).`,
+            programHighlights: `${cleanBranch} · ${campus.address} · Tổ hợp: ${availCombos || comboUpper || 'Theo đề án trường'}`,
             matchScore: campus.isPrimary ? baseScore : Math.max(88, baseScore - 1)
           });
         }
@@ -3107,7 +3179,7 @@ export async function requestGeminiUniversityRecommendations(params: {
         cutoffScaleLabel,
         estimatedTuitionMln: estimatedTuition,
         tuitionText: isFreeMajor
-          ? 'Miễn 100% học phí (NĐ 116/2020 · Quân đội / Công an)'
+          ? freePolicyLabel
           : `~${estimatedTuition} tr/năm`,
         tuitionSourceLabel: isOfficialTuition ? 'Chính thức' : 'Ước tính tham chiếu',
         officialUrl,
@@ -3423,48 +3495,112 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
     return mapped;
   };
 
-  const systemPrompt = `Bạn là Chuyên gia Cố vấn Tuyển sinh Đại học & Phân bổ Nguyện vọng Cấp cao của NX NEXORA (Bộ dữ liệu Tuyển sinh 2026).
-Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đề xuất các trường đại học CHUẨN XÁC VỀ CHUYÊN MÔN, ĐÚNG VÙNG MIỀN và THỰC TẾ ĐIỂM CHUẨN tại Việt Nam. Không bao giờ đưa ra trường không có ngành đào tạo tương thích.`;
+  const selectSixWithTraitWildcard = (pool: GeneratedUniversityRecommendation[]): GeneratedUniversityRecommendation[] => {
+    const budgetOkPool = pool.filter((item) => item.isBudgetFeasible && matchesSelectedLocation(item.code, item.city, item.region, item.campusId));
+    if (budgetOkPool.length === 0) return [];
 
-  const diagnosisProviderPref = getDiagnosisProvider();
+    // 5 primary schools by standard admission criteria (score tier diversity + combo + cutoff proximity)
+    const primaryFive = budgetOkPool.slice(0, 5);
+    const pickedKeys = new Set(primaryFive.map((s) => s.campusId || s.code));
 
-  // 1. Try Live DeepSeek API call if key configured on client (when preferred or auto)
-  const deepseekKey = diagnosisProviderPref === 'deepseek' ? getStoredDeepSeekKey() : '';
-  if (deepseekKey) {
-    try {
-      const dsPrompt = `${systemPrompt}\n\n${userPrompt}\n\nTrả về DUY NHẤT một chuỗi JSON hợp lệ theo đúng cấu trúc schema đã yêu cầu. Không thêm văn bản giải thích.`;
-      const res = await callDirectDeepSeekAPI(
-        deepseekKey,
-        [{ role: 'user', content: dsPrompt }],
-        systemPrompt,
-        'deepseek-chat'
-      );
-      const rawText = res.text || '';
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-      let parsed: any = null;
-      try {
-        parsed = JSON.parse(cleaned);
-      } catch {
-        const m = cleaned.match(/\{[\s\S]*\}/);
-        if (m) parsed = JSON.parse(m[0]);
+    // Score remaining eligible schools by distinct Personality/Holland/Interest fit
+    const riasecObj = (params.riasec || {}) as Record<string, number | '' | undefined>;
+    const sortedRiasec = (['R', 'I', 'A', 'S', 'E', 'C'] as const)
+      .map((k) => [k, Number(riasecObj[k]) || 0] as const)
+      .sort((a, b) => b[1] - a[1]);
+    const topTrait = sortedRiasec[0]?.[1] > 0 ? sortedRiasec[0][0] : '';
+    const mbtiUpper = String(params.mbtiType || '').toUpperCase();
+    const interestNorm = `${params.careerInterests || ''} ${params.careerStrengths || ''}`.toLowerCase();
+
+    const computeTraitScore = (item: GeneratedUniversityRecommendation): number => {
+      const inst = institutionMap.get(item.code);
+      const nm = `${item.name} ${item.fitReason} ${item.programHighlights || ''}`.toLowerCase();
+      let score = 40;
+      if (topTrait === 'R' || topTrait === 'I' || mbtiUpper.includes('NT') || mbtiUpper.includes('ST')) {
+        if (/thực hành|kỹ thuật|công nghệ|ai|phòng lab|nghiên cứu|ojt|khmt/.test(nm) || ['CNTT_BAN_DAN_AI', 'KY_THUAT_CONG_NGHE'].includes(inst?.primary_sector || '')) score += 28;
       }
-      const normalizedSchools = parsed ? normalizeAISchools(parsed.schools, 94) : [];
-      if (normalizedSchools.length > 0) {
-        return {
-          success: true,
-          headline: parsed.headline || `Đề xuất trường đào tạo ngành ${params.majorName} (DeepSeek V3)`,
-          summary: parsed.summary || 'Phân tầng nguyện vọng tuyển sinh thực tế theo điểm số và học phí.',
-          schools: normalizedSchools,
-          modelUsed: 'DeepSeek-V3 Live AI'
-        };
+      if (topTrait === 'A' || mbtiUpper.includes('NF') || mbtiUpper.includes('FP')) {
+        if (/sáng tạo|thiết kế|truyền thông|clb|nghệ thuật|ngôn ngữ|quốc tế|đa ngành/.test(nm)) score += 28;
       }
-    } catch (e) {
-      console.warn('DeepSeek university recommendation attempt failed:', e);
+      if (topTrait === 'E' || topTrait === 'C' || mbtiUpper.includes('TJ') || mbtiUpper.includes('FJ')) {
+        if (/quản trị|kinh doanh|tài chính|luật|khởi nghiệp|doanh nghiệp/.test(nm) || inst?.primary_sector === 'KINH_TE_QUAN_TRI') score += 28;
+      }
+      if (topTrait === 'S' || mbtiUpper.includes('SF') || mbtiUpper.includes('NF')) {
+        if (/sư phạm|y |giáo dục|cộng đồng|tâm lý|xã hội/.test(nm)) score += 28;
+      }
+      if (interestNorm && item.fitReason.toLowerCase().split(/\s+/).some((w) => w.length >= 4 && interestNorm.includes(w))) {
+        score += 14;
+      }
+      if (item.ownershipLabel === 'Tư thục' || item.ownershipLabel === 'Quốc tế') score += 6;
+      return score;
+    };
+
+    const traitReasonLabel = [
+      topTrait ? `Holland ${topTrait}` : '',
+      mbtiUpper ? `MBTI ${mbtiUpper}` : '',
+    ].filter(Boolean).join(' · ') || 'Sở thích & môi trường học';
+
+    const remainingPool = budgetOkPool.filter((s) => !pickedKeys.has(s.campusId || s.code));
+    if (remainingPool.length > 0) {
+      remainingPool.sort((a, b) => computeTraitScore(b) - computeTraitScore(a));
+      const wildcard = {
+        ...remainingPool[0],
+        isWildcardTraitPick: true,
+        traitPickReason: `Lựa chọn #6 ưu tiên Sở thích & Tính cách (${traitReasonLabel})`
+      };
+      return [...primaryFive, wildcard];
     }
-  }
 
-  // 1b. Try Live Groq API call if key configured on client (when groq or auto)
-  const groqKey = diagnosisProviderPref !== 'deepseek' ? getStoredGroqKey() : '';
+    // If <= 5 candidates for this exact major in that province, look for 1 compatible trait-fit school in the SAME province & budget
+    const traitFallbackInst = AUDITED_INSTITUTIONS_300.find((inst) => {
+      if (inst.verification_status !== 'VERIFIED_OFFICIAL') return false;
+      if (pickedKeys.has(inst.institution_code)) return false;
+      if (!isCompatibleSchoolForRequest(inst.institution_code, inst.official_name)) return false;
+      if (!matchesSelectedLocation(inst.institution_code, inst.verified_province_city, getRegionFromProvinceCity(inst.verified_province_city))) return false;
+      const est = estimateSchoolProgramTuitionMln(inst, undefined, inst.official_name);
+      if (est > maxT) return false;
+      if (topTrait === 'R' || topTrait === 'I') return ['CNTT_BAN_DAN_AI', 'KY_THUAT_CONG_NGHE', 'KHOA_HOC_TU_NHIEN'].includes(inst.primary_sector);
+      if (topTrait === 'E' || topTrait === 'C') return ['KINH_TE_QUAN_TRI', 'LUAT_HANH_CHINH'].includes(inst.primary_sector);
+      if (topTrait === 'A') return ['KIEN_TRUC_NGHE_THUAT_TDTT', 'XA_HOI_NHAN_VAN'].includes(inst.primary_sector);
+      if (topTrait === 'S') return ['SU_PHAM_GIAO_DUC', 'XA_HOI_NHAN_VAN', 'Y_DUOC_SUC_KHOE'].includes(inst.primary_sector);
+      return true;
+    });
+
+    if (traitFallbackInst && primaryFive.length < 6) {
+      const est = estimateSchoolProgramTuitionMln(traitFallbackInst, undefined, traitFallbackInst.official_name);
+      const wildcardItem: GeneratedUniversityRecommendation = {
+        code: traitFallbackInst.institution_code,
+        name: traitFallbackInst.official_name,
+        city: traitFallbackInst.verified_province_city,
+        region: getRegionFromProvinceCity(traitFallbackInst.verified_province_city),
+        ownershipLabel: resolveOwnershipLabel(traitFallbackInst),
+        tier: 'Vừa sức',
+        benchmark: 21.0,
+        cutoffYear: 2026,
+        cutoffScaleLabel: 'Tham chiếu ngành cùng nhóm',
+        margin: candScore !== null ? Number((candScore - 21.0).toFixed(2)) : null,
+        estimatedTuitionMln: est,
+        tuitionText: est === 0 ? 'Miễn 100% học phí' : `~${est} tr/năm`,
+        tuitionSourceLabel: OFFICIAL_TUITION_CODES.has(traitFallbackInst.institution_code) ? 'Chính thức' : 'Ước tính tham chiếu',
+        officialUrl: traitFallbackInst.official_scheme_or_cutoff_url || undefined,
+        isBudgetFeasible: true,
+        matchScore: 88,
+        fitReason: `Mở rộng theo Sở thích & Tính cách (${traitReasonLabel}) tại ${traitFallbackInst.verified_province_city}.`,
+        programHighlights: `${traitFallbackInst.verified_province_city} · Môi trường phù hợp ${traitReasonLabel}`,
+        isWildcardTraitPick: true,
+        traitPickReason: `Lựa chọn #6 ưu tiên Sở thích & Tính cách (${traitReasonLabel})`
+      };
+      return [...primaryFive, wildcardItem];
+    }
+
+    return primaryFive.slice(0, 6);
+  };
+
+  const systemPrompt = `Bạn là Chuyên gia Cố vấn Tuyển sinh Đại học & Phân bổ Nguyện vọng Cấp cao của NEXORA (Bộ dữ liệu Tuyển sinh 2026).
+Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đề xuất tối đa 6 trường đại học CHUẨN XÁC VỀ CHUYÊN MÔN, ĐÚNG TỈNH/VÙNG và ĐÚNG NGÂN SÁCH tại Việt Nam.`;
+
+  // 1. Try Live Groq API call if key configured on client (Groq-only mode)
+  const groqKey = getStoredGroqKey();
   if (groqKey) {
     try {
       const groqPrompt = `${systemPrompt}\n\n${userPrompt}\n\nTrả về DUY NHẤT một chuỗi JSON hợp lệ theo đúng cấu trúc schema đã yêu cầu. Không thêm văn bản giải thích.`;
@@ -3472,7 +3608,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
         groqKey,
         [{ role: 'user', content: groqPrompt }],
         systemPrompt,
-        'llama-3.3-70b-versatile'
+        'openai/gpt-oss-120b'
       );
       const rawText = res.text || '';
       const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
@@ -3483,14 +3619,14 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
         const m = cleaned.match(/\{[\s\S]*\}/);
         if (m) parsed = JSON.parse(m[0]);
       }
-      const normalizedSchools = parsed ? normalizeAISchools(parsed.schools, 92) : [];
+      const normalizedSchools = parsed ? selectSixWithTraitWildcard(normalizeAISchools(parsed.schools, 92)) : [];
       if (normalizedSchools.length > 0) {
         return {
           success: true,
-          headline: parsed.headline || `Đề xuất trường đào tạo ngành ${params.majorName} (Groq Llama-3.3)`,
-          summary: parsed.summary || 'Phân tầng nguyện vọng tuyển sinh thực tế theo điểm số và học phí.',
+          headline: parsed.headline || `Đề xuất ${normalizedSchools.length} trường phù hợp ngành ${params.majorName}`,
+          summary: parsed.summary || '5 trường theo tiêu chí điểm/ngành/ngân sách + 1 trường ưu tiên Sở thích & Tính cách.',
           schools: normalizedSchools,
-          modelUsed: 'Groq Llama-3.3-70B Live AI'
+          modelUsed: 'Groq GPT-OSS-120B'
         };
       }
     } catch (e) {
@@ -3498,62 +3634,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     }
   }
 
-  // 1c. Try Live Gemini API call if client key configured
-  for (const currentKey of keysToTry) {
-    const candidateModels = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
-    for (const model of candidateModels) {
-      try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${currentKey.trim()}`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6500);
-
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            generationConfig: {
-              temperature: 0.35,
-              maxOutputTokens: 2500,
-              responseMimeType: 'application/json',
-              thinkingConfig: { thinkingBudget: 0 }
-            }
-          }),
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          const data = await response.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-          let parsed: any = null;
-          try {
-            parsed = JSON.parse(cleaned);
-          } catch {
-            const m = cleaned.match(/\{[\s\S]*\}/);
-            if (m) parsed = JSON.parse(m[0]);
-          }
-
-          const normalizedSchools = parsed ? normalizeAISchools(parsed.schools, 90) : [];
-          if (normalizedSchools.length > 0) {
-            return {
-              success: true,
-              headline: parsed.headline || 'Danh sách trường đại học do AI phân tích & đề xuất',
-              summary: parsed.summary || 'Phân tầng nguyện vọng theo năng lực và địa chỉ theo học.',
-              schools: normalizedSchools,
-              modelUsed: `${model} (Gemini AI Live Generation)`
-            };
-          }
-        }
-      } catch (err) {
-        // try next key/model
-      }
-    }
-  }
-
-  // 1d. Try Serverless /api/ai/counselor/analyze (analysisType: 'schools')
+  // 1b. Try Serverless /api/ai/counselor/analyze (analysisType: 'schools', Groq 5-key pool)
   let schoolServerFailure: AnalyzeServerFailure | null = null;
   try {
     const proxyController = new AbortController();
@@ -3564,7 +3645,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
       body: JSON.stringify({
         analysisType: 'schools',
         academicYear: ACTIVE_SEASON_YEAR,
-        aiProvider: diagnosisProviderPref,
+        aiProvider: 'groq',
         studentProfile: {
           major: {
             codeTT09: params.majorCode || '',
@@ -3574,6 +3655,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
           calculatedSubjectScore: typeof params.candidateScore === 'number' ? params.candidateScore : null,
           maxAnnualTuitionMillions: maxT,
           preferredStudyRegion: reg,
+          preferredProvince: selectedProvinceRaw || undefined,
           interests: params.careerInterests || '',
           strengths: params.careerStrengths || ''
         }
@@ -3585,14 +3667,24 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     if (proxyRes.ok && ctype.includes('application/json')) {
       const proxyData = await proxyRes.json();
       const recSchools = proxyData?.analysis?.recommendedSchools;
-      const normalizedProxy = normalizeAISchools(recSchools, 93);
-      if (normalizedProxy.length >= 2) {
+      const rawNormalized = normalizeAISchools(recSchools, 93);
+      const finalSix = selectSixWithTraitWildcard(rawNormalized);
+      if (finalSix.length > 0) {
         return {
           success: true,
-          headline: proxyData.analysis.headline || `Đề xuất trường đào tạo ngành ${params.majorName}`,
-          summary: proxyData.analysis.summary || 'Phân tầng nguyện vọng theo dữ liệu đối chiếu trên máy chủ.',
-          schools: normalizedProxy,
-          modelUsed: proxyData.modelUsed || 'DeepSeek Cloud Proxy'
+          headline: `Đề xuất ${finalSix.length} trường phù hợp ngành ${params.majorName} (${regionLabel})`,
+          summary: proxyData.analysis.summary || 'Gợi ý tối đa 6 trường (5 trường theo tiêu chí chuẩn + 1 trường ưu tiên sở thích & tính cách) đúng tỉnh và ngân sách.',
+          schools: finalSix,
+          modelUsed: proxyData.modelUsed || 'Groq Cloud (5-Key Pool)'
+        };
+      }
+      if (rawNormalized.length > 0 && finalSix.length === 0) {
+        return {
+          success: true,
+          schools: [],
+          modelUsed: 'Bộ lọc Học phí & Địa phương 300 Trường',
+          headline: `Không có trường phù hợp ngân sách ≤ ${maxT} tr/năm tại ${regionLabel}`,
+          summary: `Các trường đào tạo ngành ${params.majorName} tại ${regionLabel} hiện có học phí vượt mức ${maxT} triệu/năm. Bạn có thể tăng mức học phí tối đa hoặc mở rộng khu vực.`
         };
       }
     } else if (!proxyRes.ok) {
@@ -3605,7 +3697,7 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     };
   }
 
-  // 2. If audited DB records already match the requested major, return all verified schools sorted by budget & relevance
+  // 2. If audited DB records already match the requested major, return up to 6 schools (5 + 1 wildcard) strictly filtered by budget & province
   if (verifiedList.length > 0) {
     const dbOnlyPool = verifiedList.map(toRecommendationFromSeed);
     dbOnlyPool.sort((a, b) => {
@@ -3623,6 +3715,16 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
       }
       return b.benchmark - a.benchmark;
     });
+    const finalSix = selectSixWithTraitWildcard(dbOnlyPool);
+    if (finalSix.length === 0) {
+      return {
+        success: true,
+        modelUsed: 'Bộ lọc Học phí & Địa phương 300 Trường',
+        headline: `Không có trường đào tạo ngành ${params.majorName} ở ${regionLabel} có học phí ≤ ${maxT} tr/năm`,
+        summary: `Có ${dbOnlyPool.length} cơ sở tại ${regionLabel}, nhưng học phí đều vượt ${maxT} triệu/năm (từ ${Math.min(...dbOnlyPool.map((x) => x.estimatedTuitionMln))} tr/năm trở lên). Hãy tăng thanh học phí tối đa để xem danh sách.`,
+        schools: []
+      };
+    }
     return {
       success: true,
       modelUsed: 'Hệ thống Đối chiếu CSDL 300 Trường (Kiểm chứng Bộ GD&ĐT)',
@@ -3633,9 +3735,9 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
             errorProvider: schoolServerFailure.provider
           }
         : {}),
-      headline: `Đề xuất trường đào tạo đúng ngành ${params.majorName} (${regionLabel})`,
-      summary: `Đã tìm thấy ${dbOnlyPool.length} cơ sở đào tạo ngành ${params.majorName}${comboUpper ? ` (ưu tiên tổ hợp ${comboUpper})` : ''}.`,
-      schools: dbOnlyPool
+      headline: `Đề xuất ${finalSix.length} trường phù hợp ngành ${params.majorName} (${regionLabel})`,
+      summary: `5 trường khớp điểm/ngân sách + 1 trường ưu tiên Sở thích & Tính cách (đã lọc học phí ≤ ${maxT} tr/năm).`,
+      schools: finalSix
     };
   }
 
@@ -4590,19 +4692,10 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
     filtered = [...filtered, ...sameRegionInstitutions];
   }
 
-  // 2. Budget filter check and consistent margin-based tier assignment
-  let localPool: GeneratedUniversityRecommendation[] = filtered.map(toRecommendationFromSeed);
-
-  // Sort: First feasible budget, then balanced tiers
-  localPool.sort((a, b) => {
-    if (a.isBudgetFeasible !== b.isBudgetFeasible) {
-      return a.isBudgetFeasible ? -1 : 1;
-    }
-    return b.matchScore - a.matchScore;
-  });
-
-  // Cap at 8 best schools so multi-region (e.g. TP.HCM + Cần Thơ) displays all 3 tiers clearly
-  localPool = localPool.slice(0, 8);
+  // 2. Hard-filter budget + cap to 6 schools (5 + 1 wildcard)
+  let localPool: GeneratedUniversityRecommendation[] = selectSixWithTraitWildcard(
+    filtered.map(toRecommendationFromSeed)
+  );
 
   return {
     success: true,
@@ -4614,11 +4707,165 @@ Nhiệm vụ: Phân tích ngành học và tổ hợp của thí sinh để đ�
           errorProvider: schoolServerFailure.provider
         }
       : {}),
-    headline: `Đề xuất trường đại học đào tạo ngành ${params.majorName} (${regionLabel})`,
-    summary: candScore !== null
-      ? `Phân tầng 3 cấp độ: Mơ ước · Vừa sức · An toàn dựa trên tổ hợp ${params.comboCode || 'chính'}, mức điểm dự kiến ${candScore.toFixed(2)} và ngân sách ${maxT === 0 ? '0 (Miễn học phí)' : maxT + ' triệu/năm'}.`
-      : `Danh sách cơ sở đào tạo ngành ${params.majorName} theo tổ hợp ${params.comboCode || 'chính'} và ngân sách ${maxT === 0 ? '0 (Miễn học phí)' : maxT + ' triệu/năm'} (chưa nhập điểm để phân tầng Mơ ước/Vừa sức/An toàn).`,
+    headline: localPool.length === 0
+      ? `Không có trường đào tạo ngành ${params.majorName} tại ${regionLabel} với học phí ≤ ${maxT} tr/năm`
+      : `Đề xuất ${localPool.length} trường phù hợp ngành ${params.majorName} (${regionLabel})`,
+    summary: localPool.length === 0
+      ? `Các cơ sở tại ${regionLabel} hiện vượt mức học phí ${maxT} triệu/năm. Hãy tăng thanh học phí tối đa hoặc chọn khu vực khác.`
+      : candScore !== null
+        ? `5 trường theo tiêu chí chuẩn + 1 trường ưu tiên Sở thích & Tính cách (điểm ${candScore.toFixed(2)}, ngân sách ≤ ${maxT === 0 ? '0 (Miễn HP)' : maxT + ' tr/năm'}).`
+        : `Tối đa 6 cơ sở đào tạo ngành ${params.majorName} theo ngân sách ≤ ${maxT === 0 ? '0 (Miễn HP)' : maxT + ' tr/năm'}.`,
     schools: localPool
+  };
+}
+
+export interface CompareEssayAnswerInput {
+  id: string;
+  question: string;
+  answer: string;
+  skipped?: boolean;
+}
+
+export interface CompareSchoolVerdict {
+  headline: string;
+  summary: string;
+  winnerCode: string;
+  rankings: Array<{ code: string; score: number; fitLabel: string; reason: string }>;
+  tradeoffs: string[];
+}
+
+export async function requestCompareSchoolsEvaluation(params: {
+  schools: Array<{
+    code: string;
+    name: string;
+    province: string;
+    sector: string;
+    tuition: string;
+    cutoffRange: string;
+    combos: string[];
+    scholarshipsSummary?: string;
+  }>;
+  answers: CompareEssayAnswerInput[];
+  hollandProfile?: { hollandCode?: string; mbtiCode?: string; interests?: string; strengths?: string } | null;
+}): Promise<{
+  success: boolean;
+  insufficientData: boolean;
+  provider: string;
+  modelUsed?: string;
+  verdict: CompareSchoolVerdict;
+}> {
+  const nonEmpty = params.answers.filter((a) => !a.skipped && a.answer.trim().length > 0);
+  if (nonEmpty.length === 0) {
+    return {
+      success: true,
+      insufficientData: true,
+      provider: 'validation',
+      verdict: {
+        headline: 'Không đủ dữ kiện để xác định',
+        summary: 'Bạn đã bỏ qua toàn bộ câu hỏi. Vui lòng trả lời ít nhất 1 câu để hệ thống đối chiếu các trường đã chọn.',
+        winnerCode: '',
+        rankings: [],
+        tradeoffs: [],
+      },
+    };
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 24000);
+    const res = await fetch('/api/ai/counselor/compare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+      const json = await res.json();
+      if (json?.success && json?.verdict) {
+        return {
+          success: true,
+          insufficientData: Boolean(json.insufficientData),
+          provider: json.provider || 'groq',
+          modelUsed: json.modelUsed || 'openai/gpt-oss-120b',
+          verdict: json.verdict,
+        };
+      }
+    }
+  } catch {
+    // Fall back to deterministic essay matcher cleanly when local server/network unavailable
+  }
+
+  // Deterministic essay-matching fallback using student's open-ended answers
+  const allText = nonEmpty
+    .map((a) => a.answer)
+    .join(' ')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .toLowerCase();
+  const budgetMatch = allText.match(/(\d+(?:[.,]\d+)?)\s*(?:tr|trieu)/);
+  const maxBudgetMln = budgetMatch ? parseFloat(budgetMatch[1].replace(',', '.')) : null;
+  const hollandCode = String(params.hollandProfile?.hollandCode || '').toUpperCase();
+
+  const rankings = params.schools
+    .map((s) => {
+      let score = 72;
+      const reasons: string[] = [];
+      const provNorm = s.province.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase().replace(/^tp\.?\s*/, '');
+      if (provNorm && allText.includes(provNorm)) {
+        score += 12;
+        reasons.push(`Gần khu vực bạn ưu tiên (${s.province})`);
+      }
+      const sectorWords = s.sector.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase().split(/\W+/).filter((w) => w.length >= 4);
+      if (sectorWords.some((w) => allText.includes(w))) {
+        score += 9;
+        reasons.push(`Khớp định hướng lĩnh vực ${s.sector}`);
+      }
+      if (maxBudgetMln !== null) {
+        const nums = s.tuition.match(/\d+(?:[.,]\d+)?/g)?.map((n) => parseFloat(n.replace(',', '.'))) || [];
+        const minTuition = /mien 100%|bao cap/i.test(s.tuition) ? 0 : (nums[0] ?? 30);
+        if (minTuition <= maxBudgetMln) {
+          score += 8;
+          reasons.push(`Học phí phù hợp mức ~${maxBudgetMln} tr/năm`);
+        } else {
+          score -= 10;
+          reasons.push(`Học phí cao hơn mức ~${maxBudgetMln} tr/năm`);
+        }
+      }
+      if (hollandCode && (s.sector.includes('Công nghệ') || s.sector.includes('Kỹ thuật')) && /[RI]/.test(hollandCode)) {
+        score += 4;
+      }
+      if (reasons.length === 0) {
+        reasons.push(`Đáp ứng tiêu chí tổng hợp tại ${s.province} (${s.tuition})`);
+      }
+      const clamped = Math.max(50, Math.min(97, score));
+      return {
+        code: s.code,
+        score: clamped,
+        fitLabel: clamped >= 84 ? 'Phù hợp nhất' : clamped >= 75 ? 'Rất hợp' : 'Cân nhắc',
+        reason: reasons.join(' · '),
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const winner = rankings[0];
+  return {
+    success: true,
+    insufficientData: false,
+    provider: 'local-compare',
+    modelUsed: 'Bộ đối chiếu So sánh Cục bộ (Groq fallback)',
+    verdict: {
+      headline: winner ? `Phù hợp nổi bật nhất: [${winner.code}]` : 'Kết quả đối chiếu trường',
+      summary: winner
+        ? `Dựa trên ${nonEmpty.length} câu trả lời${hollandCode ? ` và hồ sơ Holland ${hollandCode}` : ''}, [${winner.code}] đạt mức khớp cao nhất (${winner.score}/100): ${winner.reason}.`
+        : 'Đã đối chiếu các trường đã lưu.',
+      winnerCode: winner?.code || '',
+      rankings,
+      tradeoffs: [
+        'Đối chiếu thêm khoảng cách di chuyển, ký túc xá và học phí thực đóng theo học kỳ giữa top 2 trường.',
+      ],
+    },
   };
 }
 
@@ -4650,54 +4897,34 @@ export async function requestDeepSeekFullPanoramaReport(params: {
   // 1. Khởi tạo khung báo cáo chuẩn xác từ kho dữ liệu đã tổ chức
   const baseReport = buildStructuredFuturePanorama(params);
 
-  // Short-circuit immediately when offline to avoid 14s timeout stalls
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    return {
-      ...baseReport,
-      generatedBy: 'Bộ phân tích Ngoại tuyến (Offline Fallback · Dữ liệu Kiểm toán Cục bộ)'
-    };
-  }
-
-  // 2. Nếu có DeepSeek API Key trên trình duyệt -> gọi thẳng; nếu không -> thử gọi proxy server (/api/ai/counselor/chat dùng APIKDS)
-  const deepseekKey = getStoredDeepSeekKey();
+  // 2. Chế độ Groq-only (tạm tắt DeepSeek) — gọi endpoint /api/ai/counselor/chat dùng pool 5 khóa Groq
   const { systemInstruction, userDossierPrompt } = buildDeepSeekClassificationPrompt(params);
 
   try {
     let rawText = '';
-    let resolvedLabel = 'DeepSeek-V3 AI Classifier & NEXORA 2026 Audited Data';
+    let resolvedLabel = 'Groq AI (5-Key Pool) & NEXORA 2026 Audited Data';
 
-    if (deepseekKey) {
-      const res = await callDirectDeepSeekAPI(
-        deepseekKey,
-        [{ role: 'user', content: userDossierPrompt }],
-        systemInstruction,
-        'deepseek-chat',
-        { responseJson: true, timeoutMs: 14000 }
-      );
-      rawText = res.text || '';
-    } else {
-      const srvController = new AbortController();
-      const srvTimer = setTimeout(() => srvController.abort(), 14000);
-      try {
-        const srvRes = await fetch('/api/ai/counselor/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: `${systemInstruction}\n\n${userDossierPrompt}`,
-            history: [],
-            profile: {}
-          }),
-          signal: srvController.signal
-        });
-        clearTimeout(srvTimer);
-        if (!srvRes.ok) return baseReport;
-        const srvData = await srvRes.json();
-        rawText = srvData?.replyText || srvData?.contract?.reply || '';
-        resolvedLabel = `DeepSeek Cloud (${srvData?.modelUsed || 'deepseek-chat'}) & NEXORA 2026`;
-      } catch {
-        clearTimeout(srvTimer);
-        return baseReport;
-      }
+    const srvController = new AbortController();
+    const srvTimer = setTimeout(() => srvController.abort(), 16000);
+    try {
+      const srvRes = await fetch('/api/ai/counselor/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `${systemInstruction}\n\n${userDossierPrompt}`,
+          history: [],
+          profile: {}
+        }),
+        signal: srvController.signal
+      });
+      clearTimeout(srvTimer);
+      if (!srvRes.ok) return baseReport;
+      const srvData = await srvRes.json();
+      rawText = srvData?.replyText || srvData?.contract?.reply || '';
+      resolvedLabel = `Groq Cloud (${srvData?.modelUsed || 'openai/gpt-oss-120b'}) & NEXORA 2026`;
+    } catch {
+      clearTimeout(srvTimer);
+      return baseReport;
     }
 
     const cleanedText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();

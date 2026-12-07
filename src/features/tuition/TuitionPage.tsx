@@ -10,13 +10,14 @@ import {
 import { ND238_2025_TUITION_CEILINGS_2026_2027 } from '../../data/admissionsAuditedEngine';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { getCampusesForInstitution } from '../../data/campusNetworkCatalog';
+import { getEnrichedPolicyByCode } from '../../data/institutionPolicies300';
 import {
   estimateSchoolProgramTuitionMln,
   isPedagogyMajorOrRecord,
   resolveStandard7DigitMajorCode,
 } from '../../services/careerCatalog';
 import {
-  PROVINCES_34,
+  SORTED_PROVINCES_34,
   removeVietnameseTones,
 } from '../../services/unifiedSearchEngine';
 import {
@@ -32,11 +33,13 @@ import {
   resolveMajorSectorGroupLabel,
 } from '../../utils/tuitionDurationHelper';
 import { getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
+import { getSearchAliasesForCode } from '../../data/universityAcronyms';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalTable } from '../../ui/PortalTable';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
 import { ThreeCardShowcase } from '../../ui/ThreeCardShowcase';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface TuitionPageProps {
   onSelectSchool: (code: string, campusId?: string) => void;
@@ -105,8 +108,9 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
     return base.filter((entry) => {
       const u = entry.institution;
       if (q) {
+        const aliasesText = getSearchAliasesForCode(entry.institutionCode).join(' ');
         const textMatch = removeVietnameseTones(
-          `${entry.institutionCode} ${entry.branchBadge || ''} ${entry.displayName} ${u.official_name} ${entry.province} ${entry.address}`
+          `${entry.institutionCode} ${aliasesText} ${entry.branchBadge || ''} ${entry.displayName} ${u.official_name} ${entry.province} ${entry.address}`
         ).includes(q);
         const majorMatch = majorSearchMatchedInstCodes?.has(entry.institutionCode) || false;
         if (!textMatch && !majorMatch) return false;
@@ -185,9 +189,10 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
         }
       }
 
+      const isCivilianTrack = /\bdan su\b/.test(removeVietnameseTones(cleanName));
       const isMilOrPol =
-        inst.primary_sector === 'CONG_AN_QUAN_DOI' ||
-        inst.ownership_type === 'Công an / Quân đội';
+        !isCivilianTrack &&
+        (inst.primary_sector === 'CONG_AN_QUAN_DOI' || inst.ownership_type === 'Công an / Quân đội');
       const isFree =
         annualMln === 0 ||
         isMilOrPol ||
@@ -247,11 +252,13 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`TRA CỨU HỌC PHÍ ${allEntriesCount} CƠ SỞ ĐẠI HỌC & KHUNG TRẦN NĐ 238/2025 (${ACTIVE_SEASON_YEAR})`}
-        subtitle={`Hiển thị toàn bộ ${allActiveEntriesCount} cơ sở tuyển sinh đang hoạt động (trong tổng ${allEntriesCount} cơ sở gồm cả mã sáp nhập LBS/DNV) theo 34 tỉnh/thành mới. Bấm vào từng trường để mở học phí theo khối ngành và tổng học phí cả niên khóa học.`}
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`TRA CỨU HỌC PHÍ ${allEntriesCount} CƠ SỞ ĐẠI HỌC & KHUNG TRẦN NĐ 238/2025 (${ACTIVE_SEASON_YEAR})`}
+          subtitle={`Hiển thị toàn bộ ${allActiveEntriesCount} cơ sở tuyển sinh đang hoạt động (trong tổng ${allEntriesCount} cơ sở gồm cả mã sáp nhập LBS/DNV) theo 34 tỉnh/thành mới. Bấm vào từng trường để mở học phí theo khối ngành và tổng học phí cả niên khóa học.`}
+        />
+      </Reveal>
 
       {/* Video 1 Pattern: 3-Card Financial Pillars Showcase */}
       <ThreeCardShowcase
@@ -278,9 +285,9 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
             eyebrow: 'Trụ cột 02 · Ưu đãi theo phân hiệu',
             title: 'Học bổng & Ưu đãi theo cơ sở',
             description:
-              'Nhiều mạng lưới phân tách rõ biểu phí giữa trụ sở chính và phân hiệu vùng (VD: ĐH FPT Cần Thơ & Đà Nẵng giảm 30% còn ~46,4–75,2 tr/năm so với ~94,8 tr tại Hà Nội/TP.HCM).',
+              'Nhiều mạng lưới phân tách rõ biểu phí giữa trụ sở chính và phân hiệu vùng (VD: Đại học FPT Cần Thơ & Đà Nẵng giảm 30% còn ~46,4–75,2 tr/năm so với ~94,8 tr tại Hà Nội/TP.HCM).',
             metricLabel: 'Giảm 30%–50%',
-            ctaLabel: 'Xem ĐH FPT Cần Thơ',
+            ctaLabel: 'Xem Đại học FPT Cần Thơ',
             onClick: () => {
               setSearchTerm('FPT');
               setProvinceFilter('TP. Cần Thơ');
@@ -312,8 +319,8 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
                 setSearchTerm(e.target.value);
                 setVisibleCount(40);
               }}
-              placeholder="Tìm mã trường (FPT, TCT, BKA), tên trường hoặc tên ngành..."
-              className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
+              placeholder="Tìm mã trường, tên trường hoặc ngành..."
+              className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs sm:text-sm"
             />
           </div>
           <div className="md:col-span-4">
@@ -327,7 +334,7 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
               className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
               <option value="ALL">Cả nước (34 Tỉnh/Thành mới)</option>
-              {PROVINCES_34.map((p) => (
+              {SORTED_PROVINCES_34.map((p) => (
                 <option key={p} value={p}>
                   {p}
                 </option>
@@ -653,6 +660,47 @@ export const TuitionPage: React.FC<TuitionPageProps> = ({ onSelectSchool }) => {
                                 </div>
                               ))}
                             </div>
+                            {(() => {
+                              const pol = getEnrichedPolicyByCode(entry.institutionCode);
+                              const schols = pol?.scholarships || [];
+                              if (schols.length === 0) return null;
+                              return (
+                                <div className="rounded-[2px] border border-[#CBD5E1] bg-white overflow-hidden">
+                                  <div className="px-3.5 py-2 bg-[#F8FAFC] border-b border-[#CBD5E1] flex items-center justify-between gap-2">
+                                    <span className="font-extrabold text-brand-deep">
+                                      Học bổng, Cách nộp &amp; Trang đăng ký ({schols.length} gói)
+                                    </span>
+                                    <a
+                                      href={schols[0].scholarship_url || pol?.source_url || effectiveUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 text-[11px] font-bold text-brand hover:underline"
+                                    >
+                                      <span>Mở trang học bổng</span>
+                                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                                    </a>
+                                  </div>
+                                  <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
+                                    {schols.slice(0, 2).map((s, sIdx) => (
+                                      <div key={`${s.name}-${sIdx}`} className="p-3 space-y-1 text-[11px]">
+                                        <div className="font-bold text-[#0F172A]">{s.name}</div>
+                                        <div className="font-mono font-bold text-[#166534]">{s.value_summary}</div>
+                                        {s.how_to_apply && (
+                                          <div className="text-[#334155]">
+                                            <strong>Cách nộp:</strong> {s.how_to_apply}
+                                          </div>
+                                        )}
+                                        {s.submission_method && (
+                                          <div className="text-[#475569] font-semibold">
+                                            Phương thức: {s.submission_method}
+                                          </div>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            })()}
                           </div>
                         </td>
                       </tr>

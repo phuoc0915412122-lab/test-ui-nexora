@@ -48,7 +48,7 @@ export function formatSectorName(sector?: string): string {
   if (s === 'CONG_AN_QUAN_DOI') return 'Công an & Quân đội';
   if (s === 'KIEN_TRUC_NGHE_THUAT_TDTT') return 'Kiến trúc, Nghệ thuật & Thể dục Thể thao';
   if (s === 'NGON_NGU_QUOC_TE') return 'Ngôn ngữ & Quan hệ Quốc tế';
-  if (s === 'NONG_LAM_SINH_MOI_TRUONG') return 'Nông – Lâm – Sinh học & Môi trường';
+  if (s === 'NONG_NGHIEP_MOI_TRUONG' || s.startsWith('NONG_LAM')) return 'Nông nghiệp & Môi trường';
   if (s === 'BAO_CHI_TRUYEN_THONG') return 'Báo chí & Truyền thông';
   if (s.includes('KY_THUAT') || s.includes('CONG_NGHE')) return 'Kỹ thuật & Công nghệ';
   if (s.includes('KINH_TE') || s.includes('QUAN_TRI') || s.includes('TAI_CHINH')) return 'Kinh tế, Quản trị & Tài chính';

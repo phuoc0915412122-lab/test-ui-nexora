@@ -14,12 +14,14 @@ import {
   ShieldAlert,
   Sparkles,
   Split,
+  Trash2,
 } from 'lucide-react';
 import {
   CULTURAL_SUBJECTS_META,
   MBTI_ASSESSMENT_QUESTIONS_12,
   MBTI_DICHOTOMY_AXES,
   MBTI_PROFILES_CATALOG,
+  SAMPLE_DIEP_TRONG_KHANG_PROFILE,
   SEMESTER_LABELS,
   analyzeSemesterGradebook,
   buildStructuredFuturePanorama,
@@ -30,6 +32,7 @@ import {
   type SemesterKey,
 } from '../../data/structuredAdmissionsCatalog';
 import { WORK_VALUES_6, type StudentGradeLevel } from '../../data/scientificGuidanceEnhancements';
+import { ACTIVE_PRIMARY_INSTITUTION_COUNT } from '../../utils/campusDirectoryEntries';
 import {
   CAREER_CATALOG,
   getMajorAdmissionRecords,
@@ -40,11 +43,12 @@ import {
 } from '../../services/careerCatalog';
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
-import { PROVINCES_34 } from '../../services/unifiedSearchEngine';
+import { SORTED_PROVINCES_34 } from '../../services/unifiedSearchEngine';
 import {
   checkServerAIStatus,
+  computeAvailableComboScores,
   getDiagnosisProvider,
-  getStoredDeepSeekKey,
+  isAptitudeOnlyMajor,
   requestDeepSeekFullPanoramaReport,
   requestGeminiDossierDiagnosis,
   requestGeminiUniversityRecommendations,
@@ -116,16 +120,13 @@ const StepEntryPrompt: React.FC<{
   columns?: 2 | 3;
   footnote?: React.ReactNode;
 }> = ({ title, subtitle, options, columns = 3, footnote }) => (
-  <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3">
+  <div className="rounded-[2px] border border-hairline bg-white p-5 sm:p-6 space-y-4">
     <div>
-      <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#64748B]">
-        Chọn cách nhập dữ liệu
-      </div>
-      <h3 className="mt-0.5 text-sm font-extrabold text-brand-deep">{title}</h3>
-      <p className="mt-1 text-[11px] leading-relaxed text-[#475569]">{subtitle}</p>
+      <h3 className="text-base sm:text-lg font-extrabold text-brand-deep">{title}</h3>
+      <p className="mt-1 text-sm text-[#475569]">{subtitle}</p>
     </div>
     <div
-      className={`grid grid-cols-1 ${columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-[1px] bg-hairline border border-hairline`}
+      className={`grid grid-cols-1 ${columns === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-3`}
     >
       {options.map((option) => {
         const Icon = option.icon;
@@ -134,20 +135,20 @@ const StepEntryPrompt: React.FC<{
             key={option.key}
             type="button"
             onClick={option.onSelect}
-            className="nx-card group bg-white px-3.5 py-3 text-left hover:bg-surface-tint cursor-pointer flex flex-col gap-2 active:scale-[0.99]"
+            className="nx-card group rounded-[2px] border border-[#D8DDE2] bg-white p-4 text-left hover:bg-surface-tint hover:border-brand cursor-pointer flex flex-col gap-2.5 active:scale-[0.99] transition-colors"
           >
             <span className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wide text-[#64748B]">
+              <span className="text-xs font-bold uppercase tracking-wide text-[#64748B]">
                 {option.eyebrow}
               </span>
-              <Icon className="w-4 h-4 text-brand-deep" />
+              <Icon className="w-5 h-5 text-brand-deep" />
             </span>
-            <span className="text-xs font-extrabold leading-snug text-brand-deep">{option.title}</span>
-            <span className="text-[11px] leading-relaxed text-[#475569]">{option.desc}</span>
-            <span className="mt-auto flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wide text-brand">
+            <span className="text-base font-extrabold leading-snug text-brand-deep">{option.title}</span>
+            <span className="text-xs sm:text-sm leading-relaxed text-[#475569]">{option.desc}</span>
+            <span className="mt-auto pt-1 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-brand">
               {option.cta}
               <ArrowRight
-                className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
+                className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
                 aria-hidden="true"
               />
             </span>
@@ -155,7 +156,7 @@ const StepEntryPrompt: React.FC<{
         );
       })}
     </div>
-    {footnote ? <div className="pt-0.5">{footnote}</div> : null}
+    {footnote ? <div className="pt-1">{footnote}</div> : null}
   </div>
 );
 
@@ -181,8 +182,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   onNavigateToPathways,
   onOpenAIChat,
 }) => {
-  const { selectMajor: syncSessionMajor, selectCombo: syncSessionCombo, setTargetScore: syncSessionScore } =
-    useStudentSession();
+  const {
+    selectMajor: syncSessionMajor,
+    selectCombo: syncSessionCombo,
+    setTargetScore: syncSessionScore,
+    savedSchoolCodes,
+    addSavedSchool,
+  } = useStudentSession();
 
   const savedDossier = useMemo(() => loadSavedStudentDossier(), []);
 
@@ -259,9 +265,12 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     [mbtiPoles, mbtiCode]
   );
 
-  // Gradebook & Aptitude Scores
+  // Gradebook, Per-Subject THPT & Aptitude Scores
   const [gradebook, setGradebook] = useState<SemesterGradebook>(() =>
     savedDossier?.gradebook || createEmptySemesterGradebook()
+  );
+  const [thptSubjectScores, setThptSubjectScores] = useState<Record<string, number | ''>>(
+    savedDossier?.thptSubjectScores || {}
   );
   const [aptitudeScores, setAptitudeScores] = useState<Record<string, number | ''>>(
     savedDossier?.aptitudeScores || {}
@@ -270,29 +279,59 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     savedDossier?.electivePair || ['physics', 'chemistry']
   );
 
+  // Score mode checkboxes (THPT & Học bạ can be checked independently or both)
+  const [useThptMode, setUseThptMode] = useState<boolean>(
+    typeof savedDossier?.useThptMode === 'boolean' ? savedDossier.useThptMode : true
+  );
+  const [useHocBaMode, setUseHocBaMode] = useState<boolean>(
+    typeof savedDossier?.useHocBaMode === 'boolean' ? savedDossier.useHocBaMode : true
+  );
+  const [showExtraLangs, setShowExtraLangs] = useState<boolean>(false);
+  const [showThptExtraLangs, setShowThptExtraLangs] = useState<boolean>(false);
+  const [majorQuickFilter, setMajorQuickFilter] = useState<string>('');
+
+  const effectiveGradebook = useMemo<SemesterGradebook>(() => {
+    if (useHocBaMode) return gradebook;
+    return createEmptySemesterGradebook();
+  }, [gradebook, useHocBaMode]);
+
+  const effectiveThptFallback = useMemo<Record<string, number | ''>>(() => {
+    if (!useThptMode) return {};
+    return thptSubjectScores;
+  }, [thptSubjectScores, useThptMode]);
+
   const gradebookSummary = useMemo(
-    () => analyzeSemesterGradebook(gradebook, {}, electivePair),
-    [gradebook, electivePair]
+    () => analyzeSemesterGradebook(effectiveGradebook, effectiveThptFallback, electivePair),
+    [effectiveGradebook, effectiveThptFallback, electivePair]
   );
 
-  // Latest entered scores map for MOET TT 06/2026 & Diagnosis
+  // Combined latest scores map (THPT subject score overrides Học bạ when THPT mode is active)
   const latestSubjectScores = useMemo<Record<string, number>>(() => {
     const map: Record<string, number> = {};
-    for (const subj of CULTURAL_SUBJECTS_META) {
-      const rec = gradebook[subj.key];
-      if (!rec) continue;
-      for (let i = SEMESTER_LABELS.length - 1; i >= 0; i--) {
-        const val = rec[SEMESTER_LABELS[i].key];
+    if (useHocBaMode) {
+      for (const subj of CULTURAL_SUBJECTS_META) {
+        const rec = gradebook[subj.key];
+        if (!rec || rec.notStudied) continue;
+        for (let i = SEMESTER_LABELS.length - 1; i >= 0; i--) {
+          const val = rec[SEMESTER_LABELS[i].key];
+          if (typeof val === 'number' && Number.isFinite(val)) {
+            map[subj.key] = val;
+            break;
+          }
+        }
+      }
+    }
+    if (useThptMode) {
+      for (const [key, val] of Object.entries(thptSubjectScores)) {
         if (typeof val === 'number' && Number.isFinite(val)) {
-          map[subj.key] = val;
-          break;
+          map[key] = val;
         }
       }
     }
     return map;
-  }, [gradebook]);
+  }, [gradebook, thptSubjectScores, useThptMode, useHocBaMode]);
 
-  // Selection state across Steps 1 -> 4
+  // Selection state across Steps 1 -> 5
   const [selectedMajorKey, setSelectedMajorKey] = useState<string>(
     savedDossier?.selectedMajorCode || savedDossier?.selectedMajorName || ''
   );
@@ -428,6 +467,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       riasecScores,
       mbtiAnswers,
       gradebook,
+      thptSubjectScores,
+      useThptMode,
+      useHocBaMode,
       aptitudeScores,
       electivePair,
       scores: latestSubjectScores,
@@ -456,6 +498,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     riasecScores,
     mbtiAnswers,
     gradebook,
+    thptSubjectScores,
+    useThptMode,
+    useHocBaMode,
     aptitudeScores,
     electivePair,
     latestSubjectScores,
@@ -514,6 +559,41 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     }));
   };
 
+  const handleThptSubjectChange = (subjectKey: string, raw: string) => {
+    const cleaned = raw.replace(',', '.').trim();
+    const num = cleaned === '' ? '' : parseFloat(cleaned);
+    const val: number | '' =
+      cleaned === ''
+        ? ''
+        : Number.isFinite(num as number)
+          ? Math.max(0, Math.min(10, Math.round((num as number) * 100) / 100))
+          : '';
+    setThptSubjectScores((prev) => ({
+      ...prev,
+      [subjectKey]: val,
+    }));
+  };
+
+  const handleClearAllStep4Scores = () => {
+    setGradebook(createEmptySemesterGradebook());
+    setThptSubjectScores({});
+    setAptitudeScores({});
+    setExpectedScoreInput('');
+  };
+
+  const handleFillSampleStep4Scores = () => {
+    setGradebook(SAMPLE_DIEP_TRONG_KHANG_PROFILE.gradebook);
+    setThptSubjectScores({
+      math: 8.8,
+      literature: 7.75,
+      english: 8.5,
+      physics: 8.25,
+      chemistry: 8.0,
+      informatics: 9.0,
+    });
+    setExpectedScoreInput('25.55');
+  };
+
   const handleResetDossier = () => {
     try {
       window.localStorage.removeItem(STUDENT_DOSSIER_STORAGE_KEY);
@@ -524,7 +604,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setRiasecScores({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });
     setMbtiAnswers({});
     setGradebook(createEmptySemesterGradebook());
+    setThptSubjectScores({});
     setAptitudeScores({});
+    setUseThptMode(true);
+    setUseHocBaMode(true);
+    setMajorQuickFilter('');
     setSelectedMajorKey('');
     setSelectedComboCode('');
     setExpectedScoreInput('');
@@ -592,30 +676,19 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       const status = await checkServerAIStatus();
       const activeFailureCode = diagnosisError?.code || schoolLookupNotice?.code;
       const leftoverCreditCase = activeFailureCode === 'AI_CREDITS_REQUIRED';
-      const ready =
-        diagnosisProvider === 'groq'
-          ? Boolean(status.hasGroqKey)
-          : diagnosisProvider === 'deepseek'
-            ? Boolean(status.hasDeepSeekKey)
-            : Boolean(status.hasGroqKey || status.hasDeepSeekKey);
+      const ready = Boolean(status.hasGroqKey);
       if (ready) {
         setSetupBlocked(false);
         setDiagnosisError(null);
         setSchoolLookupNotice(null);
         setSetupRecheckNote(
           leftoverCreditCase
-            ? `Máy chủ đã có khóa API (${status.analysisProvider || 'đã cấu hình'}). Số dư credit không kiểm tra được từ trình duyệt — chỉ chạy lại sau khi quản trị viên xác nhận đã nạp.`
-            : `Máy chủ đã có khóa API (${status.analysisProvider || 'đã cấu hình'}). Có thể chạy lại chẩn đoán.`
+            ? `Máy chủ đã có khóa Groq API (${status.analysisProvider || 'Groq'}). Số dư không kiểm tra được từ trình duyệt — chỉ chạy lại sau khi xác nhận.`
+            : `Máy chủ đã có khóa Groq API (${status.analysisProvider || 'Groq'}). Có thể chạy lại chẩn đoán.`
         );
       } else {
-        const expectedKey =
-          diagnosisProvider === 'groq'
-            ? 'GROQ_API_KEY / APIgroq1..3'
-            : diagnosisProvider === 'deepseek'
-              ? 'DEEPSEEK_API_KEY'
-              : 'GROQ_API_KEY / APIgroq1..3 hoặc DEEPSEEK_API_KEY';
         setSetupRecheckNote(
-          `Máy chủ vẫn chưa có khóa API (${expectedKey}). Cần thêm biến môi trường trên máy chủ rồi kiểm tra lại.`
+          'Máy chủ vẫn chưa có khóa Groq API (APIgroq1..5). Cần thêm biến môi trường rồi kiểm tra lại.'
         );
       }
     } catch {
@@ -697,42 +770,17 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           : null);
       const canonicalHolland = formatCanonicalHollandCode(riasecScores, 3);
 
-      const localRanked = rankMajorsByEvidence(
-        CAREER_CATALOG.map((c) => ({
-          codeTT09: c.codeTT09,
-          codeTT74: c.codeTT74,
-          name: c.name,
-          sector: c.sector,
-          targetJobs: c.targetJobs,
-          admissionsCombos: c.admissionsCombos || [],
-        })),
-        effectiveProfile && hasRiasecProfileVariation(effectiveProfile) ? effectiveProfile : null,
-        `${careerInterests} ${careerStrengths}`.trim()
-      );
-
-      const mappedLocal = localRanked.slice(0, 6).map((item) => {
-        const matchedEntry = CAREER_CATALOG.find(
-          (c) => c.codeTT09 === item.codeTT09 && c.name === item.name
-        );
-        const key = matchedEntry
-          ? getSelectableMajorKey(matchedEntry)
-          : `${item.codeTT09}__${item.name}`;
-        const cat = resolveCatalogMajorByKey(key);
-        return {
-          key,
-          name: item.name,
-          codeTT09: item.codeTT09 || cat?.codeTT09 || 'Đang cập nhật',
-          reason: item.explanation || 'Phù hợp năng lực và sở thích đã khai báo.',
-          combos: cat?.admissionsCombos || item.admissionsCombos || ['A00', 'D01'],
-          matchScore: item.interestSimilarityIndex ?? 72,
-        };
-      });
-
-      setRecommendedMajors(mappedLocal);
-
-      if (mappedLocal.length > 0 && !selectedMajorKey) {
-        setSelectedMajorKey(mappedLocal[0].key);
-      }
+      const availableCombos = computeAvailableComboScores(latestSubjectScores, aptitudeScores);
+      const availableComboSet = new Set(Object.keys(availableCombos));
+      const hasAnyApt = Object.values(aptitudeScores).some((v) => typeof v === 'number' && v > 0);
+      const safeCatalogPool = !hasAnyApt
+        ? CAREER_CATALOG.filter((m) => !isAptitudeOnlyMajor(m))
+        : CAREER_CATALOG;
+      const comboFilteredPool =
+        availableComboSet.size > 0 && !hasAnyApt
+          ? safeCatalogPool.filter((m) => (m.admissionsCombos || []).some((c) => availableComboSet.has(c)))
+          : safeCatalogPool;
+      const activePool = comboFilteredPool.length > 0 ? comboFilteredPool : safeCatalogPool;
 
       const aiRes = await requestGeminiDossierDiagnosis({
         scores: latestSubjectScores,
@@ -797,7 +845,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             matchScore:
               typeof rec.matchScore === 'number'
                 ? rec.matchScore
-                : Math.max(72, 94 - idx * 3),
+                : Math.max(70, 93 - idx * 3),
           };
         });
         if (mergedRecs.length > 0) {
@@ -811,6 +859,39 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           isDeterministicFallback ? 'Bộ phân tích cục bộ (40/35/25)' : (aiRes.modelUsed || 'AI Proxy')
         );
       } else {
+        const localRanked = rankMajorsByEvidence(
+          activePool.map((c) => ({
+            codeTT09: c.codeTT09,
+            codeTT74: c.codeTT74,
+            name: c.name,
+            sector: c.sector,
+            targetJobs: c.targetJobs,
+            admissionsCombos: c.admissionsCombos || [],
+          })),
+          effectiveProfile && hasRiasecProfileVariation(effectiveProfile) ? effectiveProfile : null,
+          `${careerInterests} ${careerStrengths}`.trim()
+        );
+        const fallbackLocal = localRanked.slice(0, 6).map((item, idx) => {
+          const matchedEntry = CAREER_CATALOG.find(
+            (c) => c.codeTT09 === item.codeTT09 && c.name === item.name
+          );
+          const key = matchedEntry
+            ? getSelectableMajorKey(matchedEntry)
+            : `${item.codeTT09}__${item.name}`;
+          const cat = resolveCatalogMajorByKey(key);
+          return {
+            key,
+            name: item.name,
+            codeTT09: item.codeTT09 || cat?.codeTT09 || 'Đang cập nhật',
+            reason: item.explanation || 'Phù hợp năng lực và sở thích đã khai báo.',
+            combos: cat?.admissionsCombos || item.admissionsCombos || ['A00', 'D01'],
+            matchScore: item.interestSimilarityIndex ?? Math.max(68, 91 - idx * 3),
+          };
+        });
+        setRecommendedMajors(fallbackLocal);
+        if (fallbackLocal.length > 0 && !selectedMajorKey) {
+          setSelectedMajorKey(fallbackLocal[0].key);
+        }
         setDiagnosisSource('local');
         setDiagnosisModelLabel('Bộ phân tích cục bộ');
       }
@@ -945,17 +1026,15 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     }
   };
 
-  // Live DeepSeek school research endpoint
+  // Live Groq school research endpoint
   const handleLiveSchoolResearch = async (schoolCode: string) => {
     setLiveResearchingCode(schoolCode);
     setLiveResearchResult(null);
     try {
-      const deepSeekKey = getStoredDeepSeekKey();
       const resp = await fetch('/api/admissions/research-school-profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(deepSeekKey ? { 'x-deepseek-api-key': deepSeekKey } : {}),
         },
         body: JSON.stringify({
           institutionCode: schoolCode,
@@ -982,7 +1061,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           institutionName:
             AUDITED_INSTITUTIONS_300.find((u) => u.code === schoolCode)?.official_name || schoolCode,
           admissionsYear: '2026',
-          admissionsSummary: json?.error || 'Chưa cấu hình DEEPSEEK_API_KEY trên máy chủ để tìm kiếm trực tuyến.',
+          admissionsSummary: json?.error || 'Chưa cấu hình Groq API trên máy chủ để tìm kiếm trực tuyến.',
           admissionMethods: [],
           sources: [],
         });
@@ -1068,7 +1147,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const interestsLoaded =
     Boolean(careerInterests.trim() || careerStrengths.trim() || careerWeaknesses.trim()) ||
     selectedWorkValues.length > 0;
-  const scoresLoaded = Object.keys(latestSubjectScores).length > 0;
+  const scoresLoaded = Object.keys(latestSubjectScores).length > 0 || parsedExpectedScore !== null;
 
   const targetJobsList = useMemo(
     () => (currentMajor ? getTargetJobsForMajor(currentMajor) : []),
@@ -1076,10 +1155,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   );
 
   return (
-    <section aria-label="Cổng Chẩn đoán 4 bước chọn ngành và trường" className="space-y-6">
+    <section aria-label="Cổng Chẩn đoán 5 bước chọn ngành và trường" className="space-y-6">
       <SectionHeader
-        title="CỔNG CỐ VẤN TUYỂN SINH · 4 PHẦN + TỔNG HỢP"
-        subtitle="Holland → Tính cách → Sở thích → Điểm, sau đó tổng hợp, xác nhận cấp hồ sơ rồi mới chẩn đoán ngành – tổ hợp – trường."
+        title="CỔNG CỐ VẤN TUYỂN SINH · 5 BƯỚC ĐỊNH HƯỚNG"
+        subtitle="Holland → Tính cách → Sở thích → Điểm THPT / Học bạ → Tổng hợp & Gợi ý 6 trường phù hợp."
         rightSlot={
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] border border-brand-tint bg-surface-tint text-brand-deep text-[11px] font-bold">
@@ -1105,8 +1184,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       />
 
       {/* Progress rail: Holland → Tính cách → Sở thích → Điểm → Tổng hợp */}
-      <div className="space-y-2">
-        <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2">
+      <div className="space-y-3">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-2.5">
           {GUIDANCE_STEPS.map((step, idx) => {
             const active = activeTab === step.id;
             const done =
@@ -1125,14 +1204,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   type="button"
                   onClick={() => goToStep(step.id)}
                   aria-current={active ? 'step' : undefined}
-                  className={`nx-card h-full w-full px-3 py-2.5 rounded-[2px] border text-left cursor-pointer flex items-start gap-2.5 transition-colors ${
+                  className={`nx-card h-full w-full px-3.5 py-3 rounded-[2px] border text-left cursor-pointer flex items-center gap-3 transition-colors ${
                     active
                       ? 'border-brand bg-surface-tint'
                       : 'border-[#D8DDE2] bg-white hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <span
-                    className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center font-mono text-[11px] font-extrabold ${
+                    className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center font-mono text-xs font-extrabold ${
                       active
                         ? 'bg-brand text-white'
                         : done
@@ -1147,18 +1226,15 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#64748B]">
+                    <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B]">
                       Bước {idx + 1}/5
                     </span>
                     <span
-                      className={`mt-0.5 block text-xs font-extrabold leading-snug ${
+                      className={`block text-sm font-extrabold leading-snug truncate ${
                         active ? 'text-brand-deep' : 'text-[#0F172A]'
                       }`}
                     >
                       {step.title}
-                    </span>
-                    <span className="mt-0.5 block text-[10.5px] leading-snug text-[#64748B]">
-                      {step.sub}
                     </span>
                   </span>
                 </button>
@@ -1167,7 +1243,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           })}
         </ol>
 
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             disabled={activeTab === 'step-holland'}
@@ -1175,24 +1251,38 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
               if (idx > 0) goToStep(GUIDANCE_STEPS[idx - 1].id);
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-[11px] font-bold text-[#475569] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-xs sm:text-sm font-bold text-[#475569] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             ← Bước trước
           </button>
-          <span className="text-[10.5px] text-[#64748B]">
-            {GUIDANCE_STEPS.findIndex((s) => s.id === activeTab) + 1}/5 bước · hồ sơ tự lưu trên máy
+          <span className="text-xs font-semibold text-[#64748B]">
+            Bước {GUIDANCE_STEPS.findIndex((s) => s.id === activeTab) + 1}/5 · tự lưu trên máy
           </span>
-          <button
-            type="button"
-            disabled={activeTab === 'step-review'}
-            onClick={() => {
-              const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
-              if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
-            }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-[11px] font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            Bước tiếp →
-          </button>
+          <div className="flex items-center gap-2">
+            {activeTab !== 'step-review' && (
+              <button
+                type="button"
+                onClick={() => {
+                  const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+                  if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
+                }}
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-[#F8FAFC] text-xs sm:text-sm font-bold text-[#475569] cursor-pointer"
+              >
+                Bỏ qua
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={activeTab === 'step-review'}
+              onClick={() => {
+                const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+                if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-xs sm:text-sm font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Bước tiếp →
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1342,26 +1432,40 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         <div className="space-y-6">
           <div
             id="nx-interests"
-            className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs scroll-mt-4"
+            className="rounded-[2px] border border-hairline bg-white p-5 sm:p-6 space-y-5 text-sm scroll-mt-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
-              <h3 className="text-sm font-extrabold text-brand-deep uppercase">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+              <h3 className="text-base font-extrabold text-brand-deep uppercase">
                 3.1. Sở thích, thế mạnh &amp; giá trị nghề nghiệp
               </h3>
-              <span className="text-[10.5px] text-[#64748B]">
-                Họ tên &amp; khối lớp khai ở bước 5 · Tổng hợp
-              </span>
             </div>
 
-            <div>
-              <label className="block font-semibold text-[#475569] mb-1">Ngành đang quan tâm (nếu đã biết):</label>
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="font-bold text-[#0F172A]">Ngành quan tâm (tùy chọn):</label>
+                <div className="relative w-full sm:w-64">
+                  <Search className="w-4 h-4 text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                  <input
+                    type="text"
+                    value={majorQuickFilter}
+                    onChange={(e) => setMajorQuickFilter(e.target.value)}
+                    placeholder="Lọc nhanh tên ngành / mã TT 09..."
+                    aria-label="Lọc nhanh ngành"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-[#F8FAFC] text-xs sm:text-sm text-[#0F172A]"
+                  />
+                </div>
+              </div>
               <select
                 value={selectedMajorKey}
                 onChange={(e) => setSelectedMajorKey(e.target.value)}
-                className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+                className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
               >
                 <option value="">-- Chưa chọn / để hệ thống gợi ý --</option>
-                {CAREER_CATALOG.map((m) => {
+                {CAREER_CATALOG.filter((m) => {
+                  const q = majorQuickFilter.trim().toLowerCase();
+                  if (!q) return true;
+                  return m.name.toLowerCase().includes(q) || m.codeTT09.toLowerCase().includes(q);
+                }).map((m) => {
                   const key = getSelectableMajorKey(m);
                   return (
                     <option key={key} value={key}>
@@ -1372,42 +1476,42 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               </select>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block font-semibold text-[#475569] mb-1">Sở thích nghề nghiệp:</label>
+                <label className="block font-bold text-[#0F172A] mb-1.5">Sở thích nghề nghiệp:</label>
                 <input
                   type="text"
                   value={careerInterests}
                   onChange={(e) => setCareerInterests(e.target.value)}
-                  placeholder="VD: Công nghệ AI, Tâm lý học, Y khoa..."
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+                  placeholder="VD: Công nghệ AI, Tâm lý học..."
+                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#475569] mb-1">Thế mạnh học tập:</label>
+                <label className="block font-bold text-[#0F172A] mb-1.5">Thế mạnh học tập:</label>
                 <input
                   type="text"
                   value={careerStrengths}
                   onChange={(e) => setCareerStrengths(e.target.value)}
-                  placeholder="VD: Tư duy Toán logic, giao tiếp tốt..."
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+                  placeholder="VD: Tư duy Toán, giao tiếp..."
+                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#475569] mb-1">Điểm yếu / Rào cản cần lưu ý:</label>
+                <label className="block font-bold text-[#0F172A] mb-1.5">Điểm yếu cần tránh:</label>
                 <input
                   type="text"
                   value={careerWeaknesses}
                   onChange={(e) => setCareerWeaknesses(e.target.value)}
-                  placeholder="VD: Ngại nói trước đám đông, yếu ngoại ngữ..."
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white text-[#0F172A]"
+                  placeholder="VD: Ngại đám đông, yếu Anh..."
+                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm text-[#0F172A]"
                 />
               </div>
             </div>
 
             <div>
-              <div className="font-semibold text-[#475569] mb-1.5">Giá trị nghề nghiệp ưu tiên (chọn nhiều):</div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="font-bold text-[#0F172A] mb-2">Giá trị nghề nghiệp ưu tiên:</div>
+              <div className="flex flex-wrap gap-2">
                 {WORK_VALUES_6.map((val) => {
                   const selected = selectedWorkValues.includes(val.id);
                   return (
@@ -1419,7 +1523,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                           prev.includes(val.id) ? prev.filter((x) => x !== val.id) : [...prev, val.id]
                         )
                       }
-                      className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-semibold cursor-pointer ${
+                      className={`px-3.5 py-2 rounded-[2px] border text-xs sm:text-sm font-semibold cursor-pointer ${
                         selected
                           ? 'bg-brand text-white border-brand'
                           : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
@@ -1485,12 +1589,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-2">
             <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-              2.1. Tự phân biệt 4 trục đối cực
+              2.2. Tự phân biệt 4 trục đối cực
             </h3>
             <span className="px-2.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold">
               {mbtiPoleCode
                 ? `Kết quả: ${mbtiPoleCode}`
-                : `Đã chọn ${Object.values(mbtiPoles).filter(Boolean).length}/4 trục`}
+                : mbtiCode
+                  ? `Hiện tại: ${mbtiCode} (${Object.values(mbtiPoles).filter(Boolean).length}/4 trục)`
+                  : `Đã chọn ${Object.values(mbtiPoles).filter(Boolean).length}/4 trục`}
             </span>
           </div>
           <p className="text-[11px] text-[#475569]">
@@ -1596,7 +1702,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 2.1. Trắc nghiệm xu hướng tính cách MBTI (12 câu ngắn)
               </h3>
               <span className="px-2.5 py-0.5 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono font-bold">
-                {mbtiEval.isComplete ? `Kết quả: ${mbtiCode} (${mbtiMeta?.title || ''})` : `Đã chọn ${Object.keys(mbtiAnswers).length}/12 câu`}
+                {mbtiEval.isComplete
+                  ? `Kết quả: ${mbtiCode} (${mbtiMeta?.title || ''})`
+                  : mbtiCode
+                    ? `Tạm tính: ${mbtiCode} (${Object.keys(mbtiAnswers).length}/12 câu)`
+                    : `Đã chọn ${Object.keys(mbtiAnswers).length}/12 câu`}
               </span>
             </div>
 
@@ -1655,113 +1765,228 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 4: SCORES (gradebook) ==================== */}
+      {/* ==================== STEP 4: SCORES (Dual THPT + Học bạ checkboxes) ==================== */}
       {activeTab === 'step-scores' && (
-        <div className="space-y-6">
-          {/* 1.4 6-Semester Gradebook (Dynamic Subject Count) + Aptitude */}
-          <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white text-xs">
-            <div className="px-4 py-2.5 bg-brand text-white flex flex-wrap items-center justify-between gap-2">
-              <span className="font-extrabold uppercase tracking-wide">
-4.1. Bảng điểm {CULTURAL_SUBJECTS_META.length} môn qua 6 học kỳ (THPT) &amp; môn năng khiếu
+        <div className="space-y-5 text-sm">
+          <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-extrabold text-brand-deep uppercase tracking-wide">
+                Chế độ nhập điểm:
               </span>
-              <span className="font-mono text-[11px] bg-white/15 px-2 py-0.5 rounded-[2px]">
-                Tổ hợp mạnh nhất từ học bạ: {gradebookSummary.primaryComboCode} ({gradebookSummary.grade12ComboScore}đ)
-              </span>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="nx-portal-table">
-                <thead>
-                  <tr>
-                    <th>Môn học</th>
-                    {SEMESTER_LABELS.map((sem) => (
-                      <th key={sem.key} className="text-center w-20">
-                        {sem.shortLabel}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {CULTURAL_SUBJECTS_META.map((subj) => (
-                    <tr key={subj.key}>
-                      <td className="font-semibold text-[#0F172A] whitespace-nowrap">{subj.label}</td>
-                      {SEMESTER_LABELS.map((sem) => {
-                        const rawVal = gradebook[subj.key]?.[sem.key];
-                        return (
-                          <td key={sem.key} className="text-center">
-                            <input
-                              type="text"
-                              inputMode="decimal"
-                              aria-label={`${subj.label} ${sem.shortLabel}`}
-                              value={rawVal === '' || rawVal === undefined ? '' : String(rawVal)}
-                              onChange={(e) => handleGradeCellChange(subj.key, sem.key, e.target.value)}
-                              placeholder="—"
-                              className="w-14 px-1.5 py-1 text-center rounded border border-[#CBD5E1] bg-white font-mono text-xs tabular-nums"
-                            />
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[2px] border border-[#CBD5E1] bg-white font-bold text-[#0F172A] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={useThptMode}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    if (!next && !useHocBaMode) setUseHocBaMode(true);
+                    setUseThptMode(next);
+                  }}
+                  className="w-4 h-4 accent-brand"
+                />
+                <span>Điểm thi THPT</span>
+              </label>
+              <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[2px] border border-[#CBD5E1] bg-white font-bold text-[#0F172A] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={useHocBaMode}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    if (!next && !useThptMode) setUseThptMode(true);
+                    setUseHocBaMode(next);
+                  }}
+                  className="w-4 h-4 accent-brand"
+                />
+                <span>Điểm Học bạ (6 HK)</span>
+              </label>
             </div>
 
-            <div className="p-4 bg-[#F8FAFC] border-t border-hairline space-y-2">
-              <div className="font-bold text-brand-deep">Điểm môn Năng khiếu (nếu thi Khối H, V, N, M, T, R, S):</div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                {APTITUDE_SUBJECTS_METADATA.map((subject) => (
-                  <div key={subject.key} className="p-2 rounded-[2px] bg-white border border-hairline">
-                    <label className="block text-[10px] font-semibold text-[#475569] truncate" title={subject.label}>
-                      {subject.label}
-                    </label>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      value={aptitudeScores[subject.key] === undefined ? '' : String(aptitudeScores[subject.key])}
-                      onChange={(e) => {
-                        const cleaned = e.target.value.replace(',', '.').trim();
-                        const num = cleaned === '' ? '' : parseFloat(cleaned);
-                        setAptitudeScores((prev) => ({
-                          ...prev,
-                          [subject.key]:
-                            cleaned === ''
-                              ? ''
-                              : Number.isFinite(num as number)
-                                ? Math.max(0, Math.min(10, num as number))
-                                : '',
-                        }));
-                      }}
-                      placeholder="0–10"
-                      className="w-full mt-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] font-mono text-xs tabular-nums"
-                    />
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleFillSampleStep4Scores}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] border border-brand-tint bg-surface-tint hover:bg-surface-subhead text-brand-deep text-xs font-bold cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Điền mẫu nhanh</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleClearAllStep4Scores}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] border border-[#FCA5A5] bg-white hover:bg-[#FEF2F2] text-[#991B1B] text-xs font-bold cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Xóa tất cả điểm</span>
+              </button>
             </div>
           </div>
 
-          <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-2 text-xs">
-            <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-              4.2. Điểm tổ hợp dự kiến (nếu đã biết)
-            </h3>
-            <div className="flex flex-wrap items-end gap-3">
-              <div className="w-full sm:w-64">
-                <label className="block font-semibold text-[#475569] mb-1">
-                  Tổng 3 môn dự kiến (thang 30):
-                </label>
-                <input
-                  type="text"
-                  inputMode="decimal"
-                  value={expectedScoreInput}
-                  onChange={(e) => setExpectedScoreInput(e.target.value)}
-                  placeholder="VD: 24,5"
-                  className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
-                />
+          {useThptMode && (
+            <div className="rounded-[2px] border border-hairline bg-white p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+                <h3 className="text-base font-extrabold text-brand-deep uppercase">
+                  4.1. Điểm thi tốt nghiệp THPT
+                </h3>
+                <span className="px-3 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono text-xs sm:text-sm font-bold">
+                  {gradebookSummary.grade12ComboScore > 0
+                    ? `Tổ hợp cao nhất: ${gradebookSummary.primaryComboCode} (${gradebookSummary.grade12ComboScore}đ)`
+                    : parsedExpectedScore !== null
+                      ? `Tổng dự kiến: ${parsedExpectedScore}đ / 30`
+                      : 'Nhập điểm môn hoặc tổng 3 môn'}
+                </span>
               </div>
-              <p className="text-[11px] leading-relaxed text-[#475569] max-w-md">
-                Bỏ trống để hệ thống dùng điểm học bạ. Tổ hợp chính thức được chọn ở bước 5 sau khi
-                cấp hồ sơ.
-              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                {CULTURAL_SUBJECTS_META.filter(
+                  (subj) =>
+                    showThptExtraLangs ||
+                    !/^n\d|russian|french|chinese|german|japanese|korean/i.test(subj.key)
+                ).map((subj) => {
+                  const val = thptSubjectScores[subj.key];
+                  return (
+                    <div
+                      key={`thpt-${subj.key}`}
+                      className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-[#F8FAFC]"
+                    >
+                      <label className="block text-xs font-bold text-[#0F172A] mb-1 truncate">
+                        {subj.label}
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        aria-label={`Điểm thi THPT ${subj.label}`}
+                        value={val === '' || val === undefined ? '' : String(val)}
+                        onChange={(e) => handleThptSubjectChange(subj.key, e.target.value)}
+                        placeholder="0–10"
+                        className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold tabular-nums"
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowThptExtraLangs((prev) => !prev)}
+                  className="text-brand font-bold hover:underline cursor-pointer text-xs sm:text-sm"
+                >
+                  {showThptExtraLangs
+                    ? 'Ẩn 6 ngoại ngữ mở rộng'
+                    : '+ Hiện thêm 6 ngoại ngữ (Nga, Pháp, Trung, Đức, Nhật, Hàn)'}
+                </button>
+                <div className="flex items-center gap-2">
+                  <label className="text-xs font-bold text-[#475569]">Hoặc nhập nhanh tổng 3 môn:</label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    aria-label="Tổng điểm thi THPT 3 môn"
+                    value={expectedScoreInput}
+                    onChange={(e) => setExpectedScoreInput(e.target.value)}
+                    placeholder="VD: 24.5"
+                    className="w-32 px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-bold"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {useHocBaMode && (
+            <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden bg-white">
+              <div className="px-5 py-3 bg-brand text-white flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm sm:text-base font-extrabold uppercase tracking-wide">
+                  4.2. Bảng điểm Học bạ THPT (6 học kỳ)
+                </span>
+                <span className="font-mono text-xs sm:text-sm bg-white/15 px-3 py-1 rounded-[2px] font-bold">
+                  {gradebookSummary.grade12ComboScore > 0
+                    ? `${gradebookSummary.primaryComboCode} (${gradebookSummary.grade12ComboScore}đ)`
+                    : 'Chờ nhập đủ 3 môn'}
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="nx-portal-table">
+                  <thead>
+                    <tr>
+                      <th className="text-sm">Môn học</th>
+                      {SEMESTER_LABELS.map((sem) => (
+                        <th key={sem.key} className="text-center w-20 text-xs">
+                          {sem.shortLabel}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CULTURAL_SUBJECTS_META.filter(
+                      (subj) => showExtraLangs || !/^n\d|russian|french|chinese|german|japanese|korean/i.test(subj.key)
+                    ).map((subj) => (
+                      <tr key={subj.key}>
+                        <td className="font-bold text-sm text-[#0F172A] whitespace-nowrap">{subj.label}</td>
+                        {SEMESTER_LABELS.map((sem) => {
+                          const rawVal = gradebook[subj.key]?.[sem.key];
+                          return (
+                            <td key={sem.key} className="text-center">
+                              <input
+                                type="text"
+                                inputMode="decimal"
+                                aria-label={`${subj.label} ${sem.shortLabel}`}
+                                value={rawVal === '' || rawVal === undefined ? '' : String(rawVal)}
+                                onChange={(e) => handleGradeCellChange(subj.key, sem.key, e.target.value)}
+                                placeholder="—"
+                                className="w-16 px-2 py-1.5 text-center rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm tabular-nums"
+                              />
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="px-5 py-3 bg-[#F8FAFC] border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowExtraLangs((prev) => !prev)}
+                  className="text-brand font-bold hover:underline cursor-pointer text-xs sm:text-sm"
+                >
+                  {showExtraLangs ? 'Ẩn ngoại ngữ N2–N7' : '+ Hiện thêm ngoại ngữ N2–N7 (Nga, Pháp, Trung, Đức, Nhật, Hàn)'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Aptitude subjects shared cleanly for both THPT & Học bạ */}
+          <div className="p-5 rounded-[2px] bg-[#F8FAFC] border border-hairline space-y-3">
+            <div className="font-bold text-brand-deep text-sm">
+              Điểm môn Năng khiếu (nếu xét Khối H, V, N, M, T, R, S):
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              {APTITUDE_SUBJECTS_METADATA.map((subject) => (
+                <div key={subject.key} className="p-2.5 rounded-[2px] bg-white border border-hairline">
+                  <label className="block text-xs font-semibold text-[#475569] truncate" title={subject.label}>
+                    {subject.label}
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="decimal"
+                    value={aptitudeScores[subject.key] === undefined ? '' : String(aptitudeScores[subject.key])}
+                    onChange={(e) => {
+                      const cleaned = e.target.value.replace(',', '.').trim();
+                      const num = cleaned === '' ? '' : parseFloat(cleaned);
+                      setAptitudeScores((prev) => ({
+                        ...prev,
+                        [subject.key]:
+                          cleaned === ''
+                            ? ''
+                            : Number.isFinite(num as number)
+                              ? Math.max(0, Math.min(10, num as number))
+                              : '',
+                      }));
+                    }}
+                    placeholder="0–10"
+                    className="w-full mt-1 px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] font-mono text-sm tabular-nums"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -1798,7 +2023,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           dossierCode={dossierCode}
           issuedAt={dossierIssuedAt}
           onIssue={handleIssueDossier}
-          onJump={setActiveTab}
+          onJump={goToStep}
         />
       )}
 
@@ -1824,9 +2049,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 <span className="text-xs font-semibold text-[#475569] mr-1">Nguồn AI:</span>
                 {(
                   [
-                    { id: 'auto', label: 'Tự động (Ưu tiên Groq)' },
-                    { id: 'groq', label: 'Groq' },
-                    { id: 'deepseek', label: 'DeepSeek' },
+                    { id: 'auto', label: 'Tự động (Groq)' },
+                    { id: 'groq', label: 'Groq AI' },
                   ] as const
                 ).map((opt) => {
                   const active = diagnosisProvider === opt.id;
@@ -1966,13 +2190,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         </div>
       )}
 
-      {/* ==================== STEP 4b: COMBINATION & SCORE ==================== */}
+      {/* ==================== STEP 5b: COMBINATION & SCORE ==================== */}
       {activeTab === 'step-review' && Boolean(dossierCode) && (
         <div className="rounded-[2px] border border-hairline bg-white p-4 sm:p-5 space-y-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
             <div>
               <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                4.2 · Chọn tổ hợp môn &amp; mức điểm dự kiến
+                5.2 · Chọn tổ hợp môn &amp; mức điểm dự kiến
               </h3>
               <p className="text-[#475569] mt-0.5">
                 Ngành đang chọn: <strong className="text-[#0F172A]">{currentMajor?.name || 'Chưa chọn ngành ở bước Sở thích'}</strong>
@@ -1999,7 +2223,24 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             />
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label htmlFor="nx-wizard-combo-select" className="block font-semibold text-[#475569] mb-1">
+                    Tổ hợp xét tuyển:
+                  </label>
+                  <select
+                    id="nx-wizard-combo-select"
+                    value={selectedComboCode || evaluatedCombos[0]?.code || ''}
+                    onChange={(e) => setSelectedComboCode(e.target.value)}
+                    className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs font-bold"
+                  >
+                    {evaluatedCombos.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.code} ({c.subjects.join('–')}) {c.total !== null ? `· ${c.total}đ` : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="block font-semibold text-[#475569] mb-1">
                     Điểm 3 môn dự kiến (Thang 30):
@@ -2009,7 +2250,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     inputMode="decimal"
                     value={expectedScoreInput}
                     onChange={(e) => setExpectedScoreInput(e.target.value)}
-                    placeholder="VD: 24,5 (hoặc dùng điểm bảng điểm)"
+                    placeholder="VD: 24,5 (hoặc dùng điểm học bạ)"
                     className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
                   />
                 </div>
@@ -2041,7 +2282,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     disabled={!moetEligibility.eligibleForUniversity}
                     className="w-full py-2.5 px-4 rounded-[2px] bg-brand hover:opacity-95 text-white font-bold cursor-pointer disabled:opacity-50"
                   >
-                    Xuống danh sách 300 trường →
+                    Xuống danh sách {ACTIVE_PRIMARY_INSTITUTION_COUNT} trường →
                   </button>
                 </div>
               </div>
@@ -2092,7 +2333,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
               <div>
                 <h3 className="text-sm font-extrabold text-brand-deep uppercase">
-                  4.3 · Đề xuất trường đại học phù hợp (an toàn · vừa sức · mơ ước)
+                  5.3 · Gợi ý 6 trường phù hợp (5 tiêu chuẩn + 1 mở rộng tính cách)
                 </h3>
                 <p className="text-[#475569] mt-0.5">
                   Ngành: <strong>{currentMajor?.name || 'Chưa chọn'}</strong> · Tổ hợp:{' '}
@@ -2205,7 +2446,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   className="w-full px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs font-semibold"
                 >
                   <option value="">Cả nước (34 Tỉnh/Thành mới)</option>
-                  {PROVINCES_34.map((prov) => (
+                  {SORTED_PROVINCES_34.map((prov) => (
                     <option key={prov} value={prov}>
                       {prov}
                     </option>
@@ -2253,7 +2494,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         </tr>
                       </thead>
                       <tbody>
-                        {schoolRecs.map((sch) => {
+                        {schoolRecs.slice(0, 6).map((sch, idx) => {
+                          const isTraitWildcard = idx === 5 || /Gợi ý mở rộng theo tính cách/i.test(sch.fitReason || '');
+                          const isSaved = savedSchoolCodes.includes(sch.code);
                           const tierCls =
                             sch.tier === 'An toàn'
                               ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
@@ -2266,6 +2509,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                 <span className={`px-2 py-0.5 rounded-[2px] border text-[11px] font-bold ${tierCls}`}>
                                   {sch.tier}
                                 </span>
+                                {isTraitWildcard && (
+                                  <span className="mt-1 block px-1.5 py-0.5 rounded-[2px] bg-[#FCE7F3] border border-[#F9A8D4] text-[#9D174D] text-[10px] font-bold">
+                                    Hợp tính cách &amp; sở thích
+                                  </span>
+                                )}
                               </td>
                               <td>
                                 <div className="font-bold text-brand-deep">
@@ -2285,6 +2533,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                   onClick={() => {
                                     setSelectedSchoolCode(sch.code);
                                     setSelectedSchoolName(sch.name);
+                                    addSavedSchool(sch.code);
                                     goToStep('step-review');
                                     window.setTimeout(() => {
                                       document
@@ -2292,9 +2541,13 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                         ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                     }, 80);
                                   }}
-                                  className="px-2.5 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
+                                  className={`px-2.5 py-1 rounded-[2px] font-bold text-[11px] cursor-pointer ${
+                                    isSaved
+                                      ? 'bg-[#166534] text-white'
+                                      : 'bg-brand text-white'
+                                  }`}
                                 >
-                                  Chọn trường này
+                                  {isSaved ? 'Đã lưu trường ✓' : 'Chọn trường này'}
                                 </button>
                                 <button
                                   type="button"
@@ -2365,23 +2618,45 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
         />
       )}
 
-      {activeTab !== 'step-review' && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5">
-          <span className="text-[11px] text-[#475569]">
-            Chưa có dữ liệu ở bước này? Có thể bỏ qua và bổ sung sau — hồ sơ vẫn được lưu trên máy.
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
-              if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
-            }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-[11px] font-bold cursor-pointer"
-          >
-            Bỏ qua bước này →
-          </button>
-        </div>
-      )}
+      {activeTab !== 'step-review' && (() => {
+        const currentStepHasData =
+          activeTab === 'step-holland'
+            ? hollandLoaded
+            : activeTab === 'step-personality'
+              ? personalityLoaded
+              : activeTab === 'step-interests'
+                ? interestsLoaded
+                : scoresLoaded;
+        const advanceNextStep = () => {
+          const idx = GUIDANCE_STEPS.findIndex((s) => s.id === activeTab);
+          if (idx < GUIDANCE_STEPS.length - 1) goToStep(GUIDANCE_STEPS[idx + 1].id);
+        };
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2.5">
+            <span className="text-[11px] text-[#475569]">
+              {currentStepHasData
+                ? 'Đã lưu dữ liệu ở bước này trên máy. Bấm Bước tiếp để chuyển sang phần sau.'
+                : 'Chưa có dữ liệu ở bước này? Có thể bỏ qua và bổ sung sau — hồ sơ vẫn được lưu trên máy.'}
+            </span>
+            <div className="flex flex-col items-end gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={advanceNextStep}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-surface-tint text-[#475569] text-[11px] font-bold cursor-pointer"
+              >
+                Bỏ qua bước này →
+              </button>
+              <button
+                type="button"
+                onClick={advanceNextStep}
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-[2px] bg-brand-deep text-white hover:opacity-95 text-xs font-bold cursor-pointer"
+              >
+                Bước tiếp →
+              </button>
+            </div>
+          </div>
+        );
+      })()}
       </StepTransition>
     </section>
   );

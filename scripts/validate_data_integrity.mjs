@@ -1714,11 +1714,11 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 91')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 92')
     ) {
-      fail('#87/#88/#89/#90/#91 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
+      fail('#87/#88/#89/#90/#91/#92 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
-      ok('#87/#88/#89/#90/#91 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #91');
+      ok('#87/#88/#89/#90/#91/#92 core portal features pass: CurriculumService (TCT/BKA official + DTU MOET), Official Theme, HeroUniversityBanner, Footer Swatches, ExpandableText, zero !important & Build #92');
     }
 
     // #88/#89 Anti-Slop & Editorial University Portal Guards
@@ -2037,7 +2037,7 @@ try {
       !tuitionPageSrc91.includes('budgetMax < 500') ||
       !tuitionPageSrc91.includes('redirect_target_code') ||
       !homeSrc91.includes('resolveMajorSectorGroupLabel') ||
-      !footerSrc91.includes('getActiveMapCampuses') ||
+      !footerSrc91.includes('ACTIVE_CAMPUS_COUNT') ||
       !wizardSrc91.includes('Cả nước') ||
       !wizardSrc91.includes('PROVINCES_34') ||
       scheduleDataSrc91.includes('ts.hnue.edu.vn') ||

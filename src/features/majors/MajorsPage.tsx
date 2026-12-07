@@ -4,18 +4,27 @@ import { CAREER_CATALOG, getSelectableMajorKey } from '../../services/careerCata
 import { removeVietnameseTones } from '../../services/unifiedSearchEngine';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { formatSectorName } from '../../utils/admissionsFormatters';
 import { CurriculumPortalModule } from '../shared/CurriculumPortalModule';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface MajorsPageProps {
   initialMode?: 'catalog' | 'curriculum';
+  onModeChange?: (mode: 'catalog' | 'curriculum') => void;
   onSelectMajor: (majorKey: string) => void;
 }
 
 export const MajorsPage: React.FC<MajorsPageProps> = ({
   initialMode = 'catalog',
+  onModeChange,
   onSelectMajor,
 }) => {
   const [mode, setMode] = useState<'catalog' | 'curriculum'>(initialMode);
+
+  const handleModeSwitch = (next: 'catalog' | 'curriculum') => {
+    setMode(next);
+    onModeChange?.(next);
+  };
   const [searchQuery, setSearchQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState('ALL');
   const [visibleCount, setVisibleCount] = useState(60);
@@ -25,10 +34,23 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
     setMode(initialMode);
   }, [initialMode]);
 
-  const sectors = useMemo(() => {
-    const set = new Set(CAREER_CATALOG.map((m) => m.sector).filter(Boolean));
-    return ['ALL', ...Array.from(set).sort()];
+  const sectorCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const m of CAREER_CATALOG) {
+      if (!m.sector) continue;
+      counts.set(m.sector, (counts.get(m.sector) || 0) + 1);
+    }
+    return counts;
   }, []);
+
+  const sectors = useMemo(() => {
+    return [
+      'ALL',
+      ...Array.from(sectorCounts.keys()).sort((a, b) =>
+        formatSectorName(a).localeCompare(formatSectorName(b), 'vi')
+      ),
+    ];
+  }, [sectorCounts]);
 
   const filteredMajors = useMemo(() => {
     const q = removeVietnameseTones(searchQuery.trim());
@@ -45,37 +67,39 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title="DANH MỤC NGÀNH ĐÀO TẠO (TT 09 & TT 74) VÀ CHƯƠNG TRÌNH ĐÀO TẠO"
-        subtitle="Tra cứu mã ngành cấp IV, tổ hợp xét tuyển, triển vọng việc làm hoặc chuyển sang tra cứu Học phần & Tín chỉ theo trường."
-        rightSlot={
-          <div className="flex border-b border-hairline bg-white">
-            <button
-              type="button"
-              onClick={() => setMode('catalog')}
-              className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
-                mode === 'catalog'
-                  ? 'border-brand text-brand-deep bg-surface-tint'
-                  : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-              }`}
-            >
-              Danh mục {CAREER_CATALOG.length} Ngành
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('curriculum')}
-              className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
-                mode === 'curriculum'
-                  ? 'border-brand text-brand-deep bg-surface-tint'
-                  : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-              }`}
-            >
-              Học phần &amp; CTĐT (Kiểu CTU)
-            </button>
-          </div>
-        }
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title="DANH MỤC NGÀNH ĐÀO TẠO (TT 09 & TT 74) VÀ CHƯƠNG TRÌNH ĐÀO TẠO"
+          subtitle="Tra cứu mã ngành cấp IV, tổ hợp xét tuyển, triển vọng việc làm hoặc chuyển sang tra cứu Học phần & Tín chỉ theo trường."
+          rightSlot={
+            <div className="flex border-b border-hairline bg-white">
+              <button
+                type="button"
+                onClick={() => handleModeSwitch('catalog')}
+                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                  mode === 'catalog'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+                }`}
+              >
+                Danh mục {CAREER_CATALOG.length} Ngành
+              </button>
+              <button
+                type="button"
+                onClick={() => handleModeSwitch('curriculum')}
+                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
+                  mode === 'curriculum'
+                    ? 'border-brand text-brand-deep bg-surface-tint'
+                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+                }`}
+              >
+                Học phần &amp; Chương trình đào tạo (Kiểu CTU)
+              </button>
+            </div>
+          }
+        />
+      </Reveal>
 
       {mode === 'curriculum' ? (
         <CurriculumPortalModule
@@ -110,7 +134,9 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
             >
               {sectors.map((s) => (
                 <option key={s} value={s}>
-                  {s === 'ALL' ? 'Tất cả nhóm ngành' : s}
+                  {s === 'ALL'
+                    ? `Tất cả nhóm ngành (${CAREER_CATALOG.length})`
+                    : `${formatSectorName(s)} (${sectorCounts.get(s) || 0})`}
                 </option>
               ))}
             </select>
@@ -177,11 +203,11 @@ export const MajorsPage: React.FC<MajorsPageProps> = ({
                             if (m.institutionCodes?.[0]) setCurriculumSchool(m.institutionCodes[0]);
                             setMode('curriculum');
                           }}
-                          title="Xem học phần CTĐT"
+                          title="Xem học phần chương trình đào tạo"
                           className="inline-flex items-center gap-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] bg-white hover:bg-surface-tint text-brand-deep text-[11px] font-semibold cursor-pointer"
                         >
                           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>CTĐT</span>
+                          <span>Học phần</span>
                         </button>
                       </div>
                     </div>

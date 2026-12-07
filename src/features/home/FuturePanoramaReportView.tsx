@@ -258,7 +258,7 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
             <thead>
               <tr>
                 <th>Phân tầng</th>
-                <th>Trường ĐH</th>
+                <th>Trường Đại học</th>
                 <th>Ngành / Chương trình</th>
                 <th>Điểm chuẩn</th>
                 <th>Học phí</th>
@@ -298,14 +298,14 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="rounded-[2px] border border-hairline bg-white overflow-hidden">
           <div className="px-4 py-2.5 bg-[#F8FAFC] border-b border-hairline text-xs font-extrabold uppercase text-brand-deep">
-            4. Thứ tự Nguyện vọng Đề xuất (NV1 – NV4)
+            4. Thứ tự Nguyện vọng Đề xuất (Nguyện vọng 1 – 4)
           </div>
           <div className="divide-y divide-hairline">
             {report.preferenceRoadmap.map((nv) => (
               <div key={nv.order} className="p-3.5 space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-brand-deep">
-                    NV{nv.order}: {nv.targetProgram}
+                    Nguyện vọng {nv.order}: {nv.targetProgram}
                   </span>
                   <span className="px-2 py-0.5 rounded-[2px] bg-surface-tint border border-[#93C5FD] text-brand-deep text-[10px] font-bold">
                     {nv.tierLabel}

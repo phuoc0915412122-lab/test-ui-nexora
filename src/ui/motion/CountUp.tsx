@@ -27,9 +27,14 @@ export const CountUp: React.FC<CountUpProps> = ({
   locale = 'vi-VN',
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px 0px' });
+  const inView = useInView(ref, { once: true, margin: '0px' });
   const prefersReducedMotion = useReducedMotion();
   const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    const failsafe = window.setTimeout(() => setDisplay(value), 900);
+    return () => window.clearTimeout(failsafe);
+  }, [value]);
 
   useEffect(() => {
     if (!inView) return;

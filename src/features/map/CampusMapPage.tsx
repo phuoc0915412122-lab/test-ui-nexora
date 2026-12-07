@@ -15,6 +15,7 @@ import {
   type CampusCategory,
   type CampusCoordinateEntry,
 } from '../../data/institutionCoordinates';
+import { getCampusesForInstitution } from '../../data/campusNetworkCatalog';
 import {
   VIETNAM_BORDER_GEOJSON,
   VIETNAM_MAJOR_ISLANDS,
@@ -35,7 +36,7 @@ interface CampusMapPageProps {
 }
 
 const SAMPLE_PROMPTS = [
-  'Vị trí ĐH FPT Cần Thơ',
+  'Vị trí Đại học FPT Cần Thơ',
   'Các trường đào tạo Y khoa',
   'Trường CNTT ở Đà Nẵng',
   'Tìm trường ở Bình Định',
@@ -75,8 +76,13 @@ function buildPopupElement(
   badgeRow.style.gap = '6px';
   badgeRow.style.marginBottom = '6px';
 
+  const resolveMapBadge = (entry: CampusCoordinateEntry): string => {
+    const branch = getCampusesForInstitution(entry.institutionCode).find((c) => c.campusId === entry.campusId);
+    return branch?.branchBadge || entry.institutionCode;
+  };
+
   const codePill = document.createElement('span');
-  codePill.textContent = item.institutionCode;
+  codePill.textContent = resolveMapBadge(item);
   codePill.style.fontFamily = 'ui-monospace, monospace';
   codePill.style.fontWeight = '700';
   codePill.style.fontSize = '11px';
@@ -493,7 +499,7 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
             type="text"
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
-            placeholder="Nhập truy vấn bản đồ (VD: Vị trí ĐH FPT Cần Thơ, Trường CNTT ở Đà Nẵng, Tìm trường ở Bình Định)..."
+            placeholder="Nhập truy vấn bản đồ (VD: Vị trí Đại học FPT Cần Thơ, Trường CNTT ở Đà Nẵng, Tìm trường ở Bình Định)..."
             className="flex-1 px-3 py-2 rounded-md border border-[#B8C4D0] bg-white text-xs"
           />
           <button
@@ -591,7 +597,8 @@ export const CampusMapPage: React.FC<CampusMapPageProps> = ({ onSelectSchool }) 
                         className="px-2 py-0.5 rounded text-white font-mono font-bold text-[10px]"
                         style={{ backgroundColor: CATEGORY_META[item.category].color }}
                       >
-                        {item.institutionCode}
+                        {getCampusesForInstitution(item.institutionCode).find((c) => c.campusId === item.campusId)?.branchBadge ||
+                          item.institutionCode}
                       </span>
                       <span className="text-[11px] font-semibold text-[#475569]">{item.province}</span>
                     </div>

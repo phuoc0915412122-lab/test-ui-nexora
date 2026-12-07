@@ -91,7 +91,7 @@ export const ThreeCardShowcase: React.FC<ThreeCardShowcaseProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch py-1">
         {cards.map((card, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -112,7 +112,7 @@ export const ThreeCardShowcase: React.FC<ThreeCardShowcaseProps> = ({
                   prefersReducedMotion
                     ? undefined
                     : {
-                        scale: isActive ? 1.015 : 0.99,
+                        y: isActive ? -2 : 0,
                       }
                 }
                 transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}

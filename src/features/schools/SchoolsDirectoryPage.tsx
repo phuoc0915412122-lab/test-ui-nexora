@@ -2,8 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Bookmark, Building2, MapPin, Search } from 'lucide-react';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
-import { PROVINCES_34 } from '../../services/unifiedSearchEngine';
-import { filterCampusDirectoryEntries } from '../../utils/campusDirectoryEntries';
+import { SORTED_PROVINCES_34 } from '../../services/unifiedSearchEngine';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+  filterCampusDirectoryEntries,
+} from '../../utils/campusDirectoryEntries';
 import { summarizeSchoolPrograms } from '../../utils/schoolProgramStats';
 import {
   formatSectorName,
@@ -14,6 +18,7 @@ import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalBadge } from '../../ui/PortalBadge';
 import { ExpandableText } from '../../ui/ExpandableText';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface SchoolsDirectoryPageProps {
   savedCodes: string[];
@@ -30,6 +35,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
   const [sectorFilter, setSectorFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
   const [locationFilter, setLocationFilter] = useState('All');
+  const [regionFilter, setRegionFilter] = useState<'ALL' | 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>('ALL');
   const [tuitionBandFilter, setTuitionBandFilter] = useState<
     'ALL' | 'FREE' | 'PUBLIC_AFFORDABLE' | 'AUTONOMOUS_INTL'
   >('ALL');
@@ -58,6 +64,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
     const entries = filterCampusDirectoryEntries({
       searchQuery: searchTerm,
       location: locationFilter === 'All' ? undefined : locationFilter,
+      region: regionFilter,
       sector: sectorFilter === 'All' ? undefined : sectorFilter,
       statusCategory: statusFilter === 'All' ? undefined : statusFilter,
       includeMergedOrDuplicate: showMergedOrDuplicate,
@@ -85,15 +92,17 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
       }
       return true;
     });
-  }, [searchTerm, locationFilter, sectorFilter, statusFilter, showMergedOrDuplicate, tuitionBandFilter]);
+  }, [searchTerm, locationFilter, regionFilter, sectorFilter, statusFilter, showMergedOrDuplicate, tuitionBandFilter]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title="DANH BẠ 300 TRƯỜNG & PHÂN HIỆU ĐẠI HỌC (34 TỈNH/THÀNH NQ 202/2025)"
-        subtitle="Tra cứu theo mã trường, phân hiệu/cơ sở ngoài tỉnh (FPT 5 cơ sở, CMC, RMU, KTS, KMA...), 34 tỉnh/thành mới hoặc tên tỉnh cũ (VD: Bình Định, Sóc Trăng, Thừa Thiên Huế)."
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`DANH BẠ ${ACTIVE_PRIMARY_INSTITUTION_COUNT} TRƯỜNG & ${ACTIVE_CAMPUS_COUNT} CƠ SỞ ĐẠI HỌC (34 TỈNH/THÀNH NQ 202/2025)`}
+          subtitle="Tra cứu theo mã trường, tên viết tắt (CTU, HUST, NEU, FTU, UEH...), phân hiệu/khu vực (FPT, CTU Khu I/II/Hòa An/Sóc Trăng, UEH...) hoặc 34 tỉnh thành."
+        />
+      </Reveal>
 
       {/* Filter Bar */}
       <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-3">
@@ -104,7 +113,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Tìm mã trường (BKA, TCT, CTUMP), tên trường hoặc tỉnh cũ..."
+              placeholder="Tìm mã trường (CTU, HUST, NEU, FTU, UEH, TCT, BKA), tên trường hoặc tỉnh..."
               className="w-full pl-9 pr-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs"
             />
           </div>
@@ -115,8 +124,8 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
               aria-label="Lọc theo 34 tỉnh thành"
               className="w-full px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold"
             >
-              <option value="All">Tất cả 34 Tỉnh/Thành</option>
-              {PROVINCES_34.map((p) => (
+              <option value="All">Cả nước (34 Tỉnh/Thành)</option>
+              {SORTED_PROVINCES_34.map((p) => (
                 <option key={p} value={p}>
                   {p}
                 </option>
@@ -157,7 +166,33 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'ALL', label: 'Cả nước' },
+                { id: 'BAC', label: 'Miền Bắc' },
+                { id: 'TRUNG', label: 'Miền Trung' },
+                { id: 'NAM', label: 'Miền Nam' },
+                { id: 'DBSCL', label: 'ĐBSCL' },
+              ] as const
+            ).map((reg) => (
+              <button
+                key={reg.id}
+                type="button"
+                onClick={() => {
+                  setRegionFilter(reg.id);
+                  setVisibleCount(48);
+                }}
+                className={`px-2.5 py-1 rounded-[2px] text-[11px] font-bold border cursor-pointer ${
+                  regionFilter === reg.id
+                    ? 'bg-brand text-white border-brand'
+                    : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
+                }`}
+              >
+                {reg.label}
+              </button>
+            ))}
+            <span className="text-[#CBD5E1] mx-1">|</span>
             {[
               { id: 'ALL', label: 'Mọi mức học phí' },
               { id: 'FREE', label: 'Miễn học phí (NĐ 116 / CA-QĐ)' },
@@ -233,8 +268,17 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                       <span className="px-2 py-0.5 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-xs">
                         {entry.branchBadge || uni.code}
                       </span>
+                      {entry.acronym &&
+                        entry.acronym !== uni.code &&
+                        !(entry.branchBadge || '').toUpperCase().includes(entry.acronym.toUpperCase()) && (
+                          <span className="px-1.5 py-0.5 rounded-[2px] border border-brand-tint bg-surface-tint text-brand-deep font-mono font-bold text-[10px]">
+                            {entry.acronym}
+                          </span>
+                        )}
                       {entry.isBranchProjection && (
-                        <PortalBadge tone="warning">Cơ sở ngoài tỉnh</PortalBadge>
+                        <PortalBadge tone="warning">
+                          {entry.isSameProvinceZone ? 'Khu / Cơ sở' : 'Cơ sở ngoài tỉnh'}
+                        </PortalBadge>
                       )}
                       <PortalBadge tone={cat.categoryKey === 'MILITARY_POLICE' ? 'danger' : 'blue'}>
                         {cat.label}
@@ -297,7 +341,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                     className="inline-flex items-center gap-1.5 text-brand-deep hover:underline font-bold text-xs cursor-pointer"
                   >
                     <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{entry.isBranchProjection ? 'Xem hồ sơ cơ sở này' : 'Xem hồ sơ 8 mục & CTĐT'}</span>
+                    <span>{entry.isBranchProjection ? 'Xem hồ sơ cơ sở này' : 'Xem hồ sơ 8 mục & Chương trình đào tạo'}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>

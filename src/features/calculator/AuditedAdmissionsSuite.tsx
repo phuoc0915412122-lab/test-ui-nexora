@@ -31,7 +31,7 @@ import {
   type ComprehensiveCandidateInput,
 } from '../../services/admissionsCalculationEngine';
 import { deepMergeScoreMap, roundScore2, validateScoreInput } from '../../utils/scoreUtils';
-import { formatFormulaDisplay } from '../../utils/formulaFormatter';
+import { formatAdmissionMethod, formatFormulaDisplay } from '../../utils/formulaFormatter';
 import {
   SUITE_ASPIRATIONS_STORAGE_KEY,
   SUITE_PROFILE_STORAGE_KEY,
@@ -41,6 +41,7 @@ import {
   createEmptyCandidateProfile,
 } from '../../utils/calculatorHelpers';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { ACTIVE_PRIMARY_INSTITUTION_COUNT } from '../../utils/campusDirectoryEntries';
 import { PortalTable } from '../../ui/PortalTable';
 
 type AuditedSuiteModule = 'profile' | 'calculator' | 'aspirations' | 'sources';
@@ -396,8 +397,8 @@ export const AuditedAdmissionsSuite: React.FC = () => {
         <div className="flex flex-nowrap overflow-x-auto no-scrollbar">
           {[
             { id: 'profile', label: '1. Hồ sơ năng lực', icon: UserCheck },
-            { id: 'calculator', label: '2. Tính điểm F01–F36 & 6 ngoại ngữ', icon: Calculator },
-            { id: 'aspirations', label: `3. Tối ưu NV1–NV15 (${aspirations.length})`, icon: Layers },
+            { id: 'calculator', label: '2. Tính điểm xét tuyển & 6 ngoại ngữ', icon: Calculator },
+            { id: 'aspirations', label: `3. Tối ưu Nguyện vọng 1–15 (${aspirations.length})`, icon: Layers },
             { id: 'sources', label: '4. Minh bạch 36 công thức', icon: Database },
           ].map((m) => {
             const Icon = m.icon;
@@ -649,12 +650,14 @@ export const AuditedAdmissionsSuite: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-7 rounded-[2px] border border-hairline bg-white p-5 space-y-4">
             <h3 className="text-sm font-extrabold uppercase text-brand-deep">
-              Kiểm toán Công thức Chính thức ({AUDITED_FORMULAS_LIBRARY.length} họ công thức F01–F36)
+              Kiểm toán Công thức Chính thức ({AUDITED_FORMULAS_LIBRARY.length} họ công thức xét tuyển)
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block font-semibold text-[#475569] mb-1">Chọn Trường (300 trường):</label>
+                <label className="block font-semibold text-[#475569] mb-1">
+                  Chọn Trường ({ACTIVE_PRIMARY_INSTITUTION_COUNT} trường &amp; phân hiệu):
+                </label>
                 <select
                   value={selectedUniCode}
                   onChange={(e) => {
@@ -687,7 +690,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                   ) : (
                     recordsForUni.map((r) => (
                       <option key={r.record_id} value={r.record_id}>
-                        {r.audited_major_name} ({r.formula_id})
+                        {r.audited_major_name} · {formatAdmissionMethod(r.method_id, r.audited_official_scale, r.formula_id)}
                       </option>
                     ))
                   )}
@@ -699,7 +702,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
               <div className="p-3.5 rounded-[2px] bg-surface-tint border border-[#93C5FD] space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold text-brand-deep">
-                    Công thức áp dụng: {selectedRecord.formula_id}
+                    Công thức áp dụng: {formatAdmissionMethod(selectedRecord.method_id, selectedRecord.audited_official_scale, selectedRecord.formula_id)}
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {(selectedRecord.subject_combinations || ['A00']).map((c) => (
@@ -826,14 +829,14 @@ export const AuditedAdmissionsSuite: React.FC = () => {
             <div className="p-6 rounded-[2px] border border-hairline bg-white text-center space-y-2">
               <div className="font-bold text-[#0F172A]">Chưa có nguyện vọng nào trong danh sách</div>
               <p className="text-[#475569]">
-                Chọn trường và ngành ở Tab &ldquo;2. Tính điểm F01–F36&rdquo; rồi nhấn &ldquo;Thêm vào danh sách Nguyện vọng&rdquo;.
+                Chọn trường và ngành ở Tab &ldquo;2. Tính điểm xét tuyển&rdquo; rồi nhấn &ldquo;Thêm vào danh sách Nguyện vọng&rdquo;.
               </p>
             </div>
           ) : (
             <PortalTable title={`DANH SÁCH NGUYỆN VỌNG ĐÃ CHỌN (${evaluatedAspirations.length}/${MAX_ASPIRATIONS_TT06})`}>
               <thead>
                 <tr>
-                  <th>NV</th>
+                  <th>Nguyện vọng</th>
                   <th>Trường &amp; Ngành</th>
                   <th>Tổ hợp</th>
                   <th className="text-right">Điểm của bạn</th>
@@ -934,7 +937,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
           <div className="rounded-[2px] border border-[#93C5FD] bg-surface-tint p-4 flex items-center gap-2 text-brand-deep font-bold">
             <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
             <span>
-              Thư viện {AUDITED_FORMULAS_LIBRARY.length} Công thức (F01–F36), {AUDITED_SCORE_CONVERSIONS.length} Quy tắc quy đổi &amp; {AUDITED_SOURCE_REGISTRY.length} Văn bản pháp lý {ACTIVE_SEASON_YEAR}
+              Thư viện {AUDITED_FORMULAS_LIBRARY.length} Công thức xét tuyển, {AUDITED_SCORE_CONVERSIONS.length} Quy tắc quy đổi &amp; {AUDITED_SOURCE_REGISTRY.length} Văn bản pháp lý {ACTIVE_SEASON_YEAR}
             </span>
           </div>
 

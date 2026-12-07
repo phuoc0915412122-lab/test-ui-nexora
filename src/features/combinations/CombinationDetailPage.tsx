@@ -189,7 +189,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
             <PortalTable title={`DANH SÁCH NGÀNH & TRƯỜNG XÉT TỔ HỢP ${combo.code}`}>
               <thead>
                 <tr>
-                  <th>Trường ĐH</th>
+                  <th>Trường Đại học</th>
                   <th>Ngành / Chương trình</th>
                   <th>Phương thức</th>
                   <th className="text-right">Điểm chuẩn</th>
@@ -281,7 +281,7 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
                   Tổ hợp tương đương: {equivCombo.code} ({equivCombo.subjects.join(' – ')})
                 </div>
                 <p className="text-[#334155] mt-1">
-                  Bộ GD&amp;ĐT quy định chuyển đổi song song giữa GDCD (CT 2006) và Giáo dục Kinh tế &amp; Pháp luật (CT 2018).
+                  Bộ GD&amp;ĐT quy định chuyển đổi song song giữa GDCD (Chương trình 2006) và Giáo dục Kinh tế &amp; Pháp luật (Chương trình 2018).
                 </p>
               </div>
               <button

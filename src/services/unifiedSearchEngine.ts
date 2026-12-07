@@ -7,6 +7,7 @@
 import { VERIFIED_COMBINATIONS_219, VerifiedCombination } from '../data/verifiedAdmissionDatabase';
 import { AUDITED_INSTITUTIONS_300, INSTITUTION_CODE_ALIASES } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
+import { getSearchAliasesForCode } from '../data/universityAcronyms';
 import { normalizeProgramKey } from '../utils/schoolProgramStats';
 
 // =========================================================================
@@ -251,6 +252,10 @@ export const PROVINCES_34 = [
   'Cà Mau',
   'An Giang',
 ] as const;
+
+export const SORTED_PROVINCES_34: readonly string[] = [...PROVINCES_34].sort((a, b) =>
+  a.replace(/^TP\.\s*/i, '').localeCompare(b.replace(/^TP\.\s*/i, ''), 'vi')
+);
 
 export const OLD_PROVINCE_ALIASES: Record<string, { province34: (typeof PROVINCES_34)[number]; legacyLabel: string }> = {
   'thua thien hue': { province34: 'TP. Huế', legacyLabel: 'Thừa Thiên Huế' },
@@ -553,8 +558,21 @@ VERIFIED_COMBINATIONS_219.forEach(combo => {
 Object.entries(INSTITUTION_CODE_ALIASES || {}).forEach(([alias, canonical]) => {
   const upperCanonical = canonical.toUpperCase();
   const list = reverseAliasesByCodeMap.get(upperCanonical) || [];
-  list.push(alias.toLowerCase());
+  const lower = alias.toLowerCase();
+  if (!list.includes(lower)) list.push(lower);
   reverseAliasesByCodeMap.set(upperCanonical, list);
+});
+
+AUDITED_INSTITUTIONS_300.forEach(inst => {
+  const upperCode = inst.code.toUpperCase();
+  const list = reverseAliasesByCodeMap.get(upperCode) || [];
+  for (const alias of getSearchAliasesForCode(upperCode)) {
+    const normAlias = removeVietnameseTones(alias);
+    if (normAlias && !list.includes(normAlias)) {
+      list.push(normAlias);
+    }
+  }
+  reverseAliasesByCodeMap.set(upperCode, list);
 });
 
 const SECTOR_SEARCH_KEYWORDS: Record<string, string> = {
@@ -567,6 +585,7 @@ const SECTOR_SEARCH_KEYWORDS: Record<string, string> = {
   SU_PHAM_GIAO_DUC: 'su pham giao duc giao vien giang day',
   XA_HOI_NHAN_VAN: 'xa hoi nhan van ngoai ngu bao chi du lich',
   KIEN_TRUC_MY_THUAT: 'kien truc my thuat thiet ke nghe thuat',
+  NONG_NGHIEP_MOI_TRUONG: 'nong nghiep moi truong lam nghiep thuy san thu y tai nguyen dat dai',
   NONG_LAM_NGU_SINH_HOC: 'nong lam thuy san sinh hoc thu y moi truong',
 };
 
@@ -748,7 +767,13 @@ const PREINDEXED_COMBOS: PreindexedComboItem[] = VERIFIED_COMBINATIONS_219.map(c
     }
   }
   const preferredSectors = COMBO_PREFERRED_SECTORS[upperCode] || [];
-  const instCodes = Array.from(countByInst.keys());
+  const schemeOnlyInsts = AUDITED_INSTITUTIONS_300.filter(
+    (inst) =>
+      Array.isArray(inst.official_thpt_combinations) &&
+      inst.official_thpt_combinations.some((c) => c.toUpperCase() === upperCode) &&
+      !countByInst.has(inst.institution_code)
+  );
+  const instCodes = Array.from(new Set([...countByInst.keys(), ...schemeOnlyInsts.map((i) => i.institution_code)]));
   const matchingSchools = instCodes
     .map(code => {
       const inst = institutionByCodeMap.get(code.toUpperCase());
@@ -776,7 +801,7 @@ const PREINDEXED_COMBOS: PreindexedComboItem[] = VERIFIED_COMBINATIONS_219.map(c
     .sort((a, b) => a - b);
   const computedRange =
     matchingSchools.length === 0
-      ? (combo.isLegacy2006 ? 'Ngừng thi KHTN/KHXH (CT 2006)' : 'Chưa có bản ghi đối soát')
+      ? (combo.isLegacy2006 ? 'Ngừng thi KHTN/KHXH (Chương trình 2006)' : 'Chưa có bản ghi đối soát')
       : thptCutoffs.length > 0
       ? `${thptCutoffs[0].toFixed(2)} – ${thptCutoffs[thptCutoffs.length - 1].toFixed(2)}`
       : 'Theo thang điểm riêng / đề án trường';
@@ -907,24 +932,45 @@ export function searchCombinations(params: SearchFilterParams): ComboSearchResul
     filtered.push({ item, score: matchScore, scopedSchools });
   }
 
-  // --- E. Sắp xếp kết quả ---
-  if (normQuery && sortBy === 'popular') {
-    // Khi người dùng nhập từ khóa tìm kiếm: ưu tiên xếp các tổ hợp khớp cao nhất lên đầu
-    filtered.sort((a, b) => {
+  // --- E. Sắp xếp kết quả (luôn đẩy tổ hợp 0 trường · 0 ngành xuống cuối, Chương trình 2006 cũ xuống chót) ---
+  const getTier = (c: ScoredCombo): number => {
+    const hasMatch = c.scopedSchools.length > 0 || c.item.matchingMajorsCount > 0;
+    if (hasMatch) return 0;
+    return c.item.combo.isLegacy2006 ? 2 : 1;
+  };
+
+  filtered.sort((a, b) => {
+    if (normQuery && a.score !== b.score && (a.item.normCode === normQuery || b.item.normCode === normQuery)) {
+      return b.score - a.score;
+    }
+    const tierDiff = getTier(a) - getTier(b);
+    if (tierDiff !== 0) return tierDiff;
+
+    if (normQuery && sortBy === 'popular') {
       if (b.score !== a.score) return b.score - a.score;
       return (a.item.combo.popularRank || 999) - (b.item.combo.popularRank || 999);
-    });
-  } else if (sortBy === 'popular') {
-    filtered.sort((a, b) => (a.item.combo.popularRank || 999) - (b.item.combo.popularRank || 999));
-  } else if (sortBy === 'schools_desc') {
-    filtered.sort((a, b) => b.scopedSchools.length - a.scopedSchools.length);
-  } else if (sortBy === 'majors_desc') {
-    filtered.sort((a, b) => b.item.matchingMajorsCount - a.item.matchingMajorsCount);
-  } else if (sortBy === 'code_asc') {
-    filtered.sort((a, b) => a.item.combo.code.localeCompare(b.item.combo.code));
-  } else if (sortBy === 'code_desc') {
-    filtered.sort((a, b) => b.item.combo.code.localeCompare(a.item.combo.code));
-  }
+    }
+    if (sortBy === 'popular') {
+      const rankDiff = (a.item.combo.popularRank || 999) - (b.item.combo.popularRank || 999);
+      if (rankDiff !== 0) return rankDiff;
+      const schoolDiff = b.scopedSchools.length - a.scopedSchools.length;
+      if (schoolDiff !== 0) return schoolDiff;
+      return a.item.combo.code.localeCompare(b.item.combo.code);
+    }
+    if (sortBy === 'schools_desc') {
+      return b.scopedSchools.length - a.scopedSchools.length || a.item.combo.code.localeCompare(b.item.combo.code);
+    }
+    if (sortBy === 'majors_desc') {
+      return b.item.matchingMajorsCount - a.item.matchingMajorsCount || a.item.combo.code.localeCompare(b.item.combo.code);
+    }
+    if (sortBy === 'code_asc') {
+      return a.item.combo.code.localeCompare(b.item.combo.code);
+    }
+    if (sortBy === 'code_desc') {
+      return b.item.combo.code.localeCompare(a.item.combo.code);
+    }
+    return 0;
+  });
 
   // Chuyển đổi sang định dạng ComboSearchResult
   return filtered.map(({ item, scopedSchools }) => ({

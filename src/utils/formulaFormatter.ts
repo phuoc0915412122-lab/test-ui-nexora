@@ -55,7 +55,16 @@ export function formatFormulaDisplay(expr?: string | null): string {
     .trim();
 }
 
-export function formatAdmissionMethod(methodId?: string): string {
+export function formatAdmissionMethod(
+  methodId?: string,
+  scale?: string,
+  formulaId?: string
+): string {
+  const s = String(scale || '').toUpperCase();
+  const f = String(formulaId || '').toUpperCase();
+  if (s === 'THANG_100' || f === 'F07_QSB_TH_100' || f.includes('TH_100')) {
+    return 'Xét tuyển tổng hợp (ĐGNL + THPT + HB)';
+  }
   if (!methodId) return 'Điểm thi THPT';
   const m = methodId.toUpperCase();
   if (m.includes('PT100') || m.includes('THPT')) return 'Điểm thi THPT';

@@ -3,13 +3,16 @@ import { ExternalLink, MapPin, Search } from 'lucide-react';
 import { AUDITED_INSTITUTIONS_300 } from '../../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { getCampusesForInstitution } from '../../data/campusNetworkCatalog';
-import { PROVINCES_34, normalizeProvinceKey, removeVietnameseTones } from '../../services/unifiedSearchEngine';
+import { SORTED_PROVINCES_34, normalizeProvinceKey, removeVietnameseTones } from '../../services/unifiedSearchEngine';
 import { formatAdmissionMethod } from '../../utils/admissionsFormatters';
 import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { resolveThreeYearCutoffs } from '../../data/historicalCutoffs3Years';
+import { getPrimaryAcronym, getSearchAliasesForCode } from '../../data/universityAcronyms';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalTable } from '../../ui/PortalTable';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface CutoffsPageProps {
   onSelectSchool: (code: string, campusId?: string) => void;
@@ -21,6 +24,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
   >('ALL');
   const [provinceFilter, setProvinceFilter] = useState<string>('ALL');
   const [searchCutoff, setSearchCutoff] = useState('');
+  const [sortScore, setSortScore] = useState<'default' | 'desc' | 'asc'>('default');
   const [limit, setLimit] = useState(30);
 
   const instMap = useMemo(() => {
@@ -119,13 +123,15 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
         : r.campus_location || inst?.verified_province_city || 'Việt Nam';
 
       if (q) {
+        const aliasesText = getSearchAliasesForCode(r.institution_code).join(' ');
         const haystack = removeVietnameseTones(
           [
             r.institution_code,
+            aliasesText,
             inst?.official_name || '',
             r.audited_major_name,
             campusDisplay,
-            campuses.map((c) => `${c.shortBranchLabel} ${c.province}`).join(' '),
+            campuses.map((c) => `${c.shortBranchLabel} ${c.branchBadge} ${c.province}`).join(' '),
           ].join(' ')
         );
         if (!haystack.includes(q)) return [];
@@ -142,13 +148,24 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
     });
   }, [scaleFilter, provinceFilter, searchCutoff, instMap]);
 
+  const sortedRecords = useMemo(() => {
+    if (sortScore === 'default') return records;
+    return [...records].sort((a, b) => {
+      const va = Number(a.record.audited_official_cutoff) || 0;
+      const vb = Number(b.record.audited_official_cutoff) || 0;
+      return sortScore === 'desc' ? vb - va : va - vb;
+    });
+  }, [records, sortScore]);
+
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`ĐIỂM CHUẨN TUYỂN SINH ĐẠI HỌC (${ACTIVE_SEASON_YEAR - 1}–${ACTIVE_SEASON_YEAR})`}
-        subtitle="Phân tách rõ hệ thang điểm 30, 40, 100 và 10 theo từng cơ sở / 34 tỉnh thành mới để đối chiếu chính xác giữa các phương thức."
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`ĐIỂM CHUẨN 3 NĂM (${ACTIVE_SEASON_YEAR - 2}–${ACTIVE_SEASON_YEAR})`}
+          subtitle="Hiển thị 3 năm liên tiếp 2024 – 2025 – 2026 theo từng thang điểm (30, 40, 100, 10) và phân hiệu / 34 tỉnh thành."
+        />
+      </Reveal>
 
       <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -188,7 +205,7 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
             className="px-3 py-2 rounded-[2px] border border-[#B8C4D0] bg-white text-xs font-semibold sm:w-56"
           >
             <option value="ALL">Cả nước (34 Tỉnh/Thành mới)</option>
-            {PROVINCES_34.map((prov) => (
+            {SORTED_PROVINCES_34.map((prov) => (
               <option key={prov} value={prov}>
                 {prov}
               </option>
@@ -225,31 +242,67 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
         />
       ) : (
         <>
-          <PortalTable title={`BẢNG ĐIỂM CHUẨN ĐỐI SOÁT (${records.length.toLocaleString('vi-VN')} BẢN GHI)`}>
+          <PortalTable
+            dense
+            title={`BẢNG ĐIỂM CHUẨN ĐỐI SOÁT 2024 – 2026 (${records.length.toLocaleString('vi-VN')} BẢN GHI)`}
+          >
             <thead>
               <tr>
                 <th>Mã trường</th>
                 <th>Ngành &amp; Chương trình</th>
                 <th>Cơ sở / Tỉnh</th>
                 <th>Phương thức</th>
-                <th>Thang điểm</th>
-                <th className="text-right">Điểm chuẩn</th>
-                <th className="text-right">Nguồn tuyển sinh</th>
+                <th>Tổ hợp</th>
+                <th>Thang</th>
+                <th className="text-right">2024</th>
+                <th className="text-right">2025</th>
+                <th className="text-right">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSortScore((prev) =>
+                        prev === 'default' ? 'desc' : prev === 'desc' ? 'asc' : 'default'
+                      )
+                    }
+                    className="inline-flex items-center gap-1 font-bold hover:underline cursor-pointer"
+                    title="Sắp xếp theo điểm chuẩn 2026"
+                  >
+                    <span>2026</span>
+                    <span className="font-mono text-[10px]">
+                      {sortScore === 'desc' ? '↓' : sortScore === 'asc' ? '↑' : '↕'}
+                    </span>
+                  </button>
+                </th>
+                <th className="text-right">Nguồn</th>
               </tr>
             </thead>
             <tbody>
-              {records.slice(0, limit).map(({ record: r, inst, matchedCampus, campusDisplay }) => {
+              {sortedRecords.slice(0, limit).map(({ record: r, inst, matchedCampus, campusDisplay }) => {
                 const effectiveUrl = matchedCampus?.officialUrl || r.source_url || inst?.official_scheme_or_cutoff_url || '';
                 const linkMeta = classifyAdmissionsLink(effectiveUrl, inst?.url_type);
+                const combos = r.subject_combinations || [];
+                const comboText =
+                  combos.length === 0
+                    ? 'Theo Đề án'
+                    : combos.length <= 4
+                      ? combos.join(', ')
+                      : `${combos.slice(0, 4).join(', ')} +${combos.length - 4}`;
+                const threeYr = resolveThreeYearCutoffs(r, inst);
+                const acronym = getPrimaryAcronym(r.institution_code);
+                const codeLabel = matchedCampus
+                  ? matchedCampus.branchBadge
+                  : acronym && acronym !== r.institution_code
+                    ? `${r.institution_code} (${acronym})`
+                    : r.institution_code;
                 return (
                   <tr key={r.record_id}>
                     <td>
                       <button
                         type="button"
                         onClick={() => onSelectSchool(r.institution_code, matchedCampus?.campusId)}
-                        className="font-mono font-extrabold text-brand-deep hover:underline cursor-pointer"
+                        className="font-mono font-extrabold text-brand-deep hover:underline cursor-pointer text-left whitespace-nowrap"
                       >
-                        {matchedCampus ? matchedCampus.branchBadge : r.institution_code}
+                        {codeLabel}
                       </button>
                     </td>
                     <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
@@ -259,18 +312,46 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                         <span>{campusDisplay}</span>
                       </span>
                     </td>
-                    <td>{formatAdmissionMethod(r.method_id)}</td>
-                    <td className="whitespace-nowrap">
+                    <td>{formatAdmissionMethod(r.method_id, r.audited_official_scale, r.formula_id)}</td>
+                    <td className="font-mono text-[11px] text-[#334155] whitespace-nowrap">{comboText}</td>
+                    <td className="whitespace-nowrap font-mono text-[11px]">
                       {r.audited_official_scale === 'THANG_100'
-                        ? '100 điểm'
+                        ? '100đ'
                         : r.audited_official_scale === 'THANG_40'
-                          ? '40 điểm'
+                          ? '40đ'
                           : r.audited_official_scale === 'THANG_10'
-                            ? '10 điểm'
-                            : '30 điểm'}
+                            ? '10đ'
+                            : '30đ'}
                     </td>
-                    <td className="text-right font-mono font-extrabold text-brand-deep tabular-nums">
-                      {r.audited_official_cutoff}
+                    <td
+                      title={threeYr.year2024.note}
+                      className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                        threeYr.year2024.kind === 'exact'
+                          ? 'font-bold text-[#0F172A]'
+                          : 'text-[11px] text-[#64748B]'
+                      }`}
+                    >
+                      {threeYr.year2024.display}
+                    </td>
+                    <td
+                      title={threeYr.year2025.note}
+                      className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                        threeYr.year2025.kind === 'exact'
+                          ? 'font-bold text-[#0F172A]'
+                          : 'text-[11px] text-[#64748B]'
+                      }`}
+                    >
+                      {threeYr.year2025.display}
+                    </td>
+                    <td
+                      title={threeYr.year2026.note}
+                      className={`text-right font-mono tabular-nums whitespace-nowrap ${
+                        threeYr.year2026.kind === 'exact'
+                          ? 'font-extrabold text-brand-deep'
+                          : 'text-[11px] text-[#64748B]'
+                      }`}
+                    >
+                      {threeYr.year2026.display}
                     </td>
                     <td className="text-right whitespace-nowrap">
                       <a
@@ -289,14 +370,14 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
             </tbody>
           </PortalTable>
 
-          {records.length > limit && (
+          {sortedRecords.length > limit && (
             <div className="flex justify-center">
               <button
                 type="button"
                 onClick={() => setLimit((prev) => prev + 30)}
                 className="px-4 py-2 rounded-[2px] border border-brand bg-surface-tint hover:bg-surface-subhead text-brand-deep font-bold cursor-pointer"
               >
-                Xem thêm điểm chuẩn ({limit}/{records.length})
+                Xem thêm điểm chuẩn ({limit}/{sortedRecords.length})
               </button>
             </div>
           )}

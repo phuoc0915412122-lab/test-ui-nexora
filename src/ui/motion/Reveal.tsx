@@ -5,6 +5,7 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  duration?: number;
   distance?: number;
   once?: boolean;
 }
@@ -17,6 +18,7 @@ export const Reveal: React.FC<RevealProps> = ({
   children,
   className,
   delay = 0,
+  duration = 0.55,
   distance = 18,
   once = true,
 }) => {
@@ -31,8 +33,8 @@ export const Reveal: React.FC<RevealProps> = ({
       className={className}
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: '-60px 0px -40px 0px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once, margin: distance <= 12 ? '-10px 0px -10px 0px' : '-60px 0px -40px 0px' }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

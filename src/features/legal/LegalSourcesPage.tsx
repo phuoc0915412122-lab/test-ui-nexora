@@ -6,10 +6,21 @@ import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
 import { classifyAdmissionsLink } from '../../utils/admissionsLinkHelper';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalTable } from '../../ui/PortalTable';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface LegalSourcesPageProps {
   onOpenModal: () => void;
 }
+
+const formatLegalLinkLabel = (url: string): string => {
+  const lower = String(url || '').toLowerCase();
+  if (lower.includes('danh-sach-cac-co-so-giao-duc')) return 'Danh bạ Bộ GD&ĐT';
+  if (lower.includes('moet.gov.vn')) return 'Cổng Bộ GD&ĐT';
+  if (lower.includes('bocongan.gov.vn')) return 'Cổng Bộ Công an';
+  if (lower.includes('chinhphu.vn') || lower.includes('vbpl.vn')) return 'Cổng Chính phủ';
+  if (lower.includes('vnu.edu.vn') || lower.includes('vnuhcm.edu.vn')) return 'Cổng ĐHQG';
+  return classifyAdmissionsLink(url).label;
+};
 
 export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal }) => {
   const [sourceQuery, setSourceQuery] = useState('');
@@ -42,36 +53,38 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`SỔ ĐĂNG KÝ ${AUDITED_SOURCE_REGISTRY.length} NGUỒN PHÁP LÝ & NHẬT KÝ ĐỐI SOÁT (${ACTIVE_SEASON_YEAR})`}
-        subtitle="Tách bạch văn bản quy phạm pháp luật cấp Bộ / Đề án chính thức các trường (Cấp 1–2) với nguồn đối chiếu thứ cấp (Cấp 3)."
-        rightSlot={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-              <input
-                type="search"
-                value={sourceQuery}
-                onChange={(e) => {
-                  setSourceQuery(e.target.value);
-                  setVisibleSourceCount(12);
-                }}
-                placeholder="Tìm văn bản / cơ quan..."
-                className="pl-8 pr-3 py-1.5 rounded border border-[#B8C4D0] bg-white text-xs"
-              />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`SỔ ĐĂNG KÝ ${AUDITED_SOURCE_REGISTRY.length} NGUỒN PHÁP LÝ & NHẬT KÝ ĐỐI SOÁT (${ACTIVE_SEASON_YEAR})`}
+          subtitle="Tách bạch văn bản quy phạm pháp luật cấp Bộ / Đề án chính thức các trường (Cấp 1–2) với nguồn đối chiếu thứ cấp (Cấp 3)."
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={sourceQuery}
+                  onChange={(e) => {
+                    setSourceQuery(e.target.value);
+                    setVisibleSourceCount(12);
+                  }}
+                  placeholder="Tìm văn bản / cơ quan..."
+                  className="pl-8 pr-3 py-1.5 rounded border border-[#B8C4D0] bg-white text-xs"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={onOpenModal}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand text-white font-bold cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Xem Quy chuẩn</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-brand text-white font-bold cursor-pointer"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Xem Quy chuẩn</span>
-            </button>
-          </div>
-        }
-      />
+          }
+        />
+      </Reveal>
 
       <PortalTable
         title={`CẤP 1 & CẤP 2: VĂN BẢN BỘ GD&ĐT / BỘ CÔNG AN & ĐỀ ÁN CHÍNH THỨC (${primarySources.length})`}
@@ -89,11 +102,11 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
         <tbody>
           {primarySources.slice(0, visibleSourceCount).map((s) => (
             <tr key={s.source_id}>
-              <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
-              <td>{s.issuing_organization}</td>
-              <td className="font-bold text-[#0F172A]">{s.document_title}</td>
+              <td className="font-mono font-bold text-brand-deep max-w-[140px] break-words">{s.source_id}</td>
+              <td className="max-w-[160px] break-words">{s.issuing_organization}</td>
+              <td className="font-bold text-[#0F172A] max-w-[200px] break-words">{s.document_title}</td>
               <td className="font-mono whitespace-nowrap">{s.publication_date}</td>
-              <td className="text-[11px] text-[#334155] min-w-[240px]">{s.exact_evidence_supported}</td>
+              <td className="text-[11px] text-[#334155] max-w-[240px] break-words">{s.exact_evidence_supported}</td>
               <td className="whitespace-nowrap">
                 <a
                   href={s.direct_url}
@@ -101,11 +114,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                 >
-                  <span>
-                    {s.direct_url.includes('danh-sach-cac-co-so-giao-duc')
-                      ? 'Danh bạ Bộ GD&ĐT'
-                      : classifyAdmissionsLink(s.direct_url).label}
-                  </span>
+                  <span>{formatLegalLinkLabel(s.direct_url)}</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
               </td>
@@ -140,9 +149,9 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
           <tbody>
             {secondarySources.map((s) => (
               <tr key={s.source_id}>
-                <td className="font-mono font-bold text-brand-deep whitespace-nowrap">{s.source_id}</td>
-                <td>{s.issuing_organization}</td>
-                <td>{s.document_title} — {s.exact_evidence_supported}</td>
+                <td className="font-mono font-bold text-brand-deep max-w-[140px] break-words">{s.source_id}</td>
+                <td className="max-w-[160px] break-words">{s.issuing_organization}</td>
+                <td className="max-w-[260px] break-words">{s.document_title} — {s.exact_evidence_supported}</td>
                 <td className="font-mono whitespace-nowrap">{s.publication_date}</td>
                 <td>
                   <a
@@ -151,11 +160,7 @@ export const LegalSourcesPage: React.FC<LegalSourcesPageProps> = ({ onOpenModal 
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-brand font-bold hover:underline"
                   >
-                    <span>
-                    {s.direct_url.includes('danh-sach-cac-co-so-giao-duc')
-                      ? 'Danh bạ Bộ GD&ĐT'
-                      : classifyAdmissionsLink(s.direct_url).label}
-                  </span>
+                    <span>{formatLegalLinkLabel(s.direct_url)}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 </td>

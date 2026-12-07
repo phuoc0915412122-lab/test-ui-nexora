@@ -313,7 +313,7 @@ export const CareerEPortfolioAndParentPanel: React.FC<CareerEPortfolioAndParentP
                   onClick={onOpenPathwaysHub}
                   className="px-3.5 py-2 rounded-md border border-[#0B66B2] bg-[#EFF6FF] hover:bg-[#D8EBFC] text-[#004A99] font-bold cursor-pointer"
                 >
-                  Xem lộ trình thay thế (Cao đẳng / Liên thông ĐH)
+                  Xem lộ trình thay thế (Cao đẳng / Liên thông Đại học)
                 </button>
               </div>
             )}

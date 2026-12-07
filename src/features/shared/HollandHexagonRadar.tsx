@@ -19,8 +19,8 @@ interface HollandHexagonRadarProps {
 }
 
 const GRID_LEVELS = [25, 50, 75, 100] as const;
-const VIEW_W = 420;
-const VIEW_H = 390;
+const VIEW_W = 460;
+const VIEW_H = 380;
 const EASE_MS = 260;
 
 /** Làm mượt polygon khi điểm đến từ nguồn khác (bài 60 câu, hồ sơ đã lưu). */
@@ -71,9 +71,9 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
   const draggingRef = useRef<RiasecCode | null>(null);
   const [draggingCode, setDraggingCode] = useState<RiasecCode | null>(null);
 
-  const cx = 210;
-  const cy = 195;
-  const maxR = compact ? 110 : 128;
+  const cx = 230;
+  const cy = 190;
+  const maxR = compact ? 105 : 122;
   const canDrag = interactive && Boolean(onChangeScore);
   const displayScores = useEasedScores(scores, !draggingCode);
 
@@ -257,16 +257,16 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               );
             })}
 
-            {/* Grid level numbers along R spoke */}
+            {/* Grid level numbers placed between R and I spokes so they never collide with R */}
             {GRID_LEVELS.map((lvl) => {
-              const pt = getPoint(-90, lvl);
+              const pt = getPoint(-60, lvl);
               return (
                 <text
                   key={`lvl-${lvl}`}
-                  x={pt.x + 6}
+                  x={pt.x + 4}
                   y={pt.y + 3}
-                  fontSize="9"
-                  fill="#475569"
+                  fontSize="8.5"
+                  fill="#64748B"
                   className="font-mono"
                 >
                   {lvl}
@@ -283,23 +283,23 @@ export const HollandHexagonRadar: React.FC<HollandHexagonRadarProps> = ({
               strokeLinejoin="round"
             />
 
-            {/* Center Badge */}
+            {/* Center Badge (smaller radius, rendered before vertex knobs so dots stay cleanly above) */}
             <circle
               cx={cx}
               cy={cy}
-              r="28"
+              r="22"
               fill="#FFFFFF"
               stroke="var(--nx-accent, #0B66B2)"
               strokeWidth="1.5"
             />
-            <text x={cx} y={cy - 4} textAnchor="middle" fontSize="9" fontWeight="700" fill="#475569">
+            <text x={cx} y={cy - 4} textAnchor="middle" fontSize="8" fontWeight="700" fill="#475569">
               HOLLAND
             </text>
             <text
               x={cx}
-              y={cy + 12}
+              y={cy + 9}
               textAnchor="middle"
-              fontSize="13"
+              fontSize="11"
               fontWeight="800"
               fill="var(--nx-accent-deep, #004A99)"
               className="font-mono"

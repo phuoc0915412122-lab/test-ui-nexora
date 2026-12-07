@@ -11,6 +11,11 @@ import {
   resolveProvinceAlias,
   type VietnamRegion,
 } from '../services/unifiedSearchEngine';
+import {
+  getPrimaryAcronym,
+  getSearchAliasesForCode,
+  resolveAcronymExactMatchScore,
+} from '../data/universityAcronyms';
 import { resolveInstitutionCategoryBadge } from './admissionsFormatters';
 import { getVerifiedSchoolTuitionProfile } from './tuitionProfileResolver';
 
@@ -18,6 +23,7 @@ export interface CampusDirectoryEntry {
   entryKey: string;
   institution: Institution;
   institutionCode: string;
+  acronym?: string;
   campusId?: string;
   branchBadge?: string;
   displayName: string;
@@ -26,6 +32,7 @@ export interface CampusDirectoryEntry {
   region: VietnamRegion;
   address: string;
   isBranchProjection: boolean;
+  isSameProvinceZone: boolean;
   isPrimaryCampus: boolean;
   tuitionRangeAnnualMln?: [number, number];
   tuitionMidpointMln?: number;
@@ -38,41 +45,47 @@ export interface CampusDirectoryEntry {
 const SKIP_CAMPUS_IDS_DUPLICATED_BY_BRANCH_CODES = new Set([
   'NTH_HCM', // Already represented independently by NTS in AUDITED_INSTITUTIONS_300
   'YHB_THANH_HOA', // Already represented independently by YHT in AUDITED_INSTITUTIONS_300
+  'KSA_VINH_LONG', // Already represented independently by KSV in AUDITED_INSTITUTIONS_300
 ]);
+
+const DEDICATED_BRANCH_BADGE_BY_CODE: Record<string, { badge: string; shortLabel: string }> = {
+  KSV: { badge: 'UEH · Vĩnh Long', shortLabel: 'Phân hiệu Vĩnh Long (ĐBSCL)' },
+};
 
 function projectInstitutionCampuses(inst: Institution): CampusDirectoryEntry[] {
   const code = inst.institution_code.toUpperCase();
+  const acronym = getPrimaryAcronym(code);
   const rawCampuses = getCampusesForInstitution(code);
 
-  // NTS and YHT are already dedicated BRANCH_CAMPUS records in 02_institutions.json
-  if (code === 'NTS' || code === 'YHT' || rawCampuses.length === 0) {
+  // NTS, YHT and KSV are already dedicated BRANCH_CAMPUS records in 02_institutions.json
+  if (code === 'NTS' || code === 'YHT' || code === 'KSV' || rawCampuses.length === 0) {
+    const dedicated = DEDICATED_BRANCH_BADGE_BY_CODE[code];
     return [
       {
         entryKey: code,
         institution: inst,
         institutionCode: code,
+        acronym,
+        branchBadge: dedicated?.badge,
         displayName: inst.official_name,
+        shortBranchLabel: dedicated?.shortLabel,
         province: inst.verified_province_city,
         region: getRegionFromProvinceCity(inst.verified_province_city),
         address: inst.detailed_address_and_history,
         isBranchProjection: false,
+        isSameProvinceZone: false,
         isPrimaryCampus: true,
         officialUrl: inst.official_scheme_or_cutoff_url,
       },
     ];
   }
 
-  // Filter out campuses already separated as independent codes or same-province sub-zones (TCT)
+  // Keep distinct sub-zones/campuses visible separately (e.g. CTU · Khu II, CTU · Khu I, CTU · Hòa An, CTU · Sóc Trăng)
   const primaryCampus = rawCampuses.find((c) => c.isPrimary);
   const primaryProvinceKey = normalizeProvinceKey(primaryCampus?.province || inst.verified_province_city);
   const projected: CampusProfileEntry[] = [];
   for (const campus of rawCampuses) {
     if (SKIP_CAMPUS_IDS_DUPLICATED_BY_BRANCH_CODES.has(campus.campusId)) continue;
-    const campusProvKey = normalizeProvinceKey(campus.province);
-    if (!campus.isPrimary && campusProvKey === primaryProvinceKey) {
-      // Keep same-province zones (e.g. TCT Khu I / Hòa An / Sóc Trăng) consolidated on primary card
-      continue;
-    }
     projected.push(campus);
   }
 
@@ -82,36 +95,43 @@ function projectInstitutionCampuses(inst: Institution): CampusDirectoryEntry[] {
         entryKey: code,
         institution: inst,
         institutionCode: code,
+        acronym,
         displayName: inst.official_name,
         province: inst.verified_province_city,
         region: getRegionFromProvinceCity(inst.verified_province_city),
         address: inst.detailed_address_and_history,
         isBranchProjection: false,
+        isSameProvinceZone: false,
         isPrimaryCampus: true,
         officialUrl: inst.official_scheme_or_cutoff_url,
       },
     ];
   }
 
-  return projected.map((campus) => ({
-    entryKey: campus.campusId,
-    institution: inst,
-    institutionCode: code,
-    campusId: campus.campusId,
-    branchBadge: campus.branchBadge,
-    displayName: campus.displayName,
-    shortBranchLabel: campus.shortBranchLabel,
-    province: campus.province,
-    region: getRegionFromProvinceCity(campus.province),
-    address: campus.address,
-    isBranchProjection: !campus.isPrimary,
-    isPrimaryCampus: campus.isPrimary,
-    tuitionRangeAnnualMln: campus.tuitionRangeAnnualMln,
-    tuitionMidpointMln: campus.tuitionMidpointMln,
-    tuitionTextOverride: campus.tuitionText,
-    officialUrl: campus.officialUrl || inst.official_scheme_or_cutoff_url,
-    tuitionUrl: campus.tuitionUrl,
-  }));
+  return projected.map((campus) => {
+    const campusProvKey = normalizeProvinceKey(campus.province);
+    return {
+      entryKey: campus.campusId,
+      institution: inst,
+      institutionCode: code,
+      acronym,
+      campusId: campus.campusId,
+      branchBadge: campus.branchBadge,
+      displayName: campus.displayName,
+      shortBranchLabel: campus.shortBranchLabel,
+      province: campus.province,
+      region: getRegionFromProvinceCity(campus.province),
+      address: campus.address,
+      isBranchProjection: !campus.isPrimary,
+      isSameProvinceZone: !campus.isPrimary && campusProvKey === primaryProvinceKey,
+      isPrimaryCampus: campus.isPrimary,
+      tuitionRangeAnnualMln: campus.tuitionRangeAnnualMln,
+      tuitionMidpointMln: campus.tuitionMidpointMln,
+      tuitionTextOverride: campus.tuitionText,
+      officialUrl: campus.officialUrl || inst.official_scheme_or_cutoff_url,
+      tuitionUrl: campus.tuitionUrl,
+    };
+  });
 }
 
 let cachedEntries: CampusDirectoryEntry[] | null = null;
@@ -169,9 +189,12 @@ export function filterCampusDirectoryEntries(params: {
         if (!matchLoc) return false;
       }
       if (qNorm) {
+        const aliases = getSearchAliasesForCode(entry.institutionCode);
         const haystack = removeVietnameseTones(
           [
             entry.institutionCode,
+            entry.acronym || '',
+            ...aliases,
             entry.branchBadge || '',
             entry.displayName,
             u.official_name,
@@ -198,6 +221,14 @@ export function filterCampusDirectoryEntries(params: {
             ? queryAlias.note
             : undefined;
       return aliasNote ? { ...entry, provinceAliasNote: aliasNote } : entry;
+    })
+    .sort((a, b) => {
+      if (!qNorm) return 0;
+      const scoreA = resolveAcronymExactMatchScore(qNorm, a.institutionCode, a.branchBadge);
+      const scoreB = resolveAcronymExactMatchScore(qNorm, b.institutionCode, b.branchBadge);
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      if (a.isPrimaryCampus !== b.isPrimaryCampus) return a.isPrimaryCampus ? -1 : 1;
+      return 0;
     });
 }
 
@@ -213,3 +244,21 @@ export function resolveTuitionRepresentativeAnnualMln(entry: CampusDirectoryEntr
   if (nums.length === 1) return nums[0];
   return 28;
 }
+
+export const ACTIVE_PRIMARY_INSTITUTION_COUNT: number = AUDITED_INSTITUTIONS_300.filter(
+  (u) =>
+    u.institution_status !== 'MERGED_HISTORICAL' &&
+    u.institution_status !== 'DUPLICATE_BRANCH_ROW' &&
+    u.institution_status !== 'BRANCH_CAMPUS'
+).length;
+
+export const ACTIVE_BRANCH_CODE_COUNT: number = AUDITED_INSTITUTIONS_300.filter(
+  (u) => u.institution_status === 'BRANCH_CAMPUS'
+).length;
+
+export const ACTIVE_CAMPUS_COUNT: number = filterCampusDirectoryEntries({
+  includeMergedOrDuplicate: false,
+}).length;
+
+export const EXTRA_SHARED_CODE_CAMPUS_COUNT: number =
+  ACTIVE_CAMPUS_COUNT - ACTIVE_PRIMARY_INSTITUTION_COUNT - ACTIVE_BRANCH_CODE_COUNT;

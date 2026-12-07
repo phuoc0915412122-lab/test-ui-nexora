@@ -10,6 +10,7 @@ import {
   shouldRotateGroqKey
 } from './groq_key_pool.mjs';
 
+export const GROQ_ONLY_MODE = true;
 const SEARCH_ENDPOINT = 'https://api.deepseek.com/v1/tools/search';
 const CHAT_ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const DEFAULT_MODEL = 'deepseek-chat';
@@ -546,13 +547,13 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
       return { status: 200, body: { success: true, cached: true, data: cached.data } };
     }
 
-    const deepSeekApiKey = getDeepSeekApiKey(env, clientDeepSeekKey);
+    const deepSeekApiKey = GROQ_ONLY_MODE ? '' : getDeepSeekApiKey(env, clientDeepSeekKey);
     const groqKeyEntries = getGroqApiKeys(env);
     const hasGroqKey = groqKeyEntries.length > 0;
     if (!deepSeekApiKey && !hasGroqKey) {
       return {
         status: 503,
-        body: { success: false, error: 'Tra cứu DeepSeek chưa được bật. Quản trị viên cần cấu hình secret DAMINFINiTE hoặc DEEPSEEK_API_KEY trên máy chủ.' }
+        body: { success: false, error: 'Chưa cấu hình khóa Groq AI (APIgroq1..APIgroq5 hoặc GROQ_API_KEY) trên máy chủ.' }
       };
     }
     if (typeof fetchImpl !== 'function') {
@@ -814,9 +815,10 @@ export async function researchSchoolCampusLife({
     return { status: 200, body: { ...cached.payload, cached: true } };
   }
 
-  const resolvedApiKey =
-    cleanScalarText(clientDeepSeekKey, 256) ||
-    (typeof resolveServerDeepSeekKey === 'function' ? resolveServerDeepSeekKey(env) : '');
+  const resolvedApiKey = GROQ_ONLY_MODE
+    ? ''
+    : (cleanScalarText(clientDeepSeekKey, 256) ||
+       (typeof resolveServerDeepSeekKey === 'function' ? resolveServerDeepSeekKey(env) : ''));
   const groqKeyEntries = getGroqApiKeys(env);
   const hasGroqKey = groqKeyEntries.length > 0;
   if (!resolvedApiKey && !hasGroqKey) {
@@ -824,7 +826,7 @@ export async function researchSchoolCampusLife({
       status: 503,
       body: {
         success: false,
-        error: 'Thiếu DEEPSEEK_API_KEY trên máy chủ. Hãy nhập DeepSeek API Key cá nhân hoặc cấu hình máy chủ.'
+        error: 'Chưa cấu hình khóa Groq AI (APIgroq1..APIgroq5 hoặc GROQ_API_KEY) trên máy chủ.'
       }
     };
   }

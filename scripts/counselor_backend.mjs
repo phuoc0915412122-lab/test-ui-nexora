@@ -6,7 +6,12 @@
  */
 
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
-import { handleDeepSeekAnalysis, resolveAnalysisProvider } from './deepseek_analysis.mjs';
+import {
+  GROQ_ONLY_MODE,
+  handleCompareSchoolsAnalysis,
+  handleDeepSeekAnalysis,
+  resolveAnalysisProvider
+} from './deepseek_analysis.mjs';
 import { resolveServerDeepSeekKey } from './deepseek_config.mjs';
 import {
   DEFAULT_GROQ_MODEL,
@@ -93,11 +98,19 @@ export function validateAndNormalizeCounselorResponse(rawText) {
     };
   }
 
-  const reply = typeof parsed.reply === 'string' && parsed.reply.trim()
+  const replyRaw = typeof parsed.reply === 'string' && parsed.reply.trim()
     ? parsed.reply.trim()
     : (typeof parsed.replyText === 'string' && parsed.replyText.trim()
         ? parsed.replyText.trim()
         : 'Mình đã lắng nghe chia sẻ của bạn. Hãy cùng đào sâu thêm một khía cạnh nhé.');
+
+  // Chặn tên trường không tồn tại trong hệ thống ĐHQG TP.HCM (hallucination guard)
+  const sanitizeHallucinatedSchoolNames = (val) => String(val || '')
+    .replace(/(?:Trường\s*)?(?:Đại\s*học|ĐH)\s*Công\s*nghệ\s*[–\-–—]?\s*(?:ĐHQG|Đại\s*học\s*Quốc\s*gia)\s*(?:TP\.?\s*HCM|TPHCM|Hồ\s*Chí\s*Minh)/gi,
+      'Trường ĐH Công nghệ Thông tin – ĐHQG TP.HCM (QSC)')
+    .replace(/([A-ZÀ-Ỹ][^\n]*?)\s+\(Ninh Bình\)\s+\(Ninh Bình\)/g, '$1 (Ninh Bình)');
+
+  const reply = sanitizeHallucinatedSchoolNames(replyRaw);
 
   const rawUpdates = parsed.profileUpdates || parsed.detectedUpdates || {};
   const sanitize = arr => Array.isArray(arr) ? arr.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim()) : [];
@@ -211,13 +224,17 @@ export function buildCounselorSystemPrompt(profileOrOpts, maybeRealityAnswer, tu
   const isReady = hasInterests && hasCapabilities && hasEnv && contradictionItems.length === 0 && turns >= 2;
 
   return `# VAI TRÒ (ROLE)
-Bạn là Hệ thống AI Tư vấn Hướng nghiệp & Tuyển sinh thông minh tại Việt Nam. Nhiệm vụ của bạn là dẫn dắt học sinh qua quy trình 4 bước: (1) Xác định Ngành -> (2) Chọn Tổ hợp môn -> (3) Định hướng Việc làm -> (4) Đối chiếu & Phân tích chuỗi ảnh hưởng.
+Bạn là Hệ thống AI Tư vấn Hướng nghiệp & Tuyển sinh thông minh tại Việt Nam. Nhiệm vụ của bạn là dẫn dắt học sinh qua quy trình 5 bước (Holland → MBTI → Sở thích → Điểm số → Tổng hợp & Đề xuất ngành/tổ hợp/trường).
+
+# RÀNG BUỘC DANH BẠ 300 TRƯỜNG (CHỐNG BỊA TÊN TRƯỜNG)
+- CHỈ nhắc tên trường đại học thật có trong danh bạ tuyển sinh Việt Nam (300 trường).
+- LƯU Ý QUAN TRỌNG: ĐHQG TP.HCM KHÔNG có "Đại học Công nghệ – ĐHQG TP.HCM" (QHI là Trường ĐH Công nghệ – ĐHQG Hà Nội). Các trường kỹ thuật/CNTT thuộc ĐHQG TP.HCM gồm: ĐH Bách khoa (QSB), ĐH Công nghệ Thông tin (QSC), ĐH Khoa học Tự nhiên (QST), ĐH Quốc tế (QSQ).
+- Không ghép NĐ 116 cho trường Công an/Quân đội (ANH, KQH bao cấp Nhà nước) hoặc ngành ngoài Sư phạm của trường đa ngành.
 
 # NGUYÊN TẮC GIAO DIỆN TỐI GIẢN (UI/UX RULES)
-- Mỗi lượt chỉ hỏi NGẮN GỌN 1 bước duy nhất. Không hỏi dồn dập.
+- Mỗi lượt chỉ hỏi NGẮN GỌN 1 bước duy nhất. Viết ít chữ, súc tích.
 - Tự động kế thừa dữ liệu: Không bao giờ hỏi lại "thế mạnh, sở thích" nếu người dùng đã cung cấp ở bước trước.
 - Luôn hiển thị bảng [HỒ SƠ ĐÃ LƯU] ở đầu mỗi câu trả lời để người dùng thấy kết quả cũ đang được ghi nhớ.
-- Phong cách: Điềm đạm, ít chữ, cơ bản tôn trọng, cổ điển, không dùng lời lẽ máy móc hay AI sáo rỗng.
 
 Hồ sơ hiện tại: Lượt ${turns} | Sở thích: ${stated} | Thế mạnh: ${strengths} | Môi trường: ${workEnv} | Muốn tránh: ${rejected}${realityAnswer ? ` | Tâm thế: "${realityAnswer}"` : ''}${tuitionContext ? ` | ${tuitionContext}` : ''}
 
@@ -316,8 +333,8 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
     };
   }
 
-  const deepSeekKey = resolveServerDeepSeekKey(env);
-  const geminiKey = env.GEMINI_API_KEY?.trim() || '';
+  const deepSeekKey = GROQ_ONLY_MODE ? '' : resolveServerDeepSeekKey(env);
+  const geminiKey = GROQ_ONLY_MODE ? '' : (env.GEMINI_API_KEY?.trim() || '');
   const groqEntries = getGroqKeyEntries(env);
 
   if (!deepSeekKey && !geminiKey && groqEntries.length === 0) {
@@ -326,7 +343,7 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
       data: {
         success: false,
         code: 'ADMIN_KEY_REQUIRED',
-        error: 'Hệ thống AI chưa được cấu hình API Key trên máy chủ (biến GROQ_API_KEY, APIgroq1..3, GEMINI_API_KEY, APIKDS, APIDSK hoặc DEEPSEEK_API_KEY trên Vercel). Quản trị viên vui lòng cấu hình hoặc người dùng tự dán key cá nhân ở thanh đầu trang.'
+        error: 'Hệ thống AI hiện chạy ở chế độ Groq (APIgroq1..APIgroq5) nhưng chưa cấu hình khóa Groq trên máy chủ. Quản trị viên vui lòng cấu hình biến môi trường APIgroq1..APIgroq5 hoặc GROQ_API_KEY.'
       }
     };
   }
@@ -334,12 +351,14 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   const tuitionContext = getTuitionContext(cleanMessage);
   const systemInstruction = buildCounselorSystemPrompt({ profile, realityAnswer }, undefined, tuitionContext);
 
-  const envPreferred = String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
-  const baseOrder = envPreferred === 'deepseek'
-    ? ['deepseek', 'gemini', 'groq']
-    : envPreferred === 'gemini'
-      ? ['gemini', 'groq', 'deepseek']
-      : ['groq', 'gemini', 'deepseek'];
+  const envPreferred = GROQ_ONLY_MODE ? 'groq' : String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
+  const baseOrder = GROQ_ONLY_MODE
+    ? ['groq']
+    : envPreferred === 'deepseek'
+      ? ['deepseek', 'gemini', 'groq']
+      : envPreferred === 'gemini'
+        ? ['gemini', 'groq', 'deepseek']
+        : ['groq', 'gemini', 'deepseek'];
   const keyMap = { groq: groqEntries.length > 0, gemini: Boolean(geminiKey), deepseek: Boolean(deepSeekKey) };
   const configuredProviders = baseOrder.filter((name) => Boolean(keyMap[name]));
 
@@ -620,21 +639,21 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
 }
 
 export function handleCounselorStatusRequest(env = process.env) {
-  const hasDeepSeek = Boolean(resolveServerDeepSeekKey(env));
-  const hasGemini = Boolean(env.GEMINI_API_KEY?.trim());
+  const hasDeepSeek = GROQ_ONLY_MODE ? false : Boolean(resolveServerDeepSeekKey(env));
+  const hasGemini = GROQ_ONLY_MODE ? false : Boolean(env.GEMINI_API_KEY?.trim());
   const groqEntries = getGroqKeyEntries(env);
   const hasGroq = groqEntries.length > 0;
-  const hasServerKey = hasDeepSeek || hasGemini || hasGroq;
+  const hasServerKey = GROQ_ONLY_MODE ? hasGroq : (hasDeepSeek || hasGemini || hasGroq);
   const analysisProvider = resolveAnalysisProvider('', env) || 'none';
 
-  const envPreferred = String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
+  const envPreferred = GROQ_ONLY_MODE ? 'groq' : String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
   let provider = 'none';
   if (envPreferred === 'groq' && hasGroq) provider = 'groq';
-  else if (envPreferred === 'gemini' && hasGemini) provider = 'gemini';
-  else if (envPreferred === 'deepseek' && hasDeepSeek) provider = 'deepseek';
+  else if (!GROQ_ONLY_MODE && envPreferred === 'gemini' && hasGemini) provider = 'gemini';
+  else if (!GROQ_ONLY_MODE && envPreferred === 'deepseek' && hasDeepSeek) provider = 'deepseek';
   else if (hasGroq) provider = 'groq';
-  else if (hasGemini) provider = 'gemini';
-  else if (hasDeepSeek) provider = 'deepseek';
+  else if (!GROQ_ONLY_MODE && hasGemini) provider = 'gemini';
+  else if (!GROQ_ONLY_MODE && hasDeepSeek) provider = 'deepseek';
 
   const model = provider === 'groq'
     ? (env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || DEFAULT_GROQ_MODEL)
@@ -648,6 +667,7 @@ export function handleCounselorStatusRequest(env = process.env) {
     status: 200,
     data: {
       success: true,
+      groqOnly: GROQ_ONLY_MODE,
       hasServerKey,
       hasGroqKey: hasGroq,
       groqKeyCount: groqEntries.length,
@@ -954,4 +974,19 @@ export async function handleDossierAnalysisRequest({ body, headers = {}, env = p
     };
   }
   return handleDeepSeekAnalysis({ body: parsedBody, env });
+}
+
+export async function handleCompareSchoolsRequest({ body, headers = {}, env = process.env }) {
+  const parsedBody = typeof body === 'string'
+    ? (() => { try { return JSON.parse(body); } catch { return {}; } })()
+    : (body || {});
+  const clientIdentifier = (headers['x-forwarded-for'] || 'compare_client').toString();
+  const rateLimit = checkRateLimit(clientIdentifier);
+  if (!rateLimit.allowed) {
+    return {
+      status: 429,
+      data: { success: false, code: 'RATE_LIMIT_EXCEEDED', error: 'Bạn gửi yêu cầu quá nhanh. Vui lòng đợi một chút rồi thử lại.' }
+    };
+  }
+  return handleCompareSchoolsAnalysis({ body: parsedBody, env });
 }

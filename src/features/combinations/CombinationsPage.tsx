@@ -10,6 +10,7 @@ import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase'
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalBadge } from '../../ui/PortalBadge';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
+import { Reveal } from '../../ui/motion/Reveal';
 
 interface CombinationsPageProps {
   onSelectCombo: (code: string) => void;
@@ -48,11 +49,13 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`DANH MỤC ${VERIFIED_COMBINATIONS_219.length} TỔ HỢP MÔN XÉT TUYỂN ĐẠI HỌC`}
-        subtitle="Tra cứu theo mã tổ hợp (A00, D01, X06, CA1–CA4, Q00...), môn thi GDPT 2018, nhóm ngành và số trường sử dụng."
-      />
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`DANH MỤC ${VERIFIED_COMBINATIONS_219.length} TỔ HỢP MÔN XÉT TUYỂN ĐẠI HỌC`}
+          subtitle="Tra cứu theo mã tổ hợp (A00, D01, X06, CA1–CA4, Q00...), môn thi GDPT 2018, nhóm ngành và số trường sử dụng."
+        />
+      </Reveal>
 
       {/* Filter Box */}
       <div className="rounded-[2px] border border-hairline bg-[#F8FAFC] p-4 space-y-3">
@@ -168,18 +171,30 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
       ) : (
         <div className="border border-hairline rounded-[2px] overflow-hidden bg-white">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-[1px] -mb-[1px]">
-          {results.map(({ combo, matchingSchoolsCount, matchingMajorsCount }) => (
+          {results.map(({ combo, matchingSchoolsCount, matchingMajorsCount }) => {
+            const isEmptyCombo = matchingSchoolsCount === 0 && matchingMajorsCount === 0;
+            return (
             <div
               key={combo.code}
-              className="p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
+              className={`p-4 border-r border-b border-hairline flex flex-col justify-between gap-3 transition-colors ${
+                isEmptyCombo ? 'bg-[#F8FAFC]/70 hover:bg-[#F1F5F9]/80' : 'hover:bg-[#F8FAFC]'
+              }`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-[2px] bg-brand-deep text-white font-mono font-extrabold text-sm">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`px-2.5 py-1 rounded-[2px] font-mono font-extrabold text-sm ${
+                        isEmptyCombo ? 'bg-[#475569] text-white' : 'bg-brand-deep text-white'
+                      }`}
+                    >
                       {combo.code}
                     </span>
-                    {combo.isLegacy2006 && <PortalBadge tone="warning">CT 2006 cũ</PortalBadge>}
+                    {combo.isLegacy2006 ? (
+                      <PortalBadge tone="warning">Chương trình 2006 cũ</PortalBadge>
+                    ) : isEmptyCombo ? (
+                      <PortalBadge tone="neutral">Chưa có trường tuyển 2026</PortalBadge>
+                    ) : null}
                   </div>
                   <span className="text-[11px] font-semibold text-[#475569] tabular-nums">
                     {matchingSchoolsCount} trường · {matchingMajorsCount} ngành
@@ -209,7 +224,8 @@ export const CombinationsPage: React.FC<CombinationsPageProps> = ({ onSelectComb
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
           </div>
         </div>
       )}

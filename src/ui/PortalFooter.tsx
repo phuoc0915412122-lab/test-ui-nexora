@@ -4,7 +4,10 @@ import { useTheme } from '../context/ThemeContext';
 import { AUDITED_INSTITUTIONS_300 } from '../data/auditedInstitutionsData';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../data/auditedMajorScoringDatabase';
 import { VERIFIED_COMBINATIONS_219 } from '../data/verifiedAdmissionDatabase';
-import { getActiveMapCampuses } from '../data/institutionCoordinates';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+} from '../utils/campusDirectoryEntries';
 import { ACTIVE_SEASON_YEAR, SYSTEM_LAST_UPDATED, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
 import type { ViewRoute } from '../utils/router';
 
@@ -21,7 +24,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
 }) => {
   const { activeSwatches, footerBgColor } = useTheme();
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
-  const activeMapCampusCount = getActiveMapCampuses().length;
+  const activeMapCampusCount = ACTIVE_CAMPUS_COUNT;
 
   const handleCopyHex = async (hex: string) => {
     try {
@@ -55,7 +58,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               </div>
               <div>
                 <div className="font-extrabold text-sm tracking-wide">NEXORA VIỆT NAM</div>
-                <div className="text-[11px] text-white/80">Cổng Tra Cứu Tuyển Sinh ĐH</div>
+                <div className="text-[11px] text-white/80">Cổng Tra Cứu Tuyển Sinh Đại Học</div>
               </div>
             </div>
             <p className="text-white/85 leading-relaxed">
@@ -75,7 +78,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={() => onNavigate('co-van')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Cố vấn tuyển sinh &amp; Chẩn đoán 4 bước
+                  Cố vấn tuyển sinh &amp; Chẩn đoán 5 bước
                 </button>
               </li>
               <li>
@@ -84,7 +87,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={() => onNavigate('tinh-diem')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Máy tính điểm F01–F36 &amp; 6 ngoại ngữ
+                  Máy tính điểm tuyển sinh &amp; 7 ngoại ngữ
                 </button>
               </li>
               <li>
@@ -129,7 +132,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   onClick={() => onNavigate('truong')}
                   className="hover:text-white hover:underline cursor-pointer text-left"
                 >
-                  Danh bạ {AUDITED_INSTITUTIONS_300.length} Trường Đại học &amp; CTĐT
+                  Danh bạ {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; {activeMapCampusCount} Cơ sở đào tạo
                 </button>
               </li>
               <li>
@@ -150,6 +153,15 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
                   Điểm chuẩn &amp; Học phí NĐ 238 / NĐ 116
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('thi-truong')}
+                  className="hover:text-white hover:underline cursor-pointer text-left"
+                >
+                  Xu hướng Lao động &amp; Phân luồng
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -159,7 +171,7 @@ export const PortalFooter: React.FC<PortalFooterProps> = ({
               Quy Mô &amp; Minh Bạch
             </h3>
             <ul className="space-y-1.5 text-white/85 tabular-nums">
-              <li>• {AUDITED_INSTITUTIONS_300.length} Cơ sở Đại học · {activeMapCampusCount} Điểm cơ sở</li>
+              <li>• {ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường &amp; Học viện · {activeMapCampusCount} Cơ sở đào tạo</li>
               <li>
                 • {VERIFIED_COMBINATIONS_219.length} Tổ hợp môn ·{' '}
                 {AUDITED_MAJOR_METHOD_SCORING_DB.length.toLocaleString('vi-VN')} Bản ghi ngành

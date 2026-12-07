@@ -82,6 +82,20 @@ export function resolveMajorSectorGroupLabel(
   if (mc.startsWith('786') || /an ninh|canh sat|quan su|luc quan|bien phong|phong chay|hau can cand|dieu tra hinh su/.test(n)) {
     return 'Công an & Quân đội';
   }
+  if (
+    mc.startsWith('762') ||
+    mc.startsWith('764') ||
+    mc.startsWith('785') ||
+    mc.startsWith('74402') ||
+    mc.startsWith('74403') ||
+    mc.startsWith('7519002') ||
+    mc.startsWith('7580211') ||
+    mc.startsWith('7540105') ||
+    (/\b(nong nghiep|nong hoc|lam nghiep|lam hoc|lam sinh|thuy san|hai san|chan nuoi|thu y|moi truong|tai nguyen|dat dai|khuyen nong|cay trong|bao ve thuc vat|khoa hoc dat|khi tuong|thuy van|hai duong|kiem lam|rau hoa qua)\b/.test(n) &&
+      !/di san|ngan hang/.test(n))
+  ) {
+    return 'Nông nghiệp & Môi trường';
+  }
   if (mc.startsWith('772') || /y khoa|rang ham mat|duoc hoc|dieu duong|dinh duong|y te|xet nghiem|hinh anh y hoc|phuc hoi chuc nang|ho sinh/.test(n)) {
     return 'Y Dược & Sức khỏe';
   }
@@ -103,9 +117,6 @@ export function resolveMajorSectorGroupLabel(
   if (mc.startsWith('721') || /my thuat|thiet ke|thanh nhac|am nhac|san khau|dien anh|mua/.test(n)) {
     return 'Nghệ thuật & Thiết kế';
   }
-  if (mc.startsWith('762') || mc.startsWith('764') || mc.startsWith('742') || mc.startsWith('785') || /nong|lam nghiep|thuy san|thu y|chan nuoi|sinh hoc|moi truong|tai nguyen/.test(n)) {
-    return 'Nông lâm, Thủy sản, Sinh học & Môi trường';
-  }
 
   const sectorFallbackMap: Record<string, string> = {
     CNTT_BAN_DAN_AI: 'CNTT, AI & Toán – Tin',
@@ -116,6 +127,7 @@ export function resolveMajorSectorGroupLabel(
     LUAT_HANH_CHINH: 'Luật, Hành chính & Đối ngoại',
     NGON_NGU_QUOC_TE: 'Ngôn ngữ, Truyền thông, Xã hội & Du lịch',
     KIEN_TRUC_NGHE_THUAT_TDTT: 'Nghệ thuật & Thiết kế',
+    NONG_NGHIEP_MOI_TRUONG: 'Nông nghiệp & Môi trường',
     CONG_AN_QUAN_DOI: 'Công an & Quân đội',
   };
   return sectorFallbackMap[String(fallbackSector || '')] || 'Ngành đào tạo khác';

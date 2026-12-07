@@ -131,23 +131,26 @@ export function buildFallbackSlides(
 export async function loadSchoolPhotoGallery(
   schoolCode: string,
   campusId?: string | null,
-  schoolName = '',
-  province = ''
+  _schoolName = '',
+  _province = ''
 ): Promise<SchoolPhotoSlide[]> {
   const manifest = await getGalleryManifest();
   if (!manifest) {
-    return buildFallbackSlides(schoolCode, schoolName || schoolCode, province);
+    return [];
   }
 
-  if (campusId && manifest.campusOverrides && Array.isArray(manifest.campusOverrides[campusId])) {
-    return manifest.campusOverrides[campusId];
+  if (campusId && manifest.campusOverrides && Object.prototype.hasOwnProperty.call(manifest.campusOverrides, campusId)) {
+    const overrideSlides = manifest.campusOverrides[campusId];
+    return Array.isArray(overrideSlides)
+      ? overrideSlides.filter((s) => s && s.sourceType !== 'svg_fallback')
+      : [];
   }
 
   const normalized = String(schoolCode || '').toUpperCase().trim();
   const schoolSlides = manifest.schools?.[normalized];
   if (Array.isArray(schoolSlides) && schoolSlides.length > 0) {
-    return schoolSlides;
+    return schoolSlides.filter((s) => s && s.sourceType !== 'svg_fallback');
   }
 
-  return buildFallbackSlides(normalized || 'UNIV', schoolName || normalized, province);
+  return [];
 }

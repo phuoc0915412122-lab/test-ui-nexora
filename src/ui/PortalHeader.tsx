@@ -11,6 +11,10 @@ import {
 } from 'lucide-react';
 import { PRESET_ACCENT_COLORS, useTheme } from '../context/ThemeContext';
 import { ACTIVE_SEASON_YEAR, SYSTEM_UPDATE_COUNT } from '../config/systemVersion';
+import {
+  ACTIVE_CAMPUS_COUNT,
+  ACTIVE_PRIMARY_INSTITUTION_COUNT,
+} from '../utils/campusDirectoryEntries';
 import type { ViewRoute } from '../utils/router';
 
 interface PortalHeaderProps {
@@ -23,11 +27,11 @@ interface PortalHeaderProps {
 }
 
 const TOOLS_DROPDOWN_ITEMS: Array<{ route: ViewRoute; label: string; desc: string }> = [
-  { route: 'nganh', label: 'Danh mục ngành & CTĐT', desc: 'Mã TT 09 / TT 74 & học phần' },
-  { route: 'ban-do', label: 'Bản đồ 314 cơ sở ĐH', desc: '34 tỉnh/thành & alias tỉnh cũ' },
+  { route: 'nganh', label: 'Danh mục ngành & Chương trình đào tạo', desc: 'Mã TT 09 / TT 74 & học phần' },
+  { route: 'ban-do', label: `Bản đồ ${ACTIVE_CAMPUS_COUNT} cơ sở Đại học`, desc: '34 tỉnh/thành & tên tỉnh cũ' },
   { route: 'so-sanh', label: 'So sánh trường đã lưu', desc: 'Đối chiếu điểm chuẩn & học phí' },
-  { route: 'tinh-diem', label: 'Máy tính điểm F01–F36', desc: 'THPT, ĐGNL, ĐGTD, 6 ngoại ngữ' },
-  { route: 'diem-chuan', label: 'Bảng điểm chuẩn lịch sử', desc: 'Tách thang 30 / 40 / 100 / 1200' },
+  { route: 'tinh-diem', label: 'Máy tính điểm tuyển sinh', desc: 'THPT, ĐGNL, ĐGTD, 7 ngoại ngữ' },
+  { route: 'diem-chuan', label: 'Bảng điểm chuẩn lịch sử', desc: 'Tách thang 30 / 40 / 100 / 10' },
   { route: 'hoc-phi', label: 'Tra cứu học phí NĐ 238', desc: 'Miễn học phí Sư phạm NĐ 116' },
   { route: 'nguon-du-lieu', label: 'Nguồn pháp lý & đối soát', desc: 'Văn bản Bộ GD&ĐT & đề án trường' },
 ];
@@ -85,7 +89,7 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
       param: 'wizard',
       match: [],
       label: 'Cố vấn & Chẩn đoán',
-      shortLabel: 'Cố vấn 4 bước',
+      shortLabel: 'Cố vấn 5 bước',
     },
     {
       key: 'combos',
@@ -98,15 +102,15 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
       key: 'schools',
       route: 'truong',
       match: ['truong', 'truong-detail'],
-      label: '300 Trường ĐH',
-      shortLabel: '300 Trường',
+      label: `${ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường & Học viện`,
+      shortLabel: `${ACTIVE_PRIMARY_INSTITUTION_COUNT} Trường`,
     },
     {
       key: 'curriculum',
       route: 'nganh',
       param: 'curriculum',
       match: ['nganh', 'nganh-detail'],
-      label: 'Học phần & CTĐT',
+      label: 'Học phần & Chương trình đào tạo',
     },
     {
       key: 'schedule',
@@ -272,7 +276,7 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
                 NEXORA
               </div>
               <div className="text-[10px] font-bold text-[#475569] uppercase tracking-wide leading-tight whitespace-nowrap">
-                Cổng Tuyển Sinh ĐH
+                Cổng Tuyển Sinh Đại Học
               </div>
             </div>
           </button>

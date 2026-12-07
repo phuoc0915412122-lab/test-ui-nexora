@@ -139,7 +139,7 @@ const PortalShell: React.FC = () => {
         window.location.hash = nextHash;
       }
       if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
     },
     [comboId, schoolCode, calcSchoolCode, majorCode]
@@ -158,6 +158,7 @@ const PortalShell: React.FC = () => {
       if (parsed.majorCode) setMajorCode(parsed.majorCode);
       if (parsed.nganhTab) setNganhTab(parsed.nganhTab);
       else if (parsed.route === 'nganh') setNganhTab('catalog');
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -235,6 +236,9 @@ const PortalShell: React.FC = () => {
       return (
         <MajorsPage
           initialMode={nganhTab}
+          onModeChange={(nextMode) =>
+            navigate('nganh', nextMode === 'curriculum' ? 'curriculum' : undefined)
+          }
           onSelectMajor={(m) => navigate('nganh-detail', m)}
         />
       );
@@ -321,6 +325,7 @@ const PortalShell: React.FC = () => {
     <div className="min-h-[100dvh] w-full bg-white text-[#0F172A]">
       <PortalSidebar
         currentRoute={route}
+        nganhTab={nganhTab}
         savedCount={savedSchoolCodes.length}
         mobileOpen={isMobileNavOpen}
         collapsed={isSidebarCollapsed}

@@ -116,7 +116,7 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
       <PortalTable title={`CÁC TRƯỜNG ĐẠI HỌC TUYỂN SINH NGÀNH ${major.name.toUpperCase()} (${records.length} BẢN GHI)`}>
         <thead>
           <tr>
-            <th>Trường ĐH</th>
+            <th>Trường Đại học</th>
             <th>Tên chương trình công bố</th>
             <th>Phương thức</th>
             <th>Tổ hợp</th>

@@ -16,12 +16,14 @@ import { formatAdmissionMethod } from '../../utils/admissionsFormatters';
 import { CALCULATOR_STORAGE_KEY } from '../../utils/dossierStorage';
 import {
   createEmptyCalculatorInput,
-  findTop3CombinationsFromThptScores,
+  findTop3CombinationsForCandidate,
   resolvedComboSubjectList,
 } from '../../utils/calculatorHelpers';
 import { ACTIVE_SEASON_YEAR } from '../../config/systemVersion';
+import { ACTIVE_PRIMARY_INSTITUTION_COUNT } from '../../utils/campusDirectoryEntries';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { AuditedAdmissionsSuite } from './AuditedAdmissionsSuite';
+import { Reveal } from '../../ui/motion/Reveal';
 
 const DEFAULT_BKA_RECORD_ID =
   AUDITED_MAJOR_METHOD_SCORING_DB.find((r) => r.institution_code === 'BKA')?.record_id ||
@@ -317,8 +319,15 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
   );
 
   const top3OptimalCombos = useMemo(
-    () => findTop3CombinationsFromThptScores(candidateInput.thptScores),
-    [candidateInput.thptScores]
+    () =>
+      findTop3CombinationsForCandidate(
+        {
+          ...candidateInput,
+          comboSubjectScores: undefined,
+        },
+        selectedRecord
+      ),
+    [candidateInput, selectedRecord]
   );
 
   const all17Subjects: Array<{ field: keyof ComprehensiveCandidateInput['thptScores']; label: string }> = [
@@ -342,50 +351,52 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
-      <SectionHeader
-        as="h1"
-        title={`MÁY TÍNH ĐIỂM XÉT TUYỂN ĐA PHƯƠNG THỨC ${ACTIVE_SEASON_YEAR}`}
-        subtitle="Hỗ trợ THPT, Học bạ, ĐGNL HSA/V-ACT, ĐGTD TSA, Bài thi Bộ Công an, 6 ngoại ngữ và giảm trừ ưu tiên Thông tư 06/2026/TT-BGDĐT."
-        rightSlot={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex border-b border-hairline bg-white">
-              <button
-                type="button"
-                onClick={() => setCalculatorTab('quick')}
-                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
-                  calculatorTab === 'quick'
-                    ? 'border-brand text-brand-deep bg-surface-tint'
-                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                Máy tính nhanh
-              </button>
-              <button
-                type="button"
-                onClick={() => setCalculatorTab('audited')}
-                className={`px-3 py-1.5 font-bold text-xs cursor-pointer border-b-[2px] -mb-[1px] ${
-                  calculatorTab === 'audited'
-                    ? 'border-brand text-brand-deep bg-surface-tint'
-                    : 'border-transparent text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                Bộ Kiểm Toán 36 Công Thức &amp; NV
-              </button>
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6 text-sm text-[#0F172A]">
+      <Reveal distance={10} duration={0.26}>
+        <SectionHeader
+          as="h1"
+          title={`MÁY TÍNH ĐIỂM XÉT TUYỂN ${ACTIVE_SEASON_YEAR}`}
+          subtitle="THPT · Học bạ · ĐGNL HSA/V-ACT · ĐGTD TSA · Bộ Công an · 7 ngoại ngữ · Năng khiếu · Ưu tiên TT 06."
+          rightSlot={
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex border-b border-hairline bg-white">
+                <button
+                  type="button"
+                  onClick={() => setCalculatorTab('quick')}
+                  className={`px-3.5 py-2 font-bold text-xs sm:text-sm cursor-pointer border-b-[2px] -mb-[1px] ${
+                    calculatorTab === 'quick'
+                      ? 'border-brand text-brand-deep bg-surface-tint'
+                      : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+                  }`}
+                >
+                  Máy tính nhanh
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCalculatorTab('audited')}
+                  className={`px-3.5 py-2 font-bold text-xs sm:text-sm cursor-pointer border-b-[2px] -mb-[1px] ${
+                    calculatorTab === 'audited'
+                      ? 'border-brand text-brand-deep bg-surface-tint'
+                      : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+                  }`}
+                >
+                  Bộ Kiểm Toán 36 Công Thức
+                </button>
+              </div>
+              {calculatorTab === 'quick' && (
+                <button
+                  type="button"
+                  onClick={handleClearCalculatorScores}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] font-bold text-xs sm:text-sm cursor-pointer"
+                >
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
+                  <span>Xóa điểm</span>
+                </button>
+              )}
             </div>
-            {calculatorTab === 'quick' && (
-              <button
-                type="button"
-                onClick={handleClearCalculatorScores}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[2px] bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] font-bold text-xs cursor-pointer"
-              >
-                <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Xóa điểm</span>
-              </button>
-            )}
-          </div>
-        }
-      />
+          }
+        />
+      </Reveal>
 
       {calculatorTab === 'audited' ? (
         <AuditedAdmissionsSuite />
@@ -443,7 +454,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block font-semibold text-[#475569] mb-1">
-                        Trường Đại học (300 trường):
+                        Trường Đại học ({ACTIVE_PRIMARY_INSTITUTION_COUNT} trường &amp; phân hiệu):
                       </label>
                       <select
                         value={selectedUniCode}
@@ -515,7 +526,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                 {selectedRecord && (
                   <div className="p-3 rounded-[2px] bg-surface-tint border border-brand-tint flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="font-bold text-brand-deep">Công thức ({selectedRecord.formula_id}): </span>
+                      <span className="font-bold text-brand-deep">Cách tính điểm: </span>
                       <span className="font-mono text-[#0F172A]">
                         {formatFormulaDisplay(selectedRecord.formula_expression)}
                       </span>
@@ -544,7 +555,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         syncComboSlotsFromInput(selectedComboCode, candidateInput);
                         setSubjectInputMode('combo');
                       }}
-                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                      className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer ${
                         subjectInputMode === 'combo'
                           ? 'bg-brand text-white'
                           : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
@@ -555,7 +566,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                     <button
                       type="button"
                       onClick={() => setSubjectInputMode('all')}
-                      className={`px-2.5 py-1 text-[11px] font-bold cursor-pointer ${
+                      className={`px-3.5 py-1.5 text-xs sm:text-sm font-bold cursor-pointer ${
                         subjectInputMode === 'all'
                           ? 'bg-brand text-white'
                           : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-surface-tint'
@@ -573,7 +584,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       key={c}
                       type="button"
                       onClick={() => setSelectedComboCode(c)}
-                      className={`px-2.5 py-1 rounded-[2px] font-mono font-bold text-[11px] border cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-[2px] font-mono font-bold text-xs sm:text-sm border cursor-pointer ${
                         selectedComboCode === c
                           ? 'bg-brand-deep text-white border-brand-deep'
                           : 'bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] hover:bg-surface-tint'
@@ -590,8 +601,8 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                       const slotKey = `slot:${idx}`;
                       const curVal = comboSlotScores[idx];
                       return (
-                        <div key={`${sub.field}-${idx}`} className="p-3">
-                          <label className="block font-bold text-brand-deep mb-1">
+                        <div key={`${sub.field}-${idx}`} className="p-4">
+                          <label className="block font-bold text-sm text-brand-deep mb-1.5">
                             {sub.name} (0–{sub.maxScale}):
                           </label>
                           <input
@@ -618,26 +629,26 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 });
                               })
                             }
-                            className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm"
+                            className="w-full px-3 py-2 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-base font-bold"
                           />
                           {calcErrors[slotKey] && (
-                            <span className="text-[10px] text-[#991B1B] block mt-1">{calcErrors[slotKey]}</span>
+                            <span className="text-xs text-[#991B1B] block mt-1">{calcErrors[slotKey]}</span>
                           )}
                         </div>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="space-y-3">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
                       {all17Subjects
                         .filter((_, idx) => showOtherLanguagesCalc || idx < 11)
                         .map((item) => {
                           const subKey = `sub:${item.field}`;
                           const rawNum = candidateInput.thptScores[item.field];
                           return (
-                            <div key={item.field} className="p-2 rounded border border-[#D8DDE2] bg-[#F8FAFC]">
-                              <label className="block text-[11px] font-semibold text-[#475569]">
+                            <div key={item.field} className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-[#F8FAFC]">
+                              <label className="block text-xs font-bold text-[#0F172A] mb-1">
                                 {item.label}
                               </label>
                               <input
@@ -653,27 +664,99 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                     }))
                                   )
                                 }
-                                className="w-full mt-1 px-2 py-1 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
+                                className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
                               />
                             </div>
                           );
                         })}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setShowOtherLanguagesCalc((p) => !p)}
-                      className="text-xs font-bold text-brand hover:underline cursor-pointer"
-                    >
-                      {showOtherLanguagesCalc ? 'Ẩn 6 ngoại ngữ khác' : '+ Hiện thêm 6 ngoại ngữ (Nga, Pháp, Trung, Đức, Nhật, Hàn)'}
-                    </button>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowOtherLanguagesCalc((p) => !p)}
+                        className="text-xs sm:text-sm font-bold text-brand hover:underline cursor-pointer"
+                      >
+                        {showOtherLanguagesCalc
+                          ? 'Ẩn 6 ngoại ngữ mở rộng'
+                          : '+ Đủ 7 ngoại ngữ: Hiện thêm 6 ngoại ngữ (Nga, Pháp, Trung, Đức, Nhật, Hàn)'}
+                      </button>
+                    </div>
+
+                    {/* Complete Aptitude Group (H, V, N, M, T, R, S) */}
+                    <div className="p-3.5 rounded-[2px] border border-hairline bg-[#F8FAFC] space-y-2">
+                      <div className="text-xs font-extrabold uppercase text-brand-deep">
+                        Môn Năng khiếu (Khối H, V, N, M, T, R, S):
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white">
+                          <label className="block text-xs font-bold text-[#0F172A] mb-1">
+                            Vẽ / Mỹ thuật / Hình họa (H, V)
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="0–10"
+                            value={calcDrafts['apt:art'] ?? (candidateInput.artDrawing10 ?? '')}
+                            onChange={(e) =>
+                              handleCalcValidatedText('apt:art', e.target.value, 0, 10, 'Vẽ / Mỹ thuật', (val) =>
+                                setCandidateInput((prev) => ({ ...prev, artDrawing10: val }))
+                              )
+                            }
+                            className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
+                          />
+                        </div>
+                        <div className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white">
+                          <label className="block text-xs font-bold text-[#0F172A] mb-1">
+                            Âm nhạc / Sân khấu / Mầm non / Báo chí (N, S, M, R)
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="0–10"
+                            value={calcDrafts['apt:perf'] ?? (candidateInput.performanceArt10 ?? '')}
+                            onChange={(e) =>
+                              handleCalcValidatedText('apt:perf', e.target.value, 0, 10, 'Năng khiếu biểu diễn', (val) =>
+                                setCandidateInput((prev) => ({ ...prev, performanceArt10: val }))
+                              )
+                            }
+                            className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
+                          />
+                        </div>
+                        <div className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-white">
+                          <label className="block text-xs font-bold text-[#0F172A] mb-1">
+                            Thể dục thể thao (T)
+                          </label>
+                          <input
+                            type="text"
+                            inputMode="decimal"
+                            placeholder="0–10"
+                            value={calcDrafts['apt:sports'] ?? (candidateInput.sports10 ?? '')}
+                            onChange={(e) =>
+                              handleCalcValidatedText('apt:sports', e.target.value, 0, 10, 'Thể dục thể thao', (val) =>
+                                setCandidateInput((prev) => ({ ...prev, sports10: val }))
+                              )
+                            }
+                            className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
+                          />
+                        </div>
+                      </div>
+                    </div>
 
                     {top3OptimalCombos.length > 0 && (
-                      <div className="p-3 rounded-[2px] bg-surface-tint border border-brand-tint space-y-2">
-                        <div className="font-bold text-brand-deep flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Top 3 tổ hợp tối ưu từ các môn đã nhập (bấm để chọn):</span>
+                      <div className="p-4 rounded-[2px] bg-surface-tint border border-brand-tint space-y-2.5">
+                        <div className="font-bold text-sm text-brand-deep flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5">
+                            <Sparkles className="w-4 h-4" aria-hidden="true" />
+                            <span>Top 3 tổ hợp tối ưu (bấm để áp dụng):</span>
+                          </span>
+                          {top3OptimalCombos[0]?.formulaApplied && (
+                            <span className="text-xs font-mono bg-white px-2 py-0.5 rounded-[2px] border border-brand-tint">
+                              Đã tính theo công thức của ngành đang chọn
+                            </span>
+                          )}
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                           {top3OptimalCombos.map((item, idx) => (
                             <button
                               key={item.codes.join('/')}
@@ -683,13 +766,13 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 syncComboSlotsFromInput(item.code, candidateInput);
                                 setSubjectInputMode('combo');
                               }}
-                              className="p-2 rounded-[2px] border border-brand-tint bg-white hover:bg-surface-subhead text-left cursor-pointer"
+                              className="p-3 rounded-[2px] border border-brand-tint bg-white hover:bg-surface-subhead text-left cursor-pointer"
                             >
-                              <div className="flex justify-between font-mono font-bold text-brand-deep">
-                                <span>#{idx + 1} · {item.codes.join(' / ')}</span>
+                              <div className="flex justify-between font-mono font-extrabold text-sm text-brand-deep">
+                                <span>#{idx + 1} · {item.codes.slice(0, 3).join(' / ')}</span>
                                 <span className="tabular-nums">{item.total.toFixed(2)}đ</span>
                               </div>
-                              <div className="text-[10px] text-[#475569] truncate mt-0.5">
+                              <div className="text-xs text-[#475569] truncate mt-1">
                                 {item.subjects.join(' + ')}
                               </div>
                             </button>

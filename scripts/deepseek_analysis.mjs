@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import seedData from '../src/data/seed_data.json' with { type: 'json' };
+import auditedInstitutions300 from '../data/audited_dist/02_institutions.json' with { type: 'json' };
 import official2026ProgramEvidence from '../src/data/official2026ProgramEvidence.json' with { type: 'json' };
 import { evaluateMoetEligibility } from '../src/utils/moetEligibility.js';
 import {
@@ -22,8 +23,10 @@ const cache = new Map();
 const inFlight = new Map();
 
 // ============================================================================
-// PROVIDER ROUTING (Groq is the default analyzer; DeepSeek only when asked)
+// PROVIDER ROUTING (Groq-only mode: DeepSeek temporarily disabled)
 // ============================================================================
+export const GROQ_ONLY_MODE = true;
+
 const ANALYSIS_PROVIDERS = {
   groq: {
     label: 'GROQ',
@@ -43,6 +46,7 @@ const ANALYSIS_PROVIDERS = {
 
 export function resolveAnalysisProviderKey(provider, env = process.env) {
   if (provider === 'groq') return getGroqKeyEntries(env)[0]?.key || '';
+  if (GROQ_ONLY_MODE && provider === 'deepseek') return '';
   const conf = ANALYSIS_PROVIDERS[provider];
   if (!conf) return '';
   for (const name of conf.keyEnv) {
@@ -54,10 +58,13 @@ export function resolveAnalysisProviderKey(provider, env = process.env) {
 
 /**
  * Resolve which analyzer to use.
- * - Explicit 'groq' / 'deepseek' wins when its key exists on the server.
- * - Otherwise NEXORA_ANALYSIS_PROVIDER, then Groq first, then DeepSeek.
+ * Under GROQ_ONLY_MODE, always resolves to 'groq' when any Groq key is configured
+ * and never routes to DeepSeek.
  */
 export function resolveAnalysisProvider(requested, env = process.env) {
+  if (GROQ_ONLY_MODE) {
+    return resolveAnalysisProviderKey('groq', env) ? 'groq' : '';
+  }
   const wanted = String(requested || '').toLowerCase().trim();
   if (wanted === 'groq' || wanted === 'deepseek') {
     return resolveAnalysisProviderKey(wanted, env) ? wanted : '';
@@ -175,16 +182,33 @@ function regionForLocation(location) {
 
 function getSchoolCatalog(profile = {}, year = new Date().getFullYear()) {
   const byCode = new Map();
-  for (const school of Array.isArray(seedData.anchorInstitutions) ? seedData.anchorInstitutions : []) {
-    const code = text(school.code, 20);
+  for (const inst of Array.isArray(auditedInstitutions300) ? auditedInstitutions300 : []) {
+    const code = text(inst.institution_code || inst.code, 20).toUpperCase();
     if (!code) continue;
+    const status = text(inst.institution_status, 40).toUpperCase();
+    if (status === 'MERGED_HISTORICAL' || status === 'DUPLICATE_BRANCH_ROW') continue;
+    const extras = Array.isArray(inst.extraProvinces) ? inst.extraProvinces.map(p => text(p, 80)).filter(Boolean) : [];
+    const cityText = [text(inst.verified_province_city, 100), ...extras].filter(Boolean).join(', ');
     byCode.set(code, {
       code,
-      name: text(school.name, 180),
-      city: text(school.city, 100),
-      region: text(school.region, 40),
-      topMajors: cleanArray(school.topMajors, 12),
+      name: text(inst.official_name, 180),
+      city: cityText || text(inst.verified_province_city, 100),
+      region: regionForLocation(normalizeLocationPart(inst.verified_province_city || '')) || '',
+      topMajors: [],
       matchedProgram: null
+    });
+  }
+  for (const school of Array.isArray(seedData.anchorInstitutions) ? seedData.anchorInstitutions : []) {
+    const code = text(school.code, 20).toUpperCase();
+    if (!code) continue;
+    const existing = byCode.get(code);
+    byCode.set(code, {
+      code,
+      name: existing?.name || text(school.name, 180),
+      city: existing?.city || text(school.city, 100),
+      region: existing?.region || text(school.region, 40),
+      topMajors: cleanArray(school.topMajors, 12),
+      matchedProgram: existing?.matchedProgram || null
     });
   }
 
@@ -782,16 +806,16 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
   }
 
   const requestedProvider = parsedBody.aiProvider || parsedBody.provider || '';
-  const wanted = String(requestedProvider).toLowerCase().trim();
-  const isAutoMode = !wanted || wanted === 'auto';
+  const wanted = GROQ_ONLY_MODE ? 'groq' : String(requestedProvider).toLowerCase().trim();
+  const isAutoMode = !GROQ_ONLY_MODE && (!wanted || wanted === 'auto');
   const provider = resolveAnalysisProvider(requestedProvider, env);
   if (!provider) {
-    const missingLabel = wanted === 'deepseek' ? 'DEEPSEEK' : (wanted === 'groq' ? 'GROQ' : 'AI');
+    const missingLabel = GROQ_ONLY_MODE ? 'GROQ' : (wanted === 'deepseek' ? 'DEEPSEEK' : (wanted === 'groq' ? 'GROQ' : 'AI'));
     return failure(Object.assign(new Error(`${missingLabel}_NOT_CONFIGURED`), { status: 503, provider: missingLabel }), type, 0);
   }
 
   const alternateProvider = provider === 'groq' ? 'deepseek' : 'groq';
-  const providerOrder = isAutoMode && resolveAnalysisProviderKey(alternateProvider, env)
+  const providerOrder = !GROQ_ONLY_MODE && isAutoMode && resolveAnalysisProviderKey(alternateProvider, env)
     ? [provider, alternateProvider]
     : [provider];
 
@@ -853,6 +877,143 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
   try { return { status: 200, data: await promise }; }
   catch (error) { return failure(error, type, Date.now() - startedAt); }
   finally { inFlight.delete(key); }
+}
+
+export async function handleCompareSchoolsAnalysis({ body = {}, env = process.env }) {
+  const parsedBody = typeof body === 'string' ? (() => { try { return JSON.parse(body); } catch { return {}; } })() : (body || {});
+  const schools = Array.isArray(parsedBody.schools) ? parsedBody.schools.slice(0, 8) : [];
+  const answers = Array.isArray(parsedBody.answers) ? parsedBody.answers.slice(0, 10) : [];
+  const hollandProfile = parsedBody.hollandProfile && typeof parsedBody.hollandProfile === 'object' ? parsedBody.hollandProfile : null;
+
+  const nonEmptyAnswers = answers.filter(a => a && !a.skipped && typeof a.answer === 'string' && a.answer.trim().length > 0);
+  if (schools.length === 0) {
+    return {
+      status: 400,
+      data: { success: false, code: 'NO_SCHOOLS_SELECTED', error: 'Vui lòng lưu ít nhất 1 trường vào bảng so sánh.' }
+    };
+  }
+  if (nonEmptyAnswers.length === 0) {
+    return {
+      status: 200,
+      data: {
+        success: true,
+        insufficientData: true,
+        provider: 'validation',
+        verdict: {
+          headline: 'Không đủ dữ kiện để xác định',
+          summary: 'Bạn đã bỏ qua toàn bộ câu hỏi so sánh. Hãy trả lời ít nhất 1 câu hỏi về vị trí nhà ở, ngân sách, ngành học hoặc mục tiêu nghề nghiệp để hệ thống đối chiếu.',
+          winnerCode: '',
+          rankings: [],
+          tradeoffs: []
+        }
+      }
+    };
+  }
+
+  const keyEntries = getGroqKeyEntries(env);
+  if (!keyEntries.length) {
+    return failure(Object.assign(new Error('GROQ_NOT_CONFIGURED'), { status: 503, provider: 'GROQ' }), 'compare', 0);
+  }
+
+  const compactSchools = schools.map(s => ({
+    code: text(s.code, 20),
+    name: text(s.name, 180),
+    province: text(s.province, 80),
+    sector: text(s.sector, 100),
+    tuition: text(s.tuition, 120),
+    cutoffRange: text(s.cutoffRange, 80),
+    combos: cleanArray(s.combos, 8),
+    scholarshipsSummary: text(s.scholarshipsSummary, 240)
+  }));
+  const compactAnswers = nonEmptyAnswers.map(a => ({
+    id: text(a.id, 30),
+    question: text(a.question, 160),
+    answer: text(a.answer, 500)
+  }));
+
+  const promptText = [
+    'Bạn là chuyên gia tư vấn chọn trường đại học tại Việt Nam. Hãy so sánh các trường trong DANH SÁCH ĐỐI CHIẾU dựa trên CÂU TRẢ LỜI TỰ LUẬN của học sinh và HỒ SƠ HOLLAND/MBTI (nếu có).',
+    'NGUYÊN TẮC NGHIÊM NGẶT:',
+    '- Chỉ đánh giá và xếp hạng đúng các mã trường có trong DANH SÁCH ĐỐI CHIẾU. Không bịa thêm trường ngoài danh sách.',
+    '- Viết ngắn gọn, ít chữ, đi thẳng vào kết luận phù hợp nhất theo vị trí nhà ở, ngân sách gia đình, ngành học, sở thích Holland/MBTI và mục tiêu nghề nghiệp.',
+    '- Trả về DUY NHẤT JSON hợp lệ:',
+    '{"headline":"...","summary":"2 câu ngắn kết luận trường phù hợp nhất","winnerCode":"MÃ_TRƯỜNG_TỐT_NHẤT","rankings":[{"code":"MÃ_TRƯỜNG","score":92,"fitLabel":"Phù hợp nhất / Rất hợp / Cân nhắc","reason":"1 câu giải thích gắn với câu trả lời"}],"tradeoffs":["Điểm đánh đổi ngắn giữa các trường"]}',
+    `HỒ SƠ HOLLAND/MBTI: ${JSON.stringify(hollandProfile || {})}`,
+    `CÂU TRẢ LỜI TỰ LUẬN (${compactAnswers.length} câu): ${JSON.stringify(compactAnswers)}`,
+    `DANH SÁCH ĐỐI CHIẾU: ${JSON.stringify(compactSchools)}`
+  ].join('\n');
+
+  const modelCandidates = getGroqModelCandidates(text(env.GROQ_ADMISSIONS_MODEL, 100));
+  const allowedCodes = new Set(compactSchools.map(s => s.code.toUpperCase()));
+  let lastError = null;
+  let modelIndex = 0;
+
+  for (let i = 0; i < keyEntries.length; i += 1) {
+    const entry = keyEntries[i];
+    const activeModel = modelCandidates[modelIndex] || modelCandidates[modelCandidates.length - 1];
+    try {
+      const result = await requestJson(ANALYSIS_PROVIDERS.groq.endpoint, {
+        apiKey: entry.key,
+        timeoutMs: 25_000,
+        provider: 'GROQ',
+        body: buildGroqChatPayload({
+          model: activeModel,
+          messages: [
+            { role: 'system', content: 'Chuyên gia đối chiếu đại học Việt Nam. Chỉ trả về một object JSON hợp lệ.' },
+            { role: 'user', content: promptText }
+          ],
+          temperature: 0.2,
+          maxTokens: 2200
+        })
+      });
+      const rawContent = extractTextContent(result?.choices?.[0]?.message?.content);
+      const parsed = parseJson(rawContent);
+      if (!parsed || typeof parsed !== 'object') {
+        throw Object.assign(new Error('INVALID_MODEL_JSON'), { status: 502, provider: 'GROQ' });
+      }
+      const rankings = (Array.isArray(parsed.rankings) ? parsed.rankings : [])
+        .map(r => ({
+          code: text(r?.code, 20).toUpperCase(),
+          score: Number.isFinite(Number(r?.score)) ? Math.max(0, Math.min(100, Math.round(Number(r.score)))) : 75,
+          fitLabel: text(r?.fitLabel, 50) || 'Phù hợp',
+          reason: text(r?.reason, 300)
+        }))
+        .filter(r => allowedCodes.has(r.code));
+      const winnerCode = allowedCodes.has(text(parsed.winnerCode, 20).toUpperCase())
+        ? text(parsed.winnerCode, 20).toUpperCase()
+        : (rankings[0]?.code || compactSchools[0].code);
+      markPreferredGroqKeyAlias(entry.alias);
+      markPreferredGroqModel(activeModel);
+      return {
+        status: 200,
+        data: {
+          success: true,
+          insufficientData: false,
+          provider: 'groq',
+          modelUsed: activeModel,
+          verdict: {
+            headline: text(parsed.headline, 220) || `Đề xuất ưu tiên: [${winnerCode}]`,
+            summary: text(parsed.summary, 600),
+            winnerCode,
+            rankings,
+            tradeoffs: cleanArray(parsed.tradeoffs, 4)
+          }
+        }
+      };
+    } catch (err) {
+      lastError = err;
+      if (modelIndex < modelCandidates.length - 1 && isGroqModelUnavailable(err)) {
+        modelIndex += 1;
+        i -= 1;
+        continue;
+      }
+      if (i < keyEntries.length - 1 && shouldRotateGroqKey(err)) {
+        continue;
+      }
+      break;
+    }
+  }
+  return failure(lastError || Object.assign(new Error('GROQ_TIMEOUT'), { status: 504, provider: 'GROQ' }), 'compare', 0);
 }
 
 export function clearDeepSeekAnalysisCache() {

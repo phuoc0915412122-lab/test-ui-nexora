@@ -16,6 +16,10 @@ export interface AcademicThemePreset {
   footerBg: string;
   heroStart: string;
   heroEnd: string;
+  heroHighlight: string;
+  heroSubtle: string;
+  accentSecondary: string;
+  accentSlash: string;
   stripBg: string;
   tableSubheadBg: string;
   borderTint: string;
@@ -30,6 +34,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#003B7A',
     heroStart: '#002855',
     heroEnd: '#004A99',
+    heroHighlight: '#7DD3FC',
+    heroSubtle: '#BAE6FD',
+    accentSecondary: '#0369A1',
+    accentSlash: '#0B66B2',
     stripBg: '#EFF6FF',
     tableSubheadBg: '#D8EBFC',
     borderTint: '#93C5FD',
@@ -42,6 +50,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#00356B',
     heroStart: '#00224A',
     heroEnd: '#004484',
+    heroHighlight: '#7DD3FC',
+    heroSubtle: '#BAE6FD',
+    accentSecondary: '#0369A1',
+    accentSlash: '#005AAB',
     stripBg: '#EFF6FF',
     tableSubheadBg: '#D8EBFC',
     borderTint: '#93C5FD',
@@ -54,6 +66,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#002B5C',
     heroStart: '#001F44',
     heroEnd: '#003B7A',
+    heroHighlight: '#93C5FD',
+    heroSubtle: '#DBEAFE',
+    accentSecondary: '#1D4ED8',
+    accentSlash: '#004A99',
     stripBg: '#EFF6FF',
     tableSubheadBg: '#D8EBFC',
     borderTint: '#93C5FD',
@@ -66,6 +82,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#072B61',
     heroStart: '#051E45',
     heroEnd: '#0A397D',
+    heroHighlight: '#93C5FD',
+    heroSubtle: '#DBEAFE',
+    accentSecondary: '#1E40AF',
+    accentSlash: '#0E4DA4',
     stripBg: '#EFF6FF',
     tableSubheadBg: '#DBEAFE',
     borderTint: '#93C5FD',
@@ -78,6 +98,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#6B1414',
     heroStart: '#4C0D0D',
     heroEnd: '#7F1D1D',
+    heroHighlight: '#FB923C',
+    heroSubtle: '#FED7AA',
+    accentSecondary: '#C2410C',
+    accentSlash: '#991B1B',
     stripBg: '#FEF2F2',
     tableSubheadBg: '#FEE2E2',
     borderTint: '#FCA5A5',
@@ -90,6 +114,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#7C2D12',
     heroStart: '#431407',
     heroEnd: '#9A3412',
+    heroHighlight: '#FDBA74',
+    heroSubtle: '#FED7AA',
+    accentSecondary: '#B45309',
+    accentSlash: '#9A3412',
     stripBg: '#FFF7ED',
     tableSubheadBg: '#FFEDD5',
     borderTint: '#FDBA74',
@@ -102,6 +130,10 @@ export const PRESET_ACCENT_COLORS: ReadonlyArray<AcademicThemePreset> = [
     footerBg: '#831843',
     heroStart: '#500724',
     heroEnd: '#9D174D',
+    heroHighlight: '#F9A8D4',
+    heroSubtle: '#FBCFE8',
+    accentSecondary: '#9D174D',
+    accentSlash: '#BE185D',
     stripBg: '#FDF2F8',
     tableSubheadBg: '#FCE7F3',
     borderTint: '#F9A8D4',
@@ -156,6 +188,10 @@ function resolveThemePalette(hex: string): AcademicThemePreset {
     footerBg: topbarBg,
     heroStart,
     heroEnd: deepHex,
+    heroHighlight: '#E2E8F0',
+    heroSubtle: '#CBD5E1',
+    accentSecondary: deepHex,
+    accentSlash: norm,
     stripBg: '#EFF6FF',
     tableSubheadBg: '#D8EBFC',
     borderTint: '#93C5FD',
@@ -173,7 +209,7 @@ function computeSoftAccentRgba(hex: string, alpha = 0.1): string {
 function buildSwatches(palette: AcademicThemePreset): ColorSwatchItem[] {
   return [
     { name: 'Thanh trên & Footer', hex: palette.topbarBg, role: 'topbar-footer' },
-    { name: 'Xanh chính thống', hex: palette.deepHex, role: 'primary' },
+    { name: `${palette.name} (đậm)`, hex: palette.deepHex, role: 'primary' },
     { name: palette.name, hex: palette.hex, role: 'accent' },
     { name: 'Nền trắng', hex: '#FFFFFF', role: 'bg-primary' },
     { name: 'Dải tiện ích', hex: palette.stripBg, role: 'bg-strip' },
@@ -234,6 +270,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.style.setProperty('--nx-footer-bg', activePalette.footerBg);
     root.style.setProperty('--nx-hero-start', activePalette.heroStart);
     root.style.setProperty('--nx-hero-end', activePalette.heroEnd);
+    root.style.setProperty('--nx-hero-highlight', activePalette.heroHighlight);
+    root.style.setProperty('--nx-hero-subtle', activePalette.heroSubtle);
+    root.style.setProperty('--nx-accent-secondary', activePalette.accentSecondary);
+    root.style.setProperty('--nx-accent-slash', activePalette.accentSlash);
     root.style.setProperty('--nx-hero-scrim-start', computeSoftAccentRgba(activePalette.heroStart, 0.92));
     root.style.setProperty('--nx-hero-scrim-mid', computeSoftAccentRgba(activePalette.topbarBg, 0.74));
     root.style.setProperty('--nx-hero-scrim-end', computeSoftAccentRgba(activePalette.heroEnd, 0.32));
