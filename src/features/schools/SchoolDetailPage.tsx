@@ -120,6 +120,14 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
   const school = useMemo(() => getAuditedInstitution(schoolCode), [schoolCode]);
   const resolvedSchoolCode = school?.code || schoolCode.toUpperCase();
 
+  const campusFocus = findCampusProfileById(focusedCampusId);
+  const matchingCampusFocus =
+    campusFocus && campusFocus.institutionCode === resolvedSchoolCode ? campusFocus : null;
+  const campusesList = useMemo(
+    () => getCampusesForInstitution(resolvedSchoolCode),
+    [resolvedSchoolCode]
+  );
+
   const schoolRecords = useMemo(
     () =>
       AUDITED_MAJOR_METHOD_SCORING_DB.filter(
@@ -128,9 +136,50 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     [resolvedSchoolCode]
   );
 
+  const branchMatchedRecords = useMemo(() => {
+    if (!matchingCampusFocus || matchingCampusFocus.isPrimary) return [];
+    const norm = (v?: string) =>
+      String(v || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    const labelCore = norm(
+      matchingCampusFocus.shortBranchLabel
+        .replace(/^(cơ sở|phân hiệu|khu vực|khu)\s+/i, '')
+        .replace(/\(.*?\)/g, '')
+    );
+    const provCore = norm(matchingCampusFocus.province.replace(/^(tp\.?|tỉnh)\s+/i, ''));
+    const tokens = [
+      labelCore,
+      labelCore.includes('hcm') ? 'ho chi minh' : '',
+      !matchingCampusFocus.isPrimary && provCore && provCore !== 'can tho' && provCore !== 'ha noi'
+        ? provCore
+        : '',
+    ].filter((t) => t.length >= 3);
+    if (tokens.length === 0) return [];
+    return schoolRecords.filter((r) => {
+      const locNorm = norm(r.campus_location);
+      const nameNorm = norm(r.audited_major_name);
+      return tokens.some((t) => locNorm.includes(t) || nameNorm.includes(t));
+    });
+  }, [matchingCampusFocus, schoolRecords]);
+
+  const activeScopeRecords =
+    matchingCampusFocus && !matchingCampusFocus.isPrimary && branchMatchedRecords.length > 0
+      ? branchMatchedRecords
+      : schoolRecords;
+
+  const isShowingSeparateBranchRecords =
+    Boolean(matchingCampusFocus && !matchingCampusFocus.isPrimary && branchMatchedRecords.length > 0);
+  const isShowingSharedFallbackForBranch =
+    Boolean(matchingCampusFocus && !matchingCampusFocus.isPrimary && branchMatchedRecords.length === 0);
+
   const schoolProgramSummary = useMemo(
-    () => summarizeSchoolPrograms(schoolRecords),
-    [schoolRecords]
+    () => summarizeSchoolPrograms(activeScopeRecords),
+    [activeScopeRecords]
   );
 
   const enrichedPolicy = useMemo(
@@ -140,8 +189,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
 
   const uniqueCombos = useMemo(
     () =>
-      Array.from(new Set(schoolRecords.flatMap((r) => r.subject_combinations || []))).sort(),
-    [schoolRecords]
+      Array.from(new Set(activeScopeRecords.flatMap((r) => r.subject_combinations || []))).sort(),
+    [activeScopeRecords]
   );
 
   const heroThptCombos = useMemo(() => {
@@ -156,16 +205,16 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
     ]);
     return Array.from(
       new Set(
-        schoolRecords
+        activeScopeRecords
           .filter((r) => !EXCLUDED_METHODS.has(r.method_id))
           .flatMap((r) => r.subject_combinations || [])
       )
     ).sort();
-  }, [school, schoolRecords]);
+  }, [school, activeScopeRecords]);
 
   const filteredSchoolRecords = useMemo(() => {
     const q = majorSearchQuery.toLowerCase().trim();
-    return schoolRecords.filter((r) => {
+    return activeScopeRecords.filter((r) => {
       const matchQuery =
         !q ||
         r.audited_major_name.toLowerCase().includes(q) ||
@@ -177,7 +226,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
         (r.subject_combinations || []).includes(selectedComboFilter);
       return matchQuery && matchCombo;
     });
-  }, [schoolRecords, majorSearchQuery, selectedComboFilter]);
+  }, [activeScopeRecords, majorSearchQuery, selectedComboFilter]);
 
   if (!school) {
     return (
@@ -192,14 +241,6 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
       </div>
     );
   }
-
-  const campusFocus = findCampusProfileById(focusedCampusId);
-  const matchingCampusFocus =
-    campusFocus && campusFocus.institutionCode === resolvedSchoolCode ? campusFocus : null;
-  const campusesList = useMemo(
-    () => getCampusesForInstitution(resolvedSchoolCode),
-    [resolvedSchoolCode]
-  );
   const tuitionProfile = getVerifiedSchoolTuitionProfile(school);
   const campusLifeMeta = buildSchoolCampusLifeProfile(school, enrichedPolicy);
   const firstScholarship = enrichedPolicy?.scholarships?.[0]?.name || '';
@@ -579,11 +620,28 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
       {/* TAB 2: MAJORS & COMBINATIONS */}
       {profileTab === 'majors' && (
         <div className="space-y-4">
+          {matchingCampusFocus && (isShowingSeparateBranchRecords || isShowingSharedFallbackForBranch) && (
+            <div className="p-3 rounded-[2px] border border-brand-tint bg-surface-tint flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-brand-deep">
+                {isShowingSeparateBranchRecords
+                  ? `Đang lọc riêng ${branchMatchedRecords.length} chương trình tuyển sinh của ${matchingCampusFocus.shortBranchLabel}.`
+                  : `Phân hiệu ${matchingCampusFocus.shortBranchLabel} chưa tách riêng bảng điểm chuẩn trên hệ thống — bảng bên dưới là dữ liệu chung của ${resolvedSchoolCode}.`}
+              </span>
+              <button
+                type="button"
+                onClick={() => onSelectCampus?.(undefined)}
+                className="px-2.5 py-1 rounded-[2px] border border-brand bg-white text-brand-deep font-bold hover:bg-[#F8FAFC] cursor-pointer"
+              >
+                Xem toàn hệ thống ({resolvedSchoolCode})
+              </button>
+            </div>
+          )}
+
           <AIMajorSchoolAssistant
             mode="school"
             contextId={school.code}
             contextName={school.official_name}
-            records={schoolRecords}
+            records={activeScopeRecords}
             onSelectRecord={(rec) => setModalRecord(rec)}
             onSelectSchoolWithMajor={(_, majorName) => setMajorSearchQuery(majorName)}
           />
@@ -748,7 +806,24 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             </div>
           </div>
 
-          <PortalTable dense title={`ĐIỂM CHUẨN 3 NĂM LIÊN TIẾP 2024 – 2026 (${schoolRecords.length} BẢN GHI)`}>
+          {matchingCampusFocus && (isShowingSeparateBranchRecords || isShowingSharedFallbackForBranch) && (
+            <div className="p-3 rounded-[2px] border border-brand-tint bg-surface-tint flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-brand-deep">
+                {isShowingSeparateBranchRecords
+                  ? `Đang hiển thị riêng ${branchMatchedRecords.length} chương trình của ${matchingCampusFocus.shortBranchLabel}.`
+                  : `Phân hiệu ${matchingCampusFocus.shortBranchLabel} dùng chung bảng điểm chuẩn hệ thống của ${resolvedSchoolCode}.`}
+              </span>
+              <button
+                type="button"
+                onClick={() => onSelectCampus?.(undefined)}
+                className="px-2.5 py-1 rounded-[2px] border border-brand bg-white text-brand-deep font-bold hover:bg-[#F8FAFC] cursor-pointer"
+              >
+                Xem toàn hệ thống ({resolvedSchoolCode})
+              </button>
+            </div>
+          )}
+
+          <PortalTable dense title={`ĐIỂM CHUẨN 3 NĂM LIÊN TIẾP 2024 – 2026 (${activeScopeRecords.length} CHƯƠNG TRÌNH)`}>
             <thead>
               <tr>
                 <th>Ngành / Chương trình</th>
@@ -761,7 +836,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
               </tr>
             </thead>
             <tbody>
-              {schoolRecords.slice(0, cutoffsVisibleCount).map((r) => {
+              {activeScopeRecords.slice(0, cutoffsVisibleCount).map((r) => {
                 const threeYr = resolveThreeYearCutoffs(r, school);
                 const cellClass = (c: typeof threeYr.year2026) =>
                   `text-right font-mono tabular-nums whitespace-nowrap ${

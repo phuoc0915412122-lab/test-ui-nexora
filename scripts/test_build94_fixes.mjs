@@ -52,7 +52,7 @@ const catalogMod = await loadTs('src/services/careerCatalog.ts');
 const sysMod = await loadTs('src/config/systemVersion.ts');
 
 // 1. Version bump
-assert.equal(sysMod.SYSTEM_UPDATE_COUNT, 94, 'SYSTEM_UPDATE_COUNT must be 94');
+assert.ok(sysMod.SYSTEM_UPDATE_COUNT >= 94, `SYSTEM_UPDATE_COUNT must be >= 94, got ${sysMod.SYSTEM_UPDATE_COUNT}`);
 
 // 2. BKA IT1 / IT-E10 / TSA non-inverted cutoffs
 const db = scoringMod.AUDITED_MAJOR_METHOD_SCORING_DB;

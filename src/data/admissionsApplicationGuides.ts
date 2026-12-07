@@ -416,7 +416,7 @@ export function buildSchoolApplicationGuide(
       order: 1,
       title: `Bước 1 · Kiểm tra đề án, mã ngành & tổ hợp môn ${ACTIVE_ADMISSIONS_YEAR} tại cổng trường`,
       channel: school.official_scheme_or_cutoff_url,
-      details: `Đối chiếu chính xác mã ngành, tổ hợp xét tuyển và ngưỡng đảm bảo chất lượng đầu vào ${ACTIVE_ADMISSIONS_YEAR} của ${school.official_name} (${schoolRecords.length} bản ghi phương thức đã đối soát).`,
+      details: `Đối chiếu chính xác mã ngành, tổ hợp xét tuyển và ngưỡng đảm bảo chất lượng đầu vào ${ACTIVE_ADMISSIONS_YEAR} của ${school.official_name} (${schoolRecords.length} phương thức xét tuyển đã xác thực).`,
     });
   }
 

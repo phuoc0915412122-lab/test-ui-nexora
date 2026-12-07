@@ -801,7 +801,7 @@ const PREINDEXED_COMBOS: PreindexedComboItem[] = VERIFIED_COMBINATIONS_219.map(c
     .sort((a, b) => a - b);
   const computedRange =
     matchingSchools.length === 0
-      ? (combo.isLegacy2006 ? 'Ngừng thi KHTN/KHXH (Chương trình 2006)' : 'Chưa có bản ghi đối soát')
+      ? (combo.isLegacy2006 ? 'Ngừng thi KHTN/KHXH (Chương trình 2006)' : 'Chưa có dữ liệu xét tuyển')
       : thptCutoffs.length > 0
       ? `${thptCutoffs[0].toFixed(2)} – ${thptCutoffs[thptCutoffs.length - 1].toFixed(2)}`
       : 'Theo thang điểm riêng / đề án trường';

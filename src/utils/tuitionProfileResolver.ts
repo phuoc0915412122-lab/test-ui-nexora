@@ -126,8 +126,8 @@ const SCHOOL_SPECIFIC_TUITION: Record<string, { shortRange: string; standardDesc
     clcDesc: 'Một số chương trình Y khoa quốc tế tăng cường ngoại ngữ áp dụng theo đề án ĐH Y Dược TP.HCM.',
   },
   YPB: {
-    shortRange: '35 – 65 triệu/năm',
-    standardDesc: '35 – 48 triệu/năm (Điều dưỡng, KTYH); 48 – 60 triệu/năm (Y học cổ truyền, Y học dự phòng); 58 – 65 triệu/năm (Y khoa, Răng - Hàm - Mặt, Dược học tại ĐH Y Dược Hải Phòng).',
+    shortRange: '35 – 58 triệu/năm',
+    standardDesc: '45 triệu/năm (Điều dưỡng, Kỹ thuật xét nghiệm y học; khóa cũ từ 35 triệu); 50 triệu/năm (Y học cổ truyền, Y học dự phòng); 58 triệu/năm (Y khoa, Răng - Hàm - Mặt, Dược học tại ĐH Y Dược Hải Phòng).',
     clcDesc: 'Học bổng khuyến khích học tập & hỗ trợ sinh viên vùng khó khăn theo quy định Trường ĐH Y Dược Hải Phòng.',
   },
   YTB: {

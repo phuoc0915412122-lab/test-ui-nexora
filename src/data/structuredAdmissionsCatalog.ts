@@ -327,6 +327,8 @@ export interface GradebookAnalysisSummary {
   weakestMandatoryNote: string;
 }
 
+const CORE_TRADITIONAL_COMBO_SET = new Set(['A00', 'A01', 'B00', 'C00', 'D01', 'D07']);
+
 const ELECTIVE_COMBO_MAPPING: Array<{
   code: string;
   name: string;
@@ -334,6 +336,10 @@ const ELECTIVE_COMBO_MAPPING: Array<{
 }> = [
   { code: 'A01', name: 'Toán – Vật lý – Tiếng Anh', subjects: ['math', 'physics', 'english'] },
   { code: 'A00', name: 'Toán – Vật lý – Hóa học', subjects: ['math', 'physics', 'chemistry'] },
+  { code: 'B00', name: 'Toán – Hóa học – Sinh học', subjects: ['math', 'chemistry', 'biology'] },
+  { code: 'C00', name: 'Ngữ văn – Lịch sử – Địa lý', subjects: ['literature', 'history', 'geography'] },
+  { code: 'D01', name: 'Toán – Ngữ văn – Tiếng Anh', subjects: ['math', 'literature', 'english'] },
+  { code: 'D07', name: 'Toán – Hóa học – Tiếng Anh', subjects: ['math', 'chemistry', 'english'] },
   { code: 'A02', name: 'Toán – Vật lý – Sinh học', subjects: ['math', 'physics', 'biology'] },
   { code: 'A03', name: 'Toán – Vật lý – Lịch sử', subjects: ['math', 'physics', 'history'] },
   { code: 'A04', name: 'Toán – Vật lý – Địa lý', subjects: ['math', 'physics', 'geography'] },
@@ -343,8 +349,6 @@ const ELECTIVE_COMBO_MAPPING: Array<{
   { code: 'A08', name: 'Toán – Lịch sử – GDKT&PL', subjects: ['math', 'history', 'economicLegal'] },
   { code: 'A09', name: 'Toán – Địa lý – GDKT&PL', subjects: ['math', 'geography', 'economicLegal'] },
   { code: 'A10', name: 'Toán – Vật lý – GDKT&PL', subjects: ['math', 'physics', 'economicLegal'] },
-  { code: 'D01', name: 'Toán – Ngữ văn – Tiếng Anh', subjects: ['math', 'literature', 'english'] },
-  { code: 'D07', name: 'Toán – Hóa học – Tiếng Anh', subjects: ['math', 'chemistry', 'english'] },
   { code: 'D08', name: 'Toán – Sinh học – Tiếng Anh', subjects: ['math', 'biology', 'english'] },
   { code: 'D11', name: 'Ngữ văn – Vật lý – Tiếng Anh', subjects: ['literature', 'physics', 'english'] },
   { code: 'D12', name: 'Ngữ văn – Hóa học – Tiếng Anh', subjects: ['literature', 'chemistry', 'english'] },
@@ -353,7 +357,6 @@ const ELECTIVE_COMBO_MAPPING: Array<{
   { code: 'X02', name: 'Toán – Ngữ văn – Tin học', subjects: ['math', 'literature', 'informatics'] },
   { code: 'X06', name: 'Toán – Vật lý – Tin học', subjects: ['math', 'physics', 'informatics'] },
   { code: 'X26', name: 'Toán – Tin học – Tiếng Anh', subjects: ['math', 'informatics', 'english'] },
-  { code: 'B00', name: 'Toán – Hóa học – Sinh học', subjects: ['math', 'chemistry', 'biology'] },
   { code: 'B01', name: 'Toán – Sinh học – Lịch sử', subjects: ['math', 'biology', 'history'] },
   { code: 'B02', name: 'Toán – Sinh học – Địa lý', subjects: ['math', 'biology', 'geography'] },
   { code: 'B03', name: 'Toán – Sinh học – Ngữ văn', subjects: ['math', 'biology', 'literature'] },
@@ -377,7 +380,6 @@ const ELECTIVE_COMBO_MAPPING: Array<{
   { code: 'X03', name: 'Toán – Ngữ văn – Công nghệ', subjects: ['math', 'literature', 'technology'] },
   { code: 'X07', name: 'Toán – Vật lý – Công nghệ', subjects: ['math', 'physics', 'technology'] },
   { code: 'X27', name: 'Toán – Công nghệ – Tiếng Anh', subjects: ['math', 'technology', 'english'] },
-  { code: 'C00', name: 'Ngữ văn – Lịch sử – Địa lý', subjects: ['literature', 'history', 'geography'] },
   { code: 'D02', name: 'Toán – Ngữ văn – Tiếng Nga', subjects: ['math', 'literature', 'russian'] },
   { code: 'D03', name: 'Toán – Ngữ văn – Tiếng Pháp', subjects: ['math', 'literature', 'french'] },
   { code: 'D04', name: 'Toán – Ngữ văn – Tiếng Trung', subjects: ['math', 'literature', 'chinese'] },
@@ -551,8 +553,13 @@ export function analyzeSemesterGradebook(
     if (typeof grade12Map[s1] === 'number' && typeof grade12Map[s2] === 'number' && typeof grade12Map[s3] === 'number') {
       const sum12 = Number((grade12Map[s1] + grade12Map[s2] + grade12Map[s3]).toFixed(2));
       const isBetterScore = sum12 > best12Score;
-      const isTieWithPoolPreference = sum12 === best12Score && directPoolCodeSet.has(combo.code) && !directPoolCodeSet.has(chosenCombo.code);
-      if (isBetterScore || isTieWithPoolPreference) {
+      const candCore = CORE_TRADITIONAL_COMBO_SET.has(combo.code);
+      const chosenCore = CORE_TRADITIONAL_COMBO_SET.has(chosenCombo.code);
+      const isTieWithCorePriority =
+        sum12 === best12Score &&
+        ((candCore && !chosenCore) ||
+          (candCore === chosenCore && directPoolCodeSet.has(combo.code) && !directPoolCodeSet.has(chosenCombo.code)));
+      if (isBetterScore || isTieWithCorePriority) {
         best12Score = sum12;
         chosenCombo = combo;
       }

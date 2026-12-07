@@ -33,7 +33,7 @@ const TOOLS_DROPDOWN_ITEMS: Array<{ route: ViewRoute; label: string; desc: strin
   { route: 'tinh-diem', label: 'Máy tính điểm tuyển sinh', desc: 'THPT, ĐGNL, ĐGTD, 7 ngoại ngữ' },
   { route: 'diem-chuan', label: 'Bảng điểm chuẩn lịch sử', desc: 'Tách thang 30 / 40 / 100 / 10' },
   { route: 'hoc-phi', label: 'Tra cứu học phí NĐ 238', desc: 'Miễn học phí Sư phạm NĐ 116' },
-  { route: 'nguon-du-lieu', label: 'Nguồn pháp lý & đối soát', desc: 'Văn bản Bộ GD&ĐT & đề án trường' },
+  { route: 'nguon-du-lieu', label: 'Nguồn pháp lý chính thức', desc: 'Văn bản Bộ GD&ĐT & đề án trường' },
 ];
 
 export const PortalHeader: React.FC<PortalHeaderProps> = ({

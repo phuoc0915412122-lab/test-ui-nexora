@@ -839,7 +839,7 @@ export function buildSmartProfileAnalysis(profile: LearnerProfile): AIAnalysisRe
   const progNames = affordablePrograms.map(p => `${p.majorName} (${p.universityCode} - Chuẩn 2026: ${p.benchmark2026Est})`);
 
   return {
-    summary: `Dựa trên tổ hợp môn thế mạnh (${subjects.join(', ')}), ngân sách tối đa ${budget} triệu/năm và định hướng của bạn, NEXORA đã đối soát 36+ trường đại học để thiết kế 3 kịch bản hành động thực tế có độ an toàn cao nhất cho kỳ tuyển sinh 2026.`,
+    summary: `Dựa trên tổ hợp môn thế mạnh (${subjects.join(', ')}), ngân sách tối đa ${budget} triệu/năm và định hướng của bạn, NEXORA đã tra cứu dữ liệu 300 trường đại học để thiết kế 3 kịch bản hành động thực tế có độ an toàn cao nhất cho kỳ tuyển sinh 2026.`,
     branchA: {
       title: 'Nhánh A — Tối Ưu Hóa Thế Mạnh Học Thuật & Ngành Mũi Nhọn',
       rationale: `Khai thác trực tiếp lợi thế môn ${subjects.join(', ')} vào các chương trình có giá trị bằng cấp và khả năng chống tự động hóa cao.`,
@@ -947,7 +947,7 @@ Bạn đang quan tâm đến ngành học nào hoặc đang băn khoăn về v�
     return `Chào bạn, mình xin chia sẻ rất thành thật và thẳng thắn với bạn thế này nhé:
 
 1. **Về câu trả lời và kết quả có phải "AI generate" không?**
-   - Khi bạn gửi câu hỏi, hệ thống gửi trực tiếp câu hỏi đến mô hình AI (Google Gemini hoặc Groq Llama) để **tạo sinh (generate) trực tiếp theo thời gian thực**, kết hợp với dữ liệu đối soát thực tế từ cơ sở dữ liệu (điểm chuẩn 300 trường đại học, ${VERIFIED_COMBINATIONS_219.length} tổ hợp xét tuyển và thống kê việc làm từ 1.500 CV).
+   - Khi bạn gửi câu hỏi, hệ thống gửi trực tiếp câu hỏi đến mô hình AI (Google Gemini hoặc Groq Llama) để **tạo sinh (generate) trực tiếp theo thời gian thực**, kết hợp với dữ liệu thực tế từ cơ sở dữ liệu (điểm chuẩn 300 trường đại học, ${VERIFIED_COMBINATIONS_219.length} tổ hợp xét tuyển và thống kê việc làm từ 1.500 CV).
    - Trước đó, các câu trả lời bị dập theo khuôn mẫu cứng nhắc ("MODE SUPREME", "Ma trận đối soát", các gạch ngang dài...), khiến bạn cảm thấy nó giống như văn bản mẫu soạn sẵn và quá sặc mùi robot. Mình đã loại bỏ hoàn toàn các từ ngữ máy móc này để trò chuyện tự nhiên, gần gũi như một người cố vấn ngoài đời thật.
 
 2. **Hoạt động như một chatbot thông thường**:
@@ -1217,7 +1217,7 @@ Chào bạn! Dựa trên Khảo sát thực tế trên 9.200 sinh viên tại 10
     .slice(0, 6);
 
   return `💬 **[PHÂN TÍCH & ĐỀ XUẤT HIỆN TẠI]**
-${conciseLines.length > 0 ? conciseLines.join('\n') : '• Hãy chọn ngành hoặc tổ hợp môn thế mạnh (VD: CNTT A01, Luật C00, Y khoa B00, CA2 Công an) kèm mức điểm dự kiến để lọc đúng trường đối soát 2026.'}
+${conciseLines.length > 0 ? conciseLines.join('\n') : '• Hãy chọn ngành hoặc tổ hợp môn thế mạnh (VD: CNTT A01, Luật C00, Y khoa B00, CA2 Công an) kèm mức điểm dự kiến để lọc đúng trường theo dữ liệu 2026.'}
 
 👉 **[CÂU HỎI TIẾP THEO]**
 Bạn dự kiến xét tuyển **ngành nào / tổ hợp nào** và khoảng **bao nhiêu điểm**?`;

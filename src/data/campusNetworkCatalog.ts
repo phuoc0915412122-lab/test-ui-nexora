@@ -228,7 +228,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~22–26 tr/năm (Cơ sở Quảng Ninh)',
       tuitionNote: 'Điểm chuẩn cơ sở Quảng Ninh năm 2025 & 2026 đều ở mức 23,0 điểm.',
       branchCutoffSummary: '23,00 (THPT 2026 & 2025 — Cơ sở Quảng Ninh)',
-      branchProgramCountLabel: '3 chương trình tại Quảng Ninh',
+      branchProgramCountLabel: '2 chương trình tại Quảng Ninh',
       isPrimary: false
     }
   ],

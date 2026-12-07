@@ -109808,5 +109808,57 @@
     "eligibility_and_tie_breaker": "Tiêu chí phụ Sinh/Toán/Hóa",
     "source_url": "https://hocvienquany.vn/",
     "verification_status": "VERIFIED_OFFICIAL"
+  },
+  {
+    "record_id": "NTH_QN_KDQT_PT100",
+    "institution_code": "NTH",
+    "program_id": "NTH_QN_KDQT",
+    "method_id": "PT100_THPT",
+    "formula_id": "F01_THPT_111_30",
+    "campus_location": "Quảng Ninh",
+    "audited_major_name": "Kinh doanh quốc tế (Cơ sở Quảng Ninh)",
+    "admissions_year": 2026,
+    "subject_combinations": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+    ],
+    "formula_expression": "M1 + M2 + M3 + Priority_Eff",
+    "audited_official_scale": "THANG_30",
+    "scale_max": 30,
+    "audited_official_cutoff": 23,
+    "analytical_normalized_100": 76.67,
+    "moet_quality_floor_30": 15,
+    "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo quy chế Bộ GD&ĐT; đồng mức điểm chuẩn 23,00 giữa các tổ hợp tại Cơ sở Quảng Ninh",
+    "eligibility_and_tie_breaker": "Áp dụng theo Đề án tuyển sinh Trường ĐH Ngoại thương Cơ sở Quảng Ninh",
+    "source_url": "https://tuyensinh.ftu.edu.vn/",
+    "verification_status": "VERIFIED_OFFICIAL"
+  },
+  {
+    "record_id": "NTH_QN_KT_PT100",
+    "institution_code": "NTH",
+    "program_id": "NTH_QN_KT",
+    "method_id": "PT100_THPT",
+    "formula_id": "F01_THPT_111_30",
+    "campus_location": "Quảng Ninh",
+    "audited_major_name": "Kế toán (Cơ sở Quảng Ninh)",
+    "admissions_year": 2026,
+    "subject_combinations": [
+      "A00",
+      "A01",
+      "D01",
+      "D07"
+    ],
+    "formula_expression": "M1 + M2 + M3 + Priority_Eff",
+    "audited_official_scale": "THANG_30",
+    "scale_max": 30,
+    "audited_official_cutoff": 23,
+    "analytical_normalized_100": 76.67,
+    "moet_quality_floor_30": 15,
+    "bonus_and_priority_rule": "Điểm cộng ưu tiên giảm dần theo quy chế Bộ GD&ĐT; đồng mức điểm chuẩn 23,00 giữa các tổ hợp tại Cơ sở Quảng Ninh",
+    "eligibility_and_tie_breaker": "Áp dụng theo Đề án tuyển sinh Trường ĐH Ngoại thương Cơ sở Quảng Ninh",
+    "source_url": "https://tuyensinh.ftu.edu.vn/",
+    "verification_status": "VERIFIED_OFFICIAL"
   }
 ]

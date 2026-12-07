@@ -7,13 +7,15 @@ import {
   ACTIVE_CAMPUS_COUNT,
   ACTIVE_PRIMARY_INSTITUTION_COUNT,
   filterCampusDirectoryEntries,
+  resolveTuitionRepresentativeAnnualMln,
 } from '../../utils/campusDirectoryEntries';
+import { getEnrichedPolicyByCode } from '../../data/institutionPolicies300';
 import { summarizeSchoolPrograms } from '../../utils/schoolProgramStats';
 import {
   formatSectorName,
   resolveInstitutionCategoryBadge,
 } from '../../utils/admissionsFormatters';
-import { getSchoolTuitionEstimate, getVerifiedSchoolTuitionProfile } from '../../utils/tuitionProfileResolver';
+import { getSchoolTuitionEstimate } from '../../utils/tuitionProfileResolver';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { PortalBadge } from '../../ui/PortalBadge';
 import { ExpandableText } from '../../ui/ExpandableText';
@@ -37,8 +39,9 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
   const [locationFilter, setLocationFilter] = useState('All');
   const [regionFilter, setRegionFilter] = useState<'ALL' | 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>('ALL');
   const [tuitionBandFilter, setTuitionBandFilter] = useState<
-    'ALL' | 'FREE' | 'PUBLIC_AFFORDABLE' | 'AUTONOMOUS_INTL'
+    'ALL' | 'FREE' | 'UNDER_20' | 'FROM_20_TO_35' | 'OVER_35'
   >('ALL');
+  const [supportOnlyFilter, setSupportOnlyFilter] = useState(false);
   const [showMergedOrDuplicate, setShowMergedOrDuplicate] = useState(false);
   const [visibleCount, setVisibleCount] = useState(48);
 
@@ -71,28 +74,26 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
     });
     return entries.filter((entry) => {
       const u = entry.institution;
+      const tp = getSchoolTuitionEstimate(u);
+      const repMln = resolveTuitionRepresentativeAnnualMln(entry);
       if (tuitionBandFilter !== 'ALL') {
-        const tp = getSchoolTuitionEstimate(u);
-        const isPrivateSchool =
-          u.institution_status === 'PRIVATE' ||
-          u.ownership_type === 'Tư thục' ||
-          u.ownership_type === 'Quốc tế' ||
-          getVerifiedSchoolTuitionProfile(u).isPrivateOrIntl;
-        if (tuitionBandFilter === 'FREE' && !tp.isSpecial) return false;
-        if (tuitionBandFilter === 'PUBLIC_AFFORDABLE' && (tp.isSpecial || isPrivateSchool)) {
-          return false;
-        }
-        if (
-          tuitionBandFilter === 'AUTONOMOUS_INTL' &&
-          !isPrivateSchool &&
-          !u.official_name.toLowerCase().includes('quốc tế')
-        ) {
+        if (tuitionBandFilter === 'FREE' && !(tp.isSpecial || repMln === 0)) return false;
+        if (tuitionBandFilter === 'UNDER_20' && (tp.isSpecial || repMln <= 0 || repMln > 20)) return false;
+        if (tuitionBandFilter === 'FROM_20_TO_35' && (tp.isSpecial || repMln <= 20 || repMln > 35)) return false;
+        if (tuitionBandFilter === 'OVER_35' && (tp.isSpecial || repMln <= 35)) return false;
+      }
+      if (supportOnlyFilter) {
+        const policy = getEnrichedPolicyByCode(entry.institutionCode);
+        const branchMeta = `${entry.tuitionTextOverride || ''} ${entry.shortBranchLabel || ''} ${entry.branchCutoffSummary || ''} ${tp.text}`;
+        const hasRegionalOrBranchSupport = /giảm|hỗ trợ|miễn|hậu tố [hs]|quảng ninh|vĩnh long|đbscl/i.test(branchMeta);
+        const hasVerifiedScholarship = Boolean(policy?.scholarships && policy.scholarships.length > 0);
+        if (!tp.isSpecial && !hasRegionalOrBranchSupport && !hasVerifiedScholarship) {
           return false;
         }
       }
       return true;
     });
-  }, [searchTerm, locationFilter, regionFilter, sectorFilter, statusFilter, showMergedOrDuplicate, tuitionBandFilter]);
+  }, [searchTerm, locationFilter, regionFilter, sectorFilter, statusFilter, showMergedOrDuplicate, tuitionBandFilter, supportOnlyFilter]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-5 text-xs text-[#0F172A]">
@@ -195,9 +196,10 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
             <span className="text-[#CBD5E1] mx-1">|</span>
             {[
               { id: 'ALL', label: 'Mọi mức học phí' },
-              { id: 'FREE', label: 'Miễn học phí (NĐ 116 / CA-QĐ)' },
-              { id: 'PUBLIC_AFFORDABLE', label: 'Công lập chuẩn (15–45 tr)' },
-              { id: 'AUTONOMOUS_INTL', label: 'Tư thục / Quốc tế' },
+              { id: 'FREE', label: 'Miễn 100% (NĐ 116 / CA-QĐ)' },
+              { id: 'UNDER_20', label: 'Dưới 20 tr/năm' },
+              { id: 'FROM_20_TO_35', label: '20 – 35 tr/năm' },
+              { id: 'OVER_35', label: 'Trên 35 tr / Tư thục' },
             ].map((band) => (
               <button
                 key={band.id}
@@ -212,6 +214,18 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
                 {band.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => setSupportOnlyFilter((p) => !p)}
+              aria-pressed={supportOnlyFilter}
+              className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border cursor-pointer ${
+                supportOnlyFilter
+                  ? 'bg-[#166534] text-white border-[#166534]'
+                  : 'bg-[#F0FDF4] text-[#166534] border-[#86EFAC] hover:bg-[#DCFCE7]'
+              }`}
+            >
+              Hỗ trợ vùng / Giảm phí / Học bổng
+            </button>
           </div>
           <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#475569] cursor-pointer">
             <input
@@ -242,6 +256,7 @@ export const SchoolsDirectoryPage: React.FC<SchoolsDirectoryPageProps> = ({
             setStatusFilter('All');
             setSectorFilter('All');
             setTuitionBandFilter('ALL');
+            setSupportOnlyFilter(false);
             setVisibleCount(48);
           }}
         />

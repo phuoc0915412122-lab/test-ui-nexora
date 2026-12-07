@@ -1714,7 +1714,7 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 94')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 95')
     ) {
       fail('#87/#88/#89/#90/#91/#92 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {
@@ -1978,7 +1978,8 @@ try {
       vttRows90.length !== 8 ||
       !db79.some(r => r.record_id === 'DNC_7720501_PT100') ||
       ktsCtRows90.length !== 4 ||
-      !dirPageSrc90.includes('isPrivateSchool') ||
+      !dirPageSrc90.includes('UNDER_20') ||
+      !dirPageSrc90.includes('FROM_20_TO_35') ||
       !bkaK01Ok ||
       !ctMajorTuitionOk ||
       !publicIntlMilOk ||

@@ -451,7 +451,7 @@ Sau khi tốt nghiệp ngành ${prof.major}, bạn nhắm tới vị trí việc
   if (prof.currentStep === 3) {
     return `💬 **[PHÂN TÍCH & ĐỀ XUẤT HIỆN TẠI]**
 • Mục tiêu việc làm: **${prof.targetJob}** — khớp trực tiếp chuẩn đầu ra ngành **${prof.major}** (${prof.combo}${prof.score ? ` · ${prof.score}đ` : ''}).
-${matchedSchoolsByProfile.length > 0 ? `• Trường đối soát phù hợp: ${matchedSchoolsByProfile.map((r) => `${r.institution_code} (${r.audited_official_cutoff}đ)`).join(', ')}.` : ''}
+${matchedSchoolsByProfile.length > 0 ? `• Trường phù hợp đã xác thực: ${matchedSchoolsByProfile.map((r) => `${r.institution_code} (${r.audited_official_cutoff}đ)`).join(', ')}.` : ''}
 
 👉 **[CÂU HỎI TIẾP THEO]**
 Bạn muốn xuất phân tích 3 tầng trường (Thử sức – Vừa sức – An toàn) hay thử so sánh sang một tổ hợp khác?`;

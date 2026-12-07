@@ -874,7 +874,19 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             });
           }
         }
-        const finalMergedRecs = mergedRecs.length > 0 ? mergedRecs.slice(0, 6) : rawMerged.slice(0, 6);
+        const primaryCombo = gradebookSummary.grade12ComboScore > 0 ? gradebookSummary.primaryComboCode : '';
+        const prioritizePrimaryCombo = <T extends { combos: string[] }>(list: T[]): T[] => {
+          if (!primaryCombo) return list;
+          return [...list].sort((a, b) => {
+            const aMatch = a.combos.includes(primaryCombo) ? 1 : 0;
+            const bMatch = b.combos.includes(primaryCombo) ? 1 : 0;
+            return bMatch - aMatch;
+          });
+        };
+
+        const finalMergedRecs = prioritizePrimaryCombo(
+          mergedRecs.length > 0 ? mergedRecs : rawMerged
+        ).slice(0, 6);
         if (finalMergedRecs.length > 0) {
           setRecommendedMajors(finalMergedRecs);
           if (!selectedMajorKey) {
@@ -898,7 +910,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
           effectiveProfile && hasRiasecProfileVariation(effectiveProfile) ? effectiveProfile : null,
           `${careerInterests} ${careerStrengths}`.trim()
         );
-        const fallbackLocal = localRanked.slice(0, 6).map((item, idx) => {
+        const primaryCombo = gradebookSummary.grade12ComboScore > 0 ? gradebookSummary.primaryComboCode : '';
+        const fallbackAll = localRanked.map((item, idx) => {
           const matchedEntry = CAREER_CATALOG.find(
             (c) => c.codeTT09 === item.codeTT09 && c.name === item.name
           );
@@ -915,6 +928,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             matchScore: item.interestSimilarityIndex ?? Math.max(68, 91 - idx * 3),
           };
         });
+        const fallbackLocal = (primaryCombo
+          ? [...fallbackAll].sort((a, b) => {
+              const aMatch = a.combos.includes(primaryCombo) ? 1 : 0;
+              const bMatch = b.combos.includes(primaryCombo) ? 1 : 0;
+              return bMatch - aMatch;
+            })
+          : fallbackAll
+        ).slice(0, 6);
         setRecommendedMajors(fallbackLocal);
         if (fallbackLocal.length > 0 && !selectedMajorKey) {
           setSelectedMajorKey(fallbackLocal[0].key);
