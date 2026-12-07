@@ -5,7 +5,8 @@ import { getAuditedInstitution } from './auditedInstitutionsData';
 
 export interface CutoffYearCell {
   display: string;
-  kind: 'exact' | 'school_summary' | 'missing';
+  kind: 'exact' | 'missing';
+  isLatest: boolean;
   note?: string;
 }
 
@@ -183,7 +184,8 @@ function findMatchingHistoricalScore(
 /**
  * Resolve verified 3-year cutoff columns (2024, 2025, 2026) for a major record.
  * Never fabricates unverified scores: returns exact major scores where verified,
- * official institution range summaries when available, or "Chưa có dữ liệu".
+ * or "—" with an explanatory tooltip when per-major historical data is absent.
+ * Sets `isLatest: true` strictly on the newest year that has a verified score.
  */
 export function resolveThreeYearCutoffs(
   record: MajorMethodScoringRecord,
@@ -200,43 +202,67 @@ export function resolveThreeYearCutoffs(
           ? 10
           : 30);
 
-  const exact2026 =
-    typeof record.audited_official_cutoff === 'number' && record.audited_official_cutoff > 0
-      ? formatScoreNumber(record.audited_official_cutoff)
-      : '';
+  const hasExact2026 =
+    typeof record.audited_official_cutoff === 'number' && record.audited_official_cutoff > 0;
+  const year2026: CutoffYearCell = hasExact2026
+    ? {
+        display: formatScoreNumber(record.audited_official_cutoff),
+        kind: 'exact',
+        isLatest: true,
+      }
+    : {
+        display: '—',
+        kind: 'missing',
+        isLatest: false,
+        note: inst?.cutoff_2026_summary
+          ? `Mức chung toàn trường 2026: ${inst.cutoff_2026_summary}`
+          : 'Chưa có điểm chuẩn riêng ngành năm 2026',
+      };
 
-  const year2026: CutoffYearCell = exact2026
-    ? { display: exact2026, kind: 'exact' }
-    : inst?.cutoff_2026_summary
-      ? { display: inst.cutoff_2026_summary, kind: 'school_summary', note: 'Mức chung toàn trường 2026' }
-      : { display: 'Chưa có dữ liệu', kind: 'missing' };
+  const score2025 = findMatchingHistoricalScore(
+    record.institution_code,
+    2025,
+    record.audited_major_name,
+    scaleMax
+  );
+  const hasExact2025 = score2025 !== null;
+  const year2025: CutoffYearCell = hasExact2025
+    ? {
+        display: formatScoreNumber(score2025),
+        kind: 'exact',
+        isLatest: !hasExact2026,
+      }
+    : {
+        display: '—',
+        kind: 'missing',
+        isLatest: false,
+        note: inst?.cutoff_2025_summary
+          ? `Chưa có điểm riêng ngành 2025 · Khung trường 2025: ${inst.cutoff_2025_summary}`
+          : 'Chưa có điểm riêng ngành 2025',
+      };
 
-  const score2025 = findMatchingHistoricalScore(record.institution_code, 2025, record.audited_major_name, scaleMax);
-  const year2025: CutoffYearCell =
-    score2025 !== null
-      ? { display: formatScoreNumber(score2025), kind: 'exact' }
-      : inst?.cutoff_2025_summary && !/xét tuyển học bạ|phỏng vấn trực tiếp|không lấy điểm chuẩn/i.test(inst.cutoff_2025_summary)
-        ? {
-            display: `Khung ${inst.cutoff_2025_summary}`,
-            kind: 'school_summary',
-            note: 'Khung điểm chuẩn toàn trường năm 2025 (Đề án trường)',
-          }
-        : inst?.cutoff_2025_summary
-          ? { display: 'Theo Đề án', kind: 'school_summary', note: inst.cutoff_2025_summary }
-          : { display: 'Chưa có dữ liệu', kind: 'missing' };
-
-  const score2024 = findMatchingHistoricalScore(record.institution_code, 2024, record.audited_major_name, scaleMax);
+  const score2024 = findMatchingHistoricalScore(
+    record.institution_code,
+    2024,
+    record.audited_major_name,
+    scaleMax
+  );
   const school2024Summary = SCHOOL_2024_SUMMARY.get(normalizeInstCode(record.institution_code));
   const year2024: CutoffYearCell =
     score2024 !== null
-      ? { display: formatScoreNumber(score2024), kind: 'exact' }
-      : school2024Summary
-        ? {
-            display: `Khung ${school2024Summary.replace(/\s*\(mẫu[^)]*\)/i, '')}`,
-            kind: 'school_summary',
-            note: 'Tổng hợp mẫu ngành đối soát năm 2024 của trường',
-          }
-        : { display: 'Chưa có dữ liệu', kind: 'missing' };
+      ? {
+          display: formatScoreNumber(score2024),
+          kind: 'exact',
+          isLatest: !hasExact2026 && !hasExact2025,
+        }
+      : {
+          display: '—',
+          kind: 'missing',
+          isLatest: false,
+          note: school2024Summary
+            ? `Chưa có điểm riêng ngành 2024 · Mẫu trường 2024: ${school2024Summary}`
+            : 'Chưa có điểm riêng ngành 2024',
+        };
 
   return { year2024, year2025, year2026 };
 }

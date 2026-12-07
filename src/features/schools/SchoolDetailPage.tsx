@@ -613,26 +613,44 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             </div>
           </div>
 
-          <PortalTable title={`NGÀNH & CHƯƠNG TRÌNH TUYỂN SINH (${filteredSchoolRecords.length} BẢN GHI)`}>
+          <PortalTable dense title={`NGÀNH & CHƯƠNG TRÌNH TUYỂN SINH (${filteredSchoolRecords.length} BẢN GHI)`}>
             <thead>
               <tr>
                 <th>Ngành / Chương trình</th>
                 <th>Phương thức</th>
                 <th>Tổ hợp</th>
-                <th className="text-right">Điểm chuẩn</th>
+                <th className="text-right">2024</th>
+                <th className="text-right">2025</th>
+                <th className="text-right">2026</th>
                 <th className="text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody>
-              {filteredSchoolRecords.map((r) => (
+              {filteredSchoolRecords.map((r) => {
+                const threeYr = resolveThreeYearCutoffs(r, school);
+                const cellClass = (c: typeof threeYr.year2026) =>
+                  `text-right font-mono tabular-nums whitespace-nowrap ${
+                    c.kind === 'exact'
+                      ? c.isLatest
+                        ? 'font-extrabold text-brand-deep'
+                        : 'font-normal text-[#475569]'
+                      : 'font-normal text-[#94A3B8]'
+                  }`;
+                return (
                 <tr key={r.record_id}>
                   <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                   <td>{formatAdmissionMethod(r.method_id)}</td>
                   <td className="font-mono text-brand-deep font-semibold">
                     {(r.subject_combinations || []).join(', ')}
                   </td>
-                  <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
-                    {r.audited_official_cutoff > 0 ? r.audited_official_cutoff : 'Chưa có'}
+                  <td title={threeYr.year2024.note} className={cellClass(threeYr.year2024)}>
+                    {threeYr.year2024.display}
+                  </td>
+                  <td title={threeYr.year2025.note} className={cellClass(threeYr.year2025)}>
+                    {threeYr.year2025.display}
+                  </td>
+                  <td title={threeYr.year2026.note} className={cellClass(threeYr.year2026)}>
+                    {threeYr.year2026.display}
                   </td>
                   <td className="text-right whitespace-nowrap space-x-2">
                     <button
@@ -651,7 +669,8 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
                     </button>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </PortalTable>
         </div>
@@ -725,7 +744,7 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             </div>
           </div>
 
-          <PortalTable title={`ĐIỂM CHUẨN 3 NĂM LIÊN TIẾP 2024 – 2026 (${schoolRecords.length} BẢN GHI)`}>
+          <PortalTable dense title={`ĐIỂM CHUẨN 3 NĂM LIÊN TIẾP 2024 – 2026 (${schoolRecords.length} BẢN GHI)`}>
             <thead>
               <tr>
                 <th>Ngành / Chương trình</th>
@@ -740,39 +759,26 @@ export const SchoolDetailPage: React.FC<SchoolDetailPageProps> = ({
             <tbody>
               {schoolRecords.slice(0, cutoffsVisibleCount).map((r) => {
                 const threeYr = resolveThreeYearCutoffs(r, school);
+                const cellClass = (c: typeof threeYr.year2026) =>
+                  `text-right font-mono tabular-nums whitespace-nowrap ${
+                    c.kind === 'exact'
+                      ? c.isLatest
+                        ? 'font-extrabold text-brand-deep'
+                        : 'font-normal text-[#475569]'
+                      : 'font-normal text-[#94A3B8]'
+                  }`;
                 return (
                 <tr key={r.record_id}>
                   <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                   <td>{formatAdmissionMethod(r.method_id)}</td>
                   <td>Thang {r.scale_max || 30}</td>
-                  <td
-                    title={threeYr.year2024.note}
-                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
-                      threeYr.year2024.kind === 'exact'
-                        ? 'font-bold text-[#0F172A]'
-                        : 'text-[11px] text-[#64748B]'
-                    }`}
-                  >
+                  <td title={threeYr.year2024.note} className={cellClass(threeYr.year2024)}>
                     {threeYr.year2024.display}
                   </td>
-                  <td
-                    title={threeYr.year2025.note}
-                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
-                      threeYr.year2025.kind === 'exact'
-                        ? 'font-bold text-[#0F172A]'
-                        : 'text-[11px] text-[#64748B]'
-                    }`}
-                  >
+                  <td title={threeYr.year2025.note} className={cellClass(threeYr.year2025)}>
                     {threeYr.year2025.display}
                   </td>
-                  <td
-                    title={threeYr.year2026.note}
-                    className={`text-right font-mono tabular-nums whitespace-nowrap ${
-                      threeYr.year2026.kind === 'exact'
-                        ? 'font-extrabold text-brand-deep'
-                        : 'text-[11px] text-[#64748B]'
-                    }`}
-                  >
+                  <td title={threeYr.year2026.note} className={cellClass(threeYr.year2026)}>
                     {threeYr.year2026.display}
                   </td>
                   <td className="text-right font-mono text-[11px] text-[#475569]">

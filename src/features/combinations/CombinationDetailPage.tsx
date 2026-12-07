@@ -3,7 +3,8 @@ import { ArrowLeft, Building2, Calculator, Layers } from 'lucide-react';
 import { VERIFIED_COMBINATIONS_219 } from '../../data/verifiedAdmissionDatabase';
 import { AUDITED_MAJOR_METHOD_SCORING_DB } from '../../data/auditedMajorScoringDatabase';
 import { getAuditedInstitution } from '../../data/auditedInstitutionsData';
-import { formatAdmissionMethod, formatCutoffScore } from '../../utils/admissionsFormatters';
+import { resolveThreeYearCutoffs } from '../../data/historicalCutoffs3Years';
+import { formatAdmissionMethod } from '../../utils/admissionsFormatters';
 import { PortalTable } from '../../ui/PortalTable';
 import { PortalBadge } from '../../ui/PortalBadge';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
@@ -186,19 +187,30 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
             />
           ) : (
             <>
-            <PortalTable title={`DANH SÁCH NGÀNH & TRƯỜNG XÉT TỔ HỢP ${combo.code}`}>
+            <PortalTable dense title={`DANH SÁCH NGÀNH & TRƯỜNG XÉT TỔ HỢP ${combo.code}`}>
               <thead>
                 <tr>
                   <th>Trường Đại học</th>
                   <th>Ngành / Chương trình</th>
                   <th>Phương thức</th>
-                  <th className="text-right">Điểm chuẩn</th>
+                  <th className="text-right">2024</th>
+                  <th className="text-right">2025</th>
+                  <th className="text-right">2026</th>
                   <th className="text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredRecords.slice(0, visibleCount).map((r) => {
                   const inst = getAuditedInstitution(r.institution_code);
+                  const threeYr = resolveThreeYearCutoffs(r, inst);
+                  const cellClass = (c: typeof threeYr.year2026) =>
+                    `text-right font-mono tabular-nums whitespace-nowrap ${
+                      c.kind === 'exact'
+                        ? c.isLatest
+                          ? 'font-extrabold text-brand-deep'
+                          : 'font-normal text-[#475569]'
+                        : 'font-normal text-[#94A3B8]'
+                    }`;
                   return (
                     <tr key={r.record_id}>
                       <td>
@@ -212,8 +224,14 @@ export const CombinationDetailPage: React.FC<CombinationDetailPageProps> = ({
                       </td>
                       <td className="font-semibold text-[#0F172A]">{r.audited_major_name}</td>
                       <td>{formatAdmissionMethod(r.method_id)}</td>
-                      <td className="text-right font-mono font-bold text-brand-deep tabular-nums whitespace-nowrap">
-                        {formatCutoffScore(r.audited_official_cutoff, r.audited_official_scale)}
+                      <td title={threeYr.year2024.note} className={cellClass(threeYr.year2024)}>
+                        {threeYr.year2024.display}
+                      </td>
+                      <td title={threeYr.year2025.note} className={cellClass(threeYr.year2025)}>
+                        {threeYr.year2025.display}
+                      </td>
+                      <td title={threeYr.year2026.note} className={cellClass(threeYr.year2026)}>
+                        {threeYr.year2026.display}
                       </td>
                       <td className="text-right whitespace-nowrap space-x-2">
                         <button

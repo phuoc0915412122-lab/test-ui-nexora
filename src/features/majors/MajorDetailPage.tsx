@@ -7,7 +7,8 @@ import {
 import { resolveAuditedCareerProspects } from '../../services/careerProspectsService';
 import { resolveWorkConditionsAndPhysicalReqs } from '../../data/scientificGuidanceEnhancements';
 import { getAuditedInstitution } from '../../data/auditedInstitutionsData';
-import { formatAdmissionMethod, formatCutoffScore } from '../../utils/admissionsFormatters';
+import { resolveThreeYearCutoffs } from '../../data/historicalCutoffs3Years';
+import { formatAdmissionMethod } from '../../utils/admissionsFormatters';
 import { PortalTable } from '../../ui/PortalTable';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
 
@@ -113,20 +114,31 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
         </div>
       </div>
 
-      <PortalTable title={`CÁC TRƯỜNG ĐẠI HỌC TUYỂN SINH NGÀNH ${major.name.toUpperCase()} (${records.length} BẢN GHI)`}>
+      <PortalTable dense title={`CÁC TRƯỜNG ĐẠI HỌC TUYỂN SINH NGÀNH ${major.name.toUpperCase()} (${records.length} BẢN GHI)`}>
         <thead>
           <tr>
             <th>Trường Đại học</th>
             <th>Tên chương trình công bố</th>
             <th>Phương thức</th>
             <th>Tổ hợp</th>
-            <th className="text-right">Điểm chuẩn</th>
+            <th className="text-right">2024</th>
+            <th className="text-right">2025</th>
+            <th className="text-right">2026</th>
             <th className="text-right">Thao tác</th>
           </tr>
         </thead>
         <tbody>
           {records.slice(0, visibleCount).map((r) => {
             const inst = getAuditedInstitution(r.institution_code);
+            const threeYr = resolveThreeYearCutoffs(r, inst);
+            const cellClass = (c: typeof threeYr.year2026) =>
+              `text-right font-mono tabular-nums whitespace-nowrap ${
+                c.kind === 'exact'
+                  ? c.isLatest
+                    ? 'font-extrabold text-brand-deep'
+                    : 'font-normal text-[#475569]'
+                  : 'font-normal text-[#94A3B8]'
+              }`;
             return (
               <tr key={r.record_id}>
                 <td>
@@ -143,10 +155,16 @@ export const MajorDetailPage: React.FC<MajorDetailPageProps> = ({
                 <td className="font-mono text-brand-deep font-semibold">
                   {(r.subject_combinations || []).join(', ')}
                 </td>
-                <td className="text-right font-mono font-bold text-brand-deep tabular-nums">
-                  {formatCutoffScore(r.audited_official_cutoff, r.audited_official_scale)}
+                <td title={threeYr.year2024.note} className={cellClass(threeYr.year2024)}>
+                  {threeYr.year2024.display}
                 </td>
-                <td className="text-right">
+                <td title={threeYr.year2025.note} className={cellClass(threeYr.year2025)}>
+                  {threeYr.year2025.display}
+                </td>
+                <td title={threeYr.year2026.note} className={cellClass(threeYr.year2026)}>
+                  {threeYr.year2026.display}
+                </td>
+                <td className="text-right whitespace-nowrap">
                   <button
                     type="button"
                     onClick={() => onCalculateScore(r.record_id)}

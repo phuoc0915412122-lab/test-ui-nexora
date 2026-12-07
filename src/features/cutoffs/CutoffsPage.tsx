@@ -327,8 +327,10 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                       title={threeYr.year2024.note}
                       className={`text-right font-mono tabular-nums whitespace-nowrap ${
                         threeYr.year2024.kind === 'exact'
-                          ? 'font-bold text-[#0F172A]'
-                          : 'text-[11px] text-[#64748B]'
+                          ? threeYr.year2024.isLatest
+                            ? 'font-extrabold text-brand-deep'
+                            : 'font-normal text-[#475569]'
+                          : 'font-normal text-[#94A3B8]'
                       }`}
                     >
                       {threeYr.year2024.display}
@@ -337,8 +339,10 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                       title={threeYr.year2025.note}
                       className={`text-right font-mono tabular-nums whitespace-nowrap ${
                         threeYr.year2025.kind === 'exact'
-                          ? 'font-bold text-[#0F172A]'
-                          : 'text-[11px] text-[#64748B]'
+                          ? threeYr.year2025.isLatest
+                            ? 'font-extrabold text-brand-deep'
+                            : 'font-normal text-[#475569]'
+                          : 'font-normal text-[#94A3B8]'
                       }`}
                     >
                       {threeYr.year2025.display}
@@ -347,8 +351,10 @@ export const CutoffsPage: React.FC<CutoffsPageProps> = ({ onSelectSchool }) => {
                       title={threeYr.year2026.note}
                       className={`text-right font-mono tabular-nums whitespace-nowrap ${
                         threeYr.year2026.kind === 'exact'
-                          ? 'font-extrabold text-brand-deep'
-                          : 'text-[11px] text-[#64748B]'
+                          ? threeYr.year2026.isLatest
+                            ? 'font-extrabold text-brand-deep'
+                            : 'font-normal text-[#475569]'
+                          : 'font-normal text-[#94A3B8]'
                       }`}
                     >
                       {threeYr.year2026.display}

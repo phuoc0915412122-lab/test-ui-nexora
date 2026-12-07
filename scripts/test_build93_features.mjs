@@ -134,7 +134,23 @@ const netMod = await loadTs('src/data/campusNetworkCatalog.ts');
   );
   assert.ok(bka && bkaIt1, 'Expected BKA IT1 record');
   const bkaCutoffs = histMod.resolveThreeYearCutoffs(bkaIt1, bka);
-  assert.equal(bkaCutoffs.year2024.kind, 'exact', `Expected BKA IT1 2024 exact cutoff, got ${bkaCutoffs.year2024.kind}`);
-  assert.equal(bkaCutoffs.year2025.kind, 'exact', `Expected BKA IT1 2025 exact cutoff, got ${bkaCutoffs.year2025.kind}`);
-  console.log(`PASS 4: 3-year cutoffs verified honestly (BKA IT1: 2024=${bkaCutoffs.year2024.display}, 2025=${bkaCutoffs.year2025.display}, 2026=${bkaCutoffs.year2026.display})`);
+  assert.equal(bkaCutoffs.year2024.kind, 'exact');
+  assert.equal(bkaCutoffs.year2024.isLatest, false);
+  assert.equal(bkaCutoffs.year2025.kind, 'exact');
+  assert.equal(bkaCutoffs.year2025.isLatest, false);
+  assert.equal(bkaCutoffs.year2026.kind, 'exact');
+  assert.equal(bkaCutoffs.year2026.isLatest, true);
+
+  const bkaChE20 = scoringMod.AUDITED_MAJOR_METHOD_SCORING_DB.find(
+    (r) => r.institution_code === 'BKA' && /CH-E20/i.test(r.audited_major_name)
+  );
+  assert.ok(bkaChE20, 'Expected BKA CH-E20 record');
+  const chE20Cutoffs = histMod.resolveThreeYearCutoffs(bkaChE20, bka);
+  assert.equal(chE20Cutoffs.year2024.display, '—');
+  assert.equal(chE20Cutoffs.year2024.isLatest, false);
+  assert.equal(chE20Cutoffs.year2025.display, '—');
+  assert.equal(chE20Cutoffs.year2025.isLatest, false);
+  assert.equal(chE20Cutoffs.year2026.kind, 'exact');
+  assert.equal(chE20Cutoffs.year2026.isLatest, true);
+  console.log(`PASS 4: 3-year cutoffs & bold-latest verified (BKA IT1: 2024=${bkaCutoffs.year2024.display}, 2025=${bkaCutoffs.year2025.display}, 2026=${bkaCutoffs.year2026.display}; CH-E20: 2024=${chE20Cutoffs.year2024.display}, 2025=${chE20Cutoffs.year2025.display}, 2026=${chE20Cutoffs.year2026.display})`);
 }
