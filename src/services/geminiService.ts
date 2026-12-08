@@ -208,7 +208,7 @@ export const setStoredPacingDelay = (ms: number): void => {
   } catch {}
 };
 
-export const GROQ_ONLY_AI_MODE = true;
+export const GROQ_ONLY_AI_MODE = false;
 
 export const getStoredAiProvider = (): 'gemini' | 'groq' | 'deepseek' => {
   if (GROQ_ONLY_AI_MODE) return 'groq';
@@ -223,7 +223,7 @@ export const getStoredAiProvider = (): 'gemini' | 'groq' | 'deepseek' => {
     if (getStoredApiKey()) return 'gemini';
     if (getStoredGroqKey()) return 'groq';
   } catch {}
-  return 'groq';
+  return 'deepseek';
 };
 
 export const setStoredAiProvider = (p: 'gemini' | 'groq' | 'deepseek'): void => {
@@ -232,11 +232,11 @@ export const setStoredAiProvider = (p: 'gemini' | 'groq' | 'deepseek'): void => 
   } catch {}
 };
 
-const LOCAL_DIAGNOSIS_PROVIDER_STORAGE = 'nexora_diagnosis_provider';
+const LOCAL_DIAGNOSIS_PROVIDER_STORAGE = 'nexora_diagnosis_provider_v2';
 
 export type DiagnosisProvider = 'auto' | 'groq' | 'deepseek';
 
-/** Provider used for the automatic dossier diagnosis (temporarily locked to Groq 5-key pool). */
+/** Provider used for automatic dossier diagnosis ('auto' uses DeepSeek primary with Groq multi-key fallback). */
 export const getDiagnosisProvider = (): DiagnosisProvider => {
   if (GROQ_ONLY_AI_MODE) return 'groq';
   try {
@@ -245,7 +245,7 @@ export const getDiagnosisProvider = (): DiagnosisProvider => {
     if (saved === 'groq') return 'groq';
     if (saved === 'auto') return 'auto';
   } catch {}
-  return 'groq';
+  return 'auto';
 };
 
 export const setDiagnosisProvider = (provider: DiagnosisProvider): void => {

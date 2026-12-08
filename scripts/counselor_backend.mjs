@@ -343,7 +343,7 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
       data: {
         success: false,
         code: 'ADMIN_KEY_REQUIRED',
-        error: 'Hệ thống AI hiện chạy ở chế độ Groq (APIgroq1..APIgroq5) nhưng chưa cấu hình khóa Groq trên máy chủ. Quản trị viên vui lòng cấu hình biến môi trường APIgroq1..APIgroq5 hoặc GROQ_API_KEY.'
+        error: 'Chưa cấu hình khóa AI DeepSeek (DEEPSEEK_API_KEY/APIKDS/APIDSK) hoặc Groq (APIgroq1..APIgroq5/GROQ_API_KEY) trên máy chủ.'
       }
     };
   }
@@ -354,11 +354,11 @@ export async function handleCounselorChatRequest({ body, headers = {}, env = pro
   const envPreferred = GROQ_ONLY_MODE ? 'groq' : String(env?.NEXORA_ANALYSIS_PROVIDER || '').toLowerCase().trim();
   const baseOrder = GROQ_ONLY_MODE
     ? ['groq']
-    : envPreferred === 'deepseek'
-      ? ['deepseek', 'gemini', 'groq']
+    : envPreferred === 'groq'
+      ? ['groq', 'deepseek', 'gemini']
       : envPreferred === 'gemini'
-        ? ['gemini', 'groq', 'deepseek']
-        : ['groq', 'gemini', 'deepseek'];
+        ? ['gemini', 'deepseek', 'groq']
+        : ['deepseek', 'groq', 'gemini'];
   const keyMap = { groq: groqEntries.length > 0, gemini: Boolean(geminiKey), deepseek: Boolean(deepSeekKey) };
   const configuredProviders = baseOrder.filter((name) => Boolean(keyMap[name]));
 
@@ -651,9 +651,9 @@ export function handleCounselorStatusRequest(env = process.env) {
   if (envPreferred === 'groq' && hasGroq) provider = 'groq';
   else if (!GROQ_ONLY_MODE && envPreferred === 'gemini' && hasGemini) provider = 'gemini';
   else if (!GROQ_ONLY_MODE && envPreferred === 'deepseek' && hasDeepSeek) provider = 'deepseek';
+  else if (!GROQ_ONLY_MODE && hasDeepSeek) provider = 'deepseek';
   else if (hasGroq) provider = 'groq';
   else if (!GROQ_ONLY_MODE && hasGemini) provider = 'gemini';
-  else if (!GROQ_ONLY_MODE && hasDeepSeek) provider = 'deepseek';
 
   const model = provider === 'groq'
     ? (env.GROQ_CHAT_MODEL?.trim() || env.GROQ_ADMISSIONS_MODEL?.trim() || DEFAULT_GROQ_MODEL)

@@ -10,7 +10,7 @@ import {
   shouldRotateGroqKey
 } from './groq_key_pool.mjs';
 
-export const GROQ_ONLY_MODE = true;
+export const GROQ_ONLY_MODE = false;
 const SEARCH_ENDPOINT = 'https://api.deepseek.com/v1/tools/search';
 const CHAT_ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const DEFAULT_MODEL = 'deepseek-chat';
@@ -127,7 +127,7 @@ async function requestGroqJsonWithRotation(fetchImpl, env, body, timeoutMs) {
 
 function isDeepSeekCreditsOrSearchUnavailable(error) {
   const status = Number(error?.status) || 0;
-  return status === 400 || status === 402 || status === 404 || status >= 500 || error?.name === 'AbortError' || /insufficient|balance|credit|quota/i.test(String(error?.message || ''));
+  return status === 400 || status === 401 || status === 402 || status === 403 || status === 404 || status === 429 || status >= 500 || status === 0 || error?.name === 'AbortError' || error?.name === 'TimeoutError' || /insufficient|balance|credit|quota/i.test(String(error?.message || ''));
 }
 
 function stripHtmlToText(html) {
@@ -553,7 +553,7 @@ export async function researchSchoolProfile({ body = {}, clientKey = 'unknown-cl
     if (!deepSeekApiKey && !hasGroqKey) {
       return {
         status: 503,
-        body: { success: false, error: 'Chưa cấu hình khóa Groq AI (APIgroq1..APIgroq5 hoặc GROQ_API_KEY) trên máy chủ.' }
+        body: { success: false, error: 'Chưa cấu hình khóa AI DeepSeek (DEEPSEEK_API_KEY/APIKDS/APIDSK) hoặc Groq (APIgroq1..APIgroq5/GROQ_API_KEY) trên máy chủ.' }
       };
     }
     if (typeof fetchImpl !== 'function') {
@@ -826,7 +826,7 @@ export async function researchSchoolCampusLife({
       status: 503,
       body: {
         success: false,
-        error: 'Chưa cấu hình khóa Groq AI (APIgroq1..APIgroq5 hoặc GROQ_API_KEY) trên máy chủ.'
+        error: 'Chưa cấu hình khóa AI DeepSeek (DEEPSEEK_API_KEY/APIKDS/APIDSK) hoặc Groq (APIgroq1..APIgroq5/GROQ_API_KEY) trên máy chủ.'
       }
     };
   }

@@ -1714,7 +1714,7 @@ try {
       !footerSrc87.includes('Bảng màu đang sử dụng:') ||
       !schoolDetailSrc87.includes('CurriculumPortalModule') ||
       !schoolDirSrc87.includes('ExpandableText') ||
-      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 95')
+      !sysVerSrc.includes('SYSTEM_UPDATE_COUNT = 96')
     ) {
       fail('#87/#88/#89/#90/#91/#92 feature integration check failed (curriculum/theme/hero/swatches/expandable/css-important/version)');
     } else {

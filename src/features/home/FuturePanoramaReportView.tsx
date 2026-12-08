@@ -125,7 +125,7 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] bg-white text-brand-deep hover:bg-[#F8FAFC] font-bold text-xs cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingAI ? 'animate-spin' : ''}`} aria-hidden="true" />
-              <span>{isRefreshingAI ? 'Đang làm mới AI...' : 'Làm mới phân tích (Groq AI)'}</span>
+              <span>{isRefreshingAI ? 'Đang làm mới AI...' : 'Làm mới phân tích (DeepSeek · Groq AI)'}</span>
             </button>
           )}
           <button

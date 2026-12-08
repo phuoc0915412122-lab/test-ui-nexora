@@ -6,6 +6,7 @@
  * a fake Groq key must produce a Groq auth error (not a DeepSeek one).
  */
 import {
+  handleCompareSchoolsRequest,
   handleCounselorChatRequest,
   handleCounselorStatusRequest,
   handleDossierAnalysisRequest
@@ -31,25 +32,38 @@ function check(name, condition, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'} · ${name}${detail ? ` → ${detail}` : ''}`);
 }
 
-// 1. Pure resolution rules (Groq-only mode: DeepSeek temporarily disabled)
-check('auto chọn Groq khi có GROQ_API_KEY', resolveAnalysisProvider('', { GROQ_API_KEY: 'gsk_x' }) === 'groq');
-check('chỉ có DeepSeek key trả rỗng vì tạm tắt DeepSeek', resolveAnalysisProvider('', { DEEPSEEK_API_KEY: 'sk-x' }) === '');
-check('ép deepseek vẫn định tuyến Groq khi có Groq key (Groq-only mode)', resolveAnalysisProvider('deepseek', { GROQ_API_KEY: 'gsk_x', DEEPSEEK_API_KEY: 'sk-x' }) === 'groq');
+// 1. Pure resolution rules (DeepSeek primary, Groq automatic fallback)
+check('auto ưu tiên DeepSeek khi có cả DeepSeek & Groq key', resolveAnalysisProvider('', { GROQ_API_KEY: 'gsk_x', DEEPSEEK_API_KEY: 'sk-x' }) === 'deepseek');
+check('auto chọn DeepSeek khi chỉ có DEEPSEEK_API_KEY', resolveAnalysisProvider('', { DEEPSEEK_API_KEY: 'sk-x' }) === 'deepseek');
+check('auto fallback chọn Groq khi chỉ có GROQ_API_KEY', resolveAnalysisProvider('', { GROQ_API_KEY: 'gsk_x' }) === 'groq');
+check('chọn tay deepseek được tôn trọng', resolveAnalysisProvider('deepseek', { GROQ_API_KEY: 'gsk_x', DEEPSEEK_API_KEY: 'sk-x' }) === 'deepseek');
 check('chọn tay groq được tôn trọng', resolveAnalysisProvider('groq', { DEEPSEEK_API_KEY: 'sk-x', GROQ_API_KEY: 'gsk_x' }) === 'groq');
 check('không có key nào → rỗng', resolveAnalysisProvider('', {}) === '');
 check('ép groq nhưng thiếu key → rỗng', resolveAnalysisProvider('groq', { DEEPSEEK_API_KEY: 'sk-x' }) === '');
+check('ép deepseek nhưng thiếu key → rỗng', resolveAnalysisProvider('deepseek', { GROQ_API_KEY: 'gsk_x' }) === '');
 
 // 2. No key at all must fail before any network call
 const noKey = await handleDossierAnalysisRequest({ body: sampleBody, headers: {}, env: {} });
 check('không cấu hình key → 503 AI_NOT_CONFIGURED', noKey.status === 503 && noKey.data.code === 'AI_NOT_CONFIGURED', JSON.stringify(noKey.data));
 
-// 3. Groq-only mode ignores DEEPSEEK_API_KEY and fails 503 if Groq keys absent
-const dsOnlyMissing = await handleDossierAnalysisRequest({
+// 3. Explicit DeepSeek with DEEPSEEK_API_KEY routes directly to api.deepseek.com (not Groq)
+const dsDirectCalls = [];
+const origFetchCheck3 = globalThis.fetch;
+globalThis.fetch = async (url) => {
+  dsDirectCalls.push(String(url));
+  return new Response(JSON.stringify({ error: { message: 'Authentication Fails' } }), { status: 401 });
+};
+const dsAuthRes = await handleDossierAnalysisRequest({
   body: { ...sampleBody, aiProvider: 'deepseek' },
   headers: {},
-  env: { DEEPSEEK_API_KEY: 'sk-ignored' }
+  env: { DEEPSEEK_API_KEY: 'sk-fake-routing-test' }
 });
-check('chỉ có DeepSeek key nhưng tạm tắt DeepSeek → 503 AI_NOT_CONFIGURED', dsOnlyMissing.status === 503 && dsOnlyMissing.data.code === 'AI_NOT_CONFIGURED', JSON.stringify(dsOnlyMissing.data));
+globalThis.fetch = origFetchCheck3;
+check(
+  'aiProvider=deepseek gửi tới api.deepseek.com và báo AI_AUTH_ERROR khi key giả',
+  dsDirectCalls.some((u) => u.includes('api.deepseek.com')) && dsAuthRes.status === 401 && dsAuthRes.data.code === 'AI_AUTH_ERROR',
+  `status=${dsAuthRes.status} code=${dsAuthRes.data.code}`
+);
 
 // 4. Fake Groq key → Groq rejects it, proving the request lands on Groq
 const groqAttempt = await handleDossierAnalysisRequest({
@@ -125,36 +139,54 @@ try {
     `attempts=${timeoutAttempts} status=${timeoutRes.status} code=${timeoutRes.data.code}`
   );
 
-  // 8. 'auto' resolution under Groq-only mode (ignores DeepSeek even when Groq absent or returns 402)
+  // 8. 'auto' tries DeepSeek FIRST, and automatically falls back to Groq when DeepSeek returns 402/429
   check(
-    'auto chọn Groq khi có cả Groq & DeepSeek key',
-    resolveAnalysisProvider('auto', { GROQ_API_KEY: 'gsk_x', DEEPSEEK_API_KEY: 'sk-x' }) === 'groq'
+    'auto ưu tiên DeepSeek khi có cả DeepSeek & Groq key',
+    resolveAnalysisProvider('auto', { GROQ_API_KEY: 'gsk_x', DEEPSEEK_API_KEY: 'sk-x' }) === 'deepseek'
   );
   check(
-    'auto không rơi về DeepSeek khi tạm tắt DeepSeek',
-    resolveAnalysisProvider('auto', { DEEPSEEK_API_KEY: 'sk-x' }) === ''
+    'auto tự chọn Groq khi chỉ có Groq key',
+    resolveAnalysisProvider('auto', { GROQ_API_KEY: 'gsk_x' }) === 'groq'
   );
 
   clearDeepSeekAnalysisCache();
+  resetGroqKeyPoolState();
   const calledUrlsAuto = [];
   globalThis.fetch = async (url) => {
-    calledUrlsAuto.push(String(url));
-    return new Response(JSON.stringify({ error: { message: 'insufficient credits' } }), {
-      status: 402,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    const u = String(url);
+    calledUrlsAuto.push(u);
+    if (u.includes('api.deepseek.com')) {
+      return new Response(JSON.stringify({ error: { message: 'insufficient credits' } }), {
+        status: 402,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            headline: 'Gợi ý dự phòng từ Groq',
+            directAnswer: 'Hợp CNTT.',
+            strengthsEvaluation: 'Toán tốt.',
+            risksAndBottlenecks: 'Cần tiếng Anh.',
+            recommendations: [{ majorIndex: 0, name: 'Công nghệ thông tin', category: 'CNTT', whyFit: 'Hợp logic', evidence: 'Toán 8.5', nextStep: 'Xem đề án' }]
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   };
-  const autoNoDsRes = await handleDossierAnalysisRequest({
-    body: { ...sampleBody, aiProvider: 'auto', careerInterests: 'auto-no-ds-fallback-test' },
-    headers: { 'x-forwarded-for': 'test-auto-402' },
-    env: { GROQ_API_KEY: 'gsk_mock', DEEPSEEK_API_KEY: 'sk_mock' }
+  const autoFallbackRes = await handleDossierAnalysisRequest({
+    body: { ...sampleBody, aiProvider: 'auto', careerInterests: 'auto-ds-to-groq-fallback-test' },
+    headers: { 'x-forwarded-for': 'test-auto-ds-fallback' },
+    env: { DEEPSEEK_API_KEY: 'sk_mock', APIgroq1: 'gsk_mock' }
   });
   check(
-    'aiProvider=auto không gọi DeepSeek khi Groq 402 (Groq-only mode)',
-    autoNoDsRes.status === 402 &&
-      calledUrlsAuto.some((u) => u.includes('api.groq.com')) &&
-      !calledUrlsAuto.some((u) => u.includes('api.deepseek.com')),
-    `status=${autoNoDsRes.status} urls=${calledUrlsAuto.join(',')}`
+    'aiProvider=auto gọi DeepSeek trước và tự dự phòng sang Groq (200) khi DeepSeek trả 402',
+    autoFallbackRes.status === 200 &&
+      autoFallbackRes.data.provider === 'groq' &&
+      calledUrlsAuto[0]?.includes('api.deepseek.com') &&
+      calledUrlsAuto.some((u) => u.includes('api.groq.com')),
+    `status=${autoFallbackRes.status} provider=${autoFallbackRes.data?.provider} urls=${calledUrlsAuto.join(',')}`
   );
 
   // 9. 400 PROFILE_REQUIRED includes expectedFields
@@ -217,17 +249,18 @@ try {
     JSON.stringify(firstSchool2027 ? { code: firstSchool2027.institutionCode, programStatus: firstSchool2027.programStatus, programYear: firstSchool2027.programYear } : year2027Res.data)
   );
 
-  // 11. handleCounselorStatusRequest under Groq-only mode
+  // 11. handleCounselorStatusRequest under DeepSeek primary + Groq fallback mode
   const statusBoth = handleCounselorStatusRequest({ GROQ_API_KEY: 'gsk_live', DEEPSEEK_API_KEY: 'sk-live' });
   check(
-    'handleCounselorStatusRequest trả groqOnly=true, hasGroqKey=true và hasDeepSeekKey=false',
+    'handleCounselorStatusRequest ưu tiên DeepSeek khi có cả DeepSeek & Groq (groqOnly=false)',
     statusBoth.status === 200 &&
-      statusBoth.data.groqOnly === true &&
+      statusBoth.data.groqOnly === false &&
       statusBoth.data.hasGroqKey === true &&
-      statusBoth.data.hasDeepSeekKey === false &&
+      statusBoth.data.hasDeepSeekKey === true &&
       statusBoth.data.hasServerKey === true &&
-      statusBoth.data.provider === 'groq' &&
-      statusBoth.data.analysisProvider === 'groq',
+      statusBoth.data.provider === 'deepseek' &&
+      statusBoth.data.analysisProvider === 'deepseek' &&
+      statusBoth.data.model === 'deepseek-chat',
     JSON.stringify(statusBoth.data)
   );
 
@@ -267,29 +300,68 @@ try {
     `status=${chatFallbackRes.status} provider=${chatFallbackRes.data.provider}`
   );
 
-  // 13. APIgroq1..APIgroq5 recognition + groqKeyCount=5 + rotation + preferred memory (no DeepSeek call)
+  // 13. APIgroq1..APIgroq5 standalone fallback recognition (without DeepSeek key)
   resetGroqKeyPoolState();
-  check('nhận diện APIgroq1 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq1: 'gsk_1' }) === 'groq');
-  check('nhận diện APIgroq4 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq4: 'gsk_4' }) === 'groq');
-  check('nhận diện APIgroq5 khi không có GROQ_API_KEY', resolveAnalysisProvider('', { APIgroq5: 'gsk_5' }) === 'groq');
+  check('nhận diện APIgroq1 khi không có DeepSeek key', resolveAnalysisProvider('', { APIgroq1: 'gsk_1' }) === 'groq');
+  check('nhận diện APIgroq4 khi không có DeepSeek key', resolveAnalysisProvider('', { APIgroq4: 'gsk_4' }) === 'groq');
+  check('nhận diện APIgroq5 khi không có DeepSeek key', resolveAnalysisProvider('', { APIgroq5: 'gsk_5' }) === 'groq');
 
-  const statusPool5 = handleCounselorStatusRequest({
+  const statusPool5Only = handleCounselorStatusRequest({
     APIgroq1: 'gsk_1',
     APIgroq2: 'gsk_2',
     APIgroq3: 'gsk_3',
     APIgroq4: 'gsk_4',
-    APIgroq5: 'gsk_5',
-    APIDSK: 'sk-ds'
+    APIgroq5: 'gsk_5'
   });
   check(
-    'handleCounselorStatusRequest nhận diện đủ 5 key APIgroq1..5 (groqKeyCount=5, model=openai/gpt-oss-120b)',
-    statusPool5.status === 200 &&
-      statusPool5.data.hasGroqKey === true &&
-      statusPool5.data.groqKeyCount === 5 &&
-      statusPool5.data.analysisProvider === 'groq' &&
-      statusPool5.data.provider === 'groq' &&
-      statusPool5.data.model === 'openai/gpt-oss-120b',
-    JSON.stringify(statusPool5.data)
+    'handleCounselorStatusRequest nhận diện đủ 5 key APIgroq1..5 dự phòng khi không có DeepSeek (groqKeyCount=5)',
+    statusPool5Only.status === 200 &&
+      statusPool5Only.data.hasGroqKey === true &&
+      statusPool5Only.data.groqKeyCount === 5 &&
+      statusPool5Only.data.analysisProvider === 'groq' &&
+      statusPool5Only.data.provider === 'groq' &&
+      statusPool5Only.data.model === 'openai/gpt-oss-120b',
+    JSON.stringify(statusPool5Only.data)
+  );
+
+  // 13d. Compare Schools uses DeepSeek primary and falls back to Groq when DeepSeek fails
+  resetGroqKeyPoolState();
+  const compareUrls = [];
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    compareUrls.push(u);
+    if (u.includes('api.deepseek.com')) {
+      return new Response(JSON.stringify({ error: { message: 'rate limit' } }), { status: 429 });
+    }
+    return new Response(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            headline: 'Ưu tiên TCT',
+            summary: 'Phù hợp ngân sách và vị trí.',
+            winnerCode: 'TCT',
+            rankings: [{ code: 'TCT', score: 92, fitLabel: 'Phù hợp nhất', reason: 'Gần nhà' }],
+            tradeoffs: ['Học phí tiết kiệm']
+          })
+        }
+      }]
+    }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  };
+  const compareFallbackRes = await handleCompareSchoolsRequest({
+    body: {
+      schools: [{ code: 'TCT', name: 'Đại học Cần Thơ', province: 'TP. Cần Thơ' }],
+      answers: [{ id: 'q1', question: 'Vị trí nhà ở', answer: 'Ở Cần Thơ', skipped: false }]
+    },
+    headers: { 'x-forwarded-for': 'test-compare-ds-fallback' },
+    env: { DEEPSEEK_API_KEY: 'sk_ds', APIgroq1: 'gsk_backup' }
+  });
+  check(
+    'So sánh trường thử DeepSeek trước và tự dự phòng sang Groq khi DeepSeek lỗi 429',
+    compareFallbackRes.status === 200 &&
+      compareFallbackRes.data.provider === 'groq' &&
+      compareUrls[0]?.includes('api.deepseek.com') &&
+      compareUrls.some((u) => u.includes('api.groq.com')),
+    `status=${compareFallbackRes.status} provider=${compareFallbackRes.data?.provider}`
   );
 
   // 13a. Analysis multi-key rotation + preferred alias memory
@@ -381,7 +453,7 @@ try {
     `status=${chatRotateRes.status} seq=${JSON.stringify(chatAuthSequence)}`
   );
 
-  // 13c. All 5 Groq keys return 429 under Groq-only mode -> stays Groq 429 (never calls DeepSeek)
+  // 13c. If only Groq keys fail 429 (and no DeepSeek key), returns 429 AI_RATE_LIMIT
   clearDeepSeekAnalysisCache();
   resetGroqKeyPoolState();
   const exhaustedCalls = [];
@@ -392,16 +464,15 @@ try {
     return new Response(JSON.stringify({ error: { message: 'rate limit' } }), { status: 429 });
   };
   const exhaustedRes = await handleDossierAnalysisRequest({
-    body: { ...sampleBody, aiProvider: 'auto', careerInterests: 'all-groq-429-no-ds' },
+    body: { ...sampleBody, aiProvider: 'auto', careerInterests: 'all-groq-429-standalone' },
     headers: { 'x-forwarded-for': 'test-all-groq-exhausted' },
-    env: { APIgroq1: 'gsk_1', APIgroq2: 'gsk_2', APIgroq3: 'gsk_3', APIgroq4: 'gsk_4', APIgroq5: 'gsk_5', APIDSK: 'sk-ds-ok' }
+    env: { APIgroq1: 'gsk_1', APIgroq2: 'gsk_2', APIgroq3: 'gsk_3', APIgroq4: 'gsk_4', APIgroq5: 'gsk_5' }
   });
   check(
-    'Khi cả 5 key Groq đều 429, không rơi về DeepSeek mà trả AI_RATE_LIMIT',
+    'Khi chỉ có 5 key Groq và cả 5 đều 429 → trả 429 AI_RATE_LIMIT',
     exhaustedRes.status === 429 &&
       exhaustedRes.data.code === 'AI_RATE_LIMIT' &&
-      exhaustedCalls.filter((c) => c.u.includes('api.groq.com')).length === 5 &&
-      !exhaustedCalls.some((c) => c.u.includes('api.deepseek.com')),
+      exhaustedCalls.filter((c) => c.u.includes('api.groq.com')).length === 5,
     `status=${exhaustedRes.status} code=${exhaustedRes.data.code} calls=${exhaustedCalls.length}`
   );
 

@@ -23,9 +23,9 @@ const cache = new Map();
 const inFlight = new Map();
 
 // ============================================================================
-// PROVIDER ROUTING (Groq-only mode: DeepSeek temporarily disabled)
+// PROVIDER ROUTING (DeepSeek primary, Groq 5-key pool automatic fallback)
 // ============================================================================
-export const GROQ_ONLY_MODE = true;
+export const GROQ_ONLY_MODE = false;
 
 const ANALYSIS_PROVIDERS = {
   groq: {
@@ -58,8 +58,8 @@ export function resolveAnalysisProviderKey(provider, env = process.env) {
 
 /**
  * Resolve which analyzer to use.
- * Under GROQ_ONLY_MODE, always resolves to 'groq' when any Groq key is configured
- * and never routes to DeepSeek.
+ * Uses DeepSeek as primary when configured, falling back automatically to Groq
+ * when DeepSeek keys are missing/exhausted (or when Groq/NEXORA_ANALYSIS_PROVIDER is requested).
  */
 export function resolveAnalysisProvider(requested, env = process.env) {
   if (GROQ_ONLY_MODE) {
@@ -73,8 +73,8 @@ export function resolveAnalysisProvider(requested, env = process.env) {
   if ((envDefault === 'groq' || envDefault === 'deepseek') && resolveAnalysisProviderKey(envDefault, env)) {
     return envDefault;
   }
-  if (resolveAnalysisProviderKey('groq', env)) return 'groq';
   if (resolveAnalysisProviderKey('deepseek', env)) return 'deepseek';
+  if (resolveAnalysisProviderKey('groq', env)) return 'groq';
   return '';
 }
 
@@ -849,7 +849,8 @@ export async function handleDeepSeekAnalysis({ body = {}, env = process.env }) {
           errStatus >= 500 ||
           errStatus === 0 ||
           err?.name === 'AbortError' ||
-          err?.name === 'TimeoutError'
+          err?.name === 'TimeoutError' ||
+          String(err?.message || '').includes('INVALID')
         );
         if (!canFallback) throw err;
         console.info(JSON.stringify({
@@ -910,9 +911,10 @@ export async function handleCompareSchoolsAnalysis({ body = {}, env = process.en
     };
   }
 
+  const deepSeekKey = GROQ_ONLY_MODE ? '' : resolveAnalysisProviderKey('deepseek', env);
   const keyEntries = getGroqKeyEntries(env);
-  if (!keyEntries.length) {
-    return failure(Object.assign(new Error('GROQ_NOT_CONFIGURED'), { status: 503, provider: 'GROQ' }), 'compare', 0);
+  if (!deepSeekKey && !keyEntries.length) {
+    return failure(Object.assign(new Error('AI_NOT_CONFIGURED'), { status: 503, provider: 'AI' }), 'compare', 0);
   }
 
   const compactSchools = schools.map(s => ({
@@ -943,9 +945,85 @@ export async function handleCompareSchoolsAnalysis({ body = {}, env = process.en
     `DANH SÁCH ĐỐI CHIẾU: ${JSON.stringify(compactSchools)}`
   ].join('\n');
 
-  const modelCandidates = getGroqModelCandidates(text(env.GROQ_ADMISSIONS_MODEL, 100));
+  const compareMessages = [
+    { role: 'system', content: 'Chuyên gia đối chiếu đại học Việt Nam. Chỉ trả về một object JSON hợp lệ.' },
+    { role: 'user', content: promptText }
+  ];
   const allowedCodes = new Set(compactSchools.map(s => s.code.toUpperCase()));
+  const formatCompareSuccess = (parsed, usedProvider, usedModel) => {
+    const rankings = (Array.isArray(parsed.rankings) ? parsed.rankings : [])
+      .map(r => ({
+        code: text(r?.code, 20).toUpperCase(),
+        score: Number.isFinite(Number(r?.score)) ? Math.max(0, Math.min(100, Math.round(Number(r.score)))) : 75,
+        fitLabel: text(r?.fitLabel, 50) || 'Phù hợp',
+        reason: text(r?.reason, 300)
+      }))
+      .filter(r => allowedCodes.has(r.code));
+    const winnerCode = allowedCodes.has(text(parsed.winnerCode, 20).toUpperCase())
+      ? text(parsed.winnerCode, 20).toUpperCase()
+      : (rankings[0]?.code || compactSchools[0].code);
+    return {
+      status: 200,
+      data: {
+        success: true,
+        insufficientData: false,
+        provider: usedProvider,
+        modelUsed: usedModel,
+        verdict: {
+          headline: text(parsed.headline, 220) || `Đề xuất ưu tiên: [${winnerCode}]`,
+          summary: text(parsed.summary, 600),
+          winnerCode,
+          rankings,
+          tradeoffs: cleanArray(parsed.tradeoffs, 4)
+        }
+      }
+    };
+  };
+
   let lastError = null;
+
+  // Primary provider: DeepSeek when configured
+  if (deepSeekKey) {
+    const deepSeekModel = text(env.DEEPSEEK_ADMISSIONS_MODEL, 100) || ANALYSIS_PROVIDERS.deepseek.defaultModel;
+    try {
+      const dsResult = await requestJson(ANALYSIS_PROVIDERS.deepseek.endpoint, {
+        apiKey: deepSeekKey,
+        timeoutMs: 25_000,
+        provider: 'DEEPSEEK',
+        body: {
+          model: deepSeekModel,
+          messages: compareMessages,
+          temperature: 0.2,
+          max_tokens: 2200,
+          response_format: { type: 'json_object' }
+        }
+      });
+      const dsContent = extractTextContent(dsResult?.choices?.[0]?.message?.content);
+      const dsParsed = parseJson(dsContent);
+      if (!dsParsed || typeof dsParsed !== 'object') {
+        throw Object.assign(new Error('INVALID_MODEL_JSON'), { status: 502, provider: 'DEEPSEEK' });
+      }
+      return formatCompareSuccess(dsParsed, 'deepseek', deepSeekModel);
+    } catch (dsErr) {
+      lastError = dsErr;
+      if (!keyEntries.length) {
+        return failure(dsErr, 'compare', 0);
+      }
+      console.info(JSON.stringify({
+        event: 'admissions_lookup',
+        timestamp: new Date().toISOString(),
+        type: 'compare',
+        status: 'provider_fallback',
+        fromProvider: 'DEEPSEEK',
+        toProvider: 'GROQ',
+        reasonStatus: Number(dsErr?.status) || 502,
+        code: dsErr?.message || 'DEEPSEEK_FAILED'
+      }));
+    }
+  }
+
+  // Fallback (or standalone when DeepSeek unconfigured): Groq key pool + model rotation
+  const modelCandidates = getGroqModelCandidates(text(env.GROQ_ADMISSIONS_MODEL, 100));
   let modelIndex = 0;
 
   for (let i = 0; i < keyEntries.length; i += 1) {
@@ -958,10 +1036,7 @@ export async function handleCompareSchoolsAnalysis({ body = {}, env = process.en
         provider: 'GROQ',
         body: buildGroqChatPayload({
           model: activeModel,
-          messages: [
-            { role: 'system', content: 'Chuyên gia đối chiếu đại học Việt Nam. Chỉ trả về một object JSON hợp lệ.' },
-            { role: 'user', content: promptText }
-          ],
+          messages: compareMessages,
           temperature: 0.2,
           maxTokens: 2200
         })
@@ -971,35 +1046,9 @@ export async function handleCompareSchoolsAnalysis({ body = {}, env = process.en
       if (!parsed || typeof parsed !== 'object') {
         throw Object.assign(new Error('INVALID_MODEL_JSON'), { status: 502, provider: 'GROQ' });
       }
-      const rankings = (Array.isArray(parsed.rankings) ? parsed.rankings : [])
-        .map(r => ({
-          code: text(r?.code, 20).toUpperCase(),
-          score: Number.isFinite(Number(r?.score)) ? Math.max(0, Math.min(100, Math.round(Number(r.score)))) : 75,
-          fitLabel: text(r?.fitLabel, 50) || 'Phù hợp',
-          reason: text(r?.reason, 300)
-        }))
-        .filter(r => allowedCodes.has(r.code));
-      const winnerCode = allowedCodes.has(text(parsed.winnerCode, 20).toUpperCase())
-        ? text(parsed.winnerCode, 20).toUpperCase()
-        : (rankings[0]?.code || compactSchools[0].code);
       markPreferredGroqKeyAlias(entry.alias);
       markPreferredGroqModel(activeModel);
-      return {
-        status: 200,
-        data: {
-          success: true,
-          insufficientData: false,
-          provider: 'groq',
-          modelUsed: activeModel,
-          verdict: {
-            headline: text(parsed.headline, 220) || `Đề xuất ưu tiên: [${winnerCode}]`,
-            summary: text(parsed.summary, 600),
-            winnerCode,
-            rankings,
-            tradeoffs: cleanArray(parsed.tradeoffs, 4)
-          }
-        }
-      };
+      return formatCompareSuccess(parsed, 'groq', activeModel);
     } catch (err) {
       lastError = err;
       if (modelIndex < modelCandidates.length - 1 && isGroqModelUnavailable(err)) {
@@ -1013,7 +1062,7 @@ export async function handleCompareSchoolsAnalysis({ body = {}, env = process.en
       break;
     }
   }
-  return failure(lastError || Object.assign(new Error('GROQ_TIMEOUT'), { status: 504, provider: 'GROQ' }), 'compare', 0);
+  return failure(lastError || Object.assign(new Error('AI_TIMEOUT'), { status: 504, provider: deepSeekKey ? 'DEEPSEEK' : 'GROQ' }), 'compare', 0);
 }
 
 export function clearDeepSeekAnalysisCache() {
