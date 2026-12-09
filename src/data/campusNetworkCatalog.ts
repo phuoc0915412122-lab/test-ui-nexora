@@ -40,7 +40,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
       tuitionNote: 'Biểu phí chuẩn 2026 cơ sở Hà Nội (K22): tối đa 31,6 tr/kỳ chuyên ngành.',
       isPrimary: true,
-      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      officialUrl: 'https://daihoc.fpt.edu.vn/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-ha-noi/'
     },
     {
@@ -58,7 +58,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       branchCutoffSummary: '19,00 – 22,00 (THPT / SchoolRank 2026 — Phân hiệu Cần Thơ)',
       branchProgramCountLabel: '39 chuyên ngành tại Cần Thơ',
       isPrimary: false,
-      officialUrl: 'https://cantho.fpt.edu.vn/',
+      officialUrl: 'https://daihoc.fpt.edu.vn/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-can-tho/'
     },
     {
@@ -74,7 +74,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~94,8 tr/năm (31,6 tr/kỳ; dự bị 13,1 tr/mức)',
       tuitionNote: 'Biểu phí chuẩn 2026 cơ sở TP.HCM tương đương cơ sở Hà Nội.',
       isPrimary: false,
-      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      officialUrl: 'https://daihoc.fpt.edu.vn/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-tp-ho-chi-minh/'
     },
     {
@@ -91,7 +91,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionNote: 'Phân hiệu Đà Nẵng áp dụng ưu đãi học phí 30% so với cơ sở Hà Nội/TP.HCM.',
       branchProgramCountLabel: 'Đào tạo phân hiệu Đà Nẵng',
       isPrimary: false,
-      officialUrl: 'https://daihoc.fpt.edu.vn/tuyen-sinh/',
+      officialUrl: 'https://daihoc.fpt.edu.vn/',
       tuitionUrl: 'https://daihoc.fpt.edu.vn/hoc-phi-tai-campus-da-nang/'
     },
     {
@@ -488,7 +488,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~32–42 tr/năm (Chuẩn) · ~55–72 tr/năm (ISB / Tiếng Anh toàn phần)',
       tuitionNote: 'Trụ sở chính và hệ thống cơ sở đào tạo UEH tại TP. Hồ Chí Minh.',
       isPrimary: true,
-      officialUrl: 'https://tuyensinh.ueh.edu.vn/'
+      officialUrl: 'https://ueh.edu.vn/'
     },
     {
       campusId: 'KSA_VINH_LONG',
@@ -503,7 +503,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~22–32 tr/năm (Ưu đãi học phí & học bổng ĐBSCL Phân hiệu Vĩnh Long)',
       tuitionNote: 'Hưởng chính sách ưu đãi học phí và học bổng ĐBSCL riêng của Phân hiệu UEH Vĩnh Long.',
       isPrimary: false,
-      officialUrl: 'https://ueh.edu.vn/vinh-long/'
+      officialUrl: 'https://ueh.edu.vn/ueh-mekong/'
     }
   ],
   LCH: [
@@ -610,7 +610,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~56–70 tr/năm (Tư thục · Quỹ học bổng 96 tỷ đồng)',
       tuitionNote: 'Cơ sở chính tại Hà Nội đào tạo CNTT, Vi mạch, AI, Kinh doanh & Thiết kế.',
       isPrimary: true,
-      officialUrl: 'https://cmc-u.edu.vn'
+      officialUrl: 'https://cmcu.edu.vn/'
     },
     {
       campusId: 'CMC_HCM',
@@ -625,7 +625,7 @@ export const MULTI_CAMPUS_NETWORK_CATALOG: Record<string, CampusProfileEntry[]> 
       tuitionText: '~56–70 tr/năm (Cơ sở TP.HCM · Tập đoàn CMC)',
       tuitionNote: 'Tuyển sinh & kết nối thực tập doanh nghiệp công nghệ Tập đoàn CMC tại TP.HCM.',
       isPrimary: false,
-      officialUrl: 'https://cmc-u.edu.vn'
+      officialUrl: 'https://cmcu.edu.vn/'
     }
   ]
 };

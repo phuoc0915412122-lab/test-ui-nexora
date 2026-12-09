@@ -8,7 +8,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://neu.edu.vn"
+    "source_url": "https://neu.edu.vn/"
   },
   {
     "conv_id": "CONV_KHA_IELTS_60",
@@ -19,7 +19,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://neu.edu.vn"
+    "source_url": "https://neu.edu.vn/"
   },
   {
     "conv_id": "CONV_KHA_IELTS_65",
@@ -30,7 +30,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://neu.edu.vn"
+    "source_url": "https://neu.edu.vn/"
   },
   {
     "conv_id": "CONV_KHA_IELTS_70",
@@ -41,7 +41,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://neu.edu.vn"
+    "source_url": "https://neu.edu.vn/"
   },
   {
     "conv_id": "CONV_KHA_IELTS_75",
@@ -52,7 +52,7 @@
     "raw_score_range": "7.5-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://neu.edu.vn"
+    "source_url": "https://neu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTH_IELTS_65",
@@ -63,7 +63,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://ftu.edu.vn"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTH_IELTS_70",
@@ -74,7 +74,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://ftu.edu.vn"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTH_IELTS_75",
@@ -85,7 +85,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://ftu.edu.vn"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTH_IELTS_80",
@@ -96,7 +96,7 @@
     "raw_score_range": "8.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ftu.edu.vn"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_BKA_IELTS_50",
@@ -162,7 +162,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tmu.edu.vn"
+    "source_url": "https://tmu.edu.vn/"
   },
   {
     "conv_id": "CONV_TMU_IELTS_60",
@@ -173,7 +173,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tmu.edu.vn"
+    "source_url": "https://tmu.edu.vn/"
   },
   {
     "conv_id": "CONV_TMU_IELTS_65",
@@ -184,7 +184,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tmu.edu.vn"
+    "source_url": "https://tmu.edu.vn/"
   },
   {
     "conv_id": "CONV_TMU_IELTS_70",
@@ -195,7 +195,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tmu.edu.vn"
+    "source_url": "https://tmu.edu.vn/"
   },
   {
     "conv_id": "CONV_YDS_IELTS_60",
@@ -207,7 +207,7 @@
     "target_scale": 30,
     "converted_score": 0,
     "conditions": "Ngưỡng điều kiện hợp lệ phương thức kết hợp",
-    "source_url": "https://ump.edu.vn"
+    "source_url": "https://ump.edu.vn/"
   },
   {
     "conv_id": "CONV_YDS_IELTS_65",
@@ -219,7 +219,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Cộng khuyến khích 1.00 điểm",
-    "source_url": "https://ump.edu.vn"
+    "source_url": "https://ump.edu.vn/"
   },
   {
     "conv_id": "CONV_YDS_IELTS_70",
@@ -231,7 +231,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Cộng khuyến khích 1.50 điểm (trần bonus 3.0)",
-    "source_url": "https://ump.edu.vn"
+    "source_url": "https://ump.edu.vn/"
   },
   {
     "conv_id": "CONV_YHB_IELTS_65",
@@ -243,7 +243,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Cộng điểm khuyến khích kết hợp",
-    "source_url": "https://hmu.edu.vn"
+    "source_url": "https://hmu.edu.vn/"
   },
   {
     "conv_id": "CONV_YHB_IELTS_75",
@@ -255,7 +255,7 @@
     "target_scale": 30,
     "converted_score": 2,
     "conditions": "Cộng điểm khuyến khích kết hợp",
-    "source_url": "https://hmu.edu.vn"
+    "source_url": "https://hmu.edu.vn/"
   },
   {
     "conv_id": "CONV_ALL_SAT_1200",
@@ -475,7 +475,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://xettuyen.hvtc.edu.vn/"
+    "source_url": "https://hvtc.edu.vn/"
   },
   {
     "conv_id": "CONV_QSB_IELTS_60",
@@ -486,7 +486,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026"
+    "source_url": "https://hcmut.edu.vn/"
   },
   {
     "conv_id": "CONV_QSB_IELTS_65",
@@ -497,7 +497,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026"
+    "source_url": "https://hcmut.edu.vn/"
   },
   {
     "conv_id": "CONV_QSB_IELTS_70",
@@ -508,7 +508,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026"
+    "source_url": "https://hcmut.edu.vn/"
   },
   {
     "conv_id": "CONV_QSB_IELTS_75",
@@ -519,7 +519,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026"
+    "source_url": "https://hcmut.edu.vn/"
   },
   {
     "conv_id": "CONV_QSB_IELTS_80",
@@ -530,7 +530,7 @@
     "raw_score_range": "8.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hcmut.edu.vn/tuyen-sinh/dai-hoc-chinh-quy/phuong-thuc-tuyen-sinh/xet-tuyen-thang-2026"
+    "source_url": "https://hcmut.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_55",
@@ -541,7 +541,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_BONUS_55",
@@ -553,7 +553,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_60",
@@ -564,7 +564,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_BONUS_60",
@@ -576,7 +576,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_65",
@@ -587,7 +587,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_BONUS_65",
@@ -599,7 +599,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_7090",
@@ -610,7 +610,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVH_IELTS_BONUS_7090",
@@ -622,7 +622,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_QHI_IELTS_55",
@@ -633,7 +633,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf"
+    "source_url": "https://uet.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHI_IELTS_60",
@@ -644,7 +644,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf"
+    "source_url": "https://uet.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHI_IELTS_65",
@@ -655,7 +655,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf"
+    "source_url": "https://uet.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHI_IELTS_70",
@@ -666,7 +666,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf"
+    "source_url": "https://uet.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHI_IELTS_75",
@@ -677,7 +677,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.uet.vnu.edu.vn/wp-content/images/Thong-tin-tuyen-sinh-DHCQ-nam-2026-cap-nhat.pdf"
+    "source_url": "https://uet.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_HNM_IELTS_50",
@@ -688,7 +688,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://hnmu.edu.vn"
+    "source_url": "https://hnmu.edu.vn/"
   },
   {
     "conv_id": "CONV_HNM_IELTS_55",
@@ -699,7 +699,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://hnmu.edu.vn"
+    "source_url": "https://hnmu.edu.vn/"
   },
   {
     "conv_id": "CONV_HNM_IELTS_60",
@@ -710,7 +710,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hnmu.edu.vn"
+    "source_url": "https://hnmu.edu.vn/"
   },
   {
     "conv_id": "CONV_HNM_IELTS_65",
@@ -721,7 +721,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://hnmu.edu.vn"
+    "source_url": "https://hnmu.edu.vn/"
   },
   {
     "conv_id": "CONV_HNM_IELTS_70",
@@ -732,7 +732,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hnmu.edu.vn"
+    "source_url": "https://hnmu.edu.vn/"
   },
   {
     "conv_id": "CONV_YTB_IELTS_BONUS_55",
@@ -744,7 +744,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbump.edu.vn"
+    "source_url": "https://tbump.edu.vn/"
   },
   {
     "conv_id": "CONV_YTB_IELTS_BONUS_6065",
@@ -756,7 +756,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbump.edu.vn"
+    "source_url": "https://tbump.edu.vn/"
   },
   {
     "conv_id": "CONV_YTB_IELTS_BONUS_7075",
@@ -768,7 +768,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbump.edu.vn"
+    "source_url": "https://tbump.edu.vn/"
   },
   {
     "conv_id": "CONV_YTB_IELTS_BONUS_80",
@@ -780,7 +780,7 @@
     "target_scale": 30,
     "converted_score": 2,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbump.edu.vn"
+    "source_url": "https://tbump.edu.vn/"
   },
   {
     "conv_id": "CONV_KMA_IELTS_BONUS_5560",
@@ -792,7 +792,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://actvn.edu.vn"
+    "source_url": "https://actvn.edu.vn/"
   },
   {
     "conv_id": "CONV_KMA_IELTS_BONUS_6570",
@@ -804,7 +804,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://actvn.edu.vn"
+    "source_url": "https://actvn.edu.vn/"
   },
   {
     "conv_id": "CONV_KMA_IELTS_BONUS_75",
@@ -816,7 +816,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://actvn.edu.vn"
+    "source_url": "https://actvn.edu.vn/"
   },
   {
     "conv_id": "CONV_DCN_IELTS_50",
@@ -827,7 +827,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://www.haui.edu.vn/vn/page/ts/detail/67454"
+    "source_url": "https://haui.edu.vn/"
   },
   {
     "conv_id": "CONV_DCN_IELTS_70",
@@ -838,7 +838,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://www.haui.edu.vn/vn/page/ts/detail/67454"
+    "source_url": "https://haui.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_45",
@@ -849,7 +849,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_BONUS_45",
@@ -861,7 +861,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_50",
@@ -872,7 +872,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_BONUS_50",
@@ -884,7 +884,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_55",
@@ -895,7 +895,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_BONUS_55",
@@ -907,7 +907,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_60",
@@ -918,7 +918,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_BONUS_60",
@@ -930,7 +930,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_65",
@@ -941,7 +941,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_IUH_IELTS_BONUS_65",
@@ -953,7 +953,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.iuh.edu.vn/"
+    "source_url": "https://iuh.edu.vn/"
   },
   {
     "conv_id": "CONV_HPN_IELTS_50",
@@ -964,7 +964,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://tuyensinh.hvpnvn.edu.vn"
+    "source_url": "https://hvpnvn.edu.vn/"
   },
   {
     "conv_id": "CONV_HPN_IELTS_55",
@@ -975,7 +975,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.hvpnvn.edu.vn"
+    "source_url": "https://hvpnvn.edu.vn/"
   },
   {
     "conv_id": "CONV_HPN_IELTS_60",
@@ -986,7 +986,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.hvpnvn.edu.vn"
+    "source_url": "https://hvpnvn.edu.vn/"
   },
   {
     "conv_id": "CONV_HPN_IELTS_65",
@@ -997,7 +997,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.hvpnvn.edu.vn"
+    "source_url": "https://hvpnvn.edu.vn/"
   },
   {
     "conv_id": "CONV_HPN_IELTS_70",
@@ -1008,7 +1008,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.hvpnvn.edu.vn"
+    "source_url": "https://hvpnvn.edu.vn/"
   },
   {
     "conv_id": "CONV_DKH_IELTS_BONUS_55",
@@ -1020,7 +1020,7 @@
     "target_scale": 30,
     "converted_score": 0.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hup.edu.vn"
+    "source_url": "https://hup.edu.vn/"
   },
   {
     "conv_id": "CONV_DKH_IELTS_BONUS_60",
@@ -1032,7 +1032,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hup.edu.vn"
+    "source_url": "https://hup.edu.vn/"
   },
   {
     "conv_id": "CONV_DKH_IELTS_BONUS_65",
@@ -1044,7 +1044,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hup.edu.vn"
+    "source_url": "https://hup.edu.vn/"
   },
   {
     "conv_id": "CONV_DKH_IELTS_BONUS_70",
@@ -1056,7 +1056,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hup.edu.vn"
+    "source_url": "https://hup.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_50",
@@ -1067,7 +1067,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_BONUS_50",
@@ -1079,7 +1079,7 @@
     "target_scale": 30,
     "converted_score": 0.1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_55",
@@ -1090,7 +1090,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_BONUS_55",
@@ -1102,7 +1102,7 @@
     "target_scale": 30,
     "converted_score": 0.2,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_60",
@@ -1113,7 +1113,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_BONUS_60",
@@ -1125,7 +1125,7 @@
     "target_scale": 30,
     "converted_score": 0.3,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_65",
@@ -1136,7 +1136,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_BONUS_65",
@@ -1148,7 +1148,7 @@
     "target_scale": 30,
     "converted_score": 0.4,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_70",
@@ -1159,7 +1159,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DKK_IELTS_BONUS_70",
@@ -1171,7 +1171,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://uneti.edu.vn"
+    "source_url": "https://uneti.edu.vn/"
   },
   {
     "conv_id": "CONV_DCT_IELTS_40",
@@ -1182,7 +1182,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://huit.edu.vn"
+    "source_url": "https://huit.edu.vn/"
   },
   {
     "conv_id": "CONV_DCT_IELTS_5560",
@@ -1193,7 +1193,7 @@
     "raw_score_range": "5.5-6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://huit.edu.vn"
+    "source_url": "https://huit.edu.vn/"
   },
   {
     "conv_id": "CONV_DCT_IELTS_6575",
@@ -1204,7 +1204,7 @@
     "raw_score_range": "6.5-7.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://huit.edu.vn"
+    "source_url": "https://huit.edu.vn/"
   },
   {
     "conv_id": "CONV_DCT_IELTS_8090",
@@ -1215,7 +1215,7 @@
     "raw_score_range": "8.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://huit.edu.vn"
+    "source_url": "https://huit.edu.vn/"
   },
   {
     "conv_id": "CONV_CSS_IELTS_75",
@@ -1226,7 +1226,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://pup.edu.vn/tuyen-sinh"
+    "source_url": "http://pup.edu.vn/"
   },
   {
     "conv_id": "CONV_TTH_IELTS_5560",
@@ -1237,7 +1237,7 @@
     "raw_score_range": "5.5 - 6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tsqtt.edu.vn/tuyen-sinh"
+    "source_url": "https://tcu.edu.vn/"
   },
   {
     "conv_id": "CONV_TTH_IELTS_65",
@@ -1248,7 +1248,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tsqtt.edu.vn/tuyen-sinh"
+    "source_url": "https://tcu.edu.vn/"
   },
   {
     "conv_id": "CONV_TTH_IELTS_70",
@@ -1259,7 +1259,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tsqtt.edu.vn/tuyen-sinh"
+    "source_url": "https://tcu.edu.vn/"
   },
   {
     "conv_id": "CONV_TTH_IELTS_75",
@@ -1270,7 +1270,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tsqtt.edu.vn/tuyen-sinh"
+    "source_url": "https://tcu.edu.vn/"
   },
   {
     "conv_id": "CONV_TTH_IELTS_8090",
@@ -1281,7 +1281,7 @@
     "raw_score_range": "8.0 - 9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tsqtt.edu.vn/tuyen-sinh"
+    "source_url": "https://tcu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHF_IELTS_BONUS_60",
@@ -1293,7 +1293,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hanu.edu.vn"
+    "source_url": "https://hanu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHF_IELTS_BONUS_65",
@@ -1305,7 +1305,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hanu.edu.vn"
+    "source_url": "https://hanu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHF_IELTS_BONUS_70",
@@ -1317,7 +1317,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hanu.edu.vn"
+    "source_url": "https://hanu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHF_IELTS_BONUS_75",
@@ -1329,7 +1329,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hanu.edu.vn"
+    "source_url": "https://hanu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHF_IELTS_BONUS_8090",
@@ -1341,7 +1341,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hanu.edu.vn"
+    "source_url": "https://hanu.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_50",
@@ -1352,7 +1352,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_5560",
@@ -1363,7 +1363,7 @@
     "raw_score_range": "5.5-6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_65",
@@ -1374,7 +1374,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_70",
@@ -1385,7 +1385,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_75",
@@ -1396,7 +1396,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_YTC_IELTS_BONUS_75",
@@ -1408,7 +1408,7 @@
     "target_scale": 30,
     "converted_score": 2.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://huph.edu.vn"
+    "source_url": "https://huph.edu.vn/"
   },
   {
     "conv_id": "CONV_HQT_IELTS_60",
@@ -1419,7 +1419,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.dav.edu.vn/"
+    "source_url": "https://dav.edu.vn/"
   },
   {
     "conv_id": "CONV_HQT_IELTS_80",
@@ -1430,7 +1430,7 @@
     "raw_score_range": "8.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.dav.edu.vn/"
+    "source_url": "https://dav.edu.vn/"
   },
   {
     "conv_id": "CONV_TLA_IELTS_BONUS_50",
@@ -1442,7 +1442,7 @@
     "target_scale": 30,
     "converted_score": 0.2,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ts.tlu.edu.vn/"
+    "source_url": "https://tlu.edu.vn/"
   },
   {
     "conv_id": "CONV_TLA_IELTS_BONUS_55",
@@ -1454,7 +1454,7 @@
     "target_scale": 30,
     "converted_score": 0.4,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ts.tlu.edu.vn/"
+    "source_url": "https://tlu.edu.vn/"
   },
   {
     "conv_id": "CONV_TLA_IELTS_BONUS_60",
@@ -1466,7 +1466,7 @@
     "target_scale": 30,
     "converted_score": 0.6,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ts.tlu.edu.vn/"
+    "source_url": "https://tlu.edu.vn/"
   },
   {
     "conv_id": "CONV_TLA_IELTS_BONUS_65",
@@ -1478,7 +1478,7 @@
     "target_scale": 30,
     "converted_score": 0.8,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ts.tlu.edu.vn/"
+    "source_url": "https://tlu.edu.vn/"
   },
   {
     "conv_id": "CONV_TLA_IELTS_BONUS_70",
@@ -1490,7 +1490,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ts.tlu.edu.vn/"
+    "source_url": "https://tlu.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_45",
@@ -1501,7 +1501,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_50",
@@ -1512,7 +1512,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_55",
@@ -1523,7 +1523,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_60",
@@ -1534,7 +1534,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_65",
@@ -1545,7 +1545,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_70",
@@ -1556,7 +1556,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_75",
@@ -1567,7 +1567,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.75,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QST_IELTS_8090",
@@ -1578,7 +1578,7 @@
     "raw_score_range": "8.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.hcmus.edu.vn/2026-thong-tin-tuyen-sinh/"
+    "source_url": "https://hcmus.edu.vn/"
   },
   {
     "conv_id": "CONV_QHX_IELTS_55",
@@ -1589,7 +1589,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.ussh.vnu.edu.vn/"
+    "source_url": "https://ussh.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHX_IELTS_60",
@@ -1600,7 +1600,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.ussh.vnu.edu.vn/"
+    "source_url": "https://ussh.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHX_IELTS_65",
@@ -1611,7 +1611,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.ussh.vnu.edu.vn/"
+    "source_url": "https://ussh.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHX_IELTS_70",
@@ -1622,7 +1622,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.ussh.vnu.edu.vn/"
+    "source_url": "https://ussh.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHX_IELTS_75",
@@ -1633,7 +1633,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.ussh.vnu.edu.vn/"
+    "source_url": "https://ussh.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_LPH_IELTS_55",
@@ -1644,7 +1644,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.hlu.edu.vn/"
+    "source_url": "https://hlu.edu.vn/"
   },
   {
     "conv_id": "CONV_LPH_IELTS_60",
@@ -1655,7 +1655,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.hlu.edu.vn/"
+    "source_url": "https://hlu.edu.vn/"
   },
   {
     "conv_id": "CONV_LPH_IELTS_65",
@@ -1666,7 +1666,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.hlu.edu.vn/"
+    "source_url": "https://hlu.edu.vn/"
   },
   {
     "conv_id": "CONV_LPH_IELTS_70",
@@ -1677,7 +1677,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.hlu.edu.vn/"
+    "source_url": "https://hlu.edu.vn/"
   },
   {
     "conv_id": "CONV_LPH_IELTS_75",
@@ -1688,7 +1688,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.hlu.edu.vn/"
+    "source_url": "https://hlu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHF_IELTS_55",
@@ -1699,7 +1699,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/"
+    "source_url": "https://ulis.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHF_IELTS_60",
@@ -1710,7 +1710,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/"
+    "source_url": "https://ulis.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHF_IELTS_65",
@@ -1721,7 +1721,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/"
+    "source_url": "https://ulis.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHF_IELTS_70",
@@ -1732,7 +1732,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/"
+    "source_url": "https://ulis.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHF_IELTS_75",
@@ -1743,7 +1743,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://dangkyxettuyendaihoc.ulis.vnu.edu.vn/"
+    "source_url": "https://ulis.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_HBT_IELTS_60",
@@ -1787,7 +1787,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.hus.vnu.edu.vn/"
+    "source_url": "https://hus.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHT_IELTS_60",
@@ -1798,7 +1798,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.hus.vnu.edu.vn/"
+    "source_url": "https://hus.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHT_IELTS_65",
@@ -1809,7 +1809,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.hus.vnu.edu.vn/"
+    "source_url": "https://hus.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHT_IELTS_70",
@@ -1820,7 +1820,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.hus.vnu.edu.vn/"
+    "source_url": "https://hus.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHT_IELTS_75",
@@ -1831,7 +1831,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.hus.vnu.edu.vn/"
+    "source_url": "https://hus.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHE_IELTS_55",
@@ -1842,7 +1842,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.ueb.edu.vn/"
+    "source_url": "https://ueb.edu.vn/"
   },
   {
     "conv_id": "CONV_QHE_IELTS_60",
@@ -1853,7 +1853,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.ueb.edu.vn/"
+    "source_url": "https://ueb.edu.vn/"
   },
   {
     "conv_id": "CONV_QHE_IELTS_65",
@@ -1864,7 +1864,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.ueb.edu.vn/"
+    "source_url": "https://ueb.edu.vn/"
   },
   {
     "conv_id": "CONV_QHE_IELTS_70",
@@ -1875,7 +1875,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.ueb.edu.vn/"
+    "source_url": "https://ueb.edu.vn/"
   },
   {
     "conv_id": "CONV_QHE_IELTS_75",
@@ -1886,7 +1886,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.ueb.edu.vn/"
+    "source_url": "https://ueb.edu.vn/"
   },
   {
     "conv_id": "CONV_LCH_IELTS_5560",
@@ -1897,7 +1897,7 @@
     "raw_score_range": "5.5 - 6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://daihocchinhtri.edu.vn"
+    "source_url": "https://daihocchinhtri.edu.vn/"
   },
   {
     "conv_id": "CONV_LCH_IELTS_65",
@@ -1908,7 +1908,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://daihocchinhtri.edu.vn"
+    "source_url": "https://daihocchinhtri.edu.vn/"
   },
   {
     "conv_id": "CONV_LCH_IELTS_70",
@@ -1919,7 +1919,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://daihocchinhtri.edu.vn"
+    "source_url": "https://daihocchinhtri.edu.vn/"
   },
   {
     "conv_id": "CONV_LCH_IELTS_75",
@@ -1930,7 +1930,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://daihocchinhtri.edu.vn"
+    "source_url": "https://daihocchinhtri.edu.vn/"
   },
   {
     "conv_id": "CONV_LCH_IELTS_8090",
@@ -1941,7 +1941,7 @@
     "raw_score_range": "8.0 - 9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://daihocchinhtri.edu.vn"
+    "source_url": "https://daihocchinhtri.edu.vn/"
   },
   {
     "conv_id": "CONV_DKS_IELTS_60",
@@ -1952,7 +1952,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tks.edu.vn"
+    "source_url": "https://tks.edu.vn/"
   },
   {
     "conv_id": "CONV_DKS_IELTS_65",
@@ -1963,7 +1963,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.75,
-    "source_url": "https://tks.edu.vn"
+    "source_url": "https://tks.edu.vn/"
   },
   {
     "conv_id": "CONV_DKS_IELTS_70",
@@ -1974,7 +1974,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.25,
-    "source_url": "https://tks.edu.vn"
+    "source_url": "https://tks.edu.vn/"
   },
   {
     "conv_id": "CONV_DKS_IELTS_75",
@@ -1985,7 +1985,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tks.edu.vn"
+    "source_url": "https://tks.edu.vn/"
   },
   {
     "conv_id": "CONV_DKS_IELTS_80",
@@ -1996,7 +1996,7 @@
     "raw_score_range": "8.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tks.edu.vn"
+    "source_url": "https://tks.edu.vn/"
   },
   {
     "conv_id": "CONV_QHL_IELTS_55",
@@ -2007,7 +2007,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://law.vnu.edu.vn"
+    "source_url": "https://law.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHL_IELTS_60",
@@ -2018,7 +2018,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://law.vnu.edu.vn"
+    "source_url": "https://law.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHL_IELTS_65",
@@ -2029,7 +2029,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://law.vnu.edu.vn"
+    "source_url": "https://law.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHL_IELTS_70",
@@ -2040,7 +2040,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://law.vnu.edu.vn"
+    "source_url": "https://law.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHL_IELTS_75",
@@ -2051,7 +2051,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://law.vnu.edu.vn"
+    "source_url": "https://law.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_40",
@@ -2062,7 +2062,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_45",
@@ -2073,7 +2073,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_50",
@@ -2084,7 +2084,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_55",
@@ -2095,7 +2095,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_60",
@@ -2106,7 +2106,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_65",
@@ -2117,7 +2117,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_SGD_IELTS_BONUS_65",
@@ -2129,7 +2129,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://sgu.edu.vn"
+    "source_url": "https://sgu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTS_IELTS_65",
@@ -2140,7 +2140,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTS_IELTS_70",
@@ -2151,7 +2151,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTS_IELTS_75",
@@ -2162,7 +2162,7 @@
     "raw_score_range": "7.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_NTS_IELTS_8090",
@@ -2173,7 +2173,7 @@
     "raw_score_range": "8.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://thongtintuyensinh.ftu.edu.vn/admissions-methods"
+    "source_url": "https://ftu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHS_IELTS_55",
@@ -2184,7 +2184,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://education.vnu.edu.vn"
+    "source_url": "https://education.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHS_IELTS_60",
@@ -2195,7 +2195,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://education.vnu.edu.vn"
+    "source_url": "https://education.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHS_IELTS_65",
@@ -2206,7 +2206,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://education.vnu.edu.vn"
+    "source_url": "https://education.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHS_IELTS_70",
@@ -2217,7 +2217,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://education.vnu.edu.vn"
+    "source_url": "https://education.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHS_IELTS_75",
@@ -2228,7 +2228,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://education.vnu.edu.vn"
+    "source_url": "https://education.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_HTN_IELTS_50",
@@ -2239,7 +2239,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://vya.edu.vn"
+    "source_url": "https://vya.edu.vn/"
   },
   {
     "conv_id": "CONV_HTN_IELTS_55",
@@ -2250,7 +2250,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://vya.edu.vn"
+    "source_url": "https://vya.edu.vn/"
   },
   {
     "conv_id": "CONV_HTN_IELTS_60",
@@ -2261,7 +2261,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://vya.edu.vn"
+    "source_url": "https://vya.edu.vn/"
   },
   {
     "conv_id": "CONV_HTN_IELTS_65",
@@ -2272,7 +2272,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://vya.edu.vn"
+    "source_url": "https://vya.edu.vn/"
   },
   {
     "conv_id": "CONV_HTN_IELTS_70",
@@ -2283,7 +2283,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://vya.edu.vn"
+    "source_url": "https://vya.edu.vn/"
   },
   {
     "conv_id": "CONV_LPS_IELTS_BONUS_55",
@@ -2295,7 +2295,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.hcmulaw.edu.vn/"
+    "source_url": "https://hcmulaw.edu.vn/"
   },
   {
     "conv_id": "CONV_LPS_IELTS_BONUS_60",
@@ -2307,7 +2307,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.hcmulaw.edu.vn/"
+    "source_url": "https://hcmulaw.edu.vn/"
   },
   {
     "conv_id": "CONV_LPS_IELTS_BONUS_65",
@@ -2319,7 +2319,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.hcmulaw.edu.vn/"
+    "source_url": "https://hcmulaw.edu.vn/"
   },
   {
     "conv_id": "CONV_LPS_IELTS_BONUS_70",
@@ -2331,7 +2331,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.hcmulaw.edu.vn/"
+    "source_url": "https://hcmulaw.edu.vn/"
   },
   {
     "conv_id": "CONV_LPS_IELTS_BONUS_75",
@@ -2343,7 +2343,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.hcmulaw.edu.vn/"
+    "source_url": "https://hcmulaw.edu.vn/"
   },
   {
     "conv_id": "CONV_DDF_IELTS_BONUS_5565",
@@ -2355,7 +2355,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf"
+    "source_url": "https://ufl.udn.vn/"
   },
   {
     "conv_id": "CONV_DDF_IELTS_BONUS_7080",
@@ -2367,7 +2367,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf"
+    "source_url": "https://ufl.udn.vn/"
   },
   {
     "conv_id": "CONV_DDF_IELTS_BONUS_8590",
@@ -2379,7 +2379,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ufl.udn.vn/wp-content/uploads/2026/03/2026.03.25-Thong-tin-tuyen-sinh-nam-2026.pdf"
+    "source_url": "https://ufl.udn.vn/"
   },
   {
     "conv_id": "CONV_QHY_IELTS_55",
@@ -2390,7 +2390,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://ump.vnu.edu.vn"
+    "source_url": "https://ump.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHY_IELTS_75",
@@ -2401,7 +2401,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ump.vnu.edu.vn"
+    "source_url": "https://ump.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_DMS_IELTS_BONUS_50",
@@ -2413,7 +2413,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_DMS_IELTS_BONUS_5565",
@@ -2425,7 +2425,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_DMS_IELTS_BONUS_7090",
@@ -2437,7 +2437,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_TSN_IELTS_50",
@@ -2448,7 +2448,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://ntu.edu.vn"
+    "source_url": "https://ntu.edu.vn/"
   },
   {
     "conv_id": "CONV_TSN_IELTS_55",
@@ -2459,7 +2459,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://ntu.edu.vn"
+    "source_url": "https://ntu.edu.vn/"
   },
   {
     "conv_id": "CONV_TSN_IELTS_60",
@@ -2470,7 +2470,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://ntu.edu.vn"
+    "source_url": "https://ntu.edu.vn/"
   },
   {
     "conv_id": "CONV_TSN_IELTS_65",
@@ -2481,7 +2481,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://ntu.edu.vn"
+    "source_url": "https://ntu.edu.vn/"
   },
   {
     "conv_id": "CONV_TSN_IELTS_70",
@@ -2492,7 +2492,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ntu.edu.vn"
+    "source_url": "https://ntu.edu.vn/"
   },
   {
     "conv_id": "CONV_BVS_IELTS_BONUS_55",
@@ -2504,7 +2504,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVS_IELTS_BONUS_60",
@@ -2516,7 +2516,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVS_IELTS_BONUS_65",
@@ -2528,7 +2528,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_BVS_IELTS_BONUS_70",
@@ -2540,7 +2540,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.ptit.edu.vn/"
+    "source_url": "https://ptit.edu.vn/"
   },
   {
     "conv_id": "CONV_YDN_IELTS_55",
@@ -2551,7 +2551,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://dhktyduocdn.edu.vn"
+    "source_url": "https://dhktyduocdn.edu.vn/"
   },
   {
     "conv_id": "CONV_YDN_IELTS_60",
@@ -2562,7 +2562,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://dhktyduocdn.edu.vn"
+    "source_url": "https://dhktyduocdn.edu.vn/"
   },
   {
     "conv_id": "CONV_YDN_IELTS_65",
@@ -2573,7 +2573,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://dhktyduocdn.edu.vn"
+    "source_url": "https://dhktyduocdn.edu.vn/"
   },
   {
     "conv_id": "CONV_YDN_IELTS_70",
@@ -2584,7 +2584,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://dhktyduocdn.edu.vn"
+    "source_url": "https://dhktyduocdn.edu.vn/"
   },
   {
     "conv_id": "CONV_YDN_IELTS_75",
@@ -2595,7 +2595,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://dhktyduocdn.edu.vn"
+    "source_url": "https://dhktyduocdn.edu.vn/"
   },
   {
     "conv_id": "CONV_DTY_IELTS_55",
@@ -2606,7 +2606,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026"
+    "source_url": "https://tump.edu.vn/"
   },
   {
     "conv_id": "CONV_DTY_IELTS_60",
@@ -2617,7 +2617,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026"
+    "source_url": "https://tump.edu.vn/"
   },
   {
     "conv_id": "CONV_DTY_IELTS_65",
@@ -2628,7 +2628,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026"
+    "source_url": "https://tump.edu.vn/"
   },
   {
     "conv_id": "CONV_DTY_IELTS_70",
@@ -2639,7 +2639,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026"
+    "source_url": "https://tump.edu.vn/"
   },
   {
     "conv_id": "CONV_DTY_IELTS_75",
@@ -2650,7 +2650,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tump.edu.vn/post/thong-tin-tuyen-sinh-dai-hoc-cao-dang-nam-2026"
+    "source_url": "https://tump.edu.vn/"
   },
   {
     "conv_id": "CONV_MHN_IELTS_45",
@@ -2661,7 +2661,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://hou.edu.vn"
+    "source_url": "https://hou.edu.vn/"
   },
   {
     "conv_id": "CONV_MHN_IELTS_50",
@@ -2672,7 +2672,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://hou.edu.vn"
+    "source_url": "https://hou.edu.vn/"
   },
   {
     "conv_id": "CONV_MHN_IELTS_55",
@@ -2683,7 +2683,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hou.edu.vn"
+    "source_url": "https://hou.edu.vn/"
   },
   {
     "conv_id": "CONV_MHN_IELTS_60",
@@ -2694,7 +2694,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://hou.edu.vn"
+    "source_url": "https://hou.edu.vn/"
   },
   {
     "conv_id": "CONV_MHN_IELTS_65",
@@ -2705,7 +2705,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hou.edu.vn"
+    "source_url": "https://hou.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_50",
@@ -2716,7 +2716,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_BONUS_50",
@@ -2728,7 +2728,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_55",
@@ -2739,7 +2739,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_BONUS_55",
@@ -2751,7 +2751,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_60",
@@ -2762,7 +2762,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_BONUS_60",
@@ -2774,7 +2774,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_65",
@@ -2785,7 +2785,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_BONUS_65",
@@ -2797,7 +2797,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_70",
@@ -2808,7 +2808,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_LDA_IELTS_BONUS_70",
@@ -2820,7 +2820,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dhcd.edu.vn"
+    "source_url": "http://dhcd.edu.vn/"
   },
   {
     "conv_id": "CONV_HCH_IELTS_50",
@@ -2831,7 +2831,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://napa.vn"
+    "source_url": "https://apag.edu.vn/"
   },
   {
     "conv_id": "CONV_HCH_IELTS_55",
@@ -2842,7 +2842,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://napa.vn"
+    "source_url": "https://apag.edu.vn/"
   },
   {
     "conv_id": "CONV_HCH_IELTS_60",
@@ -2853,7 +2853,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://napa.vn"
+    "source_url": "https://apag.edu.vn/"
   },
   {
     "conv_id": "CONV_HCH_IELTS_65",
@@ -2864,7 +2864,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://napa.vn"
+    "source_url": "https://apag.edu.vn/"
   },
   {
     "conv_id": "CONV_HCH_IELTS_70",
@@ -2875,7 +2875,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://napa.vn"
+    "source_url": "https://apag.edu.vn/"
   },
   {
     "conv_id": "CONV_DTF_IELTS_50",
@@ -2886,7 +2886,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://sfl.tnu.edu.vn"
+    "source_url": "https://sfl.tnu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTF_IELTS_70",
@@ -2897,7 +2897,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://sfl.tnu.edu.vn"
+    "source_url": "https://sfl.tnu.edu.vn/"
   },
   {
     "conv_id": "CONV_HHT_IELTS_50",
@@ -2908,7 +2908,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://ts.htu.edu.vn"
+    "source_url": "https://htu.edu.vn/"
   },
   {
     "conv_id": "CONV_HHT_IELTS_55",
@@ -2919,7 +2919,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://ts.htu.edu.vn"
+    "source_url": "https://htu.edu.vn/"
   },
   {
     "conv_id": "CONV_HHT_IELTS_60",
@@ -2930,7 +2930,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://ts.htu.edu.vn"
+    "source_url": "https://htu.edu.vn/"
   },
   {
     "conv_id": "CONV_HHT_IELTS_65",
@@ -2941,7 +2941,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://ts.htu.edu.vn"
+    "source_url": "https://htu.edu.vn/"
   },
   {
     "conv_id": "CONV_HHT_IELTS_7090",
@@ -2952,7 +2952,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ts.htu.edu.vn"
+    "source_url": "https://htu.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_40",
@@ -2963,7 +2963,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_45",
@@ -2974,7 +2974,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_50",
@@ -2985,7 +2985,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_55",
@@ -2996,7 +2996,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_60",
@@ -3007,7 +3007,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_65",
@@ -3018,7 +3018,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DLX_IELTS_7090",
@@ -3029,7 +3029,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.ulsa.edu.vn/wp-content/uploads/sites/17/2026/06/Thong-tin-tuyen-sinh-cap-nhat.pdf"
+    "source_url": "https://ulsa.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_40",
@@ -3040,7 +3040,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_45",
@@ -3051,7 +3051,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 6.5,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_50",
@@ -3062,7 +3062,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_55",
@@ -3073,7 +3073,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_60",
@@ -3084,7 +3084,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_65",
@@ -3095,7 +3095,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DBL_IELTS_70",
@@ -3106,7 +3106,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.blu.edu.vn"
+    "source_url": "https://blu.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_40",
@@ -3117,7 +3117,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_45",
@@ -3128,7 +3128,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_50",
@@ -3139,7 +3139,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_55",
@@ -3150,7 +3150,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_60",
@@ -3161,7 +3161,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_65",
@@ -3172,7 +3172,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_DLS_IELTS_7090",
@@ -3183,7 +3183,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ldxh.edu.vn/tuyen-sinh-dai-hoc/thong-bao-tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026.html"
+    "source_url": "https://ldxh.edu.vn/"
   },
   {
     "conv_id": "CONV_QHQ_IELTS_55",
@@ -3194,7 +3194,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://is.vnu.edu.vn"
+    "source_url": "https://is.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHQ_IELTS_60",
@@ -3205,7 +3205,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://is.vnu.edu.vn"
+    "source_url": "https://is.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHQ_IELTS_65",
@@ -3216,7 +3216,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://is.vnu.edu.vn"
+    "source_url": "https://is.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHQ_IELTS_70",
@@ -3227,7 +3227,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://is.vnu.edu.vn"
+    "source_url": "https://is.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_QHQ_IELTS_75",
@@ -3238,7 +3238,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://is.vnu.edu.vn"
+    "source_url": "https://is.vnu.edu.vn/"
   },
   {
     "conv_id": "CONV_XDA_IELTS_50",
@@ -3249,7 +3249,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.huce.edu.vn/"
+    "source_url": "https://huce.edu.vn/"
   },
   {
     "conv_id": "CONV_XDA_IELTS_70",
@@ -3260,7 +3260,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.huce.edu.vn/"
+    "source_url": "https://huce.edu.vn/"
   },
   {
     "conv_id": "CONV_SKH_IELTS_40",
@@ -3271,7 +3271,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://utehy.edu.vn"
+    "source_url": "https://utehy.edu.vn/"
   },
   {
     "conv_id": "CONV_SKH_IELTS_45",
@@ -3282,7 +3282,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://utehy.edu.vn"
+    "source_url": "https://utehy.edu.vn/"
   },
   {
     "conv_id": "CONV_SKH_IELTS_50",
@@ -3293,7 +3293,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://utehy.edu.vn"
+    "source_url": "https://utehy.edu.vn/"
   },
   {
     "conv_id": "CONV_SKH_IELTS_55",
@@ -3304,7 +3304,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://utehy.edu.vn"
+    "source_url": "https://utehy.edu.vn/"
   },
   {
     "conv_id": "CONV_SKH_IELTS_60",
@@ -3315,7 +3315,7 @@
     "raw_score_range": "6.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://utehy.edu.vn"
+    "source_url": "https://utehy.edu.vn/"
   },
   {
     "conv_id": "CONV_MBS_IELTS_50",
@@ -3326,7 +3326,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://ou.edu.vn"
+    "source_url": "https://ou.edu.vn/"
   },
   {
     "conv_id": "CONV_MBS_IELTS_55",
@@ -3337,7 +3337,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://ou.edu.vn"
+    "source_url": "https://ou.edu.vn/"
   },
   {
     "conv_id": "CONV_MBS_IELTS_60",
@@ -3348,7 +3348,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://ou.edu.vn"
+    "source_url": "https://ou.edu.vn/"
   },
   {
     "conv_id": "CONV_MBS_IELTS_65",
@@ -3359,7 +3359,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://ou.edu.vn"
+    "source_url": "https://ou.edu.vn/"
   },
   {
     "conv_id": "CONV_GTA_IELTS_45",
@@ -3370,7 +3370,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://utt.edu.vn"
+    "source_url": "https://utt.edu.vn/"
   },
   {
     "conv_id": "CONV_GTA_IELTS_50",
@@ -3381,7 +3381,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://utt.edu.vn"
+    "source_url": "https://utt.edu.vn/"
   },
   {
     "conv_id": "CONV_GTA_IELTS_55",
@@ -3392,7 +3392,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://utt.edu.vn"
+    "source_url": "https://utt.edu.vn/"
   },
   {
     "conv_id": "CONV_GTA_IELTS_6065",
@@ -3403,7 +3403,7 @@
     "raw_score_range": "6.0 - 6.5+",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://utt.edu.vn"
+    "source_url": "https://utt.edu.vn/"
   },
   {
     "conv_id": "CONV_DDL_IELTS_45",
@@ -3414,7 +3414,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://epu.edu.vn"
+    "source_url": "https://epu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDL_IELTS_50",
@@ -3425,7 +3425,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://epu.edu.vn"
+    "source_url": "https://epu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDL_IELTS_55",
@@ -3436,7 +3436,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://epu.edu.vn"
+    "source_url": "https://epu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDL_IELTS_60",
@@ -3447,7 +3447,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://epu.edu.vn"
+    "source_url": "https://epu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDL_IELTS_65",
@@ -3458,7 +3458,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://epu.edu.vn"
+    "source_url": "https://epu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTK_IELTS_50",
@@ -3469,7 +3469,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026"
+    "source_url": "https://tnut.edu.vn/"
   },
   {
     "conv_id": "CONV_DTK_IELTS_55",
@@ -3480,7 +3480,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026"
+    "source_url": "https://tnut.edu.vn/"
   },
   {
     "conv_id": "CONV_DTK_IELTS_60",
@@ -3491,7 +3491,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026"
+    "source_url": "https://tnut.edu.vn/"
   },
   {
     "conv_id": "CONV_DTK_IELTS_65",
@@ -3502,7 +3502,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026"
+    "source_url": "https://tnut.edu.vn/"
   },
   {
     "conv_id": "CONV_DTK_IELTS_70",
@@ -3513,7 +3513,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://admission.tnut.edu.vn/thong-bao/nganh-va-chi-tieu-tuyen-sinh-nam-2026"
+    "source_url": "https://tnut.edu.vn/"
   },
   {
     "conv_id": "CONV_DHD_IELTS_50",
@@ -3524,7 +3524,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://huht.edu.vn"
+    "source_url": "http://huht.hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DHD_IELTS_55",
@@ -3535,7 +3535,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://huht.edu.vn"
+    "source_url": "http://huht.hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_HVQ_IELTS_50",
@@ -3546,7 +3546,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/"
+    "source_url": "https://khoaquanly.naem.edu.vn/"
   },
   {
     "conv_id": "CONV_HVQ_IELTS_55",
@@ -3557,7 +3557,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/"
+    "source_url": "https://khoaquanly.naem.edu.vn/"
   },
   {
     "conv_id": "CONV_HVQ_IELTS_60",
@@ -3568,7 +3568,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/"
+    "source_url": "https://khoaquanly.naem.edu.vn/"
   },
   {
     "conv_id": "CONV_HVQ_IELTS_65",
@@ -3579,7 +3579,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/"
+    "source_url": "https://khoaquanly.naem.edu.vn/"
   },
   {
     "conv_id": "CONV_HVQ_IELTS_70",
@@ -3590,7 +3590,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://khoaquanly.naem.edu.vn/tuyen-sinh-2026-tong-hop-chi-tiet-thong-tin-tuyen-sinh-hoc-vien-quan-ly-giao-duc-nam-2026/"
+    "source_url": "https://khoaquanly.naem.edu.vn/"
   },
   {
     "conv_id": "CONV_DDT_IELTS_BONUS_4045",
@@ -3602,7 +3602,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://duytan.edu.vn"
+    "source_url": "https://tuyensinh2026.duytan.edu.vn/"
   },
   {
     "conv_id": "CONV_DDT_IELTS_BONUS_5055",
@@ -3614,7 +3614,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://duytan.edu.vn"
+    "source_url": "https://tuyensinh2026.duytan.edu.vn/"
   },
   {
     "conv_id": "CONV_DDT_IELTS_BONUS_6090",
@@ -3626,7 +3626,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://duytan.edu.vn"
+    "source_url": "https://tuyensinh2026.duytan.edu.vn/"
   },
   {
     "conv_id": "CONV_TLS_IELTS_50",
@@ -3637,7 +3637,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tlus.edu.vn"
+    "source_url": "https://tlus.edu.vn/"
   },
   {
     "conv_id": "CONV_TLS_IELTS_55",
@@ -3648,7 +3648,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tlus.edu.vn"
+    "source_url": "https://tlus.edu.vn/"
   },
   {
     "conv_id": "CONV_TLS_IELTS_60",
@@ -3659,7 +3659,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tlus.edu.vn"
+    "source_url": "https://tlus.edu.vn/"
   },
   {
     "conv_id": "CONV_TLS_IELTS_65",
@@ -3670,7 +3670,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tlus.edu.vn"
+    "source_url": "https://tlus.edu.vn/"
   },
   {
     "conv_id": "CONV_TLS_IELTS_70",
@@ -3681,7 +3681,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tlus.edu.vn"
+    "source_url": "https://tlus.edu.vn/"
   },
   {
     "conv_id": "CONV_DDU_IELTS_40",
@@ -3692,7 +3692,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://hdiu.edu.vn"
+    "source_url": "https://hdiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDU_IELTS_45",
@@ -3703,7 +3703,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://hdiu.edu.vn"
+    "source_url": "https://hdiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDU_IELTS_50",
@@ -3714,7 +3714,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://hdiu.edu.vn"
+    "source_url": "https://hdiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDU_IELTS_55",
@@ -3725,7 +3725,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hdiu.edu.vn"
+    "source_url": "https://hdiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DDU_IELTS_60",
@@ -3736,7 +3736,7 @@
     "raw_score_range": "6.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hdiu.edu.vn"
+    "source_url": "https://hdiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DYD_IELTS_40",
@@ -3747,7 +3747,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://yersin.edu.vn"
+    "source_url": "https://yersin.edu.vn/"
   },
   {
     "conv_id": "CONV_DYD_IELTS_45",
@@ -3758,7 +3758,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://yersin.edu.vn"
+    "source_url": "https://yersin.edu.vn/"
   },
   {
     "conv_id": "CONV_DYD_IELTS_50",
@@ -3769,7 +3769,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://yersin.edu.vn"
+    "source_url": "https://yersin.edu.vn/"
   },
   {
     "conv_id": "CONV_DYD_IELTS_55",
@@ -3780,7 +3780,7 @@
     "raw_score_range": "5.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://yersin.edu.vn"
+    "source_url": "https://yersin.edu.vn/"
   },
   {
     "conv_id": "CONV_TDD_IELTS_50",
@@ -3791,7 +3791,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://thanhdo.edu.vn"
+    "source_url": "https://thanhdo.edu.vn/"
   },
   {
     "conv_id": "CONV_TDD_IELTS_55",
@@ -3802,7 +3802,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://thanhdo.edu.vn"
+    "source_url": "https://thanhdo.edu.vn/"
   },
   {
     "conv_id": "CONV_TDD_IELTS_60",
@@ -3813,7 +3813,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://thanhdo.edu.vn"
+    "source_url": "https://thanhdo.edu.vn/"
   },
   {
     "conv_id": "CONV_TDD_IELTS_65",
@@ -3824,7 +3824,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://thanhdo.edu.vn"
+    "source_url": "https://thanhdo.edu.vn/"
   },
   {
     "conv_id": "CONV_TDD_IELTS_70",
@@ -3835,7 +3835,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://thanhdo.edu.vn"
+    "source_url": "https://thanhdo.edu.vn/"
   },
   {
     "conv_id": "CONV_VJU_IELTS_55",
@@ -3901,7 +3901,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://www.ktkt.edu.vn"
+    "source_url": "https://ktkt.edu.vn/"
   },
   {
     "conv_id": "CONV_DKB_IELTS_55",
@@ -3912,7 +3912,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://www.ktkt.edu.vn"
+    "source_url": "https://ktkt.edu.vn/"
   },
   {
     "conv_id": "CONV_DKB_IELTS_60",
@@ -3923,7 +3923,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://www.ktkt.edu.vn"
+    "source_url": "https://ktkt.edu.vn/"
   },
   {
     "conv_id": "CONV_DKB_IELTS_65",
@@ -3934,7 +3934,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://www.ktkt.edu.vn"
+    "source_url": "https://ktkt.edu.vn/"
   },
   {
     "conv_id": "CONV_UEF_IELTS_55",
@@ -3945,7 +3945,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://www.uef.edu.vn"
+    "source_url": "https://uef.edu.vn/"
   },
   {
     "conv_id": "CONV_UEF_IELTS_60",
@@ -3956,7 +3956,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://www.uef.edu.vn"
+    "source_url": "https://uef.edu.vn/"
   },
   {
     "conv_id": "CONV_UEF_IELTS_65",
@@ -3967,7 +3967,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://www.uef.edu.vn"
+    "source_url": "https://uef.edu.vn/"
   },
   {
     "conv_id": "CONV_UEF_IELTS_70",
@@ -3978,7 +3978,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://www.uef.edu.vn"
+    "source_url": "https://uef.edu.vn/"
   },
   {
     "conv_id": "CONV_HTY_IELTS_55",
@@ -3989,7 +3989,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hvtc.edu.vn"
+    "source_url": "https://phhy.hvtc.edu.vn/"
   },
   {
     "conv_id": "CONV_HTY_IELTS_75",
@@ -4000,7 +4000,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hvtc.edu.vn"
+    "source_url": "https://phhy.hvtc.edu.vn/"
   },
   {
     "conv_id": "CONV_DTE_IELTS_50",
@@ -4011,7 +4011,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.tueba.edu.vn/bai-viet/Thong-Tin-Tuyen-Sinh-Dai-Hoc--Chinh-Quy-Nam-2026-%28Cap-Nhat%29-146.html"
+    "source_url": "https://tueba.edu.vn/"
   },
   {
     "conv_id": "CONV_DTE_IELTS_55",
@@ -4022,7 +4022,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.tueba.edu.vn/bai-viet/Thong-Tin-Tuyen-Sinh-Dai-Hoc--Chinh-Quy-Nam-2026-%28Cap-Nhat%29-146.html"
+    "source_url": "https://tueba.edu.vn/"
   },
   {
     "conv_id": "CONV_DTE_IELTS_60",
@@ -4033,7 +4033,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.tueba.edu.vn/bai-viet/Thong-Tin-Tuyen-Sinh-Dai-Hoc--Chinh-Quy-Nam-2026-%28Cap-Nhat%29-146.html"
+    "source_url": "https://tueba.edu.vn/"
   },
   {
     "conv_id": "CONV_DTE_IELTS_65",
@@ -4044,7 +4044,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.tueba.edu.vn/bai-viet/Thong-Tin-Tuyen-Sinh-Dai-Hoc--Chinh-Quy-Nam-2026-%28Cap-Nhat%29-146.html"
+    "source_url": "https://tueba.edu.vn/"
   },
   {
     "conv_id": "CONV_DTE_IELTS_70",
@@ -4055,7 +4055,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.tueba.edu.vn/bai-viet/Thong-Tin-Tuyen-Sinh-Dai-Hoc--Chinh-Quy-Nam-2026-%28Cap-Nhat%29-146.html"
+    "source_url": "https://tueba.edu.vn/"
   },
   {
     "conv_id": "CONV_LNH_IELTS_50",
@@ -4066,7 +4066,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 5,
-    "source_url": "https://vnuf.edu.vn"
+    "source_url": "https://vnuf.edu.vn/"
   },
   {
     "conv_id": "CONV_LNH_IELTS_55",
@@ -4077,7 +4077,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 5.5,
-    "source_url": "https://vnuf.edu.vn"
+    "source_url": "https://vnuf.edu.vn/"
   },
   {
     "conv_id": "CONV_LNH_IELTS_60",
@@ -4088,7 +4088,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 6,
-    "source_url": "https://vnuf.edu.vn"
+    "source_url": "https://vnuf.edu.vn/"
   },
   {
     "conv_id": "CONV_LNH_IELTS_65",
@@ -4099,7 +4099,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 6.5,
-    "source_url": "https://vnuf.edu.vn"
+    "source_url": "https://vnuf.edu.vn/"
   },
   {
     "conv_id": "CONV_LNH_IELTS_70",
@@ -4110,7 +4110,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://vnuf.edu.vn"
+    "source_url": "https://vnuf.edu.vn/"
   },
   {
     "conv_id": "CONV_DQT_IELTS_40",
@@ -4121,7 +4121,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://qtu.edu.vn"
+    "source_url": "https://qtu.edu.vn/"
   },
   {
     "conv_id": "CONV_DQT_IELTS_45",
@@ -4132,7 +4132,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://qtu.edu.vn"
+    "source_url": "https://qtu.edu.vn/"
   },
   {
     "conv_id": "CONV_DQT_IELTS_50",
@@ -4143,7 +4143,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://qtu.edu.vn"
+    "source_url": "https://qtu.edu.vn/"
   },
   {
     "conv_id": "CONV_DQT_IELTS_65",
@@ -4154,7 +4154,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://qtu.edu.vn"
+    "source_url": "https://qtu.edu.vn/"
   },
   {
     "conv_id": "CONV_YDD_IELTS_BONUS_4055",
@@ -4166,7 +4166,7 @@
     "target_scale": 30,
     "converted_score": 0.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ndun.edu.vn"
+    "source_url": "https://ndun.edu.vn/"
   },
   {
     "conv_id": "CONV_YDD_IELTS_BONUS_5565",
@@ -4178,7 +4178,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ndun.edu.vn"
+    "source_url": "https://ndun.edu.vn/"
   },
   {
     "conv_id": "CONV_YDD_IELTS_BONUS_65",
@@ -4190,7 +4190,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ndun.edu.vn"
+    "source_url": "https://ndun.edu.vn/"
   },
   {
     "conv_id": "CONV_DCD_IELTS_BONUS_50",
@@ -4202,7 +4202,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dntu.edu.vn"
+    "source_url": "https://dntu.edu.vn/"
   },
   {
     "conv_id": "CONV_DCD_IELTS_BONUS_55",
@@ -4214,7 +4214,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dntu.edu.vn"
+    "source_url": "https://dntu.edu.vn/"
   },
   {
     "conv_id": "CONV_DCD_IELTS_BONUS_60",
@@ -4226,7 +4226,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://dntu.edu.vn"
+    "source_url": "https://dntu.edu.vn/"
   },
   {
     "conv_id": "CONV_EIU_IELTS_50",
@@ -4237,7 +4237,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://eiu.edu.vn"
+    "source_url": "https://eiu.edu.vn/"
   },
   {
     "conv_id": "CONV_EIU_IELTS_55",
@@ -4248,7 +4248,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://eiu.edu.vn"
+    "source_url": "https://eiu.edu.vn/"
   },
   {
     "conv_id": "CONV_EIU_IELTS_60",
@@ -4259,7 +4259,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://eiu.edu.vn"
+    "source_url": "https://eiu.edu.vn/"
   },
   {
     "conv_id": "CONV_EIU_IELTS_65",
@@ -4270,7 +4270,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://eiu.edu.vn"
+    "source_url": "https://eiu.edu.vn/"
   },
   {
     "conv_id": "CONV_EIU_IELTS_70",
@@ -4281,7 +4281,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://eiu.edu.vn"
+    "source_url": "https://eiu.edu.vn/"
   },
   {
     "conv_id": "CONV_DHE_IELTS_50",
@@ -4292,7 +4292,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://fet.hueuni.edu.vn"
+    "source_url": "https://hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DHE_IELTS_55",
@@ -4303,7 +4303,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://fet.hueuni.edu.vn"
+    "source_url": "https://hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DHE_IELTS_60",
@@ -4314,7 +4314,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://fet.hueuni.edu.vn"
+    "source_url": "https://hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DHE_IELTS_65",
@@ -4325,7 +4325,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://fet.hueuni.edu.vn"
+    "source_url": "https://hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DHE_IELTS_70",
@@ -4336,7 +4336,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://fet.hueuni.edu.vn"
+    "source_url": "https://hueuni.edu.vn/"
   },
   {
     "conv_id": "CONV_DTB_IELTS_BONUS_50",
@@ -4348,7 +4348,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html"
+    "source_url": "https://tbu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTB_IELTS_BONUS_55",
@@ -4360,7 +4360,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html"
+    "source_url": "https://tbu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTB_IELTS_BONUS_60",
@@ -4372,7 +4372,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html"
+    "source_url": "https://tbu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTB_IELTS_BONUS_65",
@@ -4384,7 +4384,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html"
+    "source_url": "https://tbu.edu.vn/"
   },
   {
     "conv_id": "CONV_DTB_IELTS_BONUS_70",
@@ -4396,7 +4396,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tbu.edu.vn/thong-bao-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026-073631.html"
+    "source_url": "https://tbu.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_50",
@@ -4407,7 +4407,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_BONUS_50",
@@ -4419,7 +4419,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_55",
@@ -4430,7 +4430,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_BONUS_55",
@@ -4442,7 +4442,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_60",
@@ -4453,7 +4453,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_BONUS_60",
@@ -4465,7 +4465,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_65",
@@ -4476,7 +4476,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_BONUS_65",
@@ -4488,7 +4488,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_70",
@@ -4499,7 +4499,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DHT_IELTS_BONUS_70",
@@ -4511,7 +4511,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.husc.edu.vn/thongbao.php?id=63"
+    "source_url": "https://husc.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_50",
@@ -4522,7 +4522,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_BONUS_50",
@@ -4534,7 +4534,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_5560",
@@ -4545,7 +4545,7 @@
     "raw_score_range": "5.5-6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_BONUS_5560",
@@ -4557,7 +4557,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_65",
@@ -4568,7 +4568,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.25,
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_BONUS_65",
@@ -4580,7 +4580,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_70",
@@ -4591,7 +4591,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_BONUS_70",
@@ -4603,7 +4603,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_7590",
@@ -4614,7 +4614,7 @@
     "raw_score_range": "7.5-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_DTZ_IELTS_BONUS_7590",
@@ -4626,7 +4626,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.tnus.edu.vn/uploads/docs/2026/07/cap-nhat-thong-tin-tuyen-sinh-dai-hoc-chinh-quy-nam-2026.pdf"
+    "source_url": "https://tnus.edu.vn/"
   },
   {
     "conv_id": "CONV_LNS_IELTS_50",
@@ -4637,7 +4637,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://vnuf2.edu.vn"
+    "source_url": "https://vnuf2.edu.vn/"
   },
   {
     "conv_id": "CONV_LNS_IELTS_55",
@@ -4648,7 +4648,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://vnuf2.edu.vn"
+    "source_url": "https://vnuf2.edu.vn/"
   },
   {
     "conv_id": "CONV_LNS_IELTS_60",
@@ -4659,7 +4659,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://vnuf2.edu.vn"
+    "source_url": "https://vnuf2.edu.vn/"
   },
   {
     "conv_id": "CONV_LNS_IELTS_65",
@@ -4670,7 +4670,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.75,
-    "source_url": "https://vnuf2.edu.vn"
+    "source_url": "https://vnuf2.edu.vn/"
   },
   {
     "conv_id": "CONV_LNS_IELTS_70",
@@ -4681,7 +4681,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://vnuf2.edu.vn"
+    "source_url": "https://vnuf2.edu.vn/"
   },
   {
     "conv_id": "CONV_NLG_IELTS_5055",
@@ -4692,7 +4692,7 @@
     "raw_score_range": "5.0-5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://phgl.hcmuaf.edu.vn"
+    "source_url": "https://phgl.hcmuaf.edu.vn/"
   },
   {
     "conv_id": "CONV_NLG_IELTS_6065",
@@ -4703,7 +4703,7 @@
     "raw_score_range": "6.0-6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://phgl.hcmuaf.edu.vn"
+    "source_url": "https://phgl.hcmuaf.edu.vn/"
   },
   {
     "conv_id": "CONV_NLG_IELTS_7090",
@@ -4714,7 +4714,7 @@
     "raw_score_range": "7.0-9.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://phgl.hcmuaf.edu.vn"
+    "source_url": "https://phgl.hcmuaf.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_40",
@@ -4725,7 +4725,7 @@
     "raw_score_range": "4.0",
     "target_scale": 10,
     "converted_score": 7,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_45",
@@ -4736,7 +4736,7 @@
     "raw_score_range": "4.5",
     "target_scale": 10,
     "converted_score": 7.5,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_50",
@@ -4747,7 +4747,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_55",
@@ -4758,7 +4758,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_60",
@@ -4769,7 +4769,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_65",
@@ -4780,7 +4780,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_MTU_IELTS_70",
@@ -4791,7 +4791,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://mtu.edu.vn"
+    "source_url": "https://mtu.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_55",
@@ -4802,7 +4802,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_BONUS_55",
@@ -4814,7 +4814,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_60",
@@ -4825,7 +4825,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_BONUS_60",
@@ -4837,7 +4837,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_65",
@@ -4848,7 +4848,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_BONUS_65",
@@ -4860,7 +4860,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_70",
@@ -4871,7 +4871,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.75,
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_BONUS_70",
@@ -4883,7 +4883,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_75",
@@ -4894,7 +4894,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_NHP_IELTS_BONUS_75",
@@ -4906,7 +4906,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://hvnh.edu.vn"
+    "source_url": "https://hvnh.edu.vn/"
   },
   {
     "conv_id": "CONV_UFA_IELTS_BONUS_50",
@@ -4918,7 +4918,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_UFA_IELTS_BONUS_5565",
@@ -4930,7 +4930,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_UFA_IELTS_BONUS_70",
@@ -4942,7 +4942,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://ufm.edu.vn"
+    "source_url": "https://ufm.edu.vn/"
   },
   {
     "conv_id": "CONV_TTB_IELTS_60",
@@ -4953,7 +4953,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://utb.edu.vn"
+    "source_url": "https://utb.edu.vn/"
   },
   {
     "conv_id": "CONV_TTB_IELTS_65",
@@ -4964,7 +4964,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://utb.edu.vn"
+    "source_url": "https://utb.edu.vn/"
   },
   {
     "conv_id": "CONV_TTB_IELTS_70",
@@ -4975,7 +4975,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://utb.edu.vn"
+    "source_url": "https://utb.edu.vn/"
   },
   {
     "conv_id": "CONV_DNB_IELTS_50",
@@ -4986,7 +4986,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://hvalu.edu.vn"
+    "source_url": "http://hluv.edu.vn/"
   },
   {
     "conv_id": "CONV_DNB_IELTS_55",
@@ -4997,7 +4997,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://hvalu.edu.vn"
+    "source_url": "http://hluv.edu.vn/"
   },
   {
     "conv_id": "CONV_DNB_IELTS_60",
@@ -5008,7 +5008,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://hvalu.edu.vn"
+    "source_url": "http://hluv.edu.vn/"
   },
   {
     "conv_id": "CONV_DNB_IELTS_65",
@@ -5019,7 +5019,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://hvalu.edu.vn"
+    "source_url": "http://hluv.edu.vn/"
   },
   {
     "conv_id": "CONV_DNB_IELTS_70",
@@ -5030,7 +5030,7 @@
     "raw_score_range": "7.0+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://hvalu.edu.vn"
+    "source_url": "http://hluv.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_4045",
@@ -5041,7 +5041,7 @@
     "raw_score_range": "4.0-4.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_BONUS_4045",
@@ -5053,7 +5053,7 @@
     "target_scale": 30,
     "converted_score": 0.7,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_50",
@@ -5064,7 +5064,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_BONUS_50",
@@ -5076,7 +5076,7 @@
     "target_scale": 30,
     "converted_score": 0.9,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_55",
@@ -5087,7 +5087,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_BONUS_55",
@@ -5099,7 +5099,7 @@
     "target_scale": 30,
     "converted_score": 1.1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_60",
@@ -5110,7 +5110,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_BONUS_60",
@@ -5122,7 +5122,7 @@
     "target_scale": 30,
     "converted_score": 1.3,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_65",
@@ -5133,7 +5133,7 @@
     "raw_score_range": "6.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_BMU_IELTS_BONUS_65",
@@ -5145,7 +5145,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://bmu.edu.vn/tuyen-sinh-dai-hoc-he-chinh-quy-nam-2026"
+    "source_url": "https://www.bmu.edu.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_50",
@@ -5156,7 +5156,7 @@
     "raw_score_range": "5.0",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_50",
@@ -5168,7 +5168,7 @@
     "target_scale": 30,
     "converted_score": 0.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_55",
@@ -5179,7 +5179,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_55",
@@ -5191,7 +5191,7 @@
     "target_scale": 30,
     "converted_score": 0.75,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_60",
@@ -5202,7 +5202,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_60",
@@ -5214,7 +5214,7 @@
     "target_scale": 30,
     "converted_score": 1,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_65",
@@ -5225,7 +5225,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_65",
@@ -5237,7 +5237,7 @@
     "target_scale": 30,
     "converted_score": 1.25,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_70",
@@ -5248,7 +5248,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_70",
@@ -5260,7 +5260,7 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_75",
@@ -5271,7 +5271,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   },
   {
     "conv_id": "CONV_VKU_IELTS_BONUS_75",
@@ -5283,6 +5283,6 @@
     "target_scale": 30,
     "converted_score": 1.5,
     "conditions": "Điểm khuyến khích chứng chỉ ngoại ngữ (trần 3.0 theo TT 06/2026)",
-    "source_url": "https://tuyensinh.vku.udn.vn/thong-bao/699d270922d808765d0d6ad2"
+    "source_url": "https://vku.udn.vn/"
   }
 ]

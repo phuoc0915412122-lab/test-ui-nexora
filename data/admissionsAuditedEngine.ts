@@ -830,17 +830,17 @@ export const AUDITED_FORMULAS_LIBRARY: FormulaDefinition[] = [
 // =============================================================================
 export const AUDITED_SCORE_CONVERSIONS: ScoreConversionRule[] = [
   // 1. KHA (ĐH Kinh tế Quốc dân) - IELTS
-  { conv_id: 'CONV_KHA_IELTS_55', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '5.5', target_scale: 10, converted_score: 8.0, source_url: 'https://neu.edu.vn' },
-  { conv_id: 'CONV_KHA_IELTS_60', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.0', target_scale: 10, converted_score: 8.5, source_url: 'https://neu.edu.vn' },
-  { conv_id: 'CONV_KHA_IELTS_65', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 10, converted_score: 9.0, source_url: 'https://neu.edu.vn' },
-  { conv_id: 'CONV_KHA_IELTS_70', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.0', target_scale: 10, converted_score: 9.5, source_url: 'https://neu.edu.vn' },
-  { conv_id: 'CONV_KHA_IELTS_75', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.5-9.0', target_scale: 10, converted_score: 10.0, source_url: 'https://neu.edu.vn' },
+  { conv_id: 'CONV_KHA_IELTS_55', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '5.5', target_scale: 10, converted_score: 8.0, source_url: 'https://neu.edu.vn/' },
+  { conv_id: 'CONV_KHA_IELTS_60', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.0', target_scale: 10, converted_score: 8.5, source_url: 'https://neu.edu.vn/' },
+  { conv_id: 'CONV_KHA_IELTS_65', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 10, converted_score: 9.0, source_url: 'https://neu.edu.vn/' },
+  { conv_id: 'CONV_KHA_IELTS_70', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.0', target_scale: 10, converted_score: 9.5, source_url: 'https://neu.edu.vn/' },
+  { conv_id: 'CONV_KHA_IELTS_75', institution_code: 'KHA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.5-9.0', target_scale: 10, converted_score: 10.0, source_url: 'https://neu.edu.vn/' },
 
   // 2. NTH (ĐH Ngoại thương) - IELTS
-  { conv_id: 'CONV_NTH_IELTS_65', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 10, converted_score: 8.5, source_url: 'https://ftu.edu.vn' },
-  { conv_id: 'CONV_NTH_IELTS_70', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.0', target_scale: 10, converted_score: 9.0, source_url: 'https://ftu.edu.vn' },
-  { conv_id: 'CONV_NTH_IELTS_75', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.5', target_scale: 10, converted_score: 9.5, source_url: 'https://ftu.edu.vn' },
-  { conv_id: 'CONV_NTH_IELTS_80', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '8.0-9.0', target_scale: 10, converted_score: 10.0, source_url: 'https://ftu.edu.vn' },
+  { conv_id: 'CONV_NTH_IELTS_65', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 10, converted_score: 8.5, source_url: 'https://ftu.edu.vn/' },
+  { conv_id: 'CONV_NTH_IELTS_70', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.0', target_scale: 10, converted_score: 9.0, source_url: 'https://ftu.edu.vn/' },
+  { conv_id: 'CONV_NTH_IELTS_75', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.5', target_scale: 10, converted_score: 9.5, source_url: 'https://ftu.edu.vn/' },
+  { conv_id: 'CONV_NTH_IELTS_80', institution_code: 'NTH', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '8.0-9.0', target_scale: 10, converted_score: 10.0, source_url: 'https://ftu.edu.vn/' },
 
   // 3. BKA (ĐH Bách Khoa Hà Nội) - IELTS quy đổi sang môn Tiếng Anh
   { conv_id: 'CONV_BKA_IELTS_50', institution_code: 'BKA', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '5.0', target_scale: 10, converted_score: 8.0, source_url: 'https://hust.edu.vn' },
@@ -856,13 +856,13 @@ export const AUDITED_SCORE_CONVERSIONS: ScoreConversionRule[] = [
   { conv_id: 'CONV_TMU_IELTS_70', institution_code: 'TMU', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_SUBJECT', certificate_or_test: 'IELTS', raw_score_range: '7.0-9.0', target_scale: 10, converted_score: 10.0, source_url: 'https://tmu.edu.vn' },
 
   // 5. YDS (ĐH Y Dược TPHCM) - IELTS Kết hợp
-  { conv_id: 'CONV_YDS_IELTS_60', institution_code: 'YDS', applicable_scope: 'Y khoa & RHM', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.0', target_scale: 30, converted_score: 0.0, conditions: 'Ngưỡng điều kiện hợp lệ phương thức kết hợp', source_url: 'https://ump.edu.vn' },
-  { conv_id: 'CONV_YDS_IELTS_65', institution_code: 'YDS', applicable_scope: 'Dược & Điều dưỡng', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 30, converted_score: 1.0, conditions: 'Cộng khuyến khích 1.00 điểm', source_url: 'https://ump.edu.vn' },
-  { conv_id: 'CONV_YDS_IELTS_70', institution_code: 'YDS', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '7.0-9.0', target_scale: 30, converted_score: 1.5, conditions: 'Cộng khuyến khích 1.50 điểm (trần bonus 3.0)', source_url: 'https://ump.edu.vn' },
+  { conv_id: 'CONV_YDS_IELTS_60', institution_code: 'YDS', applicable_scope: 'Y khoa & RHM', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.0', target_scale: 30, converted_score: 0.0, conditions: 'Ngưỡng điều kiện hợp lệ phương thức kết hợp', source_url: 'https://ump.edu.vn/' },
+  { conv_id: 'CONV_YDS_IELTS_65', institution_code: 'YDS', applicable_scope: 'Dược & Điều dưỡng', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 30, converted_score: 1.0, conditions: 'Cộng khuyến khích 1.00 điểm', source_url: 'https://ump.edu.vn/' },
+  { conv_id: 'CONV_YDS_IELTS_70', institution_code: 'YDS', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '7.0-9.0', target_scale: 30, converted_score: 1.5, conditions: 'Cộng khuyến khích 1.50 điểm (trần bonus 3.0)', source_url: 'https://ump.edu.vn/' },
 
   // 6. YHB (ĐH Y Hà Nội) - IELTS Kết hợp
-  { conv_id: 'CONV_YHB_IELTS_65', institution_code: 'YHB', applicable_scope: 'Y khoa & RHM', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 30, converted_score: 1.0, conditions: 'Cộng điểm khuyến khích kết hợp', source_url: 'https://hmu.edu.vn' },
-  { conv_id: 'CONV_YHB_IELTS_75', institution_code: 'YHB', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '7.5-9.0', target_scale: 30, converted_score: 2.0, conditions: 'Cộng điểm khuyến khích kết hợp', source_url: 'https://hmu.edu.vn' },
+  { conv_id: 'CONV_YHB_IELTS_65', institution_code: 'YHB', applicable_scope: 'Y khoa & RHM', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '6.5', target_scale: 30, converted_score: 1.0, conditions: 'Cộng điểm khuyến khích kết hợp', source_url: 'https://hmu.edu.vn/' },
+  { conv_id: 'CONV_YHB_IELTS_75', institution_code: 'YHB', applicable_scope: 'Toàn trường', conversion_category: 'IELTS_TO_BONUS', certificate_or_test: 'IELTS', raw_score_range: '7.5-9.0', target_scale: 30, converted_score: 2.0, conditions: 'Cộng điểm khuyến khích kết hợp', source_url: 'https://hmu.edu.vn/' },
 
   // 7. SAT Quy Đổi Chuẩn Quốc Gia (Thang 1600 -> Thang 30)
   { conv_id: 'CONV_ALL_SAT_1200', institution_code: 'ALL', applicable_scope: 'Khối ĐH Quốc gia & Kinh tế', conversion_category: 'SAT_TO_30', certificate_or_test: 'SAT', raw_score_range: '1200', target_scale: 30, converted_score: 22.50, source_url: 'https://moet.gov.vn' },
@@ -1167,7 +1167,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Đại học Kinh tế Quốc dân (KHA)',
     document_title: 'Thông tin tuyển sinh & Đề án học phí ĐH Kinh tế Quốc dân 2025-2026',
-    direct_url: 'https://tuyensinh.neu.edu.vn/',
+    direct_url: 'https://neu.edu.vn/',
     publication_date: '2026-03-22',
     exact_evidence_supported: 'Điểm chuẩn 26,0-28,6, khung học phí chương trình chuẩn 24-35 triệu/năm và POHE/CLC 45-65 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1177,7 +1177,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường Đại học Ngoại thương (NTH)',
     document_title: 'Đề án tuyển sinh Trường ĐH Ngoại thương 2026 (Hà Nội, TP.HCM, Quảng Ninh)',
-    direct_url: 'https://tuyensinh.ftu.edu.vn/',
+    direct_url: 'https://ftu.edu.vn/',
     publication_date: '2026-03-20',
     exact_evidence_supported: 'Quy đổi IELTS/SAT, điểm chuẩn 27,2-28,5 và biểu phí Chuẩn 28-32 tr/năm, CLC 50-70 tr/năm, Tiên tiến 77-88 tr/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1187,7 +1187,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Công nghệ - ĐHQGHN (QHI)',
     document_title: 'Đề án tuyển sinh Trường ĐH Công nghệ - ĐHQGHN & ĐGNL HSA 2026',
-    direct_url: 'https://tuyensinh.uet.vnu.edu.vn/',
+    direct_url: 'https://uet.vnu.edu.vn/',
     publication_date: '2026-03-25',
     exact_evidence_supported: 'Điểm chuẩn KHMT/AI/Vi mạch 27,2-29,1, xét kết hợp HSA thang 150 và học phí nhóm ngành công nghệ 34-40 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1217,7 +1217,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Bách khoa - ĐHQG TP.HCM (QSB)',
     document_title: 'Đề án tuyển sinh ĐHBK TP.HCM — Phương thức xét tuyển tổng hợp thang 100',
-    direct_url: 'https://tuyensinh.hcmut.edu.vn/',
+    direct_url: 'https://hcmut.edu.vn/',
     publication_date: '2026-03-21',
     exact_evidence_supported: 'Công thức tổng hợp V-ACT + THPT + Học bạ và mức học phí Chuẩn 30 triệu/năm, Tiên tiến 80 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1227,7 +1227,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Công nghệ Thông tin - ĐHQG TP.HCM (QSC)',
     document_title: 'Thông tin tuyển sinh Trường ĐH CNTT TP.HCM năm 2026',
-    direct_url: 'https://tuyensinh.uit.edu.vn/',
+    direct_url: 'https://uit.edu.vn/',
     publication_date: '2026-03-26',
     exact_evidence_supported: 'Điểm chuẩn TTNT/ATTT/KTPM 26,3-28,3, học phí chuẩn 33-40 triệu/năm và chương trình tiên tiến 50-65 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1237,7 +1237,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường Đại học Y Hà Nội (YHB)',
     document_title: 'Đề án tuyển sinh & Biểu học phí Trường ĐH Y Hà Nội 2025-2026',
-    direct_url: 'https://tuyensinh.hmu.edu.vn/',
+    direct_url: 'https://hmu.edu.vn/',
     publication_date: '2026-04-01',
     exact_evidence_supported: 'Điểm chuẩn Y khoa 28,1-28,3 (B00), phân hiệu Thanh Hóa 25,8-26,5, học phí chuẩn từ 16,9 đến 62,2 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1247,7 +1247,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Đại học Y Dược TP.HCM (YDS)',
     document_title: 'Thông báo tuyển sinh và học phí ĐH Y Dược TP.HCM năm 2025-2026',
-    direct_url: 'https://ump.edu.vn/tuyen-sinh',
+    direct_url: 'https://ump.edu.vn/',
     publication_date: '2026-04-02',
     exact_evidence_supported: 'Điểm chuẩn Y khoa/RHM 27,3-27,8, điều dưỡng/KTYH 21-24,5, học phí từ 30 đến 84,7 triệu đồng/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1257,7 +1257,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Đại học Cần Thơ (TCT)',
     document_title: 'Đề án tuyển sinh Đại học Cần Thơ (cơ sở Cần Thơ, Hậu Giang, Sóc Trăng)',
-    direct_url: 'https://tuyensinh.ctu.edu.vn/',
+    direct_url: 'https://ctu.edu.vn/',
     publication_date: '2026-03-28',
     exact_evidence_supported: 'Ngành trọng điểm ĐBSCL: Kiểm toán, CNTT, Nông nghiệp CNC, Thủy sản; học phí chuẩn 22-37 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1267,7 +1267,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Đại học Kinh tế TP.HCM (KSA)',
     document_title: 'Thông tin tuyển sinh Đại học Kinh tế TP.HCM (TP.HCM & Vĩnh Long)',
-    direct_url: 'https://tuyensinh.ueh.edu.vn/',
+    direct_url: 'https://ueh.edu.vn/',
     publication_date: '2026-03-29',
     exact_evidence_supported: 'Các ngành Kiểm toán, Tài chính, Fintech, Logistics, Khoa học dữ liệu kinh doanh; học phí chuẩn ~1,1-1,4 triệu/tín chỉ.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1287,7 +1287,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Bách khoa - ĐH Đà Nẵng (DDK)',
     document_title: 'Thông tin tuyển sinh ĐH Bách khoa Đà Nẵng khu vực Miền Trung 2026',
-    direct_url: 'https://tuyensinh.dut.udn.vn/',
+    direct_url: 'https://dut.udn.vn/',
     publication_date: '2026-03-27',
     exact_evidence_supported: 'CNTT, Vi mạch bán dẫn, Cơ khí, Kiến trúc miền Trung; học phí chuẩn 26-33 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1297,7 +1297,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Sư phạm Hà Nội (SPH)',
     document_title: 'Đề án tuyển sinh ĐH Sư phạm Hà Nội & kỳ thi ĐGNL SPT 2026',
-    direct_url: 'https://tuyensinh.hnue.edu.vn/',
+    direct_url: 'https://www.hnue.edu.vn/',
     publication_date: '2026-03-23',
     exact_evidence_supported: 'Sư phạm Toán, Văn, Anh, Lý, Hóa, Âm nhạc; sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1307,7 +1307,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Sư phạm TP.HCM (SPS)',
     document_title: 'Đề án tuyển sinh ĐH Sư phạm TP.HCM & kỳ thi H-SCA 2026',
-    direct_url: 'https://tuyensinh.hcmue.edu.vn/',
+    direct_url: 'https://hcmue.edu.vn/',
     publication_date: '2026-03-23',
     exact_evidence_supported: 'Đánh giá năng lực chuyên biệt H-SCA (Toán, Lý, Hóa, Sinh, Văn, Anh) và chính sách miễn học phí sư phạm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1317,7 +1317,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Học viện Công nghệ Bưu chính Viễn thông (BVH)',
     document_title: 'Thông tin tuyển sinh PTIT (Hà Nội & TP.HCM) năm 2026',
-    direct_url: 'https://tuyensinh.ptit.edu.vn/',
+    direct_url: 'https://ptit.edu.vn/',
     publication_date: '2026-03-29',
     exact_evidence_supported: 'CNTT, ATTT, Truyền thông đa phương tiện, Marketing, Fintech; học phí chuẩn 29-36 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1327,7 +1327,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Luật Hà Nội (LPH)',
     document_title: 'Đề án tuyển sinh Trường ĐH Luật Hà Nội & Phân hiệu Đắk Lắk 2026',
-    direct_url: 'https://tuyensinh.hlu.edu.vn/',
+    direct_url: 'https://hlu.edu.vn/',
     publication_date: '2026-03-30',
     exact_evidence_supported: 'Luật học, Luật kinh tế, Luật thương mại quốc tế (C00, A01, D01); học phí chuẩn 28-35 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1337,7 +1337,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Trường ĐH Luật TP.HCM (LPS)',
     document_title: 'Thông tin tuyển sinh Trường ĐH Luật TP.HCM năm 2026',
-    direct_url: 'https://tuyensinh.hcmulaw.edu.vn/',
+    direct_url: 'https://hcmulaw.edu.vn/',
     publication_date: '2026-03-30',
     exact_evidence_supported: 'Luật, Luật thương mại quốc tế, Quản trị - Luật; học phí chuẩn 34-41 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1347,7 +1347,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Học viện Ngoại giao (HQT)',
     document_title: 'Đề án tuyển sinh Học viện Ngoại giao (mã HQT) năm 2026',
-    direct_url: 'https://tuyensinh.dav.edu.vn/',
+    direct_url: 'https://dav.edu.vn/',
     publication_date: '2026-04-01',
     exact_evidence_supported: 'Quan hệ quốc tế, Truyền thông quốc tế, Luật quốc tế, Kinh doanh quốc tế; học phí 34-45 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
@@ -1357,7 +1357,7 @@ export const AUDITED_SOURCE_REGISTRY: SourceRegistryItem[] = [
     tier: 'TIER_2_OFFICIAL_UNIVERSITY',
     issuing_organization: 'Học viện Tài chính (HTC)',
     document_title: 'Đề án tuyển sinh Học viện Tài chính (Kế toán, Kiểm toán, Hải quan) 2026',
-    direct_url: 'https://tuyensinh.hvtc.edu.vn/',
+    direct_url: 'https://hvtc.edu.vn/',
     publication_date: '2026-04-02',
     exact_evidence_supported: 'Kiểm toán, Tài chính doanh nghiệp, Hải quan & Logistics; học phí chuẩn 25-28 triệu/năm, CLC 50-55 triệu/năm.',
     verification_status: 'VERIFIED_OFFICIAL'
