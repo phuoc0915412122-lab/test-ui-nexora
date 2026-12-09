@@ -74,6 +74,13 @@ import {
   saveStudentDossier,
 } from '../../utils/dossierStorage';
 import { formatCanonicalHollandCode } from '../../utils/riasecHelpers';
+import {
+  formatScore2,
+  isIntermediateDecimalDraft,
+  parseVietnameseScore,
+  roundScore2,
+  validateScoreInput,
+} from '../../utils/scoreUtils';
 import { useStudentSession } from '../../context/StudentSessionContext';
 import { SectionHeader } from '../../ui/SectionHeader';
 import { EmptyStateBanner } from '../../ui/EmptyStateBanner';
@@ -290,6 +297,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const [showExtraLangs, setShowExtraLangs] = useState<boolean>(false);
   const [showThptExtraLangs, setShowThptExtraLangs] = useState<boolean>(false);
   const [majorQuickFilter, setMajorQuickFilter] = useState<string>('');
+  const [scoreDrafts, setScoreDrafts] = useState<Record<string, string>>({});
+  const [step4Errors, setStep4Errors] = useState<Record<string, string>>({});
 
   const effectiveGradebook = useMemo<SemesterGradebook>(() => {
     if (useHocBaMode) return gradebook;
@@ -435,8 +444,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   }, [selectedMajorKey, recommendedMajors]);
 
   const parsedExpectedScore = useMemo(() => {
-    const n = parseFloat(expectedScoreInput.replace(',', '.'));
-    return Number.isFinite(n) && n >= 0 && n <= 30 ? n : null;
+    const n = parseVietnameseScore(expectedScoreInput);
+    return n !== null && n >= 0 && n <= 30 ? n : null;
   }, [expectedScoreInput]);
 
   // Persist dossier changes
@@ -518,44 +527,89 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     if (parsedExpectedScore !== null) syncSessionScore(parsedExpectedScore);
   }, [parsedExpectedScore]);
 
-  const handleGradeCellChange = (subjectKey: string, semester: SemesterKey, raw: string) => {
-    const cleaned = raw.replace(',', '.').trim();
-    const num = cleaned === '' ? '' : parseFloat(cleaned);
-    const val: number | '' =
-      cleaned === ''
-        ? ''
-        : Number.isFinite(num as number)
-          ? Math.max(0, Math.min(10, Math.round((num as number) * 100) / 100))
-          : '';
-    setGradebook((prev) => ({
-      ...prev,
-      [subjectKey]: {
-        ...(prev[subjectKey] || {
-          hk1_10: '',
-          hk2_10: '',
-          hk1_11: '',
-          hk2_11: '',
-          hk1_12: '',
-          hk2_12: '',
-        }),
-        [semester]: val,
-      },
-    }));
+  const handleDecimalScoreChange = (
+    fieldKey: string,
+    raw: string,
+    min: number,
+    max: number,
+    label: string,
+    onCommit: (val: number | '') => void
+  ) => {
+    setScoreDrafts((prev) => ({ ...prev, [fieldKey]: raw }));
+    if (isIntermediateDecimalDraft(raw)) {
+      setStep4Errors((prev) => {
+        if (!(fieldKey in prev)) return prev;
+        const next = { ...prev };
+        delete next[fieldKey];
+        return next;
+      });
+      return;
+    }
+    const check = validateScoreInput(raw, min, max, label);
+    setStep4Errors((prev) => {
+      const next = { ...prev };
+      if (check.error) next[fieldKey] = check.error;
+      else delete next[fieldKey];
+      return next;
+    });
+    if (check.isEmpty) {
+      onCommit('');
+    } else if (check.isValid && check.value !== null) {
+      onCommit(roundScore2(check.value));
+    }
   };
 
-  const handleThptSubjectChange = (subjectKey: string, raw: string) => {
-    const cleaned = raw.replace(',', '.').trim();
-    const num = cleaned === '' ? '' : parseFloat(cleaned);
-    const val: number | '' =
-      cleaned === ''
-        ? ''
-        : Number.isFinite(num as number)
-          ? Math.max(0, Math.min(10, Math.round((num as number) * 100) / 100))
-          : '';
-    setThptSubjectScores((prev) => ({
-      ...prev,
-      [subjectKey]: val,
-    }));
+  const handleDecimalScoreBlur = (fieldKey: string) => {
+    setScoreDrafts((prev) => {
+      if (!(fieldKey in prev) || step4Errors[fieldKey]) return prev;
+      const next = { ...prev };
+      delete next[fieldKey];
+      return next;
+    });
+  };
+
+  const handleExpectedScoreBlur = () => {
+    if (!expectedScoreInput.trim()) return;
+    if (parsedExpectedScore !== null) {
+      setExpectedScoreInput(formatScore2(parsedExpectedScore));
+    }
+  };
+
+  const handleGradeCellChange = (subjectKey: string, semester: SemesterKey, raw: string, label: string) => {
+    handleDecimalScoreChange(`hb:${subjectKey}:${semester}`, raw, 0, 10, label, (val) => {
+      setGradebook((prev) => ({
+        ...prev,
+        [subjectKey]: {
+          ...(prev[subjectKey] || {
+            hk1_10: '',
+            hk2_10: '',
+            hk1_11: '',
+            hk2_11: '',
+            hk1_12: '',
+            hk2_12: '',
+          }),
+          [semester]: val,
+        },
+      }));
+    });
+  };
+
+  const handleThptSubjectChange = (subjectKey: string, raw: string, label: string) => {
+    handleDecimalScoreChange(`thpt:${subjectKey}`, raw, 0, 10, label, (val) => {
+      setThptSubjectScores((prev) => ({
+        ...prev,
+        [subjectKey]: val,
+      }));
+    });
+  };
+
+  const handleAptitudeChange = (subjectKey: string, raw: string, label: string) => {
+    handleDecimalScoreChange(`apt:${subjectKey}`, raw, 0, 10, label, (val) => {
+      setAptitudeScores((prev) => ({
+        ...prev,
+        [subjectKey]: val,
+      }));
+    });
   };
 
   const handleClearAllStep4Scores = () => {
@@ -563,6 +617,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setThptSubjectScores({});
     setAptitudeScores({});
     setExpectedScoreInput('');
+    setScoreDrafts({});
+    setStep4Errors({});
   };
 
   const handleFillSampleStep4Scores = () => {
@@ -576,6 +632,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
       informatics: 9.0,
     });
     setExpectedScoreInput('25.55');
+    setScoreDrafts({});
+    setStep4Errors({});
   };
 
   const handleResetDossier = () => {
@@ -590,6 +648,8 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setGradebook(createEmptySemesterGradebook());
     setThptSubjectScores({});
     setAptitudeScores({});
+    setScoreDrafts({});
+    setStep4Errors({});
     setUseThptMode(true);
     setUseHocBaMode(true);
     setMajorQuickFilter('');
@@ -1240,11 +1300,11 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
   const printScoreText =
     parsedExpectedScore !== null
-      ? `${parsedExpectedScore}đ/30`
+      ? `${formatScore2(parsedExpectedScore)}đ/30`
       : evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total != null
-        ? `${evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total}đ/30`
+        ? `${formatScore2(evaluatedCombos.find((c) => c.code === effectiveComboCode)?.total)}đ/30`
         : gradebookSummary.grade12ComboScore > 0
-          ? `${gradebookSummary.grade12ComboScore}đ/30`
+          ? `${formatScore2(gradebookSummary.grade12ComboScore)}đ/30`
           : 'Chưa nhập';
 
   const completedStepsCount = [
@@ -1931,12 +1991,18 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 </h3>
                 <span className="px-3 py-1 rounded-[2px] bg-surface-tint border border-brand-tint text-brand-deep font-mono text-xs sm:text-sm font-bold">
                   {gradebookSummary.grade12ComboScore > 0
-                    ? `Tổ hợp cao nhất: ${gradebookSummary.primaryComboCode} (${gradebookSummary.grade12ComboScore}đ)`
+                    ? `Tổ hợp cao nhất: ${gradebookSummary.primaryComboCode} (${formatScore2(gradebookSummary.grade12ComboScore)}đ)`
                     : parsedExpectedScore !== null
-                      ? `Tổng dự kiến: ${parsedExpectedScore}đ / 30`
+                      ? `Tổng dự kiến: ${formatScore2(parsedExpectedScore)}đ / 30`
                       : 'Nhập điểm môn hoặc tổng 3 môn'}
                 </span>
               </div>
+
+              {Object.keys(step4Errors).length > 0 && (
+                <div role="alert" className="p-3 rounded-[2px] border border-[#FCA5A5] bg-[#FEF2F2] text-xs font-semibold text-[#991B1B]">
+                  {Object.values(step4Errors)[0]}
+                </div>
+              )}
 
               <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
                 {CULTURAL_SUBJECTS_META.filter(
@@ -1945,10 +2011,14 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     !/^n\d|russian|french|chinese|german|japanese|korean/i.test(subj.key)
                 ).map((subj) => {
                   const val = thptSubjectScores[subj.key];
+                  const fieldKey = `thpt:${subj.key}`;
+                  const hasErr = Boolean(step4Errors[fieldKey]);
                   return (
                     <div
                       key={`thpt-${subj.key}`}
-                      className="p-2.5 rounded-[2px] border border-[#D8DDE2] bg-[#F8FAFC]"
+                      className={`p-2.5 rounded-[2px] border ${
+                        hasErr ? 'border-[#FCA5A5] bg-[#FEF2F2]' : 'border-[#D8DDE2] bg-[#F8FAFC]'
+                      }`}
                     >
                       <label className="block text-xs font-bold text-[#0F172A] mb-1 truncate">
                         {subj.label}
@@ -1957,8 +2027,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         type="text"
                         inputMode="decimal"
                         aria-label={`Điểm thi THPT ${subj.label}`}
-                        value={val === '' || val === undefined ? '' : String(val)}
-                        onChange={(e) => handleThptSubjectChange(subj.key, e.target.value)}
+                        value={scoreDrafts[fieldKey] ?? (val === '' || val === undefined ? '' : String(val))}
+                        onChange={(e) => handleThptSubjectChange(subj.key, e.target.value, subj.label)}
+                        onBlur={() => handleDecimalScoreBlur(fieldKey)}
                         placeholder="0–10"
                         className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold tabular-nums"
                       />
@@ -1985,6 +2056,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     aria-label="Tổng điểm thi THPT 3 môn"
                     value={expectedScoreInput}
                     onChange={(e) => setExpectedScoreInput(e.target.value)}
+                    onBlur={handleExpectedScoreBlur}
                     placeholder="VD: 24.5"
                     className="w-32 px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-bold"
                   />
@@ -2001,7 +2073,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                 </span>
                 <span className="font-mono text-xs sm:text-sm bg-white/15 px-3 py-1 rounded-[2px] font-bold">
                   {gradebookSummary.grade12ComboScore > 0
-                    ? `${gradebookSummary.primaryComboCode} (${gradebookSummary.grade12ComboScore}đ)`
+                    ? `${gradebookSummary.primaryComboCode} (${formatScore2(gradebookSummary.grade12ComboScore)}đ)`
                     : 'Chờ nhập đủ 3 môn'}
                 </span>
               </div>
@@ -2025,16 +2097,23 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         <td className="font-bold text-sm text-[#0F172A] whitespace-nowrap">{subj.label}</td>
                         {SEMESTER_LABELS.map((sem) => {
                           const rawVal = gradebook[subj.key]?.[sem.key];
+                          const cellKey = `hb:${subj.key}:${sem.key}`;
+                          const hasErr = Boolean(step4Errors[cellKey]);
                           return (
                             <td key={sem.key} className="text-center">
                               <input
                                 type="text"
                                 inputMode="decimal"
                                 aria-label={`${subj.label} ${sem.shortLabel}`}
-                                value={rawVal === '' || rawVal === undefined ? '' : String(rawVal)}
-                                onChange={(e) => handleGradeCellChange(subj.key, sem.key, e.target.value)}
+                                value={scoreDrafts[cellKey] ?? (rawVal === '' || rawVal === undefined ? '' : String(rawVal))}
+                                onChange={(e) =>
+                                  handleGradeCellChange(subj.key, sem.key, e.target.value, `${subj.label} (${sem.shortLabel})`)
+                                }
+                                onBlur={() => handleDecimalScoreBlur(cellKey)}
                                 placeholder="—"
-                                className="w-16 px-2 py-1.5 text-center rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm tabular-nums"
+                                className={`w-16 px-2 py-1.5 text-center rounded-[2px] border bg-white font-mono text-sm tabular-nums ${
+                                  hasErr ? 'border-[#DC2626] bg-[#FEF2F2]' : 'border-[#CBD5E1]'
+                                }`}
                               />
                             </td>
                           );
@@ -2062,33 +2141,32 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
               Điểm môn Năng khiếu (nếu xét Khối H, V, N, M, T, R, S):
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-              {APTITUDE_SUBJECTS_METADATA.map((subject) => (
-                <div key={subject.key} className="p-2.5 rounded-[2px] bg-white border border-hairline">
-                  <label className="block text-xs font-semibold text-[#475569] truncate" title={subject.label}>
-                    {subject.label}
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={aptitudeScores[subject.key] === undefined ? '' : String(aptitudeScores[subject.key])}
-                    onChange={(e) => {
-                      const cleaned = e.target.value.replace(',', '.').trim();
-                      const num = cleaned === '' ? '' : parseFloat(cleaned);
-                      setAptitudeScores((prev) => ({
-                        ...prev,
-                        [subject.key]:
-                          cleaned === ''
-                            ? ''
-                            : Number.isFinite(num as number)
-                              ? Math.max(0, Math.min(10, num as number))
-                              : '',
-                      }));
-                    }}
-                    placeholder="0–10"
-                    className="w-full mt-1 px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] font-mono text-sm tabular-nums"
-                  />
-                </div>
-              ))}
+              {APTITUDE_SUBJECTS_METADATA.map((subject) => {
+                const aptKey = `apt:${subject.key}`;
+                const hasErr = Boolean(step4Errors[aptKey]);
+                const rawApt = aptitudeScores[subject.key];
+                return (
+                  <div
+                    key={subject.key}
+                    className={`p-2.5 rounded-[2px] border ${
+                      hasErr ? 'border-[#FCA5A5] bg-[#FEF2F2]' : 'border-hairline bg-white'
+                    }`}
+                  >
+                    <label className="block text-xs font-semibold text-[#475569] truncate" title={subject.label}>
+                      {subject.label}
+                    </label>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={scoreDrafts[aptKey] ?? (rawApt === '' || rawApt === undefined ? '' : String(rawApt))}
+                      onChange={(e) => handleAptitudeChange(subject.key, e.target.value, subject.label)}
+                      onBlur={() => handleDecimalScoreBlur(aptKey)}
+                      placeholder="0–10"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] font-mono text-sm tabular-nums"
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -2353,6 +2431,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     inputMode="decimal"
                     value={expectedScoreInput}
                     onChange={(e) => setExpectedScoreInput(e.target.value)}
+                    onBlur={handleExpectedScoreBlur}
                     placeholder="VD: 24,5 (hoặc dùng điểm học bạ)"
                     className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
                   />
@@ -2410,7 +2489,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                           {c.code}
                         </span>
                         <span className="font-mono font-extrabold text-brand-deep tabular-nums">
-                          {c.total !== null ? `${c.total}đ` : 'Chờ nhập điểm'}
+                          {c.total !== null ? `${formatScore2(c.total)}đ` : 'Chờ nhập điểm'}
                         </span>
                       </div>
                       <div className="font-semibold text-[#0F172A] mt-1.5">

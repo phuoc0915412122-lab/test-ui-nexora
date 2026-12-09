@@ -11,7 +11,7 @@ import {
   type ComprehensiveCandidateInput,
   type EngineScoringBreakdown,
 } from '../../services/admissionsCalculationEngine';
-import { deepMergeScoreMap, roundScore2, validateScoreInput } from '../../utils/scoreUtils';
+import { deepMergeScoreMap, isIntermediateDecimalDraft, roundScore2, validateScoreInput } from '../../utils/scoreUtils';
 import { formatFormulaDisplay } from '../../utils/formulaFormatter';
 import { formatAdmissionMethod } from '../../utils/admissionsFormatters';
 import { CALCULATOR_STORAGE_KEY } from '../../utils/dossierStorage';
@@ -250,6 +250,15 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
     onCommit: (val: number | null) => void
   ) => {
     setCalcDrafts((prev) => ({ ...prev, [fieldKey]: rawVal }));
+    if (isIntermediateDecimalDraft(rawVal)) {
+      setCalcErrors((prev) => {
+        if (!(fieldKey in prev)) return prev;
+        const next = { ...prev };
+        delete next[fieldKey];
+        return next;
+      });
+      return;
+    }
     const check = validateScoreInput(rawVal, min, max, label);
     setCalcErrors((prev) => {
       const next = { ...prev };
@@ -260,6 +269,15 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
     if (check.isEmpty) onCommit(null);
     else if (check.isValid && check.value !== null) onCommit(roundScore2(check.value));
     else onCommit(null);
+  };
+
+  const handleCalcDraftBlur = (fieldKey: string) => {
+    setCalcDrafts((prev) => {
+      if (!(fieldKey in prev) || calcErrors[fieldKey]) return prev;
+      const next = { ...prev };
+      delete next[fieldKey];
+      return next;
+    });
   };
 
   const effectiveCalculatorInput = useMemo<ComprehensiveCandidateInput>(() => {
@@ -607,6 +625,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 });
                               })
                             }
+                            onBlur={() => handleCalcDraftBlur(slotKey)}
                             className="w-full px-3 py-2 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-base font-bold"
                           />
                           {calcErrors[slotKey] && (
@@ -642,6 +661,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                     }))
                                   )
                                 }
+                                onBlur={() => handleCalcDraftBlur(subKey)}
                                 className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
                               />
                             </div>
@@ -681,6 +701,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 setCandidateInput((prev) => ({ ...prev, artDrawing10: val }))
                               )
                             }
+                            onBlur={() => handleCalcDraftBlur('apt:art')}
                             className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
                           />
                         </div>
@@ -698,6 +719,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 setCandidateInput((prev) => ({ ...prev, performanceArt10: val }))
                               )
                             }
+                            onBlur={() => handleCalcDraftBlur('apt:perf')}
                             className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
                           />
                         </div>
@@ -715,6 +737,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                                 setCandidateInput((prev) => ({ ...prev, sports10: val }))
                               )
                             }
+                            onBlur={() => handleCalcDraftBlur('apt:sports')}
                             className="w-full px-2.5 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-sm font-semibold"
                           />
                         </div>
@@ -791,6 +814,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, dgnlHsa150: val }))
                             )
                           }
+                          onBlur={() => handleCalcDraftBlur('hsa')}
                           className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
@@ -806,6 +830,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, dgnlVact1200: val }))
                             )
                           }
+                          onBlur={() => handleCalcDraftBlur('vact')}
                           className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
@@ -821,6 +846,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, tsaBka100: val }))
                             )
                           }
+                          onBlur={() => handleCalcDraftBlur('tsa')}
                           className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
@@ -836,6 +862,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, btbca100: val }))
                             )
                           }
+                          onBlur={() => handleCalcDraftBlur('btbca')}
                           className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
@@ -851,6 +878,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                               setCandidateInput((prev) => ({ ...prev, satScore1600: val }))
                             )
                           }
+                          onBlur={() => handleCalcDraftBlur('sat')}
                           className="w-full px-2 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                         />
                       </div>
@@ -884,6 +912,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                           setCandidateInput((prev) => ({ ...prev, ieltsScore: val }))
                         )
                       }
+                      onBlur={() => handleCalcDraftBlur('ielts')}
                       className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm font-semibold tabular-nums"
                     />
                   </div>
@@ -901,6 +930,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                           setCandidateInput((prev) => ({ ...prev, rawIncentiveBonus: val ?? 0 }))
                         )
                       }
+                      onBlur={() => handleCalcDraftBlur('bonus')}
                       className="w-full h-[36px] px-2.5 rounded-[2px] border border-[#CBD5E1] bg-white text-sm font-semibold tabular-nums"
                     />
                   </div>
@@ -1001,7 +1031,7 @@ export const ScoreCalculatorPage: React.FC<ScoreCalculatorPageProps> = ({
                         <div className="flex justify-between px-3 py-2">
                           <span>Ưu tiên thực nhận (TT 06):</span>
                           <span className="font-bold text-brand-deep tabular-nums">
-                            {isCalculated ? `+${result.effectivePriority.toFixed(3)}` : '--'}
+                            {isCalculated ? `+${result.effectivePriority.toFixed(2)}` : '--'}
                           </span>
                         </div>
                       </div>

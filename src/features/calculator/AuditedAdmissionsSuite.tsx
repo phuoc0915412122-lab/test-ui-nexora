@@ -30,7 +30,7 @@ import {
   normalizeCandInstitutionCode,
   type ComprehensiveCandidateInput,
 } from '../../services/admissionsCalculationEngine';
-import { deepMergeScoreMap, roundScore2, validateScoreInput } from '../../utils/scoreUtils';
+import { deepMergeScoreMap, isIntermediateDecimalDraft, roundScore2, validateScoreInput } from '../../utils/scoreUtils';
 import { formatAdmissionMethod, formatFormulaDisplay } from '../../utils/formulaFormatter';
 import {
   SUITE_ASPIRATIONS_STORAGE_KEY,
@@ -238,6 +238,15 @@ export const AuditedAdmissionsSuite: React.FC = () => {
     commit: (val: number | null) => void
   ) => {
     setDrafts((prev) => ({ ...prev, [key]: raw }));
+    if (isIntermediateDecimalDraft(raw)) {
+      setErrors((prev) => {
+        if (!(key in prev)) return prev;
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+      return;
+    }
     const check = validateScoreInput(raw, min, max, label);
     setErrors((prev) => {
       const next = { ...prev };
@@ -248,6 +257,15 @@ export const AuditedAdmissionsSuite: React.FC = () => {
     if (check.isEmpty) commit(null);
     else if (check.isValid && check.value !== null) commit(roundScore2(check.value));
     else commit(null);
+  };
+
+  const handleDraftBlur = (key: string) => {
+    setDrafts((prev) => {
+      if (!(key in prev) || errors[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
   };
 
   // Module 2: Real-time formula engine state
@@ -472,6 +490,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                         }))
                       )
                     }
+                    onBlur={() => handleDraftBlur(k)}
                     placeholder="0–10"
                     className="w-full mt-1 px-2 py-1 rounded-[2px] border border-[#CBD5E1] bg-white font-mono text-xs"
                   />
@@ -510,6 +529,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                             }))
                           )
                         }
+                        onBlur={() => handleDraftBlur(k)}
                         placeholder="0–10"
                         className="w-full mt-1 px-2 py-1 rounded border border-[#CBD5E1] bg-white font-mono text-xs"
                       />
@@ -533,6 +553,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, dgnlHsa150: v }))
                   )
                 }
+                onBlur={() => handleDraftBlur('hsa')}
                 placeholder="0–150"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -548,6 +569,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, dgnlVact1200: v }))
                   )
                 }
+                onBlur={() => handleDraftBlur('vact')}
                 placeholder="0–1200"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -563,6 +585,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, tsaBka100: v }))
                   )
                 }
+                onBlur={() => handleDraftBlur('tsa')}
                 placeholder="0–100"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -578,6 +601,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, ieltsScore: v }))
                   )
                 }
+                onBlur={() => handleDraftBlur('ielts')}
                 placeholder="0–9.0"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -593,6 +617,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, btbca100: v }))
                   )
                 }
+                onBlur={() => handleDraftBlur('btbca')}
                 placeholder="0–100"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -608,6 +633,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     setProfile((p) => ({ ...p, rawIncentiveBonus: v ?? 0 }))
                   )
                 }
+                onBlur={() => handleDraftBlur('bonus')}
                 placeholder="0–3.0"
                 className="w-full px-2.5 py-1.5 rounded border border-[#CBD5E1] font-mono"
               />
@@ -785,7 +811,7 @@ export const AuditedAdmissionsSuite: React.FC = () => {
                     <div className="flex justify-between px-3 py-2">
                       <span>Ưu tiên thực nhận (TT 06):</span>
                       <span className="font-mono font-bold text-brand-deep tabular-nums">
-                        {calcResult.isCalculated ? `+${calcResult.effectivePriority.toFixed(3)}` : '--'}
+                        {calcResult.isCalculated ? `+${calcResult.effectivePriority.toFixed(2)}` : '--'}
                       </span>
                     </div>
                     {selectedRecord && selectedRecord.audited_official_cutoff > 0 && (

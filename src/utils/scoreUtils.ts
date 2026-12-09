@@ -15,6 +15,17 @@ export function roundScore2(val: number): number {
   return Math.round(val * 100) / 100;
 }
 
+export function isIntermediateDecimalDraft(raw: string): boolean {
+  const normalized = normalizeVietnameseDecimal(raw);
+  return normalized === '.' || normalized === '-' || normalized === '+';
+}
+
+export function formatScore2(val: number | null | undefined, fixedDecimals = false): string {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return '';
+  const rounded = roundScore2(val);
+  return fixedDecimals ? rounded.toFixed(2) : String(rounded);
+}
+
 export function clampScore(val: number, min: number, max: number): number {
   if (!Number.isFinite(val)) return min;
   return roundScore2(Math.min(max, Math.max(min, val)));

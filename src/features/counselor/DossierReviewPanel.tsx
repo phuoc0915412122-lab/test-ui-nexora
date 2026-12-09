@@ -4,6 +4,7 @@ import { BadgeCheck, CheckCircle2, ChevronDown, ChevronUp, ClipboardList, FileCh
 import { HollandHexagonRadar } from '../shared/HollandHexagonRadar';
 import type { RiasecCode } from '../../services/assessment/recommendationEngine';
 import type { StudentGradeLevel } from '../../data/scientificGuidanceEnhancements';
+import { formatScore2, parseVietnameseScore } from '../../utils/scoreUtils';
 
 export type DossierJumpStep =
   | 'step-holland'
@@ -210,9 +211,9 @@ export const DossierReviewPanel: React.FC<DossierReviewPanelProps> = ({
         <SectionCard num="04" title="Điểm số" onEdit={() => onJump('step-scores')}>
           <div className="text-2xl font-mono font-extrabold text-brand-deep tabular-nums">
             {subjectCount > 0 && grade12ComboScore > 0
-              ? `${grade12ComboScore}đ`
+              ? `${formatScore2(grade12ComboScore)}đ`
               : expectedScoreInput.trim()
-                ? `${expectedScoreInput}đ`
+                ? `${formatScore2(parseVietnameseScore(expectedScoreInput)) || expectedScoreInput}đ`
                 : '—'}
           </div>
           <div className="text-xs text-[#475569] flex items-center justify-between gap-1">
