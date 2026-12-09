@@ -139,8 +139,24 @@
         "aspect": "slot_1"
       }
     ],
-    "BVH": [],
-    "SPH": [],
+    "BVH": [
+      {
+        "url": "/images/campuses/bvh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Công Nghệ Bưu Chính Viễn Thông",
+        "attribution": "Website chính thức (tuyensinh.ptit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "SPH": [
+      {
+        "url": "/images/campuses/sph.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Hà Nội",
+        "attribution": "Website chính thức (www.hnue.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "TMU": [
       {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Th%C6%B0%C6%A1ng_M%E1%BA%A1i_%28T%C3%B2a_nh%C3%A0_hi%E1%BB%87u_b%E1%BB%99_U1%29.jpg/1280px-%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Th%C6%B0%C6%A1ng_M%E1%BA%A1i_%28T%C3%B2a_nh%C3%A0_hi%E1%BB%87u_b%E1%BB%99_U1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -159,39 +175,255 @@
         "aspect": "slot_0"
       }
     ],
-    "YDS": [],
-    "QHI": [],
-    "HNM": [],
-    "GHA": [],
-    "YTB": [],
-    "KMA": [],
-    "DCN": [],
-    "YPB": [],
-    "IUH": [],
-    "HPN": [],
-    "DKH": [],
-    "ANH": [],
-    "DKY": [],
-    "UTH": [],
-    "HYD": [],
-    "CSH": [],
-    "DKK": [],
-    "DCT": [],
+    "YDS": [
+      {
+        "url": "/images/campuses/yds.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Y Dược TPHCM",
+        "attribution": "Website chính thức (ump.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHI": [
+      {
+        "url": "/images/campuses/qhi.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ – Đại Học Quốc Gia Hà Nội",
+        "attribution": "Website chính thức (uet.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HNM": [
+      {
+        "url": "/images/campuses/hnm.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Thủ Đô Hà Nội",
+        "attribution": "Website chính thức (hnmu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "GHA": [
+      {
+        "url": "/images/campuses/gha.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Giao Thông Vận Tải",
+        "attribution": "Website chính thức (utc.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "YTB": [
+      {
+        "url": "/images/campuses/ytb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Dược Thái Bình",
+        "attribution": "Website chính thức (tbump.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KMA": [
+      {
+        "url": "/images/campuses/kma.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Kỹ Thuật Mật Mã",
+        "attribution": "Website chính thức (actvn.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCN": [
+      {
+        "url": "/images/campuses/dcn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Công Nghiệp Hà Nội",
+        "attribution": "Website chính thức (tuyensinh.haui.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "YPB": [
+      {
+        "url": "/images/campuses/ypb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Dược Hải Phòng",
+        "attribution": "Website chính thức (hpmu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "IUH": [
+      {
+        "url": "/images/campuses/iuh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghiệp TPHCM",
+        "attribution": "Website chính thức (tuyensinh.iuh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HPN": [
+      {
+        "url": "/images/campuses/hpn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Phụ Nữ Việt Nam",
+        "attribution": "Website chính thức (tuyensinh.hvpnvn.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DKH": [
+      {
+        "url": "/images/campuses/dkh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Dược Hà Nội",
+        "attribution": "Website chính thức (tuyensinh.hup.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "ANH": [
+      {
+        "url": "/images/campuses/anh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện An Ninh Nhân Dân",
+        "attribution": "Website chính thức (hvannd.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DKY": [
+      {
+        "url": "/images/campuses/dky.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kỹ Thuật Y Tế Hải Dương",
+        "attribution": "Website chính thức (hmtu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UTH": [
+      {
+        "url": "/images/campuses/uth.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Giao Thông Vận Tải TPHCM",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "HYD": [
+      {
+        "url": "/images/campuses/hyd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Y Dược Học Cổ Truyền Việt Nam",
+        "attribution": "Website chính thức (vutm.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "CSH": [
+      {
+        "url": "/images/campuses/csh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Cảnh Sát Nhân Dân",
+        "attribution": "Website chính thức (hvcsnd.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DKK": [
+      {
+        "url": "/images/campuses/dkk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế Kỹ Thuật Công Nghiệp",
+        "attribution": "Website chính thức (uneti.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCT": [
+      {
+        "url": "/images/campuses/dct.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Thương TPHCM",
+        "attribution": "Website chính thức (ts.huit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "LAH": [],
-    "HQH": [],
-    "HHK": [],
-    "PKA": [],
+    "HQH": [
+      {
+        "url": "/images/campuses/hqh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Hải Quân",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "HHK": [
+      {
+        "url": "/images/campuses/hhk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Hàng không Việt Nam",
+        "attribution": "Website chính thức (vau.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "PKA": [
+      {
+        "url": "/images/campuses/pka.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Phenikaa",
+        "attribution": "Website chính thức (tuyensinh.phenikaa-uni.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "PKH": [],
     "CSS": [],
     "TTH": [],
-    "NHF": [],
+    "NHF": [
+      {
+        "url": "/images/campuses/nhf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hà Nội (HANU)",
+        "attribution": "Website chính thức (hanu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "KQH": [],
-    "YTC": [],
-    "HQT": [],
+    "YTC": [
+      {
+        "url": "/images/campuses/ytc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Tế Công Cộng",
+        "attribution": "Website chính thức (tuyensinh.huph.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HQT": [
+      {
+        "url": "/images/campuses/hqt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Ngoại Giao",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "ANS": [],
-    "YCT": [],
-    "TDM": [],
-    "TYS": [],
+    "YCT": [
+      {
+        "url": "/images/campuses/yct.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Dược Cần Thơ",
+        "attribution": "Website chính thức (tuyensinh.ctump.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDM": [
+      {
+        "url": "/images/campuses/tdm.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Thủ Dầu Một",
+        "attribution": "Website chính thức (tdmu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TYS": [
+      {
+        "url": "/images/campuses/tys.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Khoa Phạm Ngọc Thạch",
+        "attribution": "Website chính thức (pnt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DTL": [],
     "TLA": [
       {
@@ -209,19 +441,123 @@
         "aspect": "slot_1"
       }
     ],
-    "QST": [],
-    "VHH": [],
-    "DTT": [],
-    "HVN": [],
-    "QHX": [],
-    "LPH": [],
-    "QHF": [],
-    "HBT": [],
-    "QHT": [],
-    "QHE": [],
-    "QSX": [],
-    "DTS": [],
-    "LCH": [],
+    "QST": [
+      {
+        "url": "/images/campuses/qst.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Tự Nhiên TPHCM",
+        "attribution": "Website chính thức (tuyensinh.hcmus.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VHH": [
+      {
+        "url": "/images/campuses/vhh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Văn Hóa Hà Nội",
+        "attribution": "Website chính thức (huc.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTT": [
+      {
+        "url": "/images/campuses/dtt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Tôn Đức Thắng",
+        "attribution": "Website chính thức (tdtu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HVN": [
+      {
+        "url": "/images/campuses/hvn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Nông Nghiệp Việt Nam",
+        "attribution": "Website chính thức (tuyensinh.vnua.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHX": [
+      {
+        "url": "/images/campuses/qhx.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Xã Hội và Nhân Văn Hà Nội",
+        "attribution": "Website chính thức (ussh.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "LPH": [
+      {
+        "url": "/images/campuses/lph.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Luật Hà Nội",
+        "attribution": "Website chính thức (tuyensinh.hlu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHF": [
+      {
+        "url": "/images/campuses/qhf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Ngoại Ngữ - ĐHQG Hà Nội",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "HBT": [
+      {
+        "url": "/images/campuses/hbt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Báo chí và Tuyên truyền",
+        "attribution": "Website chính thức (ajc.hcma.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHT": [
+      {
+        "url": "/images/campuses/qht.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Tự Nhiên Hà Nội",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHE": [
+      {
+        "url": "/images/campuses/qhe.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế - ĐHQG Hà Nội",
+        "attribution": "Website chính thức (ueb.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSX": [
+      {
+        "url": "/images/campuses/qsx.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Xã Hội và Nhân Văn TPHCM",
+        "attribution": "Website chính thức (hcmussh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTS": [
+      {
+        "url": "/images/campuses/dts.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Sư Phạm Thái Nguyên",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "LCH": [
+      {
+        "url": "/images/campuses/lch.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Sĩ Quan Chính Trị",
+        "attribution": "Website chính thức (daihocchinhtri.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "TCT": [
       {
         "url": "/images/campuses/ctu-campus.jpg",
@@ -231,19 +567,107 @@
         "aspect": "slot_0"
       }
     ],
-    "DKS": [],
+    "DKS": [
+      {
+        "url": "/images/campuses/dks.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kiểm Sát Hà Nội",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "BPH": [],
-    "QHL": [],
-    "DHS": [],
-    "QSC": [],
-    "SGD": [],
-    "NQH": [],
-    "NTS": [],
+    "QHL": [
+      {
+        "url": "/images/campuses/qhl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Luật – ĐHQG Hà Nội",
+        "attribution": "Website chính thức (law.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHS": [
+      {
+        "url": "/images/campuses/dhs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Huế",
+        "attribution": "Website chính thức (tuyensinh.dhsphue.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSC": [
+      {
+        "url": "/images/campuses/qsc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ Thông Tin - ĐHQG TPHCM",
+        "attribution": "Website chính thức (tuyensinh.uit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "SGD": [
+      {
+        "url": "/images/campuses/sgd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sài Gòn",
+        "attribution": "Website chính thức (tuyensinh.sgu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NQH": [
+      {
+        "url": "/images/campuses/nqh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Khoa Học Quân Sự",
+        "attribution": "Website chính thức (hvkhqs.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NTS": [
+      {
+        "url": "/images/campuses/nts.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Ngoại thương (Cơ sở II)",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "HTA": [],
-    "DDS": [],
-    "SP2": [],
-    "QHS": [],
-    "VHS": [],
+    "DDS": [
+      {
+        "url": "/images/campuses/dds.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm - Đại Học Đà Nẵng",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "SP2": [
+      {
+        "url": "/images/campuses/sp2.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Hà Nội 2",
+        "attribution": "Website chính thức (tuyensinh.hpu2.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHS": [
+      {
+        "url": "/images/campuses/qhs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Giáo Dục - ĐHQG Hà Nội",
+        "attribution": "Website chính thức (education.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VHS": [
+      {
+        "url": "/images/campuses/vhs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Văn Hóa TPHCM",
+        "attribution": "Website chính thức (hcmuc.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "SPK": [
       {
         "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/DHSPKT.jpg/1280px-DHSPKT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -253,98 +677,666 @@
         "aspect": "slot_0"
       }
     ],
-    "HTN": [],
-    "YQH": [],
-    "QSK": [],
-    "HEH": [],
-    "LPS": [],
-    "DDF": [],
-    "KSA": [],
-    "QHY": [],
-    "DDK": [],
-    "DHF": [],
-    "DMS": [],
-    "GSA": [],
-    "TSN": [],
+    "HTN": [
+      {
+        "url": "/images/campuses/htn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Thanh Thiếu Niên Việt Nam",
+        "attribution": "Website chính thức (tuyensinh.vya.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "YQH": [
+      {
+        "url": "/images/campuses/yqh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Quân Y",
+        "attribution": "Website chính thức (hocvienquany.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSK": [
+      {
+        "url": "/images/campuses/qsk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kinh Tế Luật TPHCM (UEL)",
+        "attribution": "Website chính thức (tuyensinh.uel.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HEH": [
+      {
+        "url": "/images/campuses/heh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Hậu Cần",
+        "attribution": "Website chính thức (hocvienhaucan.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "LPS": [
+      {
+        "url": "/images/campuses/lps.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Luật TPHCM",
+        "attribution": "Website chính thức (tuyensinh.hcmulaw.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDF": [
+      {
+        "url": "/images/campuses/ddf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Ngoại Ngữ Đà Nẵng",
+        "attribution": "Website chính thức (tuyensinh.ufl.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KSA": [
+      {
+        "url": "/images/campuses/ksa.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Kinh Tế TPHCM (UEH)",
+        "attribution": "Website chính thức (tuyensinh.ueh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHY": [
+      {
+        "url": "/images/campuses/qhy.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Y Dược - ĐHQG Hà Nội",
+        "attribution": "Website chính thức (ump.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDK": [
+      {
+        "url": "/images/campuses/ddk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Bách Khoa Đà Nẵng",
+        "attribution": "Website chính thức (dut.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHF": [
+      {
+        "url": "/images/campuses/dhf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Ngoại Ngữ Huế",
+        "attribution": "Website chính thức (tuyensinh.huflis.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DMS": [
+      {
+        "url": "/images/campuses/dms.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Tài Chính Marketing",
+        "attribution": "Website chính thức (ufm.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "GSA": [
+      {
+        "url": "/images/campuses/gsa.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Giao Thông Vận Tải (Cơ sở 2)",
+        "attribution": "Website chính thức (tuyensinh.utc2.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TSN": [
+      {
+        "url": "/images/campuses/tsn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Nha Trang",
+        "attribution": "Website chính thức (tuyensinh.ntu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "LBH": [],
-    "BVS": [],
+    "BVS": [
+      {
+        "url": "/images/campuses/bvs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Công Nghệ Bưu Chính Viễn Thông (Cơ sở TP.HCM)",
+        "attribution": "Website chính thức (tuyensinh.ptit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "YKV": [],
-    "YDN": [],
-    "DTY": [],
-    "DHY": [],
-    "DDY": [],
-    "KTS": [],
-    "HCA": [],
-    "QSY": [],
-    "QSQ": [],
+    "YDN": [
+      {
+        "url": "/images/campuses/ydn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kỹ thuật Y Dược Đà Nẵng",
+        "attribution": "Website chính thức (ydn.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTY": [
+      {
+        "url": "/images/campuses/dty.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Dược Thái Nguyên",
+        "attribution": "Website chính thức (tump.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHY": [
+      {
+        "url": "/images/campuses/dhy.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Y Dược Huế",
+        "attribution": "Website chính thức (huemed-univ.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDY": [
+      {
+        "url": "/images/campuses/ddy.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Khoa Y Dược - Đại học Đà Nẵng",
+        "attribution": "Website chính thức (smp.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KTS": [
+      {
+        "url": "/images/campuses/kts.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kiến Trúc TPHCM",
+        "attribution": "Website chính thức (uah.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HCA": [
+      {
+        "url": "/images/campuses/hca.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Chính Trị Công An Nhân Dân",
+        "attribution": "Website chính thức (hvctcand.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSY": [
+      {
+        "url": "/images/campuses/qsy.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Khoa Y - ĐHQG TPHCM (ĐH KH Sức Khỏe)",
+        "attribution": "Website chính thức (www.uhsvnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSQ": [
+      {
+        "url": "/images/campuses/qsq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quốc Tế - ĐHQG TPHCM",
+        "attribution": "Wikimedia Commons",
+        "aspect": "slot_0"
+      }
+    ],
     "THV": [],
-    "THP": [],
-    "HCP": [],
+    "THP": [
+      {
+        "url": "/images/campuses/thp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hải Phòng",
+        "attribution": "Website chính thức (dhhp.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HCP": [
+      {
+        "url": "/images/campuses/hcp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Chính Sách và Phát Triển",
+        "attribution": "Website chính thức (tuyensinh.apd.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "MHN": [],
     "LDA": [],
-    "HHA": [],
-    "KTA": [],
-    "TDV": [],
-    "QSA": [],
+    "HHA": [
+      {
+        "url": "/images/campuses/hha.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hàng Hải Việt Nam",
+        "attribution": "Website chính thức (tuyensinh.vimaru.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KTA": [
+      {
+        "url": "/images/campuses/kta.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kiến Trúc Hà Nội",
+        "attribution": "Website chính thức (tuyensinh.hau.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDV": [
+      {
+        "url": "/images/campuses/tdv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Vinh",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "QSA": [
+      {
+        "url": "/images/campuses/qsa.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học An Giang",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "HCH": [],
-    "SPD": [],
+    "SPD": [
+      {
+        "url": "/images/campuses/spd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đồng Tháp",
+        "attribution": "Website chính thức (tuyensinh.dthu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "QHK": [],
-    "TTN": [],
-    "DQN": [],
+    "TTN": [
+      {
+        "url": "/images/campuses/ttn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Tây Nguyên",
+        "attribution": "Website chính thức (tuyensinh.ttn.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DQN": [
+      {
+        "url": "/images/campuses/dqn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quy Nhơn",
+        "attribution": "Website chính thức (tuyensinh.qnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DHC": [],
-    "GNT": [],
-    "DDQ": [],
-    "DTF": [],
+    "GNT": [
+      {
+        "url": "/images/campuses/gnt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Nghệ Thuật Trung Ương",
+        "attribution": "Website chính thức (spnttw.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDQ": [
+      {
+        "url": "/images/campuses/ddq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế – Đại Học Đà Nẵng",
+        "attribution": "Website chính thức (due.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTF": [
+      {
+        "url": "/images/campuses/dtf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Ngoại Ngữ Thái Nguyên",
+        "attribution": "Website chính thức (sfl.tnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "HLU": [],
-    "DKT": [],
-    "DQB": [],
-    "DPQ": [],
-    "HHT": [],
-    "DMT": [],
+    "DKT": [
+      {
+        "url": "/images/campuses/dkt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hải Dương",
+        "attribution": "Website chính thức (uhd.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DQB": [
+      {
+        "url": "/images/campuses/dqb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quảng Bình",
+        "attribution": "Website chính thức (qbu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DPQ": [
+      {
+        "url": "/images/campuses/dpq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phạm Văn Đồng",
+        "attribution": "Website chính thức (tuyensinh.pdu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HHT": [
+      {
+        "url": "/images/campuses/hht.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hà Tĩnh",
+        "attribution": "Website chính thức (ts.htu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DMT": [
+      {
+        "url": "/images/campuses/dmt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Tài Nguyên và Môi Trường Hà Nội",
+        "attribution": "Website chính thức (hunre.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "HCS": [],
-    "NHS": [],
-    "DLX": [],
-    "DBL": [],
-    "DQU": [],
-    "DLS": [],
-    "DPY": [],
-    "DDP": [],
+    "NHS": [
+      {
+        "url": "/images/campuses/nhs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Ngân Hàng TPHCM (HUB)",
+        "attribution": "Website chính thức (tuyensinh.hub.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DLX": [
+      {
+        "url": "/images/campuses/dlx.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Lao Động – Xã Hội",
+        "attribution": "Website chính thức (tuyensinh.ulsa.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DBL": [
+      {
+        "url": "/images/campuses/dbl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Bạc Liêu",
+        "attribution": "Website chính thức (tuyensinh.blu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DQU": [
+      {
+        "url": "/images/campuses/dqu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quảng Nam",
+        "attribution": "Website chính thức (qnamuni.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DLS": [
+      {
+        "url": "/images/campuses/dls.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Lao Động – Xã Hội (Cơ sở II)",
+        "attribution": "Website chính thức (ldxh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DPY": [
+      {
+        "url": "/images/campuses/dpy.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phú Yên",
+        "attribution": "Website chính thức (tuyensinh.pyu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDP": [
+      {
+        "url": "/images/campuses/ddp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân Hiệu Đại Học Đà Nẵng tại Kon Tum",
+        "attribution": "Website chính thức (kontum.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "TDH": [],
-    "KCC": [],
-    "QHQ": [],
-    "KCN": [],
-    "DCV": [],
-    "DVT": [],
+    "KCC": [
+      {
+        "url": "/images/campuses/kcc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kỹ Thuật Công Nghệ Cần Thơ",
+        "attribution": "Website chính thức (tuyensinh.ctuet.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHQ": [
+      {
+        "url": "/images/campuses/qhq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Quốc Tế - ĐHQG Hà Nội (VNU-IS)",
+        "attribution": "Website chính thức (www.is.vnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KCN": [
+      {
+        "url": "/images/campuses/kcn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Và Công Nghệ Hà Nội (USTH)",
+        "attribution": "Website chính thức (usth.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCV": [
+      {
+        "url": "/images/campuses/dcv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công nghiệp Vinh",
+        "attribution": "Website chính thức (iuv.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DVT": [
+      {
+        "url": "/images/campuses/dvt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Trà Vinh",
+        "attribution": "Website chính thức (tuyensinh.tvu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "NLS": [],
     "HVC": [],
-    "XDA": [],
+    "XDA": [
+      {
+        "url": "/images/campuses/xda.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Xây Dựng Hà Nội (HUCE)",
+        "attribution": "Website chính thức (tuyensinh.huce.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "SKH": [],
     "MBS": [],
     "FBU": [],
-    "GTA": [],
+    "GTA": [
+      {
+        "url": "/images/campuses/gta.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công nghệ Giao thông vận tải",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "MDA": [],
-    "DDL": [],
-    "TDS": [],
-    "DPD": [],
-    "VLU": [],
-    "KTD": [],
-    "DQK": [],
-    "DTK": [],
-    "STS": [],
-    "UKH": [],
-    "DSK": [],
-    "NHB": [],
-    "DHI": [],
-    "CMC": [],
-    "NTT": [],
-    "DHK": [],
+    "DDL": [
+      {
+        "url": "/images/campuses/ddl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Điện Lực (EPU)",
+        "attribution": "Website chính thức (epu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDS": [
+      {
+        "url": "/images/campuses/tds.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thể Dục Thể Thao TPHCM",
+        "attribution": "Website chính thức (ush.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DPD": [
+      {
+        "url": "/images/campuses/dpd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phương Đông",
+        "attribution": "Website chính thức (www.phuongdong.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VLU": [
+      {
+        "url": "/images/campuses/vlu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công nghệ kỹ thuật Vĩnh Long",
+        "attribution": "Website chính thức (tuyensinh.vlute.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "KTD": [
+      {
+        "url": "/images/campuses/ktd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kiến Trúc Đà Nẵng",
+        "attribution": "Wikimedia Commons",
+        "aspect": "slot_0"
+      }
+    ],
+    "DQK": [
+      {
+        "url": "/images/campuses/dqk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Doanh và Công Nghệ Hà Nội (HUBT)",
+        "attribution": "Website chính thức (tuyensinh.hubt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTK": [
+      {
+        "url": "/images/campuses/dtk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kỹ Thuật Công Nghiệp Thái Nguyên",
+        "attribution": "Website chính thức (admission.tnut.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "STS": [
+      {
+        "url": "/images/campuses/sts.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Thể Dục Thể Thao TPHCM",
+        "attribution": "Website chính thức (upes.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UKH": [
+      {
+        "url": "/images/campuses/ukh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Khánh Hòa",
+        "attribution": "Website chính thức (ukh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DSK": [
+      {
+        "url": "/images/campuses/dsk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Sư phạm Kỹ thuật - Đại học Đà Nẵng",
+        "attribution": "Website chính thức (ts.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NHB": [
+      {
+        "url": "/images/campuses/nhb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Ngân Hàng (Phân Viện Bắc Ninh)",
+        "attribution": "Website chính thức (hvnh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHI": [
+      {
+        "url": "/images/campuses/dhi.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Khoa Quốc tế - Đại học Huế",
+        "attribution": "Website chính thức (hueuni.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "CMC": [
+      {
+        "url": "/images/campuses/cmc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học CMC",
+        "attribution": "Website chính thức (cmcu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NTT": [
+      {
+        "url": "/images/campuses/ntt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Nguyễn Tất Thành",
+        "attribution": "Website chính thức (tuyensinh.ntt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHK": [
+      {
+        "url": "/images/campuses/dhk.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế - Đại Học Huế",
+        "attribution": "Website chính thức (tuyensinh.hce.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DHD": [],
     "KGH": [],
-    "DTC": [],
+    "DTC": [
+      {
+        "url": "/images/campuses/dtc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công Nghệ Thông Tin và Truyền Thông Thái Nguyên (ICTU)",
+        "attribution": "Website chính thức (tuyensinh.ictu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "HGH": [],
     "TGH": [],
-    "HVQ": [],
-    "DDT": [],
+    "HVQ": [
+      {
+        "url": "/images/campuses/hvq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Quản Lý Giáo Dục",
+        "attribution": "Website chính thức (khoaquanly.naem.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDT": [
+      {
+        "url": "/images/campuses/ddt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại Học Duy Tân",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "DNC": [
       {
         "url": "/images/campuses/dnc-campus.jpg",
@@ -354,139 +1346,1035 @@
         "aspect": "slot_0"
       }
     ],
-    "HIU": [],
-    "TTU": [],
-    "TTD": [],
-    "DCL": [],
-    "DVL": [],
-    "DPC": [],
-    "UKB": [],
-    "ETU": [],
-    "DDN": [],
-    "VTT": [],
-    "DAD": [],
+    "HIU": [
+      {
+        "url": "/images/campuses/hiu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quốc Tế Hồng Bàng",
+        "attribution": "Website chính thức (hiu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TTU": [
+      {
+        "url": "/images/campuses/ttu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Tân Tạo",
+        "attribution": "Website chính thức (ttu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TTD": [
+      {
+        "url": "/images/campuses/ttd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thể Dục Thể Thao Đà Nẵng",
+        "attribution": "Wikimedia Commons",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCL": [
+      {
+        "url": "/images/campuses/dcl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Cửu Long",
+        "attribution": "Website chính thức (tuyensinh.mku.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DVL": [
+      {
+        "url": "/images/campuses/dvl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Văn Lang",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "DPC": [
+      {
+        "url": "/images/campuses/dpc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phan Châu Trinh",
+        "attribution": "Website chính thức (pctu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UKB": [
+      {
+        "url": "/images/campuses/ukb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Bắc",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "ETU": [
+      {
+        "url": "/images/campuses/etu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hòa Bình",
+        "attribution": "Website chính thức (tuyensinh.vhb.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDN": [
+      {
+        "url": "/images/campuses/ddn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đại Nam",
+        "attribution": "Website chính thức (dainam.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VTT": [
+      {
+        "url": "/images/campuses/vtt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Võ Trường Toản",
+        "attribution": "Website chính thức (vttu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DAD": [
+      {
+        "url": "/images/campuses/dad.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đông Á",
+        "attribution": "Website chính thức (donga.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "SNH": [],
     "DCH": [],
-    "HCB": [],
-    "HCN": [],
+    "HCB": [
+      {
+        "url": "/images/campuses/hcb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Kỹ thuật và Công nghệ an ninh (Phía Bắc)",
+        "attribution": "Website chính thức (hvktcnan.bocongan.gov.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HCN": [
+      {
+        "url": "/images/campuses/hcn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Kỹ thuật và Công nghệ an ninh (Phía Nam)",
+        "attribution": "Website chính thức (hvktcnan.bocongan.gov.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "PBH": [],
-    "KSV": [],
-    "QHD": [],
-    "VGU": [],
-    "TLS": [],
-    "SDU": [],
+    "KSV": [
+      {
+        "url": "/images/campuses/ksv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Đại học Kinh Tế TPHCM - Phân hiệu Vĩnh Long",
+        "attribution": "Website chính thức (tuyensinh.ueh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "QHD": [
+      {
+        "url": "/images/campuses/qhd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Quản Trị và Kinh Doanh - ĐHQG Hà Nội (HSB)",
+        "attribution": "Website chính thức (www.hsb.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VGU": [
+      {
+        "url": "/images/campuses/vgu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Việt Đức (Vietnamese-German University)",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "TLS": [
+      {
+        "url": "/images/campuses/tls.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thủy Lợi (Cơ sở 2)",
+        "attribution": "Website chính thức (tlus.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "SDU": [
+      {
+        "url": "/images/campuses/sdu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Sao Đỏ",
+        "attribution": "Website chính thức (saodo.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "PCS": [],
     "PCH": [],
-    "NLN": [],
-    "DTD": [],
-    "DKC": [],
-    "DDU": [],
-    "DLH": [],
-    "DDB": [],
-    "DHA": [],
-    "DYD": [],
-    "TDD": [],
-    "DBD": [],
-    "DTV": [],
-    "VJU": [],
-    "BVU": [],
-    "DHN": [],
-    "MIT": [],
-    "FPT": [],
-    "DKB": [],
-    "UEF": [],
-    "HTY": [],
+    "NLN": [
+      {
+        "url": "/images/campuses/nln.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Nông Lâm TPHCM tại Ninh Thuận",
+        "attribution": "Website chính thức (phnt.hcmuaf.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTD": [
+      {
+        "url": "/images/campuses/dtd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Tây Đô",
+        "attribution": "Website chính thức (tdu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DKC": [
+      {
+        "url": "/images/campuses/dkc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công Nghệ TPHCM (HUTECH)",
+        "attribution": "Website chính thức (www.hutech.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDU": [
+      {
+        "url": "/images/campuses/ddu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đông Đô",
+        "attribution": "Website chính thức (hdiu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DLH": [
+      {
+        "url": "/images/campuses/dlh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Lạc Hồng",
+        "attribution": "Website chính thức (tuyensinh.lhu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDB": [
+      {
+        "url": "/images/campuses/ddb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thành Đông",
+        "attribution": "Website chính thức (thanhdong.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHA": [
+      {
+        "url": "/images/campuses/dha.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Luật Huế",
+        "attribution": "Website chính thức (hul.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DYD": [
+      {
+        "url": "/images/campuses/dyd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Yersin Đà Lạt",
+        "attribution": "Website chính thức (yersin.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDD": [
+      {
+        "url": "/images/campuses/tdd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Thành Đô",
+        "attribution": "Website chính thức (tuyensinh.thanhdo.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DBD": [
+      {
+        "url": "/images/campuses/dbd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Bình Dương",
+        "attribution": "Website chính thức (tuyensinh.bdu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTV": [
+      {
+        "url": "/images/campuses/dtv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Lương Thế Vinh",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "VJU": [
+      {
+        "url": "/images/campuses/vju.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Việt Nhật - ĐHQG Hà Nội",
+        "attribution": "Website chính thức (vju.ac.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "BVU": [
+      {
+        "url": "/images/campuses/bvu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Bà Rịa – Vũng Tàu",
+        "attribution": "Website chính thức (tuyensinh.bvu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHN": [
+      {
+        "url": "/images/campuses/dhn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Nghệ Thuật Huế",
+        "attribution": "Website chính thức (tuyensinh.hueuni.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "MIT": [
+      {
+        "url": "/images/campuses/mit.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công nghệ Miền Đông (MIT University)",
+        "attribution": "Website chính thức (mit.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "FPT": [
+      {
+        "url": "/images/campuses/fpt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học FPT",
+        "attribution": "Website chính thức (daihoc.fpt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DKB": [
+      {
+        "url": "/images/campuses/dkb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế Kỹ Thuật Bình Dương (BETU)",
+        "attribution": "Website chính thức (www.ktkt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UEF": [
+      {
+        "url": "/images/campuses/uef.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế Tài Chính TPHCM",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "HTY": [
+      {
+        "url": "/images/campuses/hty.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Tài chính - Phân hiệu Hưng Yên",
+        "attribution": "Website chính thức (phhy.hvtc.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "TTG": [],
-    "DTE": [],
-    "PVU": [],
-    "DNT": [],
-    "SKV": [],
-    "CEA": [],
-    "LNH": [],
+    "DTE": [
+      {
+        "url": "/images/campuses/dte.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kinh tế và Quản trị kinh doanh Thái Nguyên",
+        "attribution": "Website chính thức (tuyensinh.tueba.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "PVU": [
+      {
+        "url": "/images/campuses/pvu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Dầu Khí Việt Nam (PVU)",
+        "attribution": "Website chính thức (pvu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DNT": [
+      {
+        "url": "/images/campuses/dnt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Ngoại Ngữ Tin Học TPHCM (HUFLIT)",
+        "attribution": "Website chính thức (huflit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "SKV": [
+      {
+        "url": "/images/campuses/skv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Kỹ Thuật Vinh",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "CEA": [
+      {
+        "url": "/images/campuses/cea.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Nghệ An",
+        "attribution": "Wikimedia Commons",
+        "aspect": "slot_0"
+      }
+    ],
+    "LNH": [
+      {
+        "url": "/images/campuses/lnh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Lâm nghiệp (VNUF)",
+        "attribution": "Website chính thức (vnuf.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DVH": [],
-    "DQT": [],
-    "HSU": [],
-    "DPT": [],
-    "DVP": [],
-    "YDD": [],
-    "THU": [],
-    "DCD": [],
-    "EIU": [],
-    "DDV": [],
-    "TDB": [],
-    "DHE": [],
-    "DTB": [],
+    "DQT": [
+      {
+        "url": "/images/campuses/dqt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quang Trung",
+        "attribution": "Website chính thức (qtu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HSU": [
+      {
+        "url": "/images/campuses/hsu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hoa Sen",
+        "attribution": "Website chính thức (tuyensinh.hoasen.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DPT": [
+      {
+        "url": "/images/campuses/dpt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phan Thiết",
+        "attribution": "Website chính thức (ts.upt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DVP": [
+      {
+        "url": "/images/campuses/dvp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Trưng Vương",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "YDD": [
+      {
+        "url": "/images/campuses/ydd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Điều Dưỡng Nam Định",
+        "attribution": "Website chính thức (ndun.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "THU": [
+      {
+        "url": "/images/campuses/thu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Y khoa Tokyo Việt Nam",
+        "attribution": "Website chính thức (tokyo-human.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCD": [
+      {
+        "url": "/images/campuses/dcd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ Đồng Nai (DNTU)",
+        "attribution": "Website chính thức (dntu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "EIU": [
+      {
+        "url": "/images/campuses/eiu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quốc Tế Miền Đông (EIU)",
+        "attribution": "Website chính thức (eiu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDV": [
+      {
+        "url": "/images/campuses/ddv.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Viện nghiên cứu và đào tạo Việt Anh - Đại học Đà Nẵng (VNUK)",
+        "attribution": "Website chính thức (vnuk.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDB": [
+      {
+        "url": "/images/campuses/tdb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thể Dục Thể Thao Bắc Ninh",
+        "attribution": "Website chính thức (upes1.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHE": [
+      {
+        "url": "/images/campuses/dhe.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Khoa Kỹ thuật và Công nghệ - Đại học Huế",
+        "attribution": "Website chính thức (tuyensinh.hueuni.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTB": [
+      {
+        "url": "/images/campuses/dtb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thái Bình",
+        "attribution": "Website chính thức (tbu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "HVD": [],
-    "DHT": [],
-    "DTZ": [],
-    "HDT": [],
-    "DNU": [],
-    "LNS": [],
-    "DTM": [],
+    "DHT": [
+      {
+        "url": "/images/campuses/dht.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Huế",
+        "attribution": "Website chính thức (tuyensinh.husc.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTZ": [
+      {
+        "url": "/images/campuses/dtz.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Khoa Học Thái Nguyên",
+        "attribution": "Website chính thức (tuyensinh.tnus.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HDT": [
+      {
+        "url": "/images/campuses/hdt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hồng Đức",
+        "attribution": "Website chính thức (hdu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DNU": [
+      {
+        "url": "/images/campuses/dnu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đồng Nai",
+        "attribution": "Website chính thức (dnpu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "LNS": [
+      {
+        "url": "/images/campuses/lns.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại Học Lâm nghiệp tại Đồng Nai",
+        "attribution": "Website chính thức (vnuf2.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTM": [
+      {
+        "url": "/images/campuses/dtm.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Tài Nguyên và Môi Trường TPHCM",
+        "attribution": "Website chính thức (tuyensinh.hcmunre.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "NTU": [],
     "CCM": [],
-    "VUI": [],
+    "VUI": [
+      {
+        "url": "/images/campuses/vui.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghiệp Việt Trì",
+        "attribution": "Website chính thức (vui.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "QSP": [],
-    "DHL": [],
-    "DTQ": [],
-    "SIU": [],
+    "DHL": [
+      {
+        "url": "/images/campuses/dhl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Nông Lâm Huế",
+        "attribution": "Website chính thức (tuyensinh.huaf.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTQ": [
+      {
+        "url": "/images/campuses/dtq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Khoa Quốc Tế - Đại Học Thái Nguyên",
+        "attribution": "Website chính thức (is.tnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "SIU": [
+      {
+        "url": "/images/campuses/siu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Quốc Tế Sài Gòn (SIU)",
+        "attribution": "Website chính thức (siu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DCA": [],
-    "DLA": [],
+    "DLA": [
+      {
+        "url": "/images/campuses/dla.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Kinh Tế Công Nghiệp Long An",
+        "attribution": "Website chính thức (daihoclongan.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DBH": [],
-    "SKN": [],
-    "NLG": [],
-    "DTN": [],
-    "UMT": [],
-    "DCQ": [],
+    "SKN": [
+      {
+        "url": "/images/campuses/skn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sư Phạm Kỹ Thuật Nam Định",
+        "attribution": "Website chính thức (nute.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NLG": [
+      {
+        "url": "/images/campuses/nlg.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Nông Lâm TPHCM tại Gia Lai",
+        "attribution": "Website chính thức (phgl.hcmuaf.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTN": [
+      {
+        "url": "/images/campuses/dtn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Nông Lâm Thái Nguyên",
+        "attribution": "Website chính thức (tuyensinh.tuaf.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UMT": [
+      {
+        "url": "/images/campuses/umt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Quản lý và công nghệ TPHCM (UMT)",
+        "attribution": "Website chính thức (umt.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DCQ": [
+      {
+        "url": "/images/campuses/dcq.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ và Quản Lý Hữu Nghị",
+        "attribution": "Website chính thức (utm.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DHQ": [],
-    "TBD": [],
+    "TBD": [
+      {
+        "url": "/images/campuses/tbd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Thái Bình Dương",
+        "attribution": "Website chính thức (tbd.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DHV": [],
     "DVB": [],
-    "DPX": [],
-    "HPU": [],
-    "MTU": [],
-    "VHD": [],
-    "LNA": [],
-    "NHP": [],
-    "UFA": [],
-    "GDU": [],
-    "DDM": [],
-    "XDT": [],
-    "DSG": [],
-    "XDN": [],
-    "DBG": [],
-    "TTB": [],
-    "TDL": [],
-    "DTP": [],
-    "TQU": [],
-    "TKG": [],
-    "DVD": [],
-    "DTG": [],
-    "DNB": [],
+    "DPX": [
+      {
+        "url": "/images/campuses/dpx.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Phú Xuân",
+        "attribution": "Website chính thức (pxu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "HPU": [
+      {
+        "url": "/images/campuses/hpu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Quản lý và Công nghệ Hải Phòng (HPU)",
+        "attribution": "Website chính thức (hpu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "MTU": [
+      {
+        "url": "/images/campuses/mtu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Xây Dựng Miền Tây (MTU)",
+        "attribution": "Website chính thức (tuyensinh.mtu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "VHD": [
+      {
+        "url": "/images/campuses/vhd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghiệp Việt - Hung",
+        "attribution": "Website chính thức (viu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "LNA": [
+      {
+        "url": "/images/campuses/lna.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Lâm nghiệp tỉnh Gia Lai",
+        "attribution": "Website chính thức (vnuf3.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NHP": [
+      {
+        "url": "/images/campuses/nhp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Ngân Hàng (Phân Viện Phú Yên)",
+        "attribution": "Website chính thức (hvnh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "UFA": [
+      {
+        "url": "/images/campuses/ufa.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Tài Chính - Marketing - Phân hiệu Quảng Ngãi",
+        "attribution": "Website chính thức (ufm.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "GDU": [
+      {
+        "url": "/images/campuses/gdu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Gia Định",
+        "attribution": "Website chính thức (giadinh.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDM": [
+      {
+        "url": "/images/campuses/ddm.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghiệp Quảng Ninh",
+        "attribution": "Website chính thức (qui.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "XDT": [
+      {
+        "url": "/images/campuses/xdt.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Xây Dựng Miền Trung",
+        "attribution": "Website chính thức (muce.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DSG": [
+      {
+        "url": "/images/campuses/dsg.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ Sài Gòn (STU)",
+        "attribution": "Website chính thức (stu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "XDN": [
+      {
+        "url": "/images/campuses/xdn.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Xây dựng miền Trung tại Đà Nẵng",
+        "attribution": "Website chính thức (muce.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DBG": [
+      {
+        "url": "/images/campuses/dbg.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Nông Lâm Bắc Giang",
+        "attribution": "Website chính thức (tuyensinh.bafu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TTB": [
+      {
+        "url": "/images/campuses/ttb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Tây Bắc",
+        "attribution": "Website chính thức (utb.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TDL": [
+      {
+        "url": "/images/campuses/tdl.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Đà Lạt",
+        "attribution": "Website chính thức (dlu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTP": [
+      {
+        "url": "/images/campuses/dtp.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân Hiệu Đại Học Thái Nguyên Tại Lào Cai",
+        "attribution": "Website chính thức (laocai.tnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TQU": [
+      {
+        "url": "/images/campuses/tqu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Tân Trào",
+        "attribution": "Website chính thức (daihoctantrao.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "TKG": [
+      {
+        "url": "/images/campuses/tkg.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Kiên Giang",
+        "attribution": "Website chính thức (tuyensinh.vnkgu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DVD": [
+      {
+        "url": "/images/campuses/dvd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Văn Hóa, Thể Thao Và Du Lịch Thanh Hóa",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "DTG": [
+      {
+        "url": "/images/campuses/dtg.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Thái Nguyên tại Hà Giang",
+        "attribution": "Website chính thức (hagiang.tnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DNB": [
+      {
+        "url": "/images/campuses/dnb.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hoa Lư",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
     "LBS": [],
-    "HVA": [],
-    "NVH": [],
-    "NVS": [],
-    "DVX": [],
-    "DHH": [],
-    "MTC": [],
-    "MTS": [],
-    "MTH": [],
-    "YHT": [],
-    "RMU": [],
+    "HVA": [
+      {
+        "url": "/images/campuses/hva.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Âm Nhạc Huế",
+        "attribution": "Website chính thức (hocvienamnhachue.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NVH": [
+      {
+        "url": "/images/campuses/nvh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học Viện Âm Nhạc Quốc Gia Việt Nam",
+        "attribution": "Website chính thức (www.vnam.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "NVS": [
+      {
+        "url": "/images/campuses/nvs.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Nhạc Viện TPHCM",
+        "attribution": "Website chính thức (hcmcons.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DVX": [
+      {
+        "url": "/images/campuses/dvx.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ Vạn Xuân",
+        "attribution": "Website chính thức (vxut.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DHH": [
+      {
+        "url": "/images/campuses/dhh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Hà Hoa Tiên",
+        "attribution": "Wikimedia Commons / Wikipedia",
+        "aspect": "slot_0"
+      }
+    ],
+    "MTC": [
+      {
+        "url": "/images/campuses/mtc.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Mỹ Thuật Công Nghiệp",
+        "attribution": "Website chính thức (mythuatcongnghiep.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "MTS": [
+      {
+        "url": "/images/campuses/mts.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Mỹ Thuật TPHCM",
+        "attribution": "Website chính thức (hcmufa.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "MTH": [
+      {
+        "url": "/images/campuses/mth.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Mỹ Thuật Việt Nam",
+        "attribution": "Website chính thức (mythuatvietnam.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "YHT": [
+      {
+        "url": "/images/campuses/yht.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Phân hiệu Đại học Y Hà Nội tại Thanh Hóa",
+        "attribution": "Website chính thức (hmu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "RMU": [
+      {
+        "url": "/images/campuses/rmu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Quốc Tế RMIT Việt Nam",
+        "attribution": "Website chính thức (www.rmit.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "VIN": [],
-    "SKD": [],
-    "CIV": [],
-    "ZNH": [],
-    "LCDF": [],
+    "SKD": [
+      {
+        "url": "/images/campuses/skd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sân Khấu Điện Ảnh Hà Nội",
+        "attribution": "Website chính thức (skda.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "CIV": [
+      {
+        "url": "/images/campuses/civ.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Công giáo Việt Nam",
+        "attribution": "Website chính thức (hocvienconggiao.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "ZNH": [
+      {
+        "url": "/images/campuses/znh.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Văn hóa Nghệ thuật Quân đội",
+        "attribution": "Website chính thức (vnq.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "LCDF": [
+      {
+        "url": "/images/campuses/lcdf.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Học viện Thiết kế và Thời trang London Hà Nội",
+        "attribution": "Website chính thức (tuyensinh.designstudies.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DNV": [],
-    "VPH": [],
-    "DSD": [],
-    "DDA": [],
+    "VPH": [
+      {
+        "url": "/images/campuses/vph.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Sĩ Quan Kĩ Thuật Quân Sự - Đại Học Trần Đại Nghĩa",
+        "attribution": "Website chính thức (tdnu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DSD": [
+      {
+        "url": "/images/campuses/dsd.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Sân Khấu Điện Ảnh TPHCM",
+        "attribution": "Website chính thức (skdahcm.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
+    "DDA": [
+      {
+        "url": "/images/campuses/dda.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại Học Công Nghệ Đông Á",
+        "attribution": "Website chính thức (eaut.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "BUV": [],
-    "BMU": [],
+    "BMU": [
+      {
+        "url": "/images/campuses/bmu.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Y Dược Buôn Ma Thuột",
+        "attribution": "Website chính thức (bmu.edu.vn)",
+        "aspect": "slot_0"
+      }
+    ],
     "DDG": [],
-    "VKU": []
+    "VKU": [
+      {
+        "url": "/images/campuses/vku.jpg",
+        "sourceType": "curated_campus",
+        "caption": "Khuôn viên & hoạt động đào tạo — Trường Đại học Công nghệ Thông tin và Truyền thông Việt Hàn - ĐH Đà Nẵng",
+        "attribution": "Website chính thức (tuyensinh.vku.udn.vn)",
+        "aspect": "slot_0"
+      }
+    ]
   },
   "campusOverrides": {
     "FPT_HA_NOI": [],
