@@ -412,6 +412,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
   const [schoolRecs, setSchoolRecs] = useState<GeneratedUniversityRecommendation[]>([]);
   const [schoolRecsHeadline, setSchoolRecsHeadline] = useState<string>('');
   const [schoolRecsError, setSchoolRecsError] = useState<string>('');
+  const [schoolFiltersDirty, setSchoolFiltersDirty] = useState(false);
 
   const [liveResearchingCode, setLiveResearchingCode] = useState<string | null>(null);
   const [liveResearchResult, setLiveResearchResult] = useState<LiveSchoolResearchResult | null>(null);
@@ -663,6 +664,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
     setRecommendedMajors([]);
     setSchoolRecs([]);
+    setSchoolFiltersDirty(false);
     setPanoramaReport(null);
     setHollandMethod(null);
     setPersonalityMethod(null);
@@ -1114,6 +1116,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     setSchoolRecsError('');
     setSchoolLookupNotice(null);
     setSetupRecheckNote('');
+    setSchoolFiltersDirty(false);
     try {
       const candidateScore =
         parsedExpectedScore ??
@@ -1270,7 +1273,32 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
     if (activeTab === 'step-review' && dossierCode) {
       buildOrRefreshPanorama(false);
     }
-  }, [activeTab]);
+  }, [
+    activeTab,
+    dossierCode,
+    studentName,
+    mbtiCode,
+    riasecScores,
+    careerInterests,
+    careerStrengths,
+    careerWeaknesses,
+    gradebookSummary,
+    maxTuitionMln,
+    selectedRegions,
+    selectedProvinceFilter,
+    currentMajor,
+    effectiveComboCode,
+    parsedExpectedScore,
+    selectedSchoolCode,
+    selectedSchoolName,
+    selectedTargetJob,
+    latestSubjectScores,
+    aptitudeScores,
+  ]);
+
+  useEffect(() => {
+    if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
+  }, [selectedMajorKey]);
 
   // Counselling page cross-link: jump back to the dossier block from step 1
   useEffect(() => {
@@ -2412,7 +2440,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   <select
                     id="nx-wizard-combo-select"
                     value={effectiveComboCode}
-                    onChange={(e) => setSelectedComboCode(e.target.value)}
+                    onChange={(e) => {
+                      setSelectedComboCode(e.target.value);
+                      if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
+                    }}
                     className="w-full px-3 py-2 rounded border border-[#CBD5E1] bg-white font-mono text-xs font-bold"
                   >
                     {evaluatedCombos.map((c) => (
@@ -2477,7 +2508,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     <button
                       key={c.code}
                       type="button"
-                      onClick={() => setSelectedComboCode(c.code)}
+                      onClick={() => {
+                        setSelectedComboCode(c.code);
+                        if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
+                      }}
                       className={`p-3.5 border-r border-b border-hairline text-left cursor-pointer transition-colors ${
                         isSelected
                           ? 'bg-surface-tint border-l-[3px] border-l-brand'
@@ -2553,7 +2587,10 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                   max={120}
                   step={5}
                   value={maxTuitionMln}
-                  onChange={(e) => setMaxTuitionMln(Number(e.target.value))}
+                  onChange={(e) => {
+                    setMaxTuitionMln(Number(e.target.value));
+                    if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
+                  }}
                   className="w-full accent-brand"
                 />
               </div>
@@ -2565,6 +2602,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     onClick={() => {
                       setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
                       setSelectedProvinceFilter('');
+                      if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
                     }}
                     className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
                       selectedRegions.length === 4 && !selectedProvinceFilter
@@ -2598,6 +2636,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                 : prev
                               : [...prev, reg.id];
                           });
+                          if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
                         }}
                         className={`px-2.5 py-1 rounded-[2px] border text-[11px] font-bold cursor-pointer ${
                           active
@@ -2624,6 +2663,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                     if (prov) {
                       setSelectedRegions(['BAC', 'TRUNG', 'NAM', 'DBSCL']);
                     }
+                    if (schoolRecs.length > 0) setSchoolFiltersDirty(true);
                   }}
                   className="w-full px-3 py-1.5 rounded-[2px] border border-[#CBD5E1] bg-white text-xs font-semibold"
                 >
@@ -2662,6 +2702,21 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
 
             {schoolRecs.length > 0 && (
               <div className="space-y-3">
+                {schoolFiltersDirty && (
+                  <div className="p-2.5 rounded-[2px] border border-[#FCD34D] bg-[#FFFBEB] text-[#92400E] flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold">
+                      Bộ lọc tỉnh/khu vực, học phí hoặc tổ hợp đã thay đổi — bấm để cập nhật danh sách 6 trường mới.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleFetchUniversityRecs}
+                      disabled={isLoadingSchools}
+                      className="px-3 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                    >
+                      {isLoadingSchools ? 'Đang cập nhật...' : 'Cập nhật danh sách 6 trường'}
+                    </button>
+                  </div>
+                )}
                 <div className="font-bold text-brand-deep">{schoolRecsHeadline}</div>
                 <div className="border border-[#B8C4D0] rounded-[2px] overflow-hidden">
                   <div className="overflow-x-auto">
@@ -2670,6 +2725,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                         <tr>
                           <th>Tầng</th>
                           <th>Trường Đại học</th>
+                          <th>Địa điểm</th>
                           <th>Tổ hợp</th>
                           <th>Điểm chuẩn</th>
                           <th>Học phí</th>
@@ -2702,6 +2758,9 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
                                 <div className="font-bold text-brand-deep">
                                   [{sch.code}] {sch.name}
                                 </div>
+                              </td>
+                              <td className="text-[#334155] whitespace-nowrap font-medium">
+                                {sch.city || '—'}
                               </td>
                               <td className="font-mono font-bold text-brand-deep whitespace-nowrap">
                                 {sch.appliedCombo || effectiveComboCode || '—'}
@@ -2799,7 +2858,7 @@ export const GuidanceWizard: React.FC<GuidanceWizardProps> = ({
             const found = resolveCatalogMajorByKey(mName);
             if (found) setSelectedMajorKey(getSelectableMajorKey(found));
           }}
-          onSelectSchoolByCode={onSelectSchool}
+          onSelectSchoolByCode={(code, campusId) => onSelectSchool?.(code, campusId)}
         />
       )}
 

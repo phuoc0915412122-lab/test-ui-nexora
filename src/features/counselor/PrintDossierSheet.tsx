@@ -164,6 +164,7 @@ export const PrintDossierSheet: React.FC<PrintDossierSheetProps> = ({
               <tr className="bg-[#F1F5F9]">
                 <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-left font-bold w-24">Tầng</th>
                 <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-left font-bold">Trường Đại học</th>
+                <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-left font-bold">Địa điểm</th>
                 <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-center font-bold w-16">Tổ hợp</th>
                 <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-right font-bold w-24">Điểm chuẩn</th>
                 <th className="border border-[#CBD5E1] px-2.5 py-1.5 text-left font-bold">Học phí</th>
@@ -171,10 +172,13 @@ export const PrintDossierSheet: React.FC<PrintDossierSheetProps> = ({
             </thead>
             <tbody>
               {displaySchools.map((sch) => (
-                <tr key={sch.code}>
+                <tr key={`${sch.code}-${sch.campusId || ''}`}>
                   <td className="border border-[#CBD5E1] px-2.5 py-1.5 font-semibold">{sch.tier}</td>
                   <td className="border border-[#CBD5E1] px-2.5 py-1.5 font-bold">
                     [{sch.code}] {sch.name}
+                  </td>
+                  <td className="border border-[#CBD5E1] px-2.5 py-1.5 whitespace-nowrap">
+                    {sch.city || '—'}
                   </td>
                   <td className="border border-[#CBD5E1] px-2.5 py-1.5 text-center font-mono">
                     {sch.appliedCombo || comboCode || '—'}

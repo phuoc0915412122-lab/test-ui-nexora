@@ -3590,7 +3590,21 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
     });
 
     if (traitFallbackInst && primaryFive.length < 6) {
-      const est = estimateSchoolProgramTuitionMln(traitFallbackInst, undefined, traitFallbackInst.official_name);
+      const campuses = getCampusesForInstitution(traitFallbackInst.institution_code);
+      const matchedCampus = campuses.length > 0
+        ? (activeLocationTokens.length > 0
+            ? resolveCampusesForLocationFilter(traitFallbackInst.institution_code, activeLocationTokens)[0]
+            : campuses.find((c) => {
+                const cr = getRegionFromProvinceCity(c.province);
+                return multiRegions.length === 4 || (cr !== 'UNKNOWN' && multiRegions.includes(cr as any));
+              }) || campuses[0])
+        : undefined;
+      const resolvedName = matchedCampus?.displayName || traitFallbackInst.official_name;
+      const resolvedCity = matchedCampus?.province || traitFallbackInst.verified_province_city;
+      const baseEst = estimateSchoolProgramTuitionMln(traitFallbackInst, undefined, resolvedName);
+      const est = baseEst > 0 && matchedCampus && matchedCampus.tuitionMidpointMln > 0
+        ? matchedCampus.tuitionMidpointMln
+        : baseEst;
       const inst30Scores = AUDITED_MAJOR_METHOD_SCORING_DB
         .filter((r) => r.institution_code === traitFallbackInst.institution_code && String(r.audited_official_scale || 'THANG_30').toUpperCase() === 'THANG_30' && Number(r.audited_official_cutoff) > 0)
         .map((r) => Number(r.audited_official_cutoff))
@@ -3600,9 +3614,12 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
         : 0;
       const wildcardItem: GeneratedUniversityRecommendation = {
         code: traitFallbackInst.institution_code,
-        name: traitFallbackInst.official_name,
-        city: traitFallbackInst.verified_province_city,
-        region: getRegionFromProvinceCity(traitFallbackInst.verified_province_city),
+        campusId: matchedCampus?.campusId,
+        branchBadge: matchedCampus?.branchBadge,
+        name: resolvedName,
+        city: resolvedCity,
+        address: matchedCampus?.address,
+        region: getRegionFromProvinceCity(resolvedCity),
         ownershipLabel: resolveOwnershipLabel(traitFallbackInst),
         tier: realBenchmark > 0 && candScore !== null
           ? (candScore - realBenchmark >= 1.5 ? 'An toàn' : candScore - realBenchmark >= -0.7 ? 'Vừa sức' : 'Mơ ước')
@@ -3612,13 +3629,13 @@ BỘ HƯỚNG DẪN PHÂN LOẠI TRƯỜNG BẮT BUỘC:
         cutoffScaleLabel: realBenchmark > 0 ? 'Thang 30 (chính thức)' : 'Theo đề án trường',
         margin: realBenchmark > 0 && candScore !== null ? Number((candScore - realBenchmark).toFixed(2)) : null,
         estimatedTuitionMln: est,
-        tuitionText: est === 0 ? 'Miễn 100% học phí' : `~${est} tr/năm`,
+        tuitionText: matchedCampus?.tuitionText || (est === 0 ? 'Miễn 100% học phí' : `~${est} tr/năm`),
         tuitionSourceLabel: OFFICIAL_TUITION_CODES.has(traitFallbackInst.institution_code) ? 'Chính thức' : 'Ước tính tham chiếu',
-        officialUrl: traitFallbackInst.official_scheme_or_cutoff_url || undefined,
+        officialUrl: matchedCampus?.officialUrl || traitFallbackInst.official_scheme_or_cutoff_url || undefined,
         isBudgetFeasible: true,
         matchScore: 88,
-        fitReason: `Mở rộng theo Sở thích & Tính cách (${traitReasonLabel}) tại ${traitFallbackInst.verified_province_city}.`,
-        programHighlights: `${traitFallbackInst.verified_province_city} · Môi trường phù hợp ${traitReasonLabel}`,
+        fitReason: `Mở rộng theo Sở thích & Tính cách (${traitReasonLabel}) tại ${resolvedCity}.`,
+        programHighlights: `${resolvedCity} · Môi trường phù hợp ${traitReasonLabel}`,
         isWildcardTraitPick: true,
         traitPickReason: `Lựa chọn #6 ưu tiên Sở thích & Tính cách (${traitReasonLabel})`
       };
@@ -4920,6 +4937,7 @@ export async function requestDeepSeekFullPanoramaReport(params: {
   gradebookSummary: GradebookAnalysisSummary;
   maxTuitionMln: number;
   selectedRegions: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
+  selectedProvince?: string;
   chosenMajorName?: string;
   chosenMajorCode?: string;
   chosenComboCode?: string;

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Printer,
   RefreshCw,
@@ -32,7 +32,7 @@ interface FuturePanoramaReportViewProps {
   onOpenAIChat?: (query: string) => void;
   onRefreshWithDeepSeek?: () => void;
   onSelectMajorByName?: (majorName: string) => void;
-  onSelectSchoolByCode?: (schoolCode: string) => void;
+  onSelectSchoolByCode?: (schoolCode: string, campusId?: string) => void;
 }
 
 export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> = ({
@@ -54,6 +54,22 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
   onSelectSchoolByCode,
 }) => {
   const [tierFilter, setTierFilter] = useState<'all' | 'safe' | 'target' | 'reach'>('all');
+
+  const tierCounts = useMemo(() => {
+    const safe = report.universityTiers.safeGroup.length;
+    const target = report.universityTiers.targetGroup.length;
+    const reach = report.universityTiers.reachGroup.length;
+    return {
+      all: safe + target + reach,
+      safe,
+      target,
+      reach,
+    };
+  }, [report.universityTiers]);
+
+  useEffect(() => {
+    setTierFilter('all');
+  }, [report.universityTiers]);
 
   const mergedUniversityRows = useMemo(() => {
     const safe = report.universityTiers.safeGroup.map((item) => ({
@@ -234,16 +250,18 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
             <span>3. Phân tầng Trường Đại học &amp; Chiến lược Nguyện vọng</span>
           </span>
           <div className="flex flex-wrap gap-1">
-            {[
-              { id: 'all', label: 'Tất cả' },
-              { id: 'safe', label: 'An toàn' },
-              { id: 'target', label: 'Vừa sức' },
-              { id: 'reach', label: 'Thử sức' },
-            ].map((f) => (
+            {(
+              [
+                { id: 'all', label: `Tất cả (${tierCounts.all})` },
+                { id: 'safe', label: `An toàn (${tierCounts.safe})` },
+                { id: 'target', label: `Vừa sức (${tierCounts.target})` },
+                { id: 'reach', label: `Thử sức (${tierCounts.reach})` },
+              ] as const
+            ).map((f) => (
               <button
                 key={f.id}
                 type="button"
-                onClick={() => setTierFilter(f.id as any)}
+                onClick={() => setTierFilter(f.id)}
                 className={`px-2 py-0.5 rounded-[2px] text-[11px] font-bold cursor-pointer ${
                   tierFilter === f.id ? 'bg-white text-brand-deep' : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
@@ -253,42 +271,77 @@ export const FuturePanoramaReportView: React.FC<FuturePanoramaReportViewProps> =
             ))}
           </div>
         </div>
+        <div className="px-4 py-2 bg-[#F8FAFC] border-b border-hairline text-[11px] text-[#475569] flex flex-wrap items-center justify-between gap-2">
+          <span>
+            Phạm vi lọc: <strong className="text-[#0F172A]">{report.budgetLocationSection.locationNames}</strong> · Học phí tối đa:{' '}
+            <strong className="text-[#0F172A]">{report.budgetLocationSection.annualBudgetMln} tr/năm</strong>
+          </span>
+          {selectedMajorName && (
+            <span>
+              Ngành: <strong className="text-[#0F172A]">{selectedMajorName}</strong>
+            </span>
+          )}
+        </div>
         <div className="overflow-x-auto">
           <table className="nx-portal-table">
             <thead>
               <tr>
                 <th>Phân tầng</th>
                 <th>Trường Đại học</th>
+                <th>Địa điểm</th>
                 <th>Ngành / Chương trình</th>
                 <th>Điểm chuẩn</th>
                 <th>Học phí</th>
               </tr>
             </thead>
             <tbody>
-              {mergedUniversityRows.map((row, idx) => (
-                <tr key={`${row.schoolCode}-${idx}`}>
-                  <td>
-                    <span className={`px-2 py-0.5 rounded border text-[11px] font-bold ${row.badgeClass}`}>
-                      {row.tierBadge}
-                    </span>
+              {mergedUniversityRows.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="text-center py-6 px-4 text-[#475569]">
+                    {tierCounts.all > 0 ? (
+                      <div className="space-y-2">
+                        <div>Không có trường nào thuộc nhóm phân tầng đang chọn.</div>
+                        <button
+                          type="button"
+                          onClick={() => setTierFilter('all')}
+                          className="px-3 py-1 rounded-[2px] bg-brand text-white font-bold text-[11px] cursor-pointer"
+                        >
+                          Xem tất cả phân tầng ({tierCounts.all})
+                        </button>
+                      </div>
+                    ) : (
+                      <span>
+                        Chưa có trường đào tạo ngành <strong>{displayMajor}</strong> phù hợp với khu vực ({report.budgetLocationSection.locationNames}) và ngân sách hiện tại — bạn có thể đổi tỉnh/khu vực hoặc tăng mức học phí ở mục 5.3 phía trên.
+                      </span>
+                    )}
                   </td>
-                  <td>
-                    <button
-                      type="button"
-                      onClick={() => onSelectSchoolByCode?.(row.schoolCode)}
-                      className="font-bold text-[#004A99] hover:underline cursor-pointer text-left"
-                    >
-                      [{row.schoolCode}] {row.schoolName}
-                    </button>
-                    <div className="text-[11px] text-[#475569]">{row.city}</div>
-                  </td>
-                  <td className="font-medium text-[#0F172A]">{row.programName}</td>
-                  <td className="font-mono font-bold text-[#004A99] tabular-nums whitespace-nowrap">
-                    {row.benchmarkDisplay}
-                  </td>
-                  <td className="text-[#334155] whitespace-nowrap">{row.tuitionDisplay}</td>
                 </tr>
-              ))}
+              ) : (
+                mergedUniversityRows.map((row, idx) => (
+                  <tr key={`${row.schoolCode}-${row.campusId || ''}-${idx}`}>
+                    <td>
+                      <span className={`px-2 py-0.5 rounded border text-[11px] font-bold ${row.badgeClass}`}>
+                        {row.tierBadge}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        onClick={() => onSelectSchoolByCode?.(row.schoolCode, row.campusId)}
+                        className="font-bold text-[#004A99] hover:underline cursor-pointer text-left"
+                      >
+                        [{row.schoolCode}] {row.schoolName}
+                      </button>
+                    </td>
+                    <td className="text-[#334155] whitespace-nowrap font-medium">{row.city || '—'}</td>
+                    <td className="font-medium text-[#0F172A]">{row.programName}</td>
+                    <td className="font-mono font-bold text-[#004A99] tabular-nums whitespace-nowrap">
+                      {row.benchmarkDisplay}
+                    </td>
+                    <td className="text-[#334155] whitespace-nowrap">{row.tuitionDisplay}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

@@ -637,6 +637,7 @@ export function analyzeSemesterGradebook(
 export interface CuratedUniversityProgram {
   id: string;
   schoolCode: string;
+  campusId?: string;
   schoolName: string;
   city: string;
   region: 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
@@ -657,8 +658,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ctu_cntt_chuan',
     schoolCode: 'TCT',
-    schoolName: 'ĐH Cần Thơ',
-    city: 'Cần Thơ',
+    schoolName: 'Đại học Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin (Chương trình chuẩn)',
@@ -673,8 +674,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ctu_khmt_chuan',
     schoolCode: 'TCT',
-    schoolName: 'ĐH Cần Thơ',
-    city: 'Cần Thơ',
+    schoolName: 'Đại học Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính',
@@ -689,8 +690,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ctu_ai_chuan',
     schoolCode: 'TCT',
-    schoolName: 'ĐH Cần Thơ',
-    city: 'Cần Thơ',
+    schoolName: 'Đại học Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Trí tuệ nhân tạo',
@@ -705,8 +706,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ctu_cntt_clc',
     schoolCode: 'TCT',
-    schoolName: 'ĐH Cần Thơ',
-    city: 'Cần Thơ',
+    schoolName: 'Đại học Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin (Chương trình Chất lượng cao)',
@@ -723,8 +724,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmute_attt',
     schoolCode: 'SPK',
-    schoolName: 'ĐH Sư phạm Kỹ thuật / Công nghệ Kỹ thuật TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'An toàn thông tin',
@@ -739,8 +740,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmute_ktdl',
     schoolCode: 'SPK',
-    schoolName: 'ĐH Sư phạm Kỹ thuật / Công nghệ Kỹ thuật TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật dữ liệu',
@@ -755,8 +756,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmute_cntt',
     schoolCode: 'SPK',
-    schoolName: 'ĐH Sư phạm Kỹ thuật / Công nghệ Kỹ thuật TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin',
@@ -773,8 +774,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'iuh_cntt_khmt',
     schoolCode: 'IUH',
-    schoolName: 'ĐH Công nghiệp TP.HCM (IUH)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghiệp TP. Hồ Chí Minh (IUH)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Nhóm ngành CNTT, Khoa học máy tính, Kỹ thuật phần mềm',
@@ -791,8 +792,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_ktpm',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật phần mềm',
@@ -807,8 +808,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_cntt',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin',
@@ -823,8 +824,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_ktmt',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật máy tính & Thiết kế Vi mạch',
@@ -839,8 +840,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_khmt',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính',
@@ -855,8 +856,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_attt',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'An toàn thông tin',
@@ -871,8 +872,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_khdl',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học dữ liệu',
@@ -889,8 +890,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmut_khmt_chuan',
     schoolCode: 'QSB',
-    schoolName: 'ĐH Bách khoa – ĐHQG TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Bách khoa – ĐHQG TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính (Chương trình chuẩn)',
@@ -905,8 +906,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmut_khmt_nhat',
     schoolCode: 'QSB',
-    schoolName: 'ĐH Bách khoa – ĐHQG TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Bách khoa – ĐHQG TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính (Chương trình Định hướng Nhật Bản)',
@@ -921,8 +922,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmut_khmt_qt',
     schoolCode: 'QSB',
-    schoolName: 'ĐH Bách khoa – ĐHQG TP.HCM',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Bách khoa – ĐHQG TP. Hồ Chí Minh',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính (Chuyển tiếp Quốc tế Úc / New Zealand)',
@@ -939,8 +940,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'fpt_ha_noi_cntt',
     schoolCode: 'FPT',
-    schoolName: 'ĐH FPT — Cơ sở Hà Nội (Hòa Lạc)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học FPT — Cơ sở Hà Nội (Hòa Lạc)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật phần mềm, Trí tuệ nhân tạo & An toàn thông tin',
@@ -955,8 +956,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'fpt_can_tho_cntt',
     schoolCode: 'FPT',
-    schoolName: 'ĐH FPT — Phân hiệu Cần Thơ',
-    city: 'Cần Thơ',
+    schoolName: 'Trường Đại học FPT — Phân hiệu Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'IT_CS_AI',
     programName: 'Kỹ thuật phần mềm, Trí tuệ nhân tạo & Hệ thống thông tin',
@@ -971,7 +972,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'fpt_hcm_cntt',
     schoolCode: 'FPT',
-    schoolName: 'ĐH FPT — Cơ sở TP. Hồ Chí Minh',
+    schoolName: 'Trường Đại học FPT — Cơ sở TP. Hồ Chí Minh',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
@@ -989,8 +990,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uit_ai_extreme',
     schoolCode: 'QSC',
-    schoolName: 'ĐH Công nghệ Thông tin – ĐHQG TP.HCM (UIT)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Công nghệ Thông tin – ĐHQG TP. Hồ Chí Minh (UIT)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Trí tuệ nhân tạo (UIT)',
@@ -1006,8 +1007,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmus_khmt_tt_extreme',
     schoolCode: 'QST',
-    schoolName: 'ĐH Khoa học Tự nhiên – ĐHQG TP.HCM (HCMUS)',
-    city: 'TP.HCM',
+    schoolName: 'Trường Đại học Khoa học Tự nhiên – ĐHQG TP. Hồ Chí Minh (HCMUS)',
+    city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính (Chương trình Tiên tiến) & Trí tuệ nhân tạo',
@@ -1025,8 +1026,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hust_it1',
     schoolCode: 'BKA',
-    schoolName: 'ĐH Bách khoa Hà Nội',
-    city: 'Hà Nội',
+    schoolName: 'Đại học Bách khoa Hà Nội',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'IT_CS_AI',
     programName: 'Khoa học máy tính (IT1) & Kỹ thuật máy tính (IT2)',
@@ -1041,8 +1042,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uet_cntt',
     schoolCode: 'QHI',
-    schoolName: 'ĐH Công nghệ – ĐHQG Hà Nội (UET)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học Công nghệ – ĐHQG Hà Nội (UET)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin & Khoa học máy tính',
@@ -1058,7 +1059,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'ptit_cntt',
     schoolCode: 'BVH',
     schoolName: 'Học viện Công nghệ Bưu chính Viễn thông (PTIT)',
-    city: 'Hà Nội / TP.HCM',
+    city: 'TP. Hà Nội / TP. Hồ Chí Minh',
     region: 'BAC',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin & An toàn thông tin',
@@ -1073,8 +1074,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'dut_cntt',
     schoolCode: 'DDK',
-    schoolName: 'ĐH Bách khoa – ĐH Đà Nẵng',
-    city: 'Đà Nẵng',
+    schoolName: 'Trường Đại học Bách khoa – Đại học Đà Nẵng',
+    city: 'TP. Đà Nẵng',
     region: 'TRUNG',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin (Đặc thù & CLC Nhật)',
@@ -1089,8 +1090,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'vku_cntt',
     schoolCode: 'VKU',
-    schoolName: 'ĐH CNTT & Truyền thông Việt - Hàn (ĐH Đà Nẵng)',
-    city: 'Đà Nẵng',
+    schoolName: 'Trường Đại học Công nghệ Thông tin và Truyền thông Việt - Hàn (Đại học Đà Nẵng)',
+    city: 'TP. Đà Nẵng',
     region: 'TRUNG',
     domain: 'IT_CS_AI',
     programName: 'Công nghệ thông tin, Trí tuệ nhân tạo & Thiết kế Vi mạch',
@@ -1106,8 +1107,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'neu_ktqd_chuan',
     schoolCode: 'KHA',
-    schoolName: 'ĐH Kinh tế Quốc dân (NEU)',
-    city: 'Hà Nội',
+    schoolName: 'Đại học Kinh tế Quốc dân (NEU)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'BUSINESS_ECONOMICS',
     programName: 'Kiểm toán, Tài chính - Ngân hàng & Khoa học dữ liệu trong Kinh tế',
@@ -1122,8 +1123,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ftu_ktdn',
     schoolCode: 'NTH',
-    schoolName: 'Trường ĐH Ngoại thương (FTU)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học Ngoại thương (FTU)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'BUSINESS_ECONOMICS',
     programName: 'Kinh tế đối ngoại, Kinh doanh quốc tế & Logistics',
@@ -1139,7 +1140,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'aof_kiemtoan',
     schoolCode: 'HTC',
     schoolName: 'Học viện Tài chính (AOF)',
-    city: 'Hà Nội',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'BUSINESS_ECONOMICS',
     programName: 'Kế toán, Kiểm toán & Tài chính doanh nghiệp',
@@ -1154,7 +1155,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'ueh_kiemtoan',
     schoolCode: 'KSA',
-    schoolName: 'ĐH Kinh tế TP.HCM (UEH)',
+    schoolName: 'Đại học Kinh tế TP. Hồ Chí Minh (UEH)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'BUSINESS_ECONOMICS',
@@ -1170,7 +1171,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'uel_luat_kt',
     schoolCode: 'QSK',
-    schoolName: 'Trường ĐH Kinh tế - Luật (ĐHQG TP.HCM)',
+    schoolName: 'Trường Đại học Kinh tế - Luật (ĐHQG TP. Hồ Chí Minh)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'BUSINESS_ECONOMICS',
@@ -1187,7 +1188,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'ctu_kiemtoan_dbscl',
     schoolCode: 'TCT',
     schoolName: 'Đại học Cần Thơ (CTU)',
-    city: 'Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'BUSINESS_ECONOMICS',
     programName: 'Kiểm toán, Kế toán, Tài chính - Ngân hàng & Kinh doanh quốc tế',
@@ -1202,8 +1203,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'due_danang',
     schoolCode: 'DDQ',
-    schoolName: 'Trường ĐH Kinh tế - ĐH Đà Nẵng',
-    city: 'Đà Nẵng',
+    schoolName: 'Trường Đại học Kinh tế – Đại học Đà Nẵng',
+    city: 'TP. Đà Nẵng',
     region: 'TRUNG',
     domain: 'BUSINESS_ECONOMICS',
     programName: 'Kiểm toán, Marketing, Quản trị kinh doanh & Thương mại điện tử',
@@ -1219,8 +1220,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hmu_ykhoa',
     schoolCode: 'YHB',
-    schoolName: 'Trường ĐH Y Hà Nội (YHB)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học Y Hà Nội (YHB)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'MEDICAL_PHARMA',
     programName: 'Y khoa, Răng Hàm Mặt (B00)',
@@ -1235,7 +1236,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'yds_ykhoa',
     schoolCode: 'YDS',
-    schoolName: 'Đại học Y Dược TP.HCM (UMP)',
+    schoolName: 'Đại học Y Dược TP. Hồ Chí Minh (UMP)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'MEDICAL_PHARMA',
@@ -1251,8 +1252,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'yct_cantho',
     schoolCode: 'YCT',
-    schoolName: 'Trường ĐH Y Dược Cần Thơ (CTUMP)',
-    city: 'Cần Thơ',
+    schoolName: 'Trường Đại học Y Dược Cần Thơ (CTUMP)',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'MEDICAL_PHARMA',
     programName: 'Y khoa, Dược học & Kỹ thuật xét nghiệm y học',
@@ -1268,8 +1269,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'lph_luat',
     schoolCode: 'LPH',
-    schoolName: 'Trường ĐH Luật Hà Nội (HLU)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học Luật Hà Nội (HLU)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'LAW_SOCIAL_MEDIA',
     programName: 'Luật, Luật kinh tế & Luật thương mại quốc tế',
@@ -1284,7 +1285,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'lps_luat_hcm',
     schoolCode: 'LPS',
-    schoolName: 'Trường ĐH Luật TP.HCM (ULAW)',
+    schoolName: 'Trường Đại học Luật TP. Hồ Chí Minh (ULAW)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'LAW_SOCIAL_MEDIA',
@@ -1301,7 +1302,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'dav_ngoaigiao',
     schoolCode: 'HQT',
     schoolName: 'Học viện Ngoại giao (HQT)',
-    city: 'Hà Nội',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'LAW_SOCIAL_MEDIA',
     programName: 'Quan hệ quốc tế, Truyền thông quốc tế & Luật quốc tế',
@@ -1317,8 +1318,8 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'sph_supham',
     schoolCode: 'SPH',
-    schoolName: 'Trường ĐH Sư phạm Hà Nội (HNUE)',
-    city: 'Hà Nội',
+    schoolName: 'Trường Đại học Sư phạm Hà Nội (HNUE)',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'PEDAGOGY',
     programName: 'Sư phạm Toán, Ngữ văn, Tiếng Anh & Tin học',
@@ -1333,7 +1334,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'sps_supham_hcm',
     schoolCode: 'SPS',
-    schoolName: 'Trường ĐH Sư phạm TP.HCM (HCMUE)',
+    schoolName: 'Trường Đại học Sư phạm TP. Hồ Chí Minh (HCMUE)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'PEDAGOGY',
@@ -1350,7 +1351,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'ctu_supham_dbscl',
     schoolCode: 'TCT',
     schoolName: 'Đại học Cần Thơ (CTU)',
-    city: 'Cần Thơ',
+    city: 'TP. Cần Thơ',
     region: 'DBSCL',
     domain: 'PEDAGOGY',
     programName: 'Sư phạm Toán, Ngữ văn, Tiếng Anh & Tin học',
@@ -1367,7 +1368,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
     id: 'hust_vimach',
     schoolCode: 'BKA',
     schoolName: 'Đại học Bách khoa Hà Nội (HUST)',
-    city: 'Hà Nội',
+    city: 'TP. Hà Nội',
     region: 'BAC',
     domain: 'ENGINEERING_SEMI',
     programName: 'Kỹ thuật Vi điện tử - Công nghệ nano & Điều khiển Tự động hóa',
@@ -1382,7 +1383,7 @@ export const CURATED_UNIVERSITY_PROGRAMS_2026: CuratedUniversityProgram[] = [
   {
     id: 'hcmute_oto_cd',
     schoolCode: 'SPK',
-    schoolName: 'Trường ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)',
+    schoolName: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCMUTE)',
     city: 'TP. Hồ Chí Minh',
     region: 'NAM',
     domain: 'ENGINEERING_SEMI',
@@ -1411,6 +1412,7 @@ export interface MajorPriorityGroup {
 export interface StratifiedProgramRecommendation {
   schoolName: string;
   schoolCode: string;
+  campusId?: string;
   city: string;
   programName: string;
   benchmarkDisplay: string;
@@ -1859,7 +1861,63 @@ export function buildStructuredFuturePanorama(params: {
   const activeRegions: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'> =
     params.selectedRegions && params.selectedRegions.length > 0
       ? params.selectedRegions
-      : ['NAM', 'DBSCL'];
+      : ['BAC', 'TRUNG', 'NAM', 'DBSCL'];
+
+  const selectedProvinceClean = String(params.selectedProvince || '').trim();
+  const selectedProvinceKey = selectedProvinceClean ? normalizeProvinceKey(selectedProvinceClean) : '';
+  const isLocationRestricted = Boolean(selectedProvinceKey) || activeRegions.length < 4;
+
+  const pickMatchedCampus = (schoolCode: string) => {
+    const campuses = getCampusesForInstitution(schoolCode);
+    if (campuses.length === 0) return undefined;
+    if (selectedProvinceKey) {
+      return campuses.find((c) => doesCampusMatchLocationTokens(c.province, [selectedProvinceClean]));
+    }
+    if (activeRegions.length < 4) {
+      return campuses.find((c) => {
+        const cr = getRegionFromProvinceCity(c.province);
+        return cr !== 'UNKNOWN' && activeRegions.includes(cr as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL');
+      });
+    }
+    return campuses.find((c) => c.isPrimary) || campuses[0];
+  };
+
+  const matchesSelectedProvince = (schoolCode: string, city: string): boolean => {
+    if (!selectedProvinceKey) return true;
+    const pk = normalizeProvinceKey(city);
+    if (pk && (pk === selectedProvinceKey || pk.includes(selectedProvinceKey) || selectedProvinceKey.includes(pk))) {
+      return true;
+    }
+    const campuses = getCampusesForInstitution(schoolCode);
+    return campuses.some((c) => doesCampusMatchLocationTokens(c.province, [selectedProvinceClean]));
+  };
+
+  const matchesSelectedLocation = (
+    schoolCode: string,
+    city: string,
+    region: 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL',
+    campusId?: string
+  ): boolean => {
+    if (selectedProvinceKey) {
+      if (campusId) {
+        const pk = normalizeProvinceKey(city);
+        return Boolean(pk && (pk === selectedProvinceKey || pk.includes(selectedProvinceKey) || selectedProvinceKey.includes(pk)));
+      }
+      return matchesSelectedProvince(schoolCode, city);
+    }
+    if (activeRegions.length < 4) {
+      if (activeRegions.includes(region)) return true;
+      if (!campusId) {
+        const campuses = getCampusesForInstitution(schoolCode);
+        return campuses.some((c) => {
+          const cr = getRegionFromProvinceCity(c.province);
+          return cr !== 'UNKNOWN' && activeRegions.includes(cr as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL');
+        });
+      }
+      return false;
+    }
+    return true;
+  };
 
   // Build real audited DB programs for the chosen major (+ combo) so NV1-NV4 always match the selected major & budget
   const { exactPrograms, sameMajorPrograms } = (() => {
@@ -1897,17 +1955,25 @@ export function buildStructuredFuturePanorama(params: {
         const sourceCutoffs = scale30Cutoffs.length > 0 ? scale30Cutoffs : cutoffs30;
         const sorted = [...sourceCutoffs].sort((a, b) => a - b);
         const mid = sorted[Math.floor(sorted.length / 2)];
-        const reg = getRegionFromProvinceCity(inst.verified_province_city) as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
+        const matchedCampus = pickMatchedCampus(inst.institution_code);
+        const resolvedCity = matchedCampus?.province || inst.verified_province_city;
+        const resolvedName = matchedCampus?.displayName || inst.official_name;
+        const reg = getRegionFromProvinceCity(resolvedCity) as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
         const primaryRecName = instRecs[0]?.audited_major_name || params.chosenMajorName || '';
-        const tuitionAvg = estimateSchoolProgramTuitionMln(inst, params.chosenMajorCode, primaryRecName);
+        const baseTuition = estimateSchoolProgramTuitionMln(inst, params.chosenMajorCode, primaryRecName);
+        const tuitionAvg =
+          baseTuition > 0 && matchedCampus && matchedCampus.tuitionMidpointMln > 0
+            ? matchedCampus.tuitionMidpointMln
+            : baseTuition;
         const isFree = tuitionAvg === 0;
         const combosList = [...new Set(instRecs.flatMap((x) => x.subject_combinations || []))];
         const combos = combosList.slice(0, 5).join(', ');
         return {
-          id: `db-${isExact ? 'exact' : 'same'}-${inst.institution_code}`,
+          id: `db-${isExact ? 'exact' : 'same'}-${inst.institution_code}${matchedCampus ? `-${matchedCampus.campusId}` : ''}`,
           schoolCode: inst.institution_code,
-          schoolName: inst.official_name,
-          city: inst.verified_province_city,
+          campusId: matchedCampus?.campusId,
+          schoolName: resolvedName,
+          city: resolvedCity,
           region: reg,
           domain: detectedDomain,
           programName: primaryRecName,
@@ -1915,7 +1981,9 @@ export function buildStructuredFuturePanorama(params: {
           benchmarkScale30Equiv: Number(mid.toFixed(2)),
           benchmarkDisplay: `${mid.toFixed(2)}đ`,
           tuitionPerYearMln: tuitionAvg,
-          tuitionDisplay: isFree ? 'Miễn học phí (NĐ 116 / Ngành)' : `~${tuitionAvg} tr/năm`,
+          tuitionDisplay: isFree
+            ? 'Miễn học phí (NĐ 116 / Ngành)'
+            : matchedCampus?.tuitionText || `~${tuitionAvg} tr/năm`,
           admissionMethodNote: combos ? `Xét tổ hợp: ${combos}` : 'Theo đề án tuyển sinh chính thức',
           strategicNote: isExact
             ? (combos ? `Xét tổ hợp: ${combos}` : 'Theo đề án tuyển sinh chính thức')
@@ -1936,35 +2004,19 @@ export function buildStructuredFuturePanorama(params: {
     : (params.gradebookSummary.estimatedExamMidpoint > 0 ? params.gradebookSummary.estimatedExamMidpoint : 24.5);
   const budget = params.maxTuitionMln || 60;
 
-  const selectedProvinceClean = String(params.selectedProvince || '').trim();
-  const selectedProvinceKey = selectedProvinceClean ? normalizeProvinceKey(selectedProvinceClean) : '';
-  const matchesSelectedProvince = (schoolCode: string, city: string): boolean => {
-    if (!selectedProvinceKey) return true;
-    const pk = normalizeProvinceKey(city);
-    if (pk && (pk === selectedProvinceKey || pk.includes(selectedProvinceKey) || selectedProvinceKey.includes(pk))) {
-      return true;
-    }
-    const campuses = getCampusesForInstitution(schoolCode);
-    return campuses.some((c) => doesCampusMatchLocationTokens(c.province, [selectedProvinceClean]));
-  };
-
   const regionMatchedExact = exactPrograms.filter((p) =>
-    selectedProvinceKey
-      ? matchesSelectedProvince(p.schoolCode, p.city)
-      : activeRegions.includes(p.region)
+    matchesSelectedLocation(p.schoolCode, p.city, p.region, p.campusId)
   );
   const regionMatchedSameMajor = sameMajorPrograms.filter((p) =>
-    selectedProvinceKey
-      ? matchesSelectedProvince(p.schoolCode, p.city)
-      : activeRegions.includes(p.region)
+    matchesSelectedLocation(p.schoolCode, p.city, p.region, p.campusId)
   );
 
-  // Keep same major strict: use exact-combo schools first; if < 4, supplement strictly from verified schools teaching the SAME major
+  // Keep same major & chosen location strict: never dump nationwide schools when user filtered a province/region
   const combinedDbPrograms = (() => {
-    const base = regionMatchedExact.length > 0 ? [...regionMatchedExact] : [...exactPrograms];
+    const base = isLocationRestricted ? [...regionMatchedExact] : [...exactPrograms];
     const seenCodes = new Set(base.map((p) => p.schoolCode));
     if (base.length < 4) {
-      const supp = regionMatchedSameMajor.length > 0 ? regionMatchedSameMajor : sameMajorPrograms;
+      const supp = isLocationRestricted ? regionMatchedSameMajor : sameMajorPrograms;
       for (const s of supp) {
         if (!seenCodes.has(s.schoolCode)) {
           base.push(s);
@@ -1976,56 +2028,76 @@ export function buildStructuredFuturePanorama(params: {
     // Always ensure the explicitly selected target school appears if it teaches the major (or create reference entry from 300-inst registry)
     const targetCodeUpper = (params.chosenSchoolCode || '').trim().toUpperCase();
     if (targetCodeUpper && !seenCodes.has(targetCodeUpper)) {
-      const fromSame = sameMajorPrograms.find((p) => p.schoolCode === targetCodeUpper);
-      if (fromSame) {
-        base.unshift(fromSame);
+      const matchedTarget = (isLocationRestricted ? regionMatchedSameMajor : sameMajorPrograms).find(
+        (p) => p.schoolCode === targetCodeUpper
+      );
+      if (matchedTarget) {
+        base.unshift(matchedTarget);
       } else {
         const inst = AUDITED_INSTITUTIONS_300.find((i) => i.institution_code === targetCodeUpper);
         if (inst) {
-          const tuitionAvg = estimateSchoolProgramTuitionMln(inst, params.chosenMajorCode, activeMajorName);
-          base.unshift({
-            id: `target-${inst.institution_code}`,
-            schoolCode: inst.institution_code,
-            schoolName: inst.official_name,
-            city: inst.verified_province_city,
-            region: getRegionFromProvinceCity(inst.verified_province_city) as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL',
-            domain: detectedDomain,
-            programName: activeMajorName || 'Ngành đã chọn',
-            programType: 'CHUAN',
-            benchmarkScale30Equiv: Number(Math.min(28.5, Math.max(20, estMid - 0.5)).toFixed(2)),
-            benchmarkDisplay: 'Theo đề án',
-            tuitionPerYearMln: tuitionAvg,
-            tuitionDisplay: tuitionAvg === 0 ? 'Miễn học phí (NĐ 116 / Ngành)' : `~${tuitionAvg} tr/năm`,
-            admissionMethodNote: `Trường mục tiêu đã chọn — cần đối chiếu tổ hợp ${effectiveComboCode} trong đề án trường`,
-            strategicNote: `Trường mục tiêu đã chọn — kiểm tra lại tổ hợp ${effectiveComboCode} trên cổng tuyển sinh ${inst.institution_code}`,
-            isExtremeCutoffWarning: false
-          });
+          const matchedCampus = pickMatchedCampus(inst.institution_code);
+          const resolvedCity = matchedCampus?.province || inst.verified_province_city;
+          const resolvedName = matchedCampus?.displayName || inst.official_name;
+          const resolvedRegion = getRegionFromProvinceCity(resolvedCity) as 'BAC' | 'TRUNG' | 'NAM' | 'DBSCL';
+          if (!isLocationRestricted || matchesSelectedLocation(inst.institution_code, resolvedCity, resolvedRegion, matchedCampus?.campusId)) {
+            const baseTuition = estimateSchoolProgramTuitionMln(inst, params.chosenMajorCode, activeMajorName);
+            const tuitionAvg =
+              baseTuition > 0 && matchedCampus && matchedCampus.tuitionMidpointMln > 0
+                ? matchedCampus.tuitionMidpointMln
+                : baseTuition;
+            base.unshift({
+              id: `target-${inst.institution_code}`,
+              schoolCode: inst.institution_code,
+              campusId: matchedCampus?.campusId,
+              schoolName: resolvedName,
+              city: resolvedCity,
+              region: resolvedRegion,
+              domain: detectedDomain,
+              programName: activeMajorName || 'Ngành đã chọn',
+              programType: 'CHUAN',
+              benchmarkScale30Equiv: Number(Math.min(28.5, Math.max(20, estMid - 0.5)).toFixed(2)),
+              benchmarkDisplay: 'Theo đề án',
+              tuitionPerYearMln: tuitionAvg,
+              tuitionDisplay: tuitionAvg === 0 ? 'Miễn học phí (NĐ 116 / Ngành)' : matchedCampus?.tuitionText || `~${tuitionAvg} tr/năm`,
+              admissionMethodNote: `Trường mục tiêu đã chọn — cần đối chiếu tổ hợp ${effectiveComboCode} trong đề án trường`,
+              strategicNote: `Trường mục tiêu đã chọn — kiểm tra lại tổ hợp ${effectiveComboCode} trên cổng tuyển sinh ${inst.institution_code}`,
+              isExtremeCutoffWarning: false
+            });
+          }
         }
       }
     }
     return base;
   })();
 
-  const regionAndDomainPrograms = CURATED_UNIVERSITY_PROGRAMS_2026.filter(
-    p => activeRegions.includes(p.region) && p.domain === detectedDomain
+  const curatedInLocation = CURATED_UNIVERSITY_PROGRAMS_2026.filter((p) =>
+    matchesSelectedLocation(p.schoolCode, p.city, p.region)
   );
-  const regionPrograms = CURATED_UNIVERSITY_PROGRAMS_2026.filter(p => activeRegions.includes(p.region));
+  const regionAndDomainPrograms = curatedInLocation.filter((p) => p.domain === detectedDomain);
+  const regionPrograms = curatedInLocation;
   const domainPrograms = CURATED_UNIVERSITY_PROGRAMS_2026.filter(p => p.domain === detectedDomain);
 
-  // Only fall back to CURATED_UNIVERSITY_PROGRAMS_2026 when the chosen major has 0 verified DB records anywhere
+  // Only fall back to CURATED_UNIVERSITY_PROGRAMS_2026 when no audited DB record matches at all (and never override active location filters)
   const rawPool = combinedDbPrograms.length > 0
     ? combinedDbPrograms
-    : regionAndDomainPrograms.length >= 3
-      ? regionAndDomainPrograms
-      : regionPrograms.length > 0
-        ? [...regionAndDomainPrograms, ...regionPrograms.filter(r => !regionAndDomainPrograms.some(x => x.id === r.id))]
-        : domainPrograms.length > 0
-          ? domainPrograms
-          : CURATED_UNIVERSITY_PROGRAMS_2026;
+    : isLocationRestricted
+      ? (exactPrograms.length > 0 || sameMajorPrograms.length > 0
+          ? []
+          : (regionAndDomainPrograms.length > 0 ? regionAndDomainPrograms : regionPrograms))
+      : regionAndDomainPrograms.length >= 3
+        ? regionAndDomainPrograms
+        : regionPrograms.length > 0
+          ? [...regionAndDomainPrograms, ...regionPrograms.filter(r => !regionAndDomainPrograms.some(x => x.id === r.id))]
+          : domainPrograms.length > 0
+            ? domainPrograms
+            : CURATED_UNIVERSITY_PROGRAMS_2026;
 
   const targetCodeUpper = (params.chosenSchoolCode || '').trim().toUpperCase();
   const budgetFriendlyPool = rawPool.filter((p) => p.tuitionPerYearMln <= budget || p.schoolCode === targetCodeUpper);
-  const poolSource = budgetFriendlyPool.length >= 4 ? budgetFriendlyPool : rawPool;
+  const poolSource = isLocationRestricted
+    ? (budgetFriendlyPool.length > 0 ? budgetFriendlyPool : rawPool)
+    : (budgetFriendlyPool.length >= 4 ? budgetFriendlyPool : rawPool);
   const pool = [...poolSource].sort((a, b) => {
     const aTarget = targetCodeUpper && a.schoolCode === targetCodeUpper ? 1 : 0;
     const bTarget = targetCodeUpper && b.schoolCode === targetCodeUpper ? 1 : 0;
@@ -2059,6 +2131,7 @@ export function buildStructuredFuturePanorama(params: {
     const item: StratifiedProgramRecommendation = {
       schoolName: prog.schoolName,
       schoolCode: prog.schoolCode,
+      campusId: prog.campusId,
       city: prog.city,
       programName: prog.programName,
       benchmarkDisplay: prog.benchmarkDisplay,
@@ -2091,7 +2164,7 @@ export function buildStructuredFuturePanorama(params: {
     : activeRegions.length === 4
       ? 'Cả nước (Toàn quốc)'
       : activeRegions
-          .map(r => (r === 'NAM' ? 'TP.HCM' : r === 'DBSCL' ? 'Cần Thơ' : r === 'BAC' ? 'Hà Nội' : 'Đà Nẵng / Huế'))
+          .map(r => (r === 'NAM' ? 'TP. Hồ Chí Minh & Miền Nam' : r === 'DBSCL' ? 'TP. Cần Thơ (ĐBSCL)' : r === 'BAC' ? 'TP. Hà Nội & Miền Bắc' : 'Miền Trung (Đà Nẵng / Huế)'))
           .join(' + ');
 
   const budgetEvaluation =
@@ -2522,6 +2595,7 @@ export function buildDeepSeekClassificationPrompt(params: {
   gradebookSummary: GradebookAnalysisSummary;
   maxTuitionMln: number;
   selectedRegions: Array<'BAC' | 'TRUNG' | 'NAM' | 'DBSCL'>;
+  selectedProvince?: string;
 }): { systemInstruction: string; userDossierPrompt: string } {
   const gradeTableLines = params.gradebookSummary.subjectRows
     .map(r => {
@@ -2532,9 +2606,13 @@ export function buildDeepSeekClassificationPrompt(params: {
     })
     .join('\n');
 
-  const regionText = params.selectedRegions
-    .map(r => (r === 'NAM' ? 'TP.HCM' : r === 'DBSCL' ? 'Cần Thơ (ĐBSCL)' : r === 'BAC' ? 'Hà Nội' : 'Đà Nẵng / Huế'))
-    .join(' hoặc ');
+  const regionText = params.selectedProvince
+    ? params.selectedProvince
+    : params.selectedRegions.length === 4
+      ? 'Cả nước (Toàn quốc)'
+      : params.selectedRegions
+          .map(r => (r === 'NAM' ? 'TP. Hồ Chí Minh & Miền Nam' : r === 'DBSCL' ? 'TP. Cần Thơ (ĐBSCL)' : r === 'BAC' ? 'TP. Hà Nội & Miền Bắc' : 'Miền Trung (Đà Nẵng / Huế)'))
+          .join(' hoặc ');
 
   const systemInstruction = `Bạn là Hệ thống AI Chuyên gia Phân loại Hướng nghiệp & Chiến lược Tuyển sinh Đại học Việt Nam (NEXORA 2026-2027).
 NHIỆM VỤ CỦA BẠN:
