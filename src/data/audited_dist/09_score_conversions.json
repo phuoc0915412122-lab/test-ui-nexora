@@ -3846,7 +3846,7 @@
     "raw_score_range": "5.5",
     "target_scale": 10,
     "converted_score": 8,
-    "source_url": "https://vju.vnu.edu.vn"
+    "source_url": "https://vju.ac.vn/"
   },
   {
     "conv_id": "CONV_VJU_IELTS_60",
@@ -3857,7 +3857,7 @@
     "raw_score_range": "6.0",
     "target_scale": 10,
     "converted_score": 8.5,
-    "source_url": "https://vju.vnu.edu.vn"
+    "source_url": "https://vju.ac.vn/"
   },
   {
     "conv_id": "CONV_VJU_IELTS_65",
@@ -3868,7 +3868,7 @@
     "raw_score_range": "6.5",
     "target_scale": 10,
     "converted_score": 9,
-    "source_url": "https://vju.vnu.edu.vn"
+    "source_url": "https://vju.ac.vn/"
   },
   {
     "conv_id": "CONV_VJU_IELTS_70",
@@ -3879,7 +3879,7 @@
     "raw_score_range": "7.0",
     "target_scale": 10,
     "converted_score": 9.5,
-    "source_url": "https://vju.vnu.edu.vn"
+    "source_url": "https://vju.ac.vn/"
   },
   {
     "conv_id": "CONV_VJU_IELTS_75",
@@ -3890,7 +3890,7 @@
     "raw_score_range": "7.5+",
     "target_scale": 10,
     "converted_score": 10,
-    "source_url": "https://vju.vnu.edu.vn"
+    "source_url": "https://vju.ac.vn/"
   },
   {
     "conv_id": "CONV_DKB_IELTS_50",

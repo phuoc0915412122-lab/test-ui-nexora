@@ -4227,7 +4227,7 @@ const RAW_INSTITUTIONS_300: Institution[] = [
     "verified_province_city": "TP. Hà Nội",
     "detailed_address_and_history": "Đường Lưu Hữu Phước, Mỹ Đình 1, Nam Từ Liêm / KĐT ĐHQGHN Hòa Lạc, Hà Nội",
     "primary_sector": "CNTT_BAN_DAN_AI",
-    "official_scheme_or_cutoff_url": "https://vju.vnu.edu.vn",
+    "official_scheme_or_cutoff_url": "https://vju.ac.vn/",
     "verification_status": "VERIFIED_OFFICIAL",
     "url_type": "OFFICIAL_PORTAL",
     "latest_admission_methods": [
